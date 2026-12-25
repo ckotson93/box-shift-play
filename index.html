@@ -1172,6 +1172,7 @@ const MODE_GOALS = {
 // How to earn thing `n` of a kind, as [what to do, how far along, how far to go], or null if it is for sale.
 function goalOf(kind, n) {
   if (n === 15) return [`Solve ${STREAK_ITEMS[kind]} Daily Sheets in a row`, s => s.daily.best, STREAK_ITEMS[kind]];
+  if (kind === "house" && n === 0) return built(2);          // the first thing to arrive: before the Factory can pay for anything, or Inspection earn a pet
   return MODE_GOALS[kind][kind === "sky" ? n / 3 - 1 : (n - 2) / 3] || null;
 }
 // The rest are for sale in the order pet, house, field, vehicle, then round again a tier up. The first backdrop is free, and the others arrive between items.
@@ -3794,7 +3795,7 @@ function pick(kind) {
   const update = () => {
     const now = tierShown(save, kind);
     buttons.forEach((b, i) => { b.classList.toggle("on", i === now); b.setAttribute("aria-pressed", i === now); });
-    say(now >= 0 ? `${ITEMS[kind][now][0]}<small>${goalOf(kind, now) ? didIt(goalOf(kind, now)[0]) : priceOf(kind, now) ? `Unlocked at ${money(priceOf(kind, now))} earned` : "Yours from the start"}</small>` : `Your first ${kind} arrives at ${money(priceOf(kind, 0))} earned.`);
+    say(now >= 0 ? `${ITEMS[kind][now][0]}<small>${goalOf(kind, now) ? didIt(goalOf(kind, now)[0]) : priceOf(kind, now) ? `Unlocked at ${money(priceOf(kind, now))} earned` : "Yours from the start"}</small>` : goalOf(kind, 0) ? `${goalOf(kind, 0)[0]} for your first ${kind}.` : `Your first ${kind} arrives at ${money(priceOf(kind, 0))} earned.`);
   };
   buttons.forEach((b, i) => b.addEventListener("click", () => {
     if (!itemOpen(save, kind, i)) return say(goalOf(kind, i) ? toEarn(goalOf(kind, i)) : `Unlocks at ${money(priceOf(kind, i))} earned.`);
