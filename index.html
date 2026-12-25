@@ -111,7 +111,7 @@ table { border-collapse: collapse; } td { padding: 7px 10px 6px; border: 1.5px s
 .eval th { background: var(--head); color: #fff; font-weight: 400; text-align: left; padding: 5px 10px 4px; } .minus { color: var(--red); }
 .tally { display: grid; grid-template-columns: repeat(10, 1fr); gap: 3px; } .tally span { font-size: 15px; height: 26px; display: grid; place-items: center; line-height: 1; border: 1.5px solid var(--ink); }
 .tally .full { background: #74e06c; } .tally .some { background: #f7e233; } .tally .none { background: var(--red); color: #fff; }
-.ranks #page { gap: 8px; } .top { display: flex; align-items: center; gap: 14px; } .top canvas { width: 76px; height: 104px; } .top > div { flex: 1; } #chosen { color: var(--red); line-height: 1.1; margin-bottom: 8px; }
+.ranks #page { gap: 8px; } .top { display: flex; align-items: center; gap: 14px; } .top canvas { width: 76px; height: 104px; } .top > div { flex: 1; } #chosen { color: var(--red); line-height: 1.1; margin-bottom: 8px; } .ranks #chosen { margin-block: 4px 0; } .ranks h1 { margin-bottom: 8px; }
 .ranks .chart { min-height: 0; height: 122px; padding: 6px 12px; } .ranks .graph { height: 100px; } .about { display: flex; align-items: center; gap: 14px; line-height: 1.15; } .about .net { --px: 3px; }
 .ranks #page > ol { flex: 1 1 0; min-height: 150px; overflow: auto; position: relative; list-style: none; padding: 0; display: grid; gap: 5px; align-content: start; }
 .pinned { list-style: none; padding: 0; margin: 0; flex: none; } .ranks li { display: grid; grid-template-columns: 44px 1fr; gap: 4px; } .ranks li button { min-height: 48px; line-height: 1; } .num { display: grid; place-items: center; background: var(--card); box-shadow: inset 0 0 0 2px var(--line); } .num[aria-pressed="true"] { background: var(--ink); color: #fff; box-shadow: none; }
@@ -196,7 +196,7 @@ kbd { font: inherit; display: inline-block; min-width: 26px; padding: 2px 7px 0;
   body { grid-template-columns: minmax(0, 1fr) clamp(250px, 34vw, 290px); }
   #info, .factory #info { gap: 6px 8px; } #watch canvas { height: 104px; } .factory #watch canvas { height: 100px; } #tools button { height: 54px; gap: 1px; padding-bottom: 6px; } #foot button { height: 46px; margin-top: 4px; }
   #cover { gap: 8px; } .count, .factory #order, .factory #tip { font-size: 15px; }
-  .ranks #page { display: grid; grid-template: "top pinned" auto "top list" auto "chart list" auto "about list" 1fr / 1fr 1fr; gap: 8px 16px; } .ranks #page > * { max-width: none; } .ranks #page > ol { grid-area: list; min-height: 0; } .pinned { grid-area: pinned; } .top { grid-area: top; } .ranks .chart { grid-area: chart; } .about { grid-area: about; align-self: start; }
+  .ranks #page { display: grid; grid-template: "top pinned" auto "top list" auto "chosen list" auto "chart list" auto "about list" 1fr / 1fr 1fr; gap: 8px 16px; } .ranks #page > * { max-width: none; } .ranks #page > ol { grid-area: list; min-height: 0; } .pinned { grid-area: pinned; } .ranks #chosen { grid-area: chosen; margin-block: 0; } .top { grid-area: top; } .ranks .chart { grid-area: chart; } .about { grid-area: about; align-self: start; }
   .wardrobe #page { flex-direction: row; } .wardrobe #page > .top { flex: 0 0 38%; align-items: flex-start; flex-wrap: wrap; align-content: flex-start; } .wardrobe #page > .rack { max-width: none; min-height: 0; }
   .title #page { display: grid; grid-template: "home head" auto "home menu" 1fr / minmax(0, 1fr) minmax(0, 1fr); gap: 6px 20px; } .title #page > * { max-width: none; } .title header { grid-area: head; } .title #page > #home { grid-area: home; height: 100%; min-height: 0; } #pick { grid-area: menu; align-content: start; } .menu { grid-area: menu; align-content: center; }
 }
@@ -2704,8 +2704,8 @@ function showRanks(mode, pick) {
   const need = r => late(r) ? "Earn a Factory star first" : inspect ? promotions(save) < CONFIG.inspect.opens ? `Clear Workshop rank ${CONFIG.inspect.opens} first` : `Clear rank ${r ? r - 1 : CONFIG.dailyOpens.inspection} first` : `Clear ${training ? "rank" : "Workshop rank"} ${training ? r ? r - 1 : CONFIG.dailyOpens.training : FACTORY_NEEDS[r - 1]} first`;
   const begin = r => late(r) ? new OvertimeGame() : training ? new TrainingGame(r) : inspect ? r ? new InspectGame(r) : dailyJob() : new FactoryGame(r), name = r => r ? titles[r - 1] : DAILY_NAMES[mode], called = r => r ? `rank ${r}, ${titles[r - 1]}` : DAILY_NAMES[mode];
   pick = pick ?? (ranks.filter(r => open(r) && r).pop() || 1);
-  show("ranks", `<div class="top"><canvas id="portrait" aria-hidden="true"></canvas><div><h1>${training ? "Workshop" : inspect ? "Inspection" : "Factory"}</h1><p id="chosen"></p><div class="small"></div></div></div>
-    <div class="chart ${mode === "factory" ? "pay" : ""}"></div><p class="about"></p><ul class="pinned"></ul><ol></ol>`);
+  show("ranks", `<div class="top"><canvas id="portrait" aria-hidden="true"></canvas><div><h1>${training ? "Workshop" : inspect ? "Inspection" : "Factory"}</h1><div class="small"></div></div></div>
+    <ul class="pinned"></ul><p id="chosen"></p><div class="chart ${mode === "factory" ? "pay" : ""}"></div><p class="about"></p><ol></ol>`);
   addButton(page.querySelector(".top .small"), "Back", showTitle);
   if (mode === "factory") autoButton(page.querySelector(".top .small"));
   const list = page.querySelector("ol"), about = r => {
@@ -2725,7 +2725,7 @@ function showRanks(mode, pick) {
     drawGraphs();
     page.querySelectorAll(".num").forEach((b, i) => b.setAttribute("aria-pressed", i === r));
   };
-  // The daily or Overtime stays put above the list, which opens part way down.
+  // The daily or Overtime comes first, then all about the chosen rank, then the list, which opens part way down.
   for (const r of ranks) {
     const li = document.createElement("li"), num = addButton(li, r || "", () => choose(r));
     if (!r) num.innerHTML = icon(late(r) ? "late" : "date");
