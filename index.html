@@ -69,6 +69,10 @@ canvas { image-rendering: pixelated; image-rendering: crisp-edges; image-renderi
 #order.open { background: var(--card); color: var(--ink); border: 2px solid var(--ink); }
 #order b { color: #07663f; }
 #order i { position: absolute; left: 0; bottom: 0; height: 6px; background: var(--mend); } #order.late i { background: var(--cut); }
+#rule { grid-area: icons; align-self: end; justify-self: end; } #rule:empty { display: none; } #rule div { min-width: 76px; max-width: 94px; padding: 5px 8px 7px; background: var(--card); border: 2px solid var(--ink); font-size: 15px; line-height: 1.1; text-align: center; display: grid; justify-items: center; gap: 6px; }
+#rule i { position: relative; } #rule .net { --px: 3px; display: block; } #rule .ban .net { fill: #a3a8bd; } #rule .ban i::after { content: ""; position: absolute; inset: 0 -7px; background: linear-gradient(var(--red) 0 0) 50% 50% / 100% 6px no-repeat; }
+.plan #rule { grid-area: head; justify-self: end; align-self: center; } .modes small .art { --px: 1px !important; }
+.plan #info { grid-template: "head head icons" auto "needs needs needs" auto "tip tip tip" auto / 1fr auto auto; } .plan #watch { display: none; } .plan #needs { flex-wrap: wrap; } .plan #clock .stars { justify-content: flex-start; gap: 6px; }
 body:not(.factory) #order, body:not(.training) #bar, .lesson #watch, .lesson #needs, .lesson #clock { display: none; }
 .lesson #info { grid-template: "head icons" auto "tip tip" 1fr / 1fr auto; } .lesson #where { font-size: 30px; } .lesson #tip { align-self: center; }
 
@@ -110,10 +114,13 @@ table { border-collapse: collapse; } td { padding: 7px 10px 6px; border: 1.5px s
 .ranks #page { gap: 8px; } .top { display: flex; align-items: center; gap: 14px; } .top canvas { width: 76px; height: 104px; } .top > div { flex: 1; } #chosen { color: var(--red); line-height: 1.1; margin-bottom: 8px; }
 .ranks .chart { min-height: 0; height: 122px; padding: 6px 12px; } .ranks .graph { height: 100px; } .about { display: flex; align-items: center; gap: 14px; line-height: 1.15; } .about .net { --px: 3px; }
 .ranks #page > ol { flex: 1 1 0; min-height: 210px; overflow: auto; position: relative; list-style: none; padding: 0; display: grid; gap: 5px; align-content: start; }
-.ranks li { display: grid; grid-template-columns: 44px 1fr; gap: 4px; } .ranks li button { min-height: 48px; line-height: 1; } .num { background: var(--card); box-shadow: inset 0 0 0 2px var(--line); } .num[aria-pressed="true"] { background: var(--ink); color: #fff; box-shadow: none; }
-.go { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 5px 9px 8px; } .go span { text-align: right; } .go small { color: inherit; margin-top: 2px; } .go b { font-weight: inherit; text-align: left; } .go.gold { background: #f7c62e; color: var(--ink); box-shadow: inset 0 -4px #a87c10; }
+.ranks li { display: grid; grid-template-columns: 44px 1fr; gap: 4px; } .ranks li button { min-height: 48px; line-height: 1; } .num { display: grid; place-items: center; background: var(--card); box-shadow: inset 0 0 0 2px var(--line); } .num[aria-pressed="true"] { background: var(--ink); color: #fff; box-shadow: none; }
+.lock { text-align: center; } .go { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 5px 9px 8px; } .go span { text-align: right; } .go small { color: inherit; margin-top: 2px; } .go b { font-weight: inherit; text-align: left; } .go.gold { background: #f7c62e; color: var(--ink); box-shadow: inset 0 -4px #a87c10; }
 .star { display: block; flex: none; width: 30px; height: 30px; shape-rendering: crispEdges; } .stars { display: flex; justify-content: center; gap: 14px; line-height: 1; white-space: nowrap; } .stars i { display: flex; align-items: center; gap: 5px; font-style: normal; } .stars .off path + path { fill: none; } .stars .off .star { opacity: 0.5; }
 .ranks .go { display: grid; grid-template-columns: 1fr auto; gap: 5px 8px; padding: 7px 9px 9px; } .ranks .go .stars { grid-column: 1 / -1; justify-content: flex-start; font-size: 15px; text-align: left; } .ranks .go .stars .star { width: 15px; height: 15px; } .ranks .go:has(small) > span:not(.stars) { grid-row: 1 / 3; grid-column: 2; align-self: center; } .ranks .go:has(small) .stars { grid-column: 1; }
+.sheets { display: grid; grid-template-columns: repeat(auto-fill, minmax(62px, 1fr)); gap: 6px; margin-top: 8px; } .sheets button { height: 62px; display: grid; place-items: center; align-content: center; gap: 6px; line-height: 1; padding-bottom: 5px; } .sheets .gold { background: #f7c62e; box-shadow: inset 0 -4px #a87c10; } .sheets .shut { color: #6c6872; cursor: default; } .sheets .half { outline: 3px solid var(--blue); outline-offset: -3px; }
+.sheets .stars { gap: 3px; } .sheets .star, .plan #clock .star { width: 15px; height: 15px; } .plate .stars { gap: 10px; margin-inline: auto; } .plate .star { width: 30px; height: 30px; }
+.blueprints #page > .rack { flex: 1 1 0; min-height: 210px; overflow: auto; display: grid; gap: 14px; align-content: start; } .blueprints section h2 { line-height: 1.1; } .blueprints section p { line-height: 1.15; } #daily { min-height: 60px; gap: 12px; padding: 5px 12px 9px; } #daily b { flex: 1; } #daily .art { flex: none; }
 .lock { display: grid; place-items: center; background: #a49c9e; color: #37302f; line-height: 1; }
 .nets { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 8px; }
 .nets figure { background: var(--card); border: 1.5px solid var(--line); padding: 12px 6px 6px; display: grid; justify-items: center; gap: 8px; } .nets .net { --px: 3px; } .nets figcaption { font-size: 15px; line-height: 1; }
@@ -143,13 +150,14 @@ kbd { font: inherit; display: inline-block; min-width: 26px; padding: 2px 7px 0;
 .items .shut { color: #6c6872; } .items .on { background: #fff; outline: 3px solid var(--ink); outline-offset: -1px; }
 #news { line-height: 1.1; min-height: 2.2em; } #news:empty { display: none; } #news small { line-height: 1.2; }
 
-@media (min-resolution: 2dppx) { .ranks .go .stars .star { width: 22.5px; height: 22.5px; } }
-@media (min-resolution: 2.5dppx) { .ranks .go .stars .star { width: 20px; height: 20px; } :root { --mid: 20px; --big: 35px; } }
+@media (min-resolution: 2dppx) { .ranks .go .stars .star, .plan #clock .star { width: 22.5px; height: 22.5px; } }
+@media (min-resolution: 2.5dppx) { .ranks .go .stars .star, .plan #clock .star { width: 20px; height: 20px; } :root { --mid: 20px; --big: 35px; } }
 @media (max-width: 350px) { :root { --mid: 15px; --big: 30px; } }
 @media (orientation: landscape) {
   body { grid-template: minmax(0, 1fr) / minmax(0, 1fr) clamp(250px, 28vw, 340px); }
   #play { order: 0; } #info { order: 1; padding-bottom: var(--b); padding-left: 16px; border: 0; border-left: 1px solid var(--line); align-content: start; gap: 12px 8px;
-    grid-template: "head icons" auto "watch watch" auto "needs needs" auto "bar bar" auto "tip tip" auto / 1fr auto; }
+    grid-template: "head icons" auto "watch watch" auto "needs needs" auto "bar bar" auto "tip tip" auto / 1fr auto; } #rule { grid-area: watch; }
+  .plan #info { grid-template: "head icons" auto "rule rule" auto "needs needs" auto "tip tip" auto / 1fr auto; } .plan #rule { grid-area: rule; } .plan #rule div { font-size: var(--mid); max-width: none; }
   #watch canvas { height: 170px; } .factory #watch canvas { height: 118px; } #needs { flex-wrap: wrap; } #bar { gap: 1px; } #bar span { border-width: 1px; }
 }
 @media (max-height: 600px) { #page:has(#pick) header { display: none; } .title #page:has(#pick) { grid-template-rows: 0 1fr; } .items button { height: 48px; } }
@@ -201,6 +209,7 @@ kbd { font: inherit; display: inline-block; min-width: 26px; padding: 2px 7px 0;
   <div id="icons">
     <button class="icon" data-mute></button>
     <button id="pause" class="icon" aria-label="Pause"></button></div>
+  <div id="rule"></div>
   <div id="needs"></div>
   <div id="bar"></div>
   <div id="order"></div>
@@ -248,16 +257,22 @@ const CONFIG = {
   barMs: 6000, hintMs: 18000,                 // one block of the time bar; when the needed shapes are revealed
   slowAfterMs: 36000, slowEveryMs: 6000, slowMax: 5,
   dailyBoxes: [6, 3, 3, 4, 4, 5, 5],          // Daily Sheet: boxes from Sunday to Saturday
-  dailyFreeMs: 20000, dailyPointMs: 1000,     // for each box: time before points start to go, and time each point lasts
-  dailyLeast: 10, dailyHint: 80,              // the fewest points for solving it; the score at which the shapes are shown
+  hintScores: [100, 70, 40],                  // Blueprints and the Daily Sheet: what solving one scores with no hints, with the shapes shown, and with a box shown
+  sheetsToOpen: 6,                            // how many of a set of eight blueprints open the next set
   // Its first rank gave 5 minutes, and charged 9/8 of a box for a wasted square. Later ranks keep the proportions.
   rankLimitMs: r => (r > 14 ? CONFIG.master[r - 15].limit : r <= 4 ? 300 : r <= 8 ? 360 : 440) * 1000,
-  // Training ranks 15 to 20, past where the original stops. Boxes in the first and last puzzles, paperweights in each, sheets with holes,
-  // seconds for all ten, and how much slower the time bar runs.
+  // Training ranks 15 to 30, past where the original stops. Boxes in the first and last puzzles, paperweights in each, sheets with holes,
+  // seconds for all ten, how much slower the time bar runs, and a rule about the shapes ("any" takes turns).
   master: [
     { boxes: [4, 5], weights: 2, limit: 570, pace: 1.3 }, { boxes: [6, 6], limit: 660, pace: 1.5 }, { boxes: [5, 6], holes: true, limit: 660, pace: 1.5 },
-    { boxes: [5, 6], weights: 9, limit: 750, pace: 1.7 }, { boxes: [6, 7], weights: 3, holes: true, limit: 900, pace: 2 }, { boxes: [7, 8], weights: 9, holes: true, limit: 1080, pace: 2.4 }
+    { boxes: [5, 6], weights: 9, limit: 750, pace: 1.7 }, { boxes: [6, 7], weights: 3, holes: true, limit: 900, pace: 2 }, { boxes: [7, 8], weights: 9, holes: true, limit: 1080, pace: 2.4 },
+    { boxes: [5, 6], rule: "unlike", limit: 780, pace: 1.7 }, { boxes: [5, 6], rule: "ban", limit: 780, pace: 1.7 }, { boxes: [5, 6], rule: "need", limit: 780, pace: 1.7 },
+    { boxes: [6, 7], rule: "unlike", holes: true, limit: 930, pace: 2.1 }, { boxes: [6, 7], rule: "need", weights: 3, limit: 930, pace: 2.1 }, { boxes: [7, 7], rule: "ban", holes: true, limit: 990, pace: 2.2 },
+    { boxes: [7, 8], rule: "unlike", weights: 3, holes: true, limit: 1110, pace: 2.5 }, { boxes: [8, 8], rule: "need", holes: true, limit: 1170, pace: 2.6 },
+    { boxes: [8, 9], rule: "ban", weights: 9, holes: true, limit: 1320, pace: 2.9 }, { boxes: [8, 9], rule: "any", weights: 9, holes: true, limit: 1500, pace: 3.3 }
   ],
+  // The daily versions of the Workshop and Inspection borrow the rules of these ranks, from Sunday to Saturday, and open with this rank of their own.
+  dailyStyle: { training: [19, 12, 13, 14, 15, 16, 17], inspection: [8, 2, 3, 4, 5, 6, 7] }, dailyOpens: { training: 5, inspection: 3 },
   passScore: 70, passStars: [85, 100],        // points that clear a rank and earn one star, then two and three
   // Factory
   wasteBoxes: 1.125,                          // cost of a wasted square, in boxes, to the nearest dollar
@@ -296,12 +311,17 @@ const CONFIG = {
   overtime: { every: 16000, fuse: 16000, belt: 9000, halfMs: 240000, beltMin: 900, jam: 50, clears: 2 },
   // Inspection: shapes in a shift, how many right clears a rank, the Workshop rank that opens it, how many right in a row raise the pay (up to `most`
   // times), what a mistake costs in shapes, and how often a new customer comes. Each rank: cents per shape, and ms to judge the first and last one.
+  // `down` is the share of shapes that arrive print side down, seen through the paper.
   inspect: { count: 30, pass: 27, stars: [28, 30], opens: 3, streak: 10, most: 3, fine: 3, customer: 10, waitMs: 220, enterMs: 460 },
   inspectRanks: [
     { pay: 100, ms: [6500, 4000], nets: 6, fakes: "easy" }, { pay: 200, ms: [5500, 3000], fakes: "all" },
     { pay: 200, ms: [5500, 3000], fakes: "all", odd: 0.4 }, { pay: 300, ms: [4500, 2500], fakes: "hard", odd: 0.25 },
     { pay: 300, ms: [10000, 7000], fakes: "all", print: { shape: 0.3, wrong: 0.3, apart: 1 } }, { pay: 400, ms: [8000, 5000], fakes: "hard", print: { shape: 0.2, wrong: 0.35, apart: 1 } },
-    { pay: 400, ms: [10000, 7000], fakes: "hard", print: { shape: 0.1, wrong: 0.2, apart: 0.5, mirror: 1 } }, { pay: 500, ms: [7500, 4500], fakes: "hard", odd: 0.4, print: { shape: 0.15, wrong: 0.25, apart: 0.5, mirror: 1 } }
+    { pay: 400, ms: [10000, 7000], fakes: "hard", print: { shape: 0.1, wrong: 0.2, apart: 0.5, mirror: 1 } }, { pay: 500, ms: [7500, 4500], fakes: "hard", odd: 0.4, print: { shape: 0.15, wrong: 0.25, apart: 0.5, mirror: 1 } },
+    { pay: 500, ms: [3600, 2000], fakes: "hard", odd: 0.4 }, { pay: 500, ms: [8500, 5000], fakes: "hard", customer: 5, print: { shape: 0.15, wrong: 0.3, apart: 1 } },
+    { pay: 550, ms: [9000, 5500], fakes: "hard", customer: 5, print: { shape: 0.1, wrong: 0.2, apart: 0.4, mirror: 1 } }, { pay: 550, ms: [11000, 8000], fakes: "all", down: 1, print: { shape: 0.1, wrong: 0.2, apart: 0.4, mirror: 1 } },
+    { pay: 600, ms: [6000, 3800], fakes: "hard", odd: 0.3, print: { shape: 0.2, wrong: 0.35, apart: 0.5, mirror: 1 } }, { pay: 600, ms: [9000, 6000], fakes: "hard", odd: 0.3, down: 1, customer: 5, print: { shape: 0.1, wrong: 0.2, apart: 0.4, mirror: 1 } },
+    { pay: 650, ms: [10000, 7000], fakes: "hard", down: 0.5, print: { shape: 0.1, wrong: 0.2, apart: 0.35, mirror: 1 } }, { pay: 700, ms: [8000, 5000], fakes: "hard", odd: 0.4, down: 0.5, customer: 5, print: { shape: 0.12, wrong: 0.2, apart: 0.35, mirror: 1 } }
   ],
   keepRuns: 30                                // past attempts kept for the graphs
 };
@@ -448,7 +468,8 @@ function boxCount(rank, p) {
 }
 // Returns { cells, solution: [{ net, cells }] }. Solvable by construction, with no holes.
 // `salt` picks a different puzzle for the same rank and number.
-function makePuzzle(rank, p, size = 9, salt = 0, count = boxCount(rank, p), holes = false) {
+// `suits` can turn down a finished sheet, or the next shape for one, given as its second argument.
+function makePuzzle(rank, p, size = 9, salt = 0, count = boxCount(rank, p), holes = false, suits = () => true) {
   const rand = rng(rank * 1000 + p + salt * 100000), pick = n => Math.floor(rand() * n);
   const newest = Math.min(rank, 11) - 1;
   for (;;) {
@@ -462,7 +483,7 @@ function makePuzzle(rank, p, size = 9, salt = 0, count = boxCount(rank, p), hole
         const forms = [...orientations(NETS[net]).values()], form = forms[pick(forms.length)];
         const ox = pick(size), oy = pick(size);
         const cells = form.map(([x, y]) => [x + ox, y + oy]);
-        if (cells.some(([x, y]) => x >= size || y >= size || used.has(key(x, y)))) continue;
+        if (!suits(solution, net) || cells.some(([x, y]) => x >= size || y >= size || used.has(key(x, y)))) continue;
         const contact = cells.reduce((n, [x, y]) => n + nbrs(key(x, y)).filter(k => used.has(k)).length, 0);
         if (solution.length && !contact) continue;
         options.push({ contact, net, cells: cells.map(([x, y]) => key(x, y)) });
@@ -473,7 +494,7 @@ function makePuzzle(rank, p, size = 9, salt = 0, count = boxCount(rank, p), hole
       cells.forEach(k => used.add(k));
       solution.push({ net, cells });
     }
-    if (solution.length === count && hasHole(used, size) === holes) return { cells: [...used], solution };
+    if (solution.length === count && hasHole(used, size) === holes && suits(solution)) return { cells: [...used], solution };
   }
 }
 function hasHole(used, size) {
@@ -652,46 +673,75 @@ function tintPieces(sheet, old, tints) {
 }
 
 // ---------- training ----------
-// The ten puzzles of a rank, always the same, with no two alike.
-function rankPuzzles(rank) {
+// The ten puzzles of a rank, always the same, with no two alike. `day` makes a daily version in the style of that rank.
+function rankPuzzles(rank, day = 0) {
   const seen = new Set(), out = [], master = CONFIG.master[rank - 15];
   if (master) {
     // Each paperweight sits on a square of a different box, and that box has to be finished there.
-    const [lo, hi] = master.boxes;
-    for (let p = 1; p <= 10; p++) {
-      const z = makePuzzle(rank, p, 9, 0, lo + Math.floor((p - 1) * (hi - lo + 1) / 10), !!master.holes), rand = rng(rank * 7000 + p), left = [...z.solution];
+    // The biggest take a moment to make, so each is made when it is first looked at.
+    const [lo, hi] = master.boxes, make = p => {
+      const kind = master.rule === "any" ? p < 4 ? "unlike" : p % 2 ? "need" : "ban" : master.rule, tally = q => NETS.map((_, i) => q.filter(b => b.net === i).length);
+      const suits = (q, next) => kind === "unlike" ? !q.some(b => b.net === next) : kind !== "need" || next !== undefined || Math.max(...tally(q)) > 1;
+      const z = makePuzzle(rank, p, 9, day, lo + Math.floor((p - 1) * (hi - lo + 1) / 10), !!master.holes, suits), rand = rng(rank * 7000 + p + day * 100000), left = [...z.solution];
       z.weights = Array.from({ length: Math.min(left.length, master.weights || 0) }, () => { const [{ cells }] = left.splice(Math.floor(rand() * left.length), 1); return cells[Math.floor(rand() * 6)]; });
-      out.push(z);
-    }
+      if (kind) z.rule = { kind };
+      if (kind === "need") { const n = tally(z.solution); z.rule.times = Math.max(...n); z.rule.net = n.indexOf(z.rule.times); }
+      // The shape to do without is one that would otherwise come in handy.
+      if (kind === "ban") { const mine = z.solution.map(q => q.net), other = (solveNets(z.cells, new Set(z.weights)) || []).map(q => q.net).filter(n => !mine.includes(n)); z.rule.net = other.length ? other[0] : [6, 3, 1, 9, 0, 2, 4, 5, 7, 8, 10].find(n => !mine.includes(n)); }
+      return z;
+    };
+    for (let i = 0; i < 10; i++) Object.defineProperty(out, i, { enumerable: true, configurable: true, get() { const value = make(i + 1); Object.defineProperty(out, i, { value }); return value; } });
     return out;
   }
-  for (let p = 1; p <= 10; p++) for (let salt = 0; out.length < p; salt++) {
+  for (let p = 1; p <= 10; p++) for (let salt = day; out.length < p; salt++) {
     const z = makePuzzle(rank, p, 9, salt), id = canonical(z.cells.map(xy));
     if (!seen.has(id)) { seen.add(id); out.push(z); }
   }
   return out;
 }
 
-// One way to use up every cell, as [{ net, cells }], or null if there is none. No box may hold two weights.
+// Some sheets have a rule about the shapes, as { kind, net, times }: "need" a shape so many times, "ban" one, or make them all "unlike".
+const ruleAllows = (rule, made, net) => !rule || !(rule.kind === "ban" && net === rule.net || rule.kind === "unlike" && made.includes(net));
+const ruleMet = (rule, made) => !rule || rule.kind !== "need" || made.filter(n => n === rule.net).length >= rule.times;
+// One way to use up every cell, as [{ net, cells }], or null if there is none. No box may hold two weights, and `made` lists the shapes
+// already folded, for the sheet's rule.
 const FORMS = NETS.map(n => [...orientations(n).values()]);
-function solveNets(cells, weights = new Set()) {
-  const left = new Set(cells);
-  if (left.size % 6) return null;
-  const go = () => {
-    if (!left.size) return [];
-    let first = null;                                       // topmost, then leftmost, cell
-    for (const k of left) { const c = xy(k); if (!first || c[1] < first[1] || c[1] === first[1] && c[0] < first[0]) first = c; }
-    for (let net = 0; net < 11; net++) for (const form of FORMS[net]) {
-      const [ax, ay] = form[0], at = form.map(([x, y]) => key(x - ax + first[0], y - ay + first[1]));
-      if (!at.every(k => left.has(k)) || weights.size && at.filter(k => weights.has(k)).length > 1) continue;
-      at.forEach(k => left.delete(k));
-      const rest = go();
-      if (rest) return [{ net, cells: at }, ...rest];
-      at.forEach(k => left.add(k));
+function solveNets(cells, weights = new Set(), rule = null, made = []) {
+  const all = [...cells], at = new Map(all.map((k, i) => [k, i])), heavy = all.map(k => weights.has(k)), nets = [...made], full = new Uint8Array(all.length);
+  if (all.length % 6) return null;
+  // Every place a box could go, listed under each square it covers.
+  const spots = all.map(() => []), out = [];
+  FORMS.forEach((forms, net) => { if (ruleAllows(rule, made, net)) for (const form of forms) for (const k of all) {
+    const [x, y] = xy(k), on = form.map(([a, b]) => at.get(key(x + a - form[0][0], y + b - form[0][1])));
+    if (on.every(i => i !== undefined) && on.filter(i => heavy[i]).length < 2) { const spot = { net, on }; for (const i of on) spots[i].push(spot); }
+  } });
+  const go = left => {
+    if (!left) return ruleMet(rule, nets);
+    if (rule && rule.kind === "need" && nets.filter(n => n === rule.net).length + left / 6 < rule.times) return false;
+    let best = null;                                        // the square with the fewest ways to use it
+    for (let i = 0; i < all.length; i++) if (!full[i]) {
+      const ways = spots[i].filter(({ net, on }) => !on.some(j => full[j]) && ruleAllows(rule, nets, net));
+      if (!best || ways.length < best.length) best = ways;
+      if (best.length < 2) break;
     }
-    return null;
+    for (const spot of best) {
+      for (const i of spot.on) full[i] = 1;
+      nets.push(spot.net); out.push(spot);
+      if (go(left - 6)) return true;
+      for (const i of spot.on) full[i] = 0;
+      nets.pop(); out.pop();
+    }
+    return false;
   };
-  return go();
+  return go(all.length) ? out.map(({ net, on }) => ({ net, cells: on.map(i => all[i]) })) : null;
+}
+// Whether any box at all could still be made from these cells.
+function anyFits(cells, weights = new Set(), rule = null, made = []) {
+  const has = new Set(cells);
+  return FORMS.some((forms, net) => ruleAllows(rule, made, net) && forms.some(form => [...has].some(k => {
+    const [x, y] = xy(k), at = form.map(([a, b]) => key(x + a - form[0][0], y + b - form[0][1]));
+    return at.every(q => has.has(q)) && at.filter(q => weights.has(q)).length < 2;
+  })));
 }
 
 function puzzlePoints(ms) {
@@ -700,9 +750,12 @@ function puzzlePoints(ms) {
 }
 
 // One attempt at a rank. Results are { points, how } with how = clear, skip or time.
+// Rank 0 is the daily one, made from its date in the style of another rank.
+const styleOn = (mode, day) => CONFIG.dailyStyle[mode][(day + 4) % 7];
 class RankRun {
-  constructor(rank) {
-    Object.assign(this, { rank, puzzles: rankPuzzles(rank), limit: CONFIG.rankLimitMs(rank), pace: rank > 14 ? CONFIG.master[rank - 15].pace : 1, t: 0, began: 0, results: [] });
+  constructor(rank, date = 0) {
+    const style = rank || styleOn("training", date);
+    Object.assign(this, { rank, date, style, puzzles: rankPuzzles(style, date), limit: CONFIG.rankLimitMs(style), pace: style > 14 ? CONFIG.master[style - 15].pace : 1, t: 0, began: 0, results: [] });
   }
   get at() { return this.results.length; }
   get over() { return this.at === 10; }
@@ -718,18 +771,70 @@ class RankRun {
   skip() { return this.finish(0, "skip"); }
 }
 
+// ---------- blueprints ----------
+// Sheets to think over, with no clock: five sets of eight. Each square has the letter of its box, a capital where a paperweight stands,
+// and after the picture comes any rule about the shapes. Most have a single answer.
+const SHEETS = [
+  "cbb/ccbbb/.ccab/.caaaa/...a", ".baa/bbcaaa/.bcca/.bbcc/...c", "..a/.baaaa/bbbcda/.bccdd/.bcdd/.ccd", "..daa/.ddda/ddccaa/cccba/cbbbb/..b",
+  "..dcc/.ddcb/ddccb/adcbbb/aaaab/...a", ".ddec/.deecc/ddecc/deebc/bbbba/baaaa/....a", ".bba/.bcaaaa/bbcceea/bddccee/..ddce/...dde", "...b/..dbbbba/.ddbaaaa/ffddacc/.fdccc/.ffeec/.fee/.ee",
+  ".....b/ddbbbb/cddbaa/ccdda/.cc.a/..caa", "..a/.aaaa/ba.ccd/bbbcdd/.bccd/.bcdd", "cbbb/ccabbb/.caaaa/.ccd.a/.dddde/..deee/..ee", "....dd/.eeedc/a.eddc/aaedcc/.aebc/.aabc/..bbb/...b",
+  "....e/...ee/aaeeffd/.aeffddd/.affddcc/.aab.cc/.bbbcc/...bb", ".aaa/.ccaaab/.cdbbbb/.cddddb/ccffdee/.ffeeeg/..feggg/..fgg", "ccddd/ecccddd/eeecffg/bbeefgg/.bbffg/.bafgg/.baaa/.aa", ".ddhh/.cdghhh/.cdgggh/ccddegg/caeeeef/caeffff/aaabbbf/abbb",
+  "acc/a.cccd/aabcdd/.abdd/.abBD/.bb", ".DEe/.ddee/ddccee/Ad.ccc/aaaabc/abbbb/...b",
+  ".aaEe/.addeee/.a.dde/aaccDd/bbbccc/..bbbC", "...aaa/.Aaadb/.Ddddbb/ffd.bbc/efffbcc/eeefcc/..eec",
+  "..a/.aaaadd/Bb.eadf/.bbeddff/.bEedff/.bceef/.cccc/...c", ".cCB/.cbbbba/.cbaaaa/ccgff.ad/gggfdddd/.gffdeee/.gfeee",
+  "..dbbb/.dddcbbb/ddgcccca/ggggecaa/hffgeaa/hhfee.a/.hffEe/.hhF", "...hAaa/.hHhhab/.hgggab/Ggg.eabb/feeeebbc/ffffeccc/fdddcc/...ddd",
+  "...a/.aaaa/bc.da/bccdd/bbccd/.becdd/.beeee/...e need 4 2", "...abbb/aaaacb/dd.acb/.ddccb/.dffcc/.defff/.eeeef/...e ban 3",
+  "..b/.bbccd/aabbcdd/.ab.ccdd/.aeeecd/.aafeee/..ffff/...f unlike", "....a/.aaaaf/.a.dfff/.ddddeff/bbdeeee/.bbbecc/..bccc/...c need 5 2",
+  "..fff/.a.gfff/.aagggge/.bageeee/.baaccce/.bcccddd/bbbddd need 9 3", ".acccgf/.a.cggff/.aaceggff/aabceegdf/bbbeedddd/..bbed unlike",
+  ".....gf/..dgggf/.dddgfff/ddbbgcef/bbbcccee/bacc.ee/.aaaae/.a ban 8", "....abb/..aaaab/.c.eeabb/.cggeeeb/ccgffhed/cggfhhdd/cgffhdd/..fhhd need 6 4",
+  "..eehh/..deehhh/ddddeeHg/cdffggGg/cbbfffg/Ccbbf.a/.cbaaaA/.cBa", ".ee/.feeed/.ffeddb/ffgddbb/fgghd.b/ggihaabb/giihHaaA/iIhhccca/.iccc need 7 3",
+  "...cccb/.cccdbbb/.ddddab/iidggab/hiiigaa/hhhig.A/ffhHgGa/.fffeee/.feEe ban 4", ".aaajj/b.aiiJFf/bbahijjf/cbahijef/cbbhiIeff/cchhhGee/.cdgggge/.cDdddge/....d",
+  "....dee/.Ddddefg/.ciidefg/.Cijeefgg/ccIjhfffg/ciijhhhhg/cbjjja.h/.bbbbaaa/...baa ban 6", "abbccdd/aabbccddd/eaabbcciD/eeaggiiiI/feeghhikk/ffeghkkkj/.fgghkjjj/.ffhhjj need 0 2",
+  "..khHgG/.jkkhhggg/.jjkkhhgF/jjikeEeff/jiiiieffa/dicbbefaa/ddccbe.a/.ddcbbaa/..dccb", ".cCddee/a.ccddeee/affccddke/Aaffkkkkl/BaFgkllll/bafghhijL/bbgghiijj/.bghhiJj/.bghiij"
+];
+const SETS = [["Small Sheets", "Use every square. There is no clock."], ["One Answer", "Only one way of cutting each sheet works."], ["Paperweights", "Holes, and boxes that have to be finished on a marked square."],
+  ["Shape Rules", "Each sheet has a rule about the shapes."], ["Big Sheets", "Up to twelve boxes, with everything mixed together."]];
+function readSheet(text) {
+  const [picture, kind, net, times] = text.split(" "), cells = [], weights = [], boxes = new Map();
+  picture.split("/").forEach((row, y) => [...row].forEach((c, x) => {
+    if (c === ".") return;
+    const k = key(x, y), id = c.toLowerCase();
+    cells.push(k); if (c !== id) weights.push(k);
+    boxes.set(id, [...(boxes.get(id) || []), k]);
+  }));
+  return { cells, weights, solution: [...boxes.values()].map(q => ({ net: netId(new Set(q)), cells: q })), rule: kind ? { kind, ...(net ? { net: +net } : {}), ...(times ? { times: +times } : {}) } : null };
+}
+// One go at a sheet. `hints` is 0 with none, 1 once the shapes have been shown, and 2 once a box has.
+class SheetRun {
+  constructor(sheet) { Object.assign(this, { sheet, hints: 0, t: 0, began: 0, results: [] }); this.puzzles = this.make(); }
+  make() { return [readSheet(SHEETS[this.sheet - 1])]; }
+  get boxes() { return this.puzzles[0].solution.length; }
+  get at() { return this.results.length; }
+  get over() { return this.at === 1; }
+  get score() { return CONFIG.hintScores[this.hints]; }
+  get stars() { return 3 - this.hints; }
+  advance(ms) { if (!this.over) this.t += ms; }
+  clear() { this.results.push({ points: this.score, how: "clear" }); return this.score; }
+}
+const setOf = n => Math.floor((n - 1) / 8), sheetStars = (save, n) => save.sheets[n] || 0;
+const solvedIn = set => save => Array.from({ length: 8 }, (_, i) => sheetStars(save, set * 8 + i + 1)).filter(n => n).length;
+const setOpen = (save, set) => !set || solvedIn(set)(save) > 0 || solvedIn(set - 1)(save) >= CONFIG.sheetsToOpen;
+const sheetsSolved = save => Object.keys(save.sheets).length;
+function recordSheet(save, run) {
+  save.sheets[run.sheet] = Math.max(sheetStars(save, run.sheet), run.stars);
+  save.tally.boxes += run.boxes;
+}
+
 // ---------- the daily sheet ----------
 // One puzzle a day, made from the date alone, so everyone has the same one. Days are counted from 1 January 1970 by the calendar on the wall.
 const dayOf = date => Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) / 864e5;
 const dailyBoxes = day => CONFIG.dailyBoxes[(day + 4) % 7];
-class DailyRun {
-  constructor(day) { Object.assign(this, { day, boxes: dailyBoxes(day), t: 0, began: 0, results: [] }); this.puzzles = [makePuzzle(14, 5, 9, day, this.boxes)]; }
-  get at() { return this.results.length; }
-  get over() { return this.at === 1; }
-  get score() { return Math.max(CONFIG.dailyLeast, 100 - Math.ceil(Math.max(0, this.t - this.boxes * CONFIG.dailyFreeMs) / (this.boxes * CONFIG.dailyPointMs))); }
-  advance(ms) { if (!this.over) this.t += ms; }
-  clear() { this.results.push({ points: this.score, how: "clear" }); return this.score; }
+class DailyRun extends SheetRun {
+  constructor(day) { super(0); this.day = day; this.puzzles = [makePuzzle(14, 5, 9, day, dailyBoxes(day))]; }
+  make() { return []; }
 }
+// Scores from when the Daily Sheet had a clock are between these. Above 80 had no hint.
+const dailyStars = score => score > 80 ? 3 : score >= CONFIG.hintScores[1] ? 2 : 1;
 // Scored already? A day far ahead can only come from a clock that was wrong, so it doesn't count.
 const dailyDone = (save, day) => save.daily.last >= day && save.daily.last <= day + 1;
 const streakNow = (save, day) => save.daily.last === day - 1 || dailyDone(save, day) ? save.daily.streak : 0;
@@ -737,7 +842,7 @@ function recordDaily(save, run) {
   const d = save.daily;
   if (dailyDone(save, run.day)) return;
   d.streak = d.last === run.day - 1 ? d.streak + 1 : 1;
-  d.last = run.day; d.best = Math.max(d.best, d.streak); d.top = Math.max(d.top, run.score); d.solved++;
+  d.last = run.day; d.best = Math.max(d.best, d.streak); d.solved++; if (!run.hints) d.clean++;
   d.runs = [...d.runs, [run.day, run.score, Math.round(run.t)]].slice(-CONFIG.keepRuns);
   save.tally.boxes += run.boxes;
 }
@@ -915,14 +1020,15 @@ const corner = ([a, b, c]) => a[0] * (b[1] * c[2] - b[2] * c[1]) - a[1] * (b[0] 
 const PRINTS = 5;                                           // how many designs there are
 const WHY = { net: "That one folds into a box.", match: "That one makes the customer's box.", overlap: "Two of its sides would overlap.", five: "Five squares would leave a side open.", seven: "Seven squares is one too many.",
   wrong: "One of its prints is wrong.", apart: "Two of its prints end up on opposite sides.", mirror: "Its prints go round the wrong way." };
+const inspectRules = rank => CONFIG.inspectRanks[rank - 1], customerEvery = rank => inspectRules(rank).customer || CONFIG.inspect.customer;
 // The shapes for one shift, as { cells, good, why, marks, order }. `marks` is the design on each cell, or null, and `order` the customer's box: top, right, left.
 function makeShapes(rank, rand) {
-  const cfg = CONFIG.inspectRanks[rank - 1], any = list => list[Math.floor(rand() * list.length)], out = [];
+  const cfg = inspectRules(rank), any = list => list[Math.floor(rand() * list.length)], out = [];
   const turned = cells => any([...orientations(cells).values()]);
   let order = null, last = null, row = 0, was = null;
   const pickNew = list => { let c; do c = any(list); while (c === last && list.length > 1); return last = c; };
   for (let i = 0; i < CONFIG.inspect.count; i++) {
-    if (cfg.print && i % CONFIG.inspect.customer === 0) {
+    if (cfg.print && i % customerEvery(rank) === 0) {
       const old = String(order);
       do { const left = [...Array(PRINTS).keys()]; order = [0, 1, 2].map(() => left.splice(Math.floor(rand() * left.length), 1)[0]); } while (String(order) === old);
     }
@@ -936,21 +1042,24 @@ function makeShapes(rank, rand) {
     if (why === "five") cells = any(cells.map(c => cells.filter(o => o !== c)).filter(left => new Sheet(left.map(c => key(...c))).piece(key(...left[0])).size === 5));
     if (why === "seven") { const has = new Set(cells.map(c => key(...c))); cells.push(xy(any([...new Set(cells.flatMap(c => nbrs(key(...c))))].filter(k => !has.has(k))))); }
     let marks = null;
+    const down = !!cfg.down && rand() < cfg.down;           // from behind, prints go round the other way
     if (order) {
-      const face = why === "overlap" || why === "five" || why === "seven" ? null : facings(cells), want = why === "apart" ? 0 : why === "mirror" ? -1 : 1, sets = [];
-      for (let a = 0; a < cells.length; a++) for (let b = 0; b < cells.length; b++) for (let c = 0; c < cells.length; c++) if (a !== b && b !== c && a !== c && (!face || corner([face[a], face[b], face[c]]) === want)) sets.push([a, b, c]);
+      const face = why === "overlap" || why === "five" || why === "seven" ? null : facings(cells), want = (why === "apart" ? 0 : why === "mirror" ? -1 : 1) * (down ? -1 : 1), sets = [];
+      for (let a = 0; a < cells.length; a++) for (let b = 0; b < cells.length; b++) for (let c = 0; c < cells.length; c++) if (a !== b && b !== c && a !== c && (!face || corner([face[a], face[b], face[c]]) === (want || 0))) sets.push([a, b, c]);
       const at = any(sets), print = [...order];
       if (why === "wrong") print[Math.floor(rand() * 3)] = any([...Array(PRINTS).keys()].filter(d => !order.includes(d)));
       marks = cells.map((_, i) => at.includes(i) ? print[at.indexOf(i)] : null);
     }
-    out.push({ cells, good, why, marks, order });
+    out.push({ cells, good, why, marks, order, down });
   }
   return out;
 }
 // One shift of Inspection. Everything follows from its rank and seed. Results are 1 for right, 0 for wrong and -1 for too late.
+// Rank 0 is the daily one: its seed is the date, and it pays no more than `most`, the best rank the player has open.
 class Inspection {
-  constructor(rank, seed = Math.floor(Math.random() * 2 ** 32)) {
-    Object.assign(this, { rank, seed, items: makeShapes(rank, rng(seed)), pay: CONFIG.inspectRanks[rank - 1].pay, t: 0, began: 0, results: [], row: 0, basePay: 0, rowPay: 0, fines: 0 });
+  constructor(rank, seed = Math.floor(Math.random() * 2 ** 32), most = Infinity) {
+    const style = rank || styleOn("inspection", seed);
+    Object.assign(this, { rank, seed, style, date: rank ? 0 : seed, items: makeShapes(style, rng(seed)), pay: Math.min(most, inspectRules(style).pay), t: 0, began: 0, results: [], row: 0, basePay: 0, rowPay: 0, fines: 0 });
   }
   get at() { return this.results.length; }
   get over() { return this.at === CONFIG.inspect.count; }
@@ -961,7 +1070,7 @@ class Inspection {
   get total() { return Math.max(0, this.basePay + this.rowPay - this.fines); }
   get fine() { return this.pay * CONFIG.inspect.fine; }
   // The time there is to judge the shape on the belt. The first for a new customer gets half as much again.
-  get limit() { const [a, b] = CONFIG.inspectRanks[this.rank - 1].ms, i = this.at; return Math.round((a + (b - a) * i / (CONFIG.inspect.count - 1)) * (this.item && this.item.order && i % CONFIG.inspect.customer === 0 ? 1.5 : 1)); }
+  get limit() { const [a, b] = inspectRules(this.style).ms, i = this.at; return Math.round((a + (b - a) * i / (CONFIG.inspect.count - 1)) * (this.item && this.item.order && i % customerEvery(this.style) === 0 ? 1.5 : 1)); }
   get spent() { return this.t - this.began; }
   // Moves the belt on, and says how many shapes went by unjudged.
   advance(ms) {
@@ -990,8 +1099,9 @@ const packSheet = s => ({ cells: [...s.cells], cuts: [...s.cuts], bombs: [...s.b
 const packShift = s => JSON.stringify({ v: 1, mode: "factory", rank: s.rank, sheet: packSheet(s.sheet), edges: s.edges, fuses: [...s.fuses], falling: s.falling, order: s.order,
   lastBox: s.lastBox === -Infinity ? null : s.lastBox, ...(s.overtime ? { overtime: true, jam: s.jam } : {}), ...Object.fromEntries(SHIFT_NUMBERS.map(k => [k, s[k]])) });
 // `sheet` is null between two puzzles, and `made` lists the shapes of the boxes folded from it so far.
-const packRun = (run, sheet, made, left) => JSON.stringify({ v: 1, ...(run.day ? { mode: "daily", day: run.day, left } : { mode: "training", rank: run.rank }), t: run.t, began: run.began, results: run.results, sheet: sheet && packSheet(sheet), made });
-const packJob = j => JSON.stringify({ v: 1, mode: "inspection", rank: j.rank, seed: j.seed, t: j.t, began: j.began, results: j.results });
+// `folded` lists their squares, for the modes that can put a box back.
+const packRun = (run, sheet, made, left, folded) => JSON.stringify({ v: 1, ...(run.day ? { mode: "daily", day: run.day, left, hints: run.hints } : run.sheet ? { mode: "sheet", n: run.sheet, left, hints: run.hints } : { mode: "training", rank: run.rank, date: run.date }), t: run.t, began: run.began, results: run.results, sheet: sheet && packSheet(sheet), made, folded });
+const packJob = j => JSON.stringify({ v: 1, mode: "inspection", rank: j.rank, seed: j.seed, pay: j.pay, t: j.t, began: j.began, results: j.results });
 function readRound(text) {
   const must = ok => { if (!ok) throw Error("damaged"); }, num = (v, lo, hi) => { must(typeof v === "number" && v >= lo && v <= hi); return v; };
   const paper = raw => {
@@ -1022,20 +1132,24 @@ function readRound(text) {
       return { mode: "factory", shift: s };
     }
     if (raw.mode === "inspection") {
-      must(CONFIG.inspectRanks[raw.rank - 1] && raw.results.length <= CONFIG.inspect.count && raw.results.every(r => [1, 0, -1].includes(r)));
-      const run = new Inspection(raw.rank, num(raw.seed, 0, 2 ** 32));
+      must((raw.rank === 0 || inspectRules(raw.rank)) && raw.results.length <= CONFIG.inspect.count && raw.results.every(r => [1, 0, -1].includes(r)));
+      const run = new Inspection(raw.rank, num(raw.seed, 0, 2 ** 32), raw.rank ? Infinity : num(raw.pay, 100, 1e5));
       raw.results.forEach(r => run.judge(r));
       run.t = num(raw.t, 0, 1e9); run.began = num(raw.began, 0, run.t); must(run.over || run.spent < run.limit);
       return { mode: "inspection", run };
     }
-    if (raw.mode === "daily") {
-      const run = new DailyRun(num(raw.day, 1, 1e5));
-      run.t = num(raw.t, 0, 1e10);
+    if (raw.mode === "daily" || raw.mode === "sheet") {
+      const daily = raw.mode === "daily"; must(daily || SHEETS[raw.n - 1]);
+      const run = daily ? new DailyRun(num(raw.day, 1, 1e5)) : new SheetRun(raw.n), back = readPuzzle(raw, run.puzzles[0], paper, must);
+      run.t = num(raw.t, 0, 1e10); run.hints = [0, 1, 2].includes(raw.hints) ? raw.hints : 0;
       if (raw.results.length) run.clear();
-      return { mode: "daily", left: raw.left === true, run, ...readPuzzle(raw, run.puzzles[0], paper, must) };
+      // Which squares went into each box. A Daily Sheet begun on an older version didn't note them, so those boxes start again.
+      const { cells } = run.puzzles[0], folded = Array.isArray(raw.folded) ? raw.folded : [], all = folded.flat();
+      if (back.sheet && (folded.length !== back.made.length || all.some(k => !cells.includes(k) || back.sheet.cells.has(k)) || new Set(all).size !== back.made.length * 6 || folded.some((q, i) => netId(new Set(q)) !== back.made[i]))) Object.assign(back, { sheet: null, made: [] });
+      return { mode: raw.mode, left: raw.left === true, run, folded: back.sheet ? folded : [], ...back };
     }
-    must(raw.mode === "training" && Number.isInteger(num(raw.rank, 1, 20)));
-    const run = new RankRun(raw.rank);
+    must(raw.mode === "training" && Number.isInteger(num(raw.rank, 0, RANKS)));
+    const run = new RankRun(raw.rank, raw.rank ? 0 : num(raw.date, 1, 1e5));
     run.t = num(raw.t, 0, run.limit); run.began = num(raw.began, 0, run.t);
     must(raw.results.length <= 10 && raw.results.every(r => ["clear", "skip", "time"].includes(r.how)));
     run.results = raw.results.map(r => ({ points: num(r.points, 0, 10), how: r.how }));
@@ -1052,8 +1166,9 @@ function readPuzzle(raw, puzzle, paper, must) {
 
 // ---------- progress ----------
 // `stamp` changes whenever progress does, so two copies can be compared. `opened` counts Training ranks passed on the easier rules that version 1 of the save also had.
-const newSave = () => ({ v: 2, training: {}, factory: {}, inspection: {}, overtime: { best: 0, time: null, runs: [] }, opened: 0, stamp: 0, income: 0, show: {},
-  daily: { last: 0, streak: 0, best: 0, solved: 0, top: 0, runs: [] }, tally: { boxes: 0, orders: 0, bombs: 0, chain: 0, neat: 0 }, music: 0.5, effects: 0.7, muted: false, tune: 0, auto: true });
+const RANKS = 30;                                           // in the Workshop
+const newSave = () => ({ v: 2, training: {}, factory: {}, inspection: {}, sheets: {}, overtime: { best: 0, time: null, runs: [] }, opened: 0, stamp: 0, income: 0, show: {},
+  daily: { last: 0, streak: 0, best: 0, solved: 0, clean: 0, top: 0, runs: [] }, tally: { boxes: 0, orders: 0, bombs: 0, chain: 0, neat: 0 }, music: 0.5, effects: 0.7, muted: false, tune: 0, auto: true });
 // Read a saved game, falling back to a new one for anything missing or damaged.
 function readSave(text) {
   const out = newSave();
@@ -1065,12 +1180,12 @@ function readSave(text) {
   for (const k of ["music", "effects"]) if (num(raw[k], 0, 1)) out[k] = raw[k];
   out.muted = raw.muted === true; out.auto = raw.auto !== false;
   if (num(raw.tune, 0, 9)) out.tune = Math.floor(raw.tune);
-  for (const k of KINDS) if (raw.show && num(raw.show[k], 0, k === "sky" ? 9 : 15)) out.show[k] = Math.floor(raw.show[k]);
-  if (num(raw.wear, 0, 35)) out.wear = Math.floor(raw.wear);
+  for (const k of KINDS) if (raw.show && num(raw.show[k], 0, COUNTS[k] - 1)) out.show[k] = Math.floor(raw.show[k]);
+  if (num(raw.wear, 0, OUTFITS_ALL - 1)) out.wear = Math.floor(raw.wear);
   for (const k in out.tally) if (raw.tally && num(raw.tally[k], 0, 1e9)) out.tally[k] = Math.floor(raw.tally[k]);
   const d = raw.daily;
   if (d) {
-    for (const k of ["last", "streak", "best", "solved", "top"]) if (num(d[k], 0, 1e5)) out.daily[k] = Math.floor(d[k]);
+    for (const k of ["last", "streak", "best", "solved", "clean", "top"]) if (num(d[k], 0, 1e5)) out.daily[k] = Math.floor(d[k]);
     if (Array.isArray(d.runs)) out.daily.runs = d.runs.filter(r => Array.isArray(r) && r.length === 3 && num(r[0], 1, 1e5) && num(r[1], 0, 100) && num(r[2], 0, 1e10));
   }
   if (raw.v === 2) readScores(raw, out);
@@ -1086,19 +1201,20 @@ function readSave(text) {
 function readScores(from, to) {
   const num = (v, lo, hi) => typeof v === "number" && v >= lo && v <= hi;
   const { inspect } = CONFIG, o = from.overtime;
-  CONFIG.inspectRanks.forEach((_, i) => {
-    const t = from.inspection && from.inspection[i + 1];
-    if (t && Array.isArray(t.runs) && num(t.best, 0, inspect.count)) to.inspection[i + 1] = { best: Math.floor(t.best), time: num(t.time, 1, 1e9) ? t.time : null, runs: t.runs.filter(n => num(n, 0, inspect.count)) };
-  });
+  SHEETS.forEach((_, i) => { const n = from.sheets && from.sheets[i + 1]; if ([1, 2, 3].includes(n)) to.sheets[i + 1] = n; });
+  for (let r = 0; r <= CONFIG.inspectRanks.length; r++) {
+    const t = from.inspection && from.inspection[r];
+    if (t && (r || num(t.day, 1, 1e5)) && Array.isArray(t.runs) && num(t.best, 0, inspect.count)) to.inspection[r] = { best: Math.floor(t.best), time: num(t.time, 1, 1e9) ? t.time : null, runs: t.runs.filter(n => num(n, 0, inspect.count)), ...(r ? {} : { day: t.day }) };
+  }
   if (o && Array.isArray(o.runs) && num(o.best, 0, 1e6)) to.overtime = { best: Math.floor(o.best), time: num(o.time, 1, 1e9) ? o.time : null, runs: o.runs.filter(n => num(n, 0, 1e6)) };
-  for (let r = 1; r <= 20; r++) {
+  for (let r = 0; r <= RANKS; r++) {
     const t = from.training && from.training[r];
-    if (t && Array.isArray(t.runs)) {
+    if (t && (r || num(t.day, 1, 1e5)) && Array.isArray(t.runs)) {
       const runs = t.runs.filter(a => Array.isArray(a) && a.length === 10 && a.every(n => num(n, 0, 10)));
-      if (num(t.best, 0, 100)) to.training[r] = { best: t.best, time: num(t.time, 1, 1e7) ? t.time : null, runs };
+      if (num(t.best, 0, 100)) to.training[r] = { best: t.best, time: num(t.time, 1, 1e7) ? t.time : null, runs, ...(r ? {} : { day: t.day }) };
     }
     const f = from.factory && from.factory[r];
-    if (r <= FACTORY_NEEDS.length && f && Array.isArray(f.runs)) to.factory[r] = { best: num(f.best, 0, 1e12) ? f.best : 0, runs: f.runs.filter(n => num(n, 0, 1e12)) };
+    if (r && r <= FACTORY_NEEDS.length && f && Array.isArray(f.runs)) to.factory[r] = { best: num(f.best, 0, 1e12) ? f.best : 0, runs: f.runs.filter(n => num(n, 0, 1e12)) };
   }
 }
 // What to do about a save file, from three stamps: the file's, the game's, and the last one both had.
@@ -1109,28 +1225,36 @@ function unpackSave(text) {
   try { const raw = JSON.parse(text); return raw && raw.game === "box-shift" && (raw.v === 1 || raw.v === 2) ? readSave(text) : null; } catch { return null; }
 }
 const passed = (save, r) => !!save.training[r] && save.training[r].best >= CONFIG.passScore;
-const promotions = save => { let n = save.opened; while (n < 20 && passed(save, n + 1)) n++; return n; };
+const promotions = save => { let n = save.opened; while (n < RANKS && passed(save, n + 1)) n++; return n; };
 const FACTORY_NEEDS = [2, 4, 6, 8, 10, 12, 13, 14, 15, 16, 18, 20];         // Training rank that opens each Factory rank
-const trainingOpen = (save, r) => r <= promotions(save) + 1;
+const trainingOpen = (save, r) => r ? r <= promotions(save) + 1 : promotions(save) >= CONFIG.dailyOpens.training;
 const factoryOpen = (save, r) => promotions(save) >= FACTORY_NEEDS[r - 1];
 // Overtime opens with the first Factory star, and pays what the highest Factory rank with a star does. Inspection opens a rank at a time.
 const overtimeOpen = save => stars(save) > 0, topFloor = save => Math.max(1, ...Object.keys(save.factory).filter(r => save.factory[r].best > 0));
 const checked = (save, r) => !!save.inspection[r] && save.inspection[r].best >= CONFIG.inspect.pass;
-const inspectionOpen = (save, r) => promotions(save) >= CONFIG.inspect.opens && (r === 1 || checked(save, r - 1));
+const inspectionOpen = (save, r) => promotions(save) >= CONFIG.inspect.opens && (r === 1 || checked(save, r ? r - 1 : CONFIG.dailyOpens.inspection));
+const topInspect = save => CONFIG.inspectRanks.findLast((_, i) => inspectionOpen(save, i + 1)).pay;
 // The scores that earn one, two and three stars. One star is a pass, or a Factory shift that made any money. Three in the Workshop or Inspection is a perfect score.
 const starsFor = (mode, r) => mode === "training" ? [CONFIG.passScore, ...CONFIG.passStars] : mode === "inspection" ? [CONFIG.inspect.pass, ...CONFIG.inspect.stars] : [1, ...CONFIG.factory[r - 1].stars];
 const starsAt = (mode, r, score) => starsFor(mode, r).filter(n => score >= n).length;
 const rated = (save, mode, r) => save[mode][r] ? starsAt(mode, r, save[mode][r].best) : 0, starred = (save, mode, r) => rated(save, mode, r) > 0;
 // `time` belongs to the best score: the quickest run that reached it.
+// The daily ones, kept as rank 0, start their best again each day, and keep the days before for the graph.
+function scoresOf(save, mode, run) {
+  const list = save[mode], t = list[run.rank] || (list[run.rank] = { best: 0, time: null, runs: [] });
+  if (!run.rank && t.day !== run.date) Object.assign(t, { best: 0, time: null, day: run.date });
+  return t;
+}
+const resultsOf = (save, mode, r, day) => { const t = save[mode][r]; return t && (r || t.day === day) ? t : null; };
 function setBest(t, score, time) { if (score > t.best) { t.best = score; t.time = time; } else if (score === t.best) t.time = Math.min(t.time || Infinity, time); }
 function recordInspection(save, job) {
-  const { inspection } = save, t = inspection[job.rank] || (inspection[job.rank] = { best: 0, time: null, runs: [] });
+  const t = scoresOf(save, "inspection", job);
   setBest(t, job.score, Math.round(job.t));
   t.runs = [...t.runs, job.score].slice(-CONFIG.keepRuns);
   save.income += job.total;
 }
 function recordTraining(save, run) {
-  const { training } = save, t = training[run.rank] || (training[run.rank] = { best: 0, time: null, runs: [] });
+  const t = scoresOf(save, "training", run);
   setBest(t, run.score, Math.round(run.t));
   t.runs = [...t.runs, run.results.map(r => r.points)].slice(-CONFIG.keepRuns);
   run.results.forEach((r, i) => { if (r.how === "clear") save.tally.boxes += run.puzzles[i].solution.length; });
@@ -1157,7 +1281,7 @@ const GOALS = [
   ["Solve 3 Daily Sheets", s => s.daily.solved, 3],                                                  // Baker: daily bread
   ["Score 100 in any Workshop rank", s => +(bestOf(s.training, t => t.best) === 100), 1],            // Painter: a perfect piece
   ["Solve 5 Daily Sheets in a row", s => s.daily.best, 5],                                    // Gardener: tended every day
-  ["Score 100 on a Daily Sheet", s => +(s.daily.top === 100), 1],                                    // Wizard: at puzzles
+  ["Solve 5 Daily Sheets with no hints", s => s.daily.top === 100 ? 5 : s.daily.clean, 5],            // Wizard: at puzzles. When the sheet had a clock, it took a perfect score
   ["Collect 15 bombs", s => s.tally.bombs, 15], ["Collect 75 bombs", s => s.tally.bombs, 75],        // Firefighter, Pirate
   ["Reach an 8 times chain", s => +(s.tally.chain >= 3), 1], ["Reach a 16 times chain", s => +(s.tally.chain >= 4), 1],      // Racing Driver, Astronaut
   ["Make no mistakes in an Inspection shift", s => +(bestOf(s.inspection, t => t.best) === CONFIG.inspect.count), 1],        // Detective
@@ -1165,13 +1289,16 @@ const GOALS = [
   ["Fold 25 boxes in Overtime", s => s.overtime.best, 25],                                 // Pyjamas: a late night
   ["Fold 1,000 boxes", s => s.tally.boxes, 1000],                                                    // Box Suit
   ["Fill 75 customer orders", s => s.tally.orders, 75],                                              // Superhero: always there to help
-  ["Earn a star on 8 Factory ranks", stars, 8]                                                            // Knight: honours
+  ["Earn a star on 8 Factory ranks", stars, 8],                                                           // Knight: honours
+  [`Solve all of ${SETS[0][0]} in Blueprints`, solvedIn(0), 8], ["Clear Inspection rank 12", s => +checked(s, 12), 1]                        // Architect, Scientist
 ];
 // How far along a goal is, in words. Nothing for the ones that are simply done or not.
 const progress = ([what, far, all], save) => all < 2 || /^Clear/.test(what) ? "" : /Overtime|in a row/.test(what) ? `Your best ${/row/.test(what) ? "streak" : "shift"} is ${far(save).toLocaleString("en-US")}` : `${far(save).toLocaleString("en-US")} of ${all.toLocaleString("en-US")} so far`;
-// Outfits 0 to 14 come with the first promotions, 15 to 29 from GOALS, and 30 to 35 with Training ranks 15 to 20.
-const rankOutfit = rank => rank < 15 ? rank : rank + 15, outfitRank = n => n < 15 ? n : n > 29 ? n - 15 : 0;
-const outfitOpen = (save, n) => n < 15 || n > 29 ? outfitRank(n) <= promotions(save) : GOALS[n - 15][1](save) >= GOALS[n - 15][2];
+// Outfits 0 to 14 come with the first promotions, 15 to 29 from GOALS, 30 to 37 with Training ranks 15 to 20, 25 and 30, and 38 on from GOALS again.
+const OUTFITS_ALL = 40, rankOutfit = rank => rank < 15 ? rank : rank < 21 ? rank + 15 : rank < 25 ? 35 : rank < 30 ? 36 : 37;
+const outfitRank = n => n < 15 ? n : n > 29 && n < 36 ? n - 15 : n === 36 ? 25 : n === 37 ? 30 : 0;
+const goalOutfit = i => i < 15 ? i + 15 : i + 23, outfitGoal = n => n < 15 || n > 29 && n < 38 ? null : GOALS[n < 30 ? n - 15 : n - 23];
+const outfitOpen = (save, n) => { const goal = outfitGoal(n); return goal ? goal[1](save) >= goal[2] : outfitRank(n) <= promotions(save); };
 // What the character wears: the player's pick, or the outfit of their newest promotion.
 const outfitWorn = save => save.wear !== undefined && outfitOpen(save, save.wear) ? save.wear : rankOutfit(promotions(save));
 // The last thing for each plot can't be bought. It takes this many Daily Sheets, one day after another.
@@ -1187,8 +1314,13 @@ const MODE_GOALS = {
   vehicle: [starry(2), starry(4), served(30), ["Collect 45 bombs", s => s.tally.bombs, 45], starry(12)],      // the Parcel Van, then the Fire Engine
   sky: [["Solve 2 Daily Sheets", s => s.daily.solved, 2], late(35), starry(10)]                      // Autumn, Starry Night, Cube in Space
 };
+// And a few that come from the hardest things there are to do. They follow the Daily Sheet's own in each list.
+const COUNTS = { pet: 17, house: 17, field: 17, vehicle: 17, sky: 11 };
+const solveAll = set => [`Solve all of ${SETS[set][0]} in Blueprints`, solvedIn(set), 8];
+const LAST_GOALS = { pet: solveAll(1), field: solveAll(2), vehicle: solveAll(3), house: solveAll(4), sky: ["Clear Inspection rank 16", s => +checked(s, 16), 1] };
 // How to earn thing `n` of a kind, as [what to do, how far along, how far to go], or null if it is for sale.
 function goalOf(kind, n) {
+  if (n === COUNTS[kind] - 1) return LAST_GOALS[kind];
   if (n === 15) return [`Solve ${STREAK_ITEMS[kind]} Daily Sheets in a row`, s => s.daily.best, STREAK_ITEMS[kind]];
   if (kind === "house" && n === 0) return built(2);          // the first thing to arrive: before the Factory can pay for anything, or Inspection earn a pet
   return MODE_GOALS[kind][kind === "sky" ? n / 3 - 1 : (n - 2) / 3] || null;
@@ -1200,11 +1332,12 @@ const itemOpen = (save, kind, n) => { const goal = goalOf(kind, n); return goal 
 // The best thing open for a plot, leaving aside the Daily Sheet's own unless it is all there is. -1 when there is none yet.
 function bestOpen(save, kind) {
   for (let n = kind === "sky" ? 9 : 14; n >= 0; n--) if (itemOpen(save, kind, n)) return n;
-  return itemOpen(save, kind, 15) ? 15 : -1;
+  for (let n = COUNTS[kind] - 1; n > 14; n--) if (itemOpen(save, kind, n)) return n;
+  return -1;
 }
 // The one on show: the player's pick, or the best.
 const tierShown = (save, kind) => { const pick = save.show[kind]; return pick !== undefined && itemOpen(save, kind, pick) ? pick : bestOpen(save, kind); };
-const itemsOwned = save => KINDS.flatMap(kind => Array.from({ length: kind === "sky" ? 10 : 16 }, (_, n) => [kind, n])).filter(([kind, n]) => (n || kind !== "sky") && itemOpen(save, kind, n));
+const itemsOwned = save => KINDS.flatMap(kind => Array.from({ length: COUNTS[kind] }, (_, n) => [kind, n])).filter(([kind, n]) => (n || kind !== "sky") && itemOpen(save, kind, n));
 
 // Put blocks in drawing order. A block goes before another if it is wholly behind, left of or below it.
 function sortBlocks(list) {
@@ -1426,7 +1559,8 @@ const apart = (a, b) => Math.hypot(...hex(a).map((v, i) => v - hex(b)[i]));
 // which is bright on top with dark walls.
 const dye = h => { const c = hex(h), dark = mix(c, [58, 56, 62], 0.72); return { in: [c, c.map(v => v * 0.86), c.map(v => v * 0.74)], out: [c, dark, dark.map(v => v * 0.68)] }; };
 // Every rank has its own colour of paper, and each Factory rank its own room as well.
-const RANK_PAPER = ["#fbfaf6", "#f7e04b", "#f0706c", "#8fdc62", "#f5a44a", "#7cc9ee", "#f39ac6", "#5fd0b4", "#c9a7ee", "#d8c08a", "#b9e23c", "#5b7df2", "#e2e4ea", "#efc02e", "#b7c4cf", "#ff9b85", "#c98fd9", "#8fb0e8", "#7ed6a0", "#ffd86b"];
+const RANK_PAPER = ["#fbfaf6", "#f7e04b", "#f0706c", "#8fdc62", "#f5a44a", "#7cc9ee", "#f39ac6", "#5fd0b4", "#c9a7ee", "#d8c08a", "#b9e23c", "#5b7df2", "#e2e4ea", "#efc02e", "#b7c4cf", "#ff9b85", "#c98fd9", "#8fb0e8", "#7ed6a0", "#ffd86b",
+  "#ffb8d0", "#a8e0d8", "#f0dca4", "#d9a683", "#a9cf5e", "#93a2f2", "#eaa09c", "#cfe05a", "#74bccb", "#f3c14b"];
 const ROOMS = [["#f0706c", "#f6e6e6"], ["#f5a44a", "#f7f2d2"], ["#8fd45c", "#e9f3dc"], ["#52cbb2", "#dcf2ec"], ["#6fb6f2", "#e0ecf8"], ["#b795ec", "#ece4f6"], ["#f088bd", "#f8e4ee"], ["#efc02e", "#f3ecd8"], ["#8fb0e8", "#e4e8f2"], ["#ff8f78", "#f8e6e0"], ["#7ed6a0", "#e0f0e6"], ["#d9b24a", "#efe6cf"]];
 const LOOSE = ["#6fdbe8", "#f7e04b", "#d763da", "#fbfaf6", "#6fce62", "#a49ba0", "#f39a3c", "#8a86ea"];
 // The sheet's own colour, then the ones loose pieces take. Anything too like the sheet is left out.
@@ -1481,10 +1615,11 @@ setInterval(beat, 100);
 
 function play(g) {
   game = g; paused = false; lastBeat = performance.now(); held = [];
-  document.body.className = "playing " + (g instanceof LessonGame ? "lesson" : g instanceof InspectGame ? "factory inspect" : g instanceof FactoryGame ? "factory" : "training"); page.hidden = true; page.innerHTML = ""; cover();
+  covered(false);
+  document.body.className = "playing " + (g instanceof LessonGame ? "lesson" : g instanceof InspectGame ? "factory inspect" : g instanceof FactoryGame ? "factory" : g instanceof SheetGame ? "plan" : "training"); page.hidden = true; page.innerHTML = ""; cover();
   $("#foot").innerHTML = "";
-  for (const id of ["#chain", "#needs", "#bar", "#count", "#order", "#clock"]) put(id, "");
-  setTune(g instanceof LessonGame ? 40 : (g instanceof FactoryGame ? 20 : g instanceof InspectGame ? 5 : 0) + g.rank);
+  for (const id of ["#chain", "#rule", "#needs", "#bar", "#count", "#order", "#clock"]) put(id, "");
+  setTune(g.tune);
   view = g.fit ? null : view; dial.seen = null;
   g.start(); document.body.classList.toggle("auto", !!g.auto); showTool(); layout(); redraw();
 }
@@ -1510,10 +1645,10 @@ function keepRound() {
 }
 function dropRound(g) { if (g.kept) stash(g.slot); }        // a round never begun leaves an earlier one alone
 function comeBack(back) {
-  const g = back.mode === "inspection" ? new InspectGame(back.run.rank, back.run) : back.mode === "factory" ? back.shift.overtime ? new OvertimeGame(back.shift) : new FactoryGame(back.shift.rank, back.shift) : back.mode === "daily" ? new DailyGame(back.run) : new TrainingGame(back.run.rank, back.run);
+  const g = back.mode === "inspection" ? new InspectGame(back.run.rank, back.run) : back.mode === "factory" ? back.shift.overtime ? new OvertimeGame(back.shift) : new FactoryGame(back.shift.rank, back.shift) : back.mode === "daily" ? new DailyGame(back.run) : back.mode === "sheet" ? new SheetGame(back.run) : new TrainingGame(back.run.rank, back.run);
   g.back = back; g.kept = true;
   if (back.run && back.run.over) { game = g; return g.done(); }      // closed just before its results came up
-  play(g); pause("You left this round part way through.");
+  play(g); if (!(g instanceof SheetGame)) pause("You left this round part way through.");      // nothing is lost by looking at a sheet with no clock
 }
 addEventListener("pagehide", keepRound);
 
@@ -1532,10 +1667,12 @@ function addButton(parent, label, go, main) {
   return b;
 }
 
+// The game sits underneath the pages. While one is up, its buttons are out of reach of the Tab key and screen readers.
+const covered = on => { for (const el of document.body.children) if (el !== page && el.tagName !== "SCRIPT") el.inert = on; };
 // Show a full page: a heading, some HTML, and buttons.
 function show(name, html, buttons = []) {
   game = null; paused = false; stopSend(); setTune(0); theme(); cover();
-  document.body.className = name; page.hidden = false; page.scrollTop = 0; page.innerHTML = html + `<div class="small actions"></div>`;
+  document.body.className = name; page.hidden = false; covered(true); page.scrollTop = 0; page.innerHTML = html + `<div class="small actions"></div>`;
   if (!buttons.length) page.lastChild.remove();
   buttons.forEach(([label, go], i) => addButton(page.lastChild, label, go, i === 0));
   const h = page.querySelector("h1, h2");
@@ -1554,6 +1691,8 @@ const ART = {
   plant: ".###........../.###........../.###....#....#/.###...##...##/.###..###..###/.###.####.####/.#############/##############/##############/##..##..##..##/##..##..##..##/##############/##############",
   look: "...#####....../..#######...../.###...###..../.##.....##..../##.......##.../##.......##.../##.......##.../.##.....##..../.###...###..../..#########.../...#########../.........####./..........####/...........##.",
   date: "..##......##../..##......##../##############/##############/##############/##..........##/##.##.##.##.##/##.##.##.##.##/##..........##/##.##.##....##/##.##.##....##/##..........##/##############",
+  plan: "##............/###.........../####........../#####........./######......../#######......./###.####....../###..####...../###...####..../###....####.../###########.../############../#############./##############",
+  late: ".....####...../...########.../..##......##../.##....#...##./.##....#...##./##.....#....##/##.....#....##/##.....####.##/##..........##/.##........##./.##........##./..##......##../...########.../.....####.....",
   tick: "..........##/.........###/........###./##.....###../###...###.../.###.###..../..#####...../...###....../....#......",
   lock: "..#####../.##...##./.##...##./#########/#########/####.####/####.####/#########/#########",
   sound: ".....##......./....###....#../...####.....#./#######.#...##/#######..#..##/#######..#..##/#######..#..##/#######.#...##/...####.....#./....###....#../.....##.......",
@@ -1903,6 +2042,8 @@ class FoldView {
 const pinned = () => `The ${game.shift ? "bomb" : "paperweight"} holds its square down. Finish the box on that square.`;
 const foldOf = c => folds.find(f => f.fold.all.has(c));
 function complete(f) {
+  const no = game.refuse && game.refuse(netId(f.fold.all));
+  if (no) { say(no); sfx("no"); return f.spring(); }
   f.finish(); f.paper = PAPERS[tint.get(f.ground) || 0];
   folds = folds.filter(o => o !== f);
   flying.push(Object.assign(f, { lift: 0 }));
@@ -2223,17 +2364,24 @@ function drawFlying(b) {
 // ---------- training ----------
 const TRAINING_TITLES = ["Part-Timer", "Paper Shifter", "Junior Folder", "Folder", "Senior Folder", "Corner Inspector", "Line Leader", "Shift Boss",
   "Floor Manager", "Works Manager", "Regional Squarer", "Director of Right Angles", "President of Packaging", "Emperor of Boxes",
-  "Paperweight Keeper", "Grand Unfolder", "Master of Holes", "Baron of Ballast", "Cardboard Chancellor", "Legend of the Last Box"];
+  "Paperweight Keeper", "Grand Unfolder", "Master of Holes", "Baron of Ballast", "Cardboard Chancellor", "Legend of the Last Box",
+  "Shape Collector", "Keeper of Rules", "Pattern Chief", "Curator of Corners", "Folding Grandmaster", "Sheet Strategist", "Duke of Dimensions", "Archduke of Angles", "Overlord of Outlines", "The Final Fold"];
 // What is new in each Training rank past 14.
-const MASTER_RULES = ["Finish a box on the square under each paperweight.", "Bigger sheets, with six boxes in each.", "Sheets with holes. Cuts can start from a hole.", "A paperweight on every box.", "Seven boxes, with holes and paperweights.", "Eight boxes, holes, and a paperweight on every one."];
+const MASTER_RULES = ["Finish a box on the square under each paperweight.", "Bigger sheets, with six boxes in each.", "Sheets with holes. Cuts can start from a hole.", "A paperweight on every box.", "Seven boxes, with holes and paperweights.", "Eight boxes, holes, and a paperweight on every one.",
+  "Every box on a sheet has to be a different shape.", "Each sheet has a shape you can't use.", "Each sheet has a shape you must use more than once.", "All different shapes, with holes.", "A shape to use more than once, and paperweights.", "Seven boxes, holes, and a shape you can't use.",
+  "All different shapes, with holes and paperweights.", "Eight boxes, holes, and a shape to use more than once.", "Up to nine boxes, with a shape you can't use and a paperweight on every one.", "Every rule there is, taking turns."];
+// A sheet's rule about its shapes, as a card, in words, and why a fold was turned down.
+const ruleCard = rule => !rule ? "" : rule.kind === "unlike" ? "<div>All Different</div>" : `<div class="${rule.kind}">${rule.kind === "ban" ? "Not This" : `Use ${rule.times}+`}<i>${netPicture(rule.net)}</i></div>`;
+const ruleWords = rule => !rule ? "" : rule.kind === "unlike" ? "Every box has to be a different shape." : rule.kind === "ban" ? "You can't use the shape on the card." : `Use the shape on the card at least ${rule.times} times.`;
 const FACTORY_TITLES = ["Temp Packer", "Line Packer", "Lead Packer", "Packing Master", "Plant Captain", "Head of Output", "Chief of Everything Square", "Supreme Boxholder", "Conveyor Captain", "Rush Hour Regent", "Master of Moving Parts", "Boxholder Eternal"];
 const myTitle = (who = save) => { const n = promotions(who); return n ? TRAINING_TITLES[n - 1] : "New Starter"; };
 
 class TrainingGame {
-  constructor(rank, run = new RankRun(rank)) { this.run = run; this.rank = rank; this.slot = ROUND; }
+  constructor(rank, run = new RankRun(rank, rank ? 0 : today())) { this.run = run; this.rank = rank; this.slot = ROUND; this.made = []; }
+  get tune() { const { style } = this.run; return style > 20 ? style + 30 : style; }
   pack() { return packRun(this.run, this.between ? null : sheet, this.between ? [] : this.made); }
   start() {
-    theme(RANK_PAPER[this.rank - 1]);
+    theme(RANK_PAPER[this.run.style - 1]);
     addButton($("#foot"), "Reset", () => { if (!this.between && !paused) this.reset(); });
     addButton($("#foot"), "Skip", () => { if (!this.between && !paused) this.skip(); });
     this.load();
@@ -2241,12 +2389,12 @@ class TrainingGame {
   load() {
     this.between = false; this.shown = false;
     this.puzzle = this.run.puzzles[this.run.at];
-    base = !this.run.day && this.rank <= 11 && this.run.at === 0 ? "fold" : "cut";
+    base = this.rank && this.rank <= 11 && this.run.at === 0 ? "fold" : "cut";
     this.reset(); showTool();
     const { back } = this;
     if (back && back.sheet) {                               // carry on with the paper as it was left
       setSheet(back.sheet, extent); this.made = back.made; this.shown = back.made.length > 0;
-      const rest = solveNets(sheet.cells, sheet.bombs); this.plan = rest && rest.map(s => s.net);
+      this.think();
       say(); this.hud(); redraw();
     }
     this.back = null;
@@ -2257,7 +2405,10 @@ class TrainingGame {
     for (const k of this.puzzle.weights || []) s.bombs.add(k);
     setSheet(s); say(); this.hud(); redraw();
   }
-  tip() { return this.stuck ? "What's left can't all be used up now. Reset puts the sheet back." : this.rank > 14 && !this.run.day && !this.run.at && !this.made.length ? MASTER_RULES[this.rank - 15] : ""; }
+  // The shapes that would use up what is left, or null if nothing can.
+  think() { const rest = solveNets(sheet.cells, sheet.bombs, this.puzzle.rule, this.made); this.plan = rest && rest.map(s => s.net); }
+  refuse(net) { const { rule } = this.puzzle; return ruleAllows(rule, this.made, net) ? "" : rule.kind === "ban" ? "This sheet has to be done without that shape." : "You've already made that shape. They all have to be different."; }
+  tip() { return this.stuck ? "What's left can't all be used up now. Reset puts the sheet back." : this.made.length ? "" : this.puzzle.rule ? ruleWords(this.puzzle.rule) : this.run.style > 14 && !this.run.at ? MASTER_RULES[this.run.style - 15] : ""; }
   // Paperweights stand on the paper, as [depth, draw].
   stand() {
     const e = view.toEye;
@@ -2275,8 +2426,8 @@ class TrainingGame {
   hud() {
     $("#clock").classList.toggle("late", this.run.limit - this.run.t < 30000);
     const { run, puzzle } = this, count = puzzle.solution.length, n = Math.min(10, run.at + 1);
-    put("#where", `Workshop<small>Rank ${this.rank}</small>`);
-    put("#clock", clock(run.limit - run.t)); put("#count", `${n} / 10`);
+    put("#where", `Workshop<small>${this.rank ? `Rank ${this.rank}` : "Daily"}</small>`);
+    put("#clock", clock(run.limit - run.t)); put("#count", `${n} / 10`); put("#rule", ruleCard(puzzle.rule));
     this.shapes(count); this.lamps(Math.min(10, Math.floor((run.t - run.began) / (CONFIG.barMs * run.pace))), 2, ["", "", "!", "", "", "-1", "-2", "-3", "-4", "-5"]);
     watch(run.t / run.limit, Array.from({ length: 10 }, (_, i) => { const r = run.results[i]; return r ? r.points === 10 ? "ok" : r.points ? "some" : "none" : i === run.at ? "now" : ""; }));
   }
@@ -2292,18 +2443,17 @@ class TrainingGame {
   box(cells, bottom, net) {
     sheet.remove(cells);
     this.made.push(net); this.shown = true; sfx("box");
-    const rest = solveNets(sheet.cells, sheet.bombs);
-    this.plan = rest && rest.map(s => s.net);
-    if (!sheet.cells.size) {
+    this.think();
+    if (!sheet.cells.size && this.plan) {
       const points = this.run.clear();
-      words(`${points} points`, xy(bottom).map(v => v + 0.5)); fx.push({ t: 0, life: 1200, ring: true }); sfx("cry", this.run.at + this.rank * 10);
+      words(`${points} points`, xy(bottom).map(v => v + 0.5)); fx.push({ t: 0, life: 1200, ring: true }); sfx("cry", this.run.at + this.run.style * 10);
       this.wait();
     }
     say(); this.hud();
   }
   wait() { this.between = true; setTimeout(() => { if (game === this) { this.run.over ? this.done() : this.load(); if (document.hidden) pause(); } }, 1250); }
   skip() { this.run.skip(); this.run.over ? this.done() : this.load(); }
-  get mode() { return this.run.day ? null : "training"; }
+  get mode() { return "training"; }
   get redo() { return () => new TrainingGame(this.rank); }
   quit() { dropRound(this); showRanks("training", this.rank); }
   done() {
@@ -2322,53 +2472,176 @@ function showReport(run, before, opened, star, extra) {
   const news = [now > before && `You are now ${/^[AEIOU]/.test(TRAINING_TITLES[now - 1]) ? "an" : "a"} ${TRAINING_TITLES[now - 1]}.`, ...arrivals(before, now).map(p => p.news),
     before < CONFIG.inspect.opens && now >= CONFIG.inspect.opens && "Inspection is open on the home screen.",
     newFactory > opened && `Factory ${newFactory} is open: ${FACTORY_TITLES[newFactory - 1]}.`,
-    star && starNews(rated(save, "training", run.rank), `rank ${run.rank}`),
-    !run.passed && `${CONFIG.passScore} points clears the rank.`, newsOf(extra)].filter(Boolean).join(" ");
+    star && starNews(rated(save, "training", run.rank), run.rank ? `rank ${run.rank}` : "today"),
+    !run.passed && (run.rank ? `${CONFIG.passScore} points clears the rank.` : `${CONFIG.passScore} points earns a star.`), before < CONFIG.dailyOpens.training && now >= CONFIG.dailyOpens.training && "The Daily Workshop is open, at the top of the list.", newsOf(extra)].filter(Boolean).join(" ");
   sfx(run.passed ? "win" : "lose");
   const again = ["Try Again", () => play(new TrainingGame(run.rank))], next = ["Next Rank", () => play(new TrainingGame(run.rank + 1))];
-  const onward = run.passed && run.rank < TRAINING_TITLES.length;
-  show("report", `<div class="result"><canvas id="portrait" aria-hidden="true"></canvas><div><h1>Results<small>Rank ${run.rank}</small></h1>
+  const onward = run.rank && run.passed && run.rank < RANKS;
+  show("report", `<div class="result"><canvas id="portrait" aria-hidden="true"></canvas><div><h1>Results<small>${run.rank ? `Rank ${run.rank}` : `Daily Workshop, ${dateName(run.date)}`}</small></h1>
       <div class="plate"><b>${run.score}</b><span>Points</span></div></div></div>
     <p class="verdict">${run.score === 100 ? "Perfect!" : run.passed ? now > before ? "Promoted!" : "Good Job!" : "Do Your Best!"}</p>
     <p>${starRow("training", run.rank, run.score)}</p>
     <div class="chart">${graph(t.runs.map(a => a.reduce((x, y) => x + y, 0)), { max: 100, target: CONFIG.passScore, name: `Scores for this rank. Latest ${run.score}.` })}</div>
     ${news ? `<p class="news">${news}</p>` : ""}
     <table class="eval"><tr><th colspan="2">Evaluation</th></tr><tr><td>Puzzles cleared × ${run.results.filter(r => r.how === "clear").length}</td><td>${10 * run.results.filter(r => r.how === "clear").length}</td></tr>${why}
-    <tr><td>Time</td><td>${clock(run.t)}</td></tr><tr><td>Best run, ${t.best}</td><td>${clock(t.time)}</td></tr></table><p id="filed" role="status"></p>
+    <tr><td>Time</td><td>${clock(run.t)}</td></tr><tr><td>Best run${run.rank ? "" : " today"}, ${t.best}</td><td>${clock(t.time)}</td></tr></table><p id="filed" role="status"></p>
     <div class="tally">${run.results.map(r => `<span class="${r.points === 10 ? "full" : r.points ? "some" : "none"}">${r.points || "×"}</span>`).join("")}</div>`,
     [...(onward ? [next, again] : [again]), ["All Ranks", () => showRanks("training", run.rank)], ["Home", showTitle]]);
   drawPortrait($("#portrait"), now > before ? rankOutfit(now) : outfitWorn(save));
 }
 
-// ---------- the daily sheet ----------
-// One scored try a day. Its clock only runs while the sheet is open, and it can be left and finished later.
-const DAILY = "box-shift-daily", today = () => dayOf(new Date());
+// ---------- blueprints ----------
+// One sheet, with no clock. Hints cost stars, boxes can be put back, and a sheet can be left and finished later.
+const PLAN = "box-shift-sheet", DAILY = "box-shift-daily", today = () => dayOf(new Date());
 const dateName = (day, look = { month: "long", day: "numeric" }) => new Date(day * 864e5).toLocaleDateString("en-US", { ...look, timeZone: "UTC" });
-const dailyPaper = day => RANK_PAPER[day % 14];
-class DailyGame extends TrainingGame {
-  constructor(run, again = false) { super(1 + run.day % 14, run); this.slot = again ? null : DAILY; this.again = again; this.leave = again ? "Quit" : "Finish Later"; }
-  pack() { return packRun(this.run, this.between ? null : sheet, this.between ? [] : this.made, !!this.left); }
+const starsOut = n => `<span class="stars" role="img" aria-label="${n} of 3 stars">${[1, 2, 3].map(i => `<i class="${i > n ? "off" : ""}">${STAR}</i>`).join("")}</span>`;
+class SheetGame extends TrainingGame {
+  constructor(run) { super(run.sheet, run); this.slot = PLAN; this.leave = "Finish Later"; this.folded = []; }
+  get tune() { return 71 + setOf(this.run.sheet); }
+  get paper() { return RANK_PAPER[(this.run.sheet * 7 - 6) % 20]; }
+  pack() { return packRun(this.run, this.between ? null : sheet, this.between ? [] : this.made, !!this.left, this.between ? [] : this.folded); }
   start() {
-    const { boxes, day } = this.run;
-    theme(dailyPaper(day));
-    addButton($("#foot"), "Reset", () => { if (!this.between && !paused) this.reset(); });
-    const fresh = !this.back;
+    theme(this.paper);
+    this.back1 = addButton($("#foot"), "Reset", () => { if (!this.between && !paused) this.folded.length ? this.putBack() : this.reset(); });
+    addButton($("#foot"), "Hint", () => { if (!this.between && !paused) this.askHint(); });
     this.load();
-    if (!fresh) return;
-    this.waiting = paused = true;
-    cover("Daily Sheet", this.again ? "This time is just for practice." : `${dateName(day)}: ${boxes} boxes in one sheet. You get one scored try. Points start to go after ${clock(boxes * CONFIG.dailyFreeMs)}, and Reset doesn’t stop the clock.`,
-      [["Start", resume], ["Back", () => this.quit()]]);
   }
-  get redo() { return this.again ? () => new DailyGame(new DailyRun(this.run.day), true) : null; }      // the scored try is the only one
-  get hinted() { return this.run.score <= CONFIG.dailyHint; }
+  load() {
+    const { back } = this;
+    this.between = false; this.puzzle = this.run.puzzles[0]; base = "cut"; this.back = null;
+    this.reset(); showTool();
+    if (back && back.sheet) { setSheet(back.sheet, extent); this.made = back.made; this.folded = back.folded; this.settle(); }
+  }
+  reset() { this.folded = []; this.goal = null; super.reset(); this.settle(); }
+  // After any change to what is on the sheet.
+  settle() {
+    const { rule } = this.puzzle;
+    this.guide = null; this.dead = sheet.cells.size > 0 && !anyFits(sheet.cells, sheet.bombs, rule, this.made);
+    if (this.run.hints) { this.think(); if (this.plan) this.goal = [...this.made, ...this.plan]; else if (!this.goal) this.goal = this.puzzle.solution.map(s => s.net); }
+    this.back1.textContent = this.folded.length ? "Undo" : "Reset";
+    say(); this.hud(); redraw();
+  }
+  // Lay the last box flat again where it came from, still cut out.
+  putBack(quiet) {
+    const cells = this.folded.pop(), { weights = [] } = this.puzzle;
+    this.made.pop(); folds = [];
+    for (const k of cells) { sheet.cells.add(k); if (weights.includes(k)) sheet.bombs.add(k); }
+    for (const k of cells) for (const b of nbrs(k)) if (!cells.includes(b) && sheet.cells.has(b)) sheet.cuts.add(edgeKey(k, b));
+    scrap = null;
+    if (!quiet) { sfx("mend"); this.settle(); }
+  }
+  tip() {
+    const { rule, weights = [] } = this.puzzle;
+    if (this.guide) return this.moved ? `${this.moved === 1 ? "A box was" : `${this.moved} boxes were`} in the way and had to go back. Now cut out the dashed one.` : "Cut along the dashed line, then fold that box.";
+    if (!sheet.cells.size && !this.between) return "That's every square, but the shapes don't fit the rule. Undo puts a box back.";
+    if (this.dead) return "No more boxes fit in what's left. Undo puts the last one back.";
+    return this.made.length ? "" : [ruleWords(rule), weights.length ? "Finish a box on each paperweight's square." : ""].filter(Boolean).join(" ") || `Use every square to make ${this.run.boxes} boxes.`;
+  }
+  get stuck() { return false; }                              // finding that out is part of the puzzle
+  beat(ms) { if (!this.between) this.run.advance(ms); }
+  get title() { return `Blueprint ${this.run.sheet}<small>${SETS[setOf(this.run.sheet)][0]}</small>`; }
   hud() {
-    const { run } = this, late = 100 - run.score;
-    put("#where", `Daily Sheet<small>${dateName(run.day)}</small>`);
-    $("#clock").classList.remove("late"); put("#clock", clock(run.t)); put("#count", `${run.over ? run.results[0].points : run.score} points`);
-    this.shapes(run.boxes); this.lamps(Math.ceil(late / 10), (100 - CONFIG.dailyHint) / 10 - 1, ["", "!", "", "", "", "", "", "", "", ""]);
-    watch(run.t / 60000 % 1, Array(10).fill(""));
+    put("#where", this.title); put("#clock", starsOut(this.run.over ? this.run.stars : 3 - this.run.hints)); $("#clock").classList.remove("late");
+    put("#rule", ruleCard(this.puzzle.rule));
+    const { made, goal } = this, todo = goal ? [...goal] : [];
+    for (const n of made) if (todo.includes(n)) todo.splice(todo.indexOf(n), 1);
+    put("#needs", made.map(i => netPicture(i, "done")).join("") + (goal ? todo.map(i => netPicture(i)).join("") : `<span class="unknown">?</span>`.repeat(Math.max(0, this.run.boxes - made.length))));
   }
-  quit() { this.left = true; if (this.kept) keepRound(); showTitle(); }
+  box(cells, bottom, net) {
+    this.folded.push([...cells]); sheet.remove(cells); this.made.push(net); sfx("box");
+    if (!sheet.cells.size && ruleMet(this.puzzle.rule, this.made)) {
+      this.run.clear(); this.between = true;
+      words(this.run.hints ? "Solved!" : "Perfect!", xy(bottom).map(v => v + 0.5)); fx.push({ t: 0, life: 1200, ring: true }); sfx("cry", (this.run.sheet || this.run.day) * 7);
+      this.settle(); this.wait();
+    } else this.settle();
+  }
+  askHint() {
+    if (this.guide) return say(this.tip());
+    if (this.run.hints === 2) return this.showBox();
+    this.waiting = paused = true;
+    const lose = n => n === 1 ? "1 star" : `${n} stars`;
+    cover("Hint", this.run.hints ? `Seeing where one box goes leaves you ${lose(1)}, however many you look at.` : `Seeing which shapes to make leaves you ${lose(2)}. Seeing where a box goes leaves ${lose(1)}.`,
+      [...(this.run.hints ? [] : [["Show Shapes", () => { this.run.hints = 1; resume(); this.settle(); }]]), ["Show a Box", () => { resume(); this.showBox(); }], ["Cancel", resume]]);
+  }
+  // Mark a box that is part of an answer. Any folded since the last point with an answer go back first.
+  showBox() {
+    let rest = null, moved = 0;
+    this.run.hints = 2; folds = [];
+    while (!(rest = this.made.length ? solveNets(sheet.cells, sheet.bombs, this.puzzle.rule, this.made) : this.puzzle.solution)) { this.putBack(true); moved++; }
+    this.settle();
+    const open = q => q.cells.reduce((n, k) => n + nbrs(k).filter(b => !q.cells.includes(b) && sheet.cells.has(b)).length, 0);
+    this.guide = [...rest].sort((a, b) => open(a) - open(b))[0].cells; this.moved = moved;       // the easiest to cut free
+    for (const k of this.guide) for (const b of nbrs(k)) if (this.guide.includes(b)) sheet.mend(k, b);
+    scrap = null; base = "cut"; showTool(); say(); redraw();
+  }
+  over() {
+    if (!this.guide || this.between) return;
+    ctx.strokeStyle = apart(this.paper, TINT.cut) < 170 ? INK : TINT.cut; ctx.lineWidth = 4; ctx.setLineDash([8, 6]);
+    for (const k of this.guide) {
+      const [x, y] = xy(k);
+      for (const [b, p] of [[key(x, y - 1), [[x, y], [x + 1, y]]], [key(x, y + 1), [[x, y + 1], [x + 1, y + 1]]], [key(x - 1, y), [[x, y], [x, y + 1]]], [key(x + 1, y), [[x + 1, y], [x + 1, y + 1]]]]) if (!this.guide.includes(b)) { path(p, false); ctx.stroke(); }
+    }
+    ctx.setLineDash([]);
+  }
+  get mode() { return null; }
+  get redo() { return () => new SheetGame(new SheetRun(this.run.sheet)); }
+  quit() { this.left = true; if (this.folded.length || this.run.hints || sheet.cuts.size) keepRound(); else dropRound(this); this.home(); }
+  home() { showBlueprints(this.run.sheet); }
+  done() {
+    dropRound(this);
+    const had = prizes(save), n = this.run.sheet, was = sheetStars(save, n), sets = SETS.filter((_, i) => setOpen(save, i)).length;
+    recordSheet(save, this.run); changed();
+    showSheet(this.run, was, gained(had), SETS.filter((_, i) => setOpen(save, i)).length > sets);
+  }
+}
+function openSheet(n) {
+  const back = stashed(PLAN);
+  if (back && back.mode === "sheet" && back.run.sheet === n) return comeBack(back);
+  play(new SheetGame(new SheetRun(n)));
+}
+// What each number of stars means, in a line.
+function showSheet(run, was, extra, opened) {
+  const n = run.sheet, set = setOf(n), left = 8 - solvedIn(set)(save), next = SHEETS.findIndex((_, i) => i >= n && setOpen(save, setOf(i + 1)) && !sheetStars(save, i + 1)) + 1 || SHEETS.findIndex((_, i) => setOpen(save, setOf(i + 1)) && !sheetStars(save, i + 1)) + 1;
+  sfx("win");
+  const again = [run.hints ? "Try Again" : "Solve It Again", () => play(new SheetGame(new SheetRun(n)))], total = Object.values(save.sheets).reduce((a, b) => a + b, 0);
+  const news = [opened && `${SETS[SETS.findLastIndex((_, i) => setOpen(save, i))][0]} is open.`, newsOf(extra)].filter(Boolean).join(" ");
+  show("report", `<div class="result"><canvas id="portrait" aria-hidden="true"></canvas><div><h1>Blueprint ${n}<small>${SETS[set][0]}</small></h1>
+      <div class="plate">${starsOut(run.stars)}</div></div></div>
+    <p class="verdict">${run.hints ? "Solved!" : "Perfect!"}</p>
+    ${news ? `<p class="news">${news}</p>` : ""}
+    <table class="eval"><tr><th colspan="2">Evaluation</th></tr><tr><td>Boxes</td><td>${run.boxes}</td></tr><tr><td>Hints</td><td>${["None", "Shapes", "A box"][run.hints]}</td></tr>${was ? `<tr><td>Your best</td><td>${sheetStars(save, n)} of 3 stars</td></tr>` : ""}
+    <tr><td>${SETS[set][0]}</td><td>${left ? `${8 - left} of 8 solved` : "All solved"}</td></tr><tr><td>All your stars</td><td>${total} of ${SHEETS.length * 3}</td></tr></table>
+    ${run.hints ? "<p>Solve it with no hints to earn all 3 stars.</p>" : ""}<p id="filed" role="status"></p>`,
+    [...(next ? [["Next Sheet", () => openSheet(next)]] : []), again, ["All Blueprints", () => showBlueprints(n)], ["Home", showTitle]]);
+  drawPortrait($("#portrait"), outfitWorn(save)); showFile();
+}
+// The Daily Sheet, then every set. A tile opens its sheet.
+function showBlueprints(at) {
+  const left = stashed(PLAN), now = today(), done = dailyDone(save, now), back = dailyLeft(), days = streakNow(save, now), total = Object.values(save.sheets).reduce((a, b) => a + b, 0);
+  const prize = i => i ? ITEMS[["", "pet", "field", "vehicle", "house"][i]][16][0] : LOOKS[goalOutfit(15) - 15][0];
+  show("blueprints", `<div class="top"><canvas id="portrait" aria-hidden="true"></canvas><div><h1>Blueprints</h1><p id="chosen">${total} of ${SHEETS.length * 3} stars</p><div class="small"></div></div></div>
+    <div class="rack"><button id="daily" class="go ${done ? "gold" : ""}">${icon("date")}<b>Daily Sheet<small>${back ? "Not finished yet" : done ? `Solved. ${dailyStars((save.daily.runs.find(r => r[0] === save.daily.last) || [0, 0])[1])} of 3 stars` : `Today: ${dailyBoxes(now)} boxes`}</small></b><span>${days ? `Streak ${days}` : "New"}</span></button>
+    <p>Take as long as you like. No hints earns 3 stars, seeing the shapes 2, and seeing where a box goes 1.</p>
+    ${SETS.map(([name, about], i) => { const open = setOpen(save, i), n = solvedIn(i)(save); return `<section><h2>${name}</h2><p>${open ? about : `Solve ${CONFIG.sheetsToOpen} of ${SETS[i - 1][0]} to open these.`} ${n < 8 ? `All 8 earn ${i ? "a new " + ["", "pet", "field", "vehicle", "house"][i] : "a new outfit"}: ${prize(i)}.` : `You earned: ${prize(i)}.`}</p><div class="sheets">${Array.from({ length: 8 }, (_, j) => { const k = i * 8 + j + 1, stars = sheetStars(save, k), half = left && left.mode === "sheet" && left.run.sheet === k;
+      return open ? `<button data-n="${k}" class="${stars ? "gold" : ""} ${half ? "half" : ""}" aria-label="Blueprint ${k}, ${half ? "not finished yet, " : ""}${stars} of 3 stars"><b>${k}</b>${starsOut(stars)}</button>` : `<button class="shut" disabled aria-label="Blueprint ${k}, locked">${icon("lock")}</button>`; }).join("")}</div></section>`; }).join("")}</div>`);
+  addButton(page.querySelector(".top .small"), "Back", showTitle);
+  $("#daily").addEventListener("click", openDaily);
+  page.querySelectorAll("[data-n]").forEach(b => b.addEventListener("click", () => openSheet(+b.dataset.n)));
+  drawPortrait($("#portrait"), outfitWorn(save));
+  const tile = page.querySelector(`[data-n="${at}"]`), rack = page.querySelector(".rack");
+  if (tile) { const spot = tile.closest("section").offsetTop - rack.offsetTop; if (at > 8) rack.scrollTop = spot; }
+}
+
+// ---------- the daily sheet ----------
+// One scored try a day. It can be left and finished later.
+const dailyPaper = day => RANK_PAPER[day % 14];
+class DailyGame extends SheetGame {
+  constructor(run, again = false) { super(run); this.slot = again ? null : DAILY; this.again = again; this.leave = again ? "Quit" : "Finish Later"; }
+  get tune() { return 2 + this.run.day % 14; }
+  get paper() { return dailyPaper(this.run.day); }
+  get title() { return `Daily Sheet<small>${dateName(this.run.day)}${this.again ? ", practice" : ""}</small>`; }
+  get redo() { return this.again ? () => new DailyGame(new DailyRun(this.run.day), true) : null; }      // the scored try is the only one
+  home() { showBlueprints(); }
   done() {
     dropRound(this);
     if (this.again) return showDaily(this.run.day, { practice: this.run });
@@ -2390,21 +2663,20 @@ function openDaily() {
 }
 // The result of a day's sheet, just finished or looked up later. `practice` is a run that isn't scored.
 function showDaily(day, { news, practice } = {}) {
-  const { daily } = save, now = today(), run = daily.runs.find(r => r[0] === day) || daily.runs[daily.runs.length - 1], [, score, ms] = run, streak = streakNow(save, now), done = new Set(daily.runs.map(r => r[0]));
-  const next = Object.entries(STREAK_ITEMS).map(([kind, n]) => [n, ITEMS[kind][15][0]]).concat(GOALS.flatMap((g, i) => /in a row$/.test(g[0]) ? [[g[2], "Outfit: " + LOOKS[i][0]]] : [])).filter(q => q[0] > daily.best).sort((a, b) => a[0] - b[0])[0];
+  const { daily } = save, now = today(), run = daily.runs.find(r => r[0] === day) || daily.runs[daily.runs.length - 1], stars = dailyStars(run[1]), streak = streakNow(save, now), done = new Set(daily.runs.map(r => r[0]));
+  const next = Object.entries(STREAK_ITEMS).map(([kind, n]) => [n, ITEMS[kind][15][0]]).concat(GOALS.flatMap((g, i) => /in a row$/.test(g[0]) ? [[g[2], "Outfit: " + LOOKS[goalOutfit(i) - 15][0]]] : [])).filter(q => q[0] > daily.best).sort((a, b) => a[0] - b[0])[0];
   const days = n => n === 1 ? "1 day" : `${n} days`;
   if (news || practice) sfx("win");
   show("report", `<div class="result"><canvas id="portrait" aria-hidden="true"></canvas><div><h1>Daily Sheet<small>${dateName(day)}</small></h1>
-      <div class="plate"><b>${score}</b><span>Points</span></div></div></div>
-    <p class="verdict">${practice ? `Solved in ${clock(practice.t)}!` : score === 100 ? "Perfect!" : "Good Job!"}</p>
-    ${practice ? "<p>That one was for practice, so your score stays as it was.</p>" : ""}
+      <div class="plate">${starsOut(practice ? practice.stars : stars)}</div></div></div>
+    <p class="verdict">${(practice ? practice.stars : stars) === 3 ? "Perfect!" : "Solved!"}</p>
+    ${practice ? "<p>That one was for practice, so your stars for the day stay as they were.</p>" : ""}
     <div class="week" role="img" aria-label="Streak: ${days(streak)}">${Array.from({ length: 7 }, (_, i) => { const d = now - 6 + i; return `<span class="${done.has(d) ? "full" : d === now ? "now" : ""}">${dateName(d, { weekday: "short" }).slice(0, 2)}${done.has(d) ? icon("tick") : ""}</span>`; }).join("")}</div>
     ${news && news.length ? `<p class="news">${newsOf(news)}</p>` : ""}
-    <table class="eval"><tr><th colspan="2">Evaluation</th></tr><tr><td>Time</td><td>${clock(ms)}</td></tr><tr><td>Streak</td><td>${days(streak)}</td></tr><tr><td>Longest streak</td><td>${days(daily.best)}</td></tr><tr><td>Sheets solved</td><td>${daily.solved.toLocaleString("en-US")}</td></tr></table>
+    <table class="eval"><tr><th colspan="2">Evaluation</th></tr><tr><td>Streak</td><td>${days(streak)}</td></tr><tr><td>Longest streak</td><td>${days(daily.best)}</td></tr><tr><td>Sheets solved</td><td>${daily.solved.toLocaleString("en-US")}</td></tr><tr><td>With no hints</td><td>${daily.clean.toLocaleString("en-US")}</td></tr></table>
     ${next ? `<p>${next[0]} days running earns a new ${next[1].startsWith("Outfit") ? "outfit" : "item"}: ${next[1].replace("Outfit: ", "")}.</p>` : ""}
-    <div class="chart">${graph(daily.runs.map(r => r[1]), { max: 100, name: `Daily Sheet scores. Latest ${score}.` })}</div>
     <p>${dailyDone(save, now) ? "The next sheet comes at midnight." : "Today’s sheet is ready."}</p><p id="filed" role="status"></p>`,
-    [...(dailyDone(save, now) ? [] : [["Today’s Sheet", openDaily]]), ["Home", showTitle], ["Practice It Again", () => play(new DailyGame(new DailyRun(day), true))]]);
+    [...(dailyDone(save, now) ? [] : [["Today’s Sheet", openDaily]]), ["All Blueprints", () => showBlueprints()], ["Home", showTitle], ["Practice It Again", () => play(new DailyGame(new DailyRun(day), true))]]);
   drawPortrait($("#portrait"), outfitWorn(save)); showFile();
 }
 
@@ -2418,52 +2690,56 @@ function starRow(mode, r, score) {
   return `<span class="stars" role="img" aria-label="${n} of 3 stars. They take ${goals.map(v => v === 1 ? "any money" : label(v)).join(", ")}">${goals.map((v, i) => `<i class="${i < n ? "" : "off"}">${STAR}${label(v)}</i>`).join("")}</span>`;
 }
 const starNews = (n, what) => `You now have ${n === 3 ? "all 3 stars" : n === 2 ? "2 stars" : "1 star"} for ${what}.`;
-const OVERTIME = 13;                                        // its place in the Factory's list
 // Whether loose boxes fold themselves in the Factory. The list of Factory ranks and the settings both have this switch.
 function autoButton(where) {
   const label = () => `Auto-Fold ${save.auto ? "On" : "Off"}`, b = addButton(where, label(), () => { save.auto = !save.auto; keep(); b.textContent = label(); b.setAttribute("aria-pressed", save.auto); });
   b.className = "switch"; b.setAttribute("aria-pressed", save.auto);
 }
+// Each list starts with row 0: Overtime in the Factory, and the day's own round in the others.
+const DAILY_NAMES = { training: "Daily Workshop", inspection: "Daily Inspection", factory: "Overtime" };
+const dailyJob = () => new InspectGame(0, new Inspection(0, today(), topInspect(save)));
 function showRanks(mode, pick) {
-  const training = mode === "training", inspect = mode === "inspection", titles = training ? TRAINING_TITLES : inspect ? INSPECT_TITLES : [...FACTORY_TITLES, "Overtime"], ranks = titles.map((_, i) => i + 1), extra = r => mode === "factory" && r === OVERTIME;
-  const open = r => extra(r) ? overtimeOpen(save) : training ? trainingOpen(save, r) : inspect ? inspectionOpen(save, r) : factoryOpen(save, r), past = r => extra(r) ? save.overtime.runs.length ? save.overtime : null : save[mode][r];
-  const need = r => extra(r) ? "Earn a Factory star first" : inspect ? promotions(save) < CONFIG.inspect.opens ? `Clear Workshop rank ${CONFIG.inspect.opens} first` : `Clear rank ${r - 1} first` : `Clear ${training ? "rank" : "Workshop rank"} ${training ? r - 1 : FACTORY_NEEDS[r - 1]} first`;
-  const begin = r => extra(r) ? new OvertimeGame() : training ? new TrainingGame(r) : inspect ? new InspectGame(r) : new FactoryGame(r), called = r => extra(r) ? "Overtime" : `rank ${r}, ${titles[r - 1]}`;
-  pick = pick || ranks.filter(r => open(r) && !extra(r)).pop() || 1;
+  const training = mode === "training", inspect = mode === "inspection", titles = training ? TRAINING_TITLES : inspect ? INSPECT_TITLES : FACTORY_TITLES, ranks = [0, ...titles.map((_, i) => i + 1)], late = r => mode === "factory" && !r;
+  const open = r => late(r) ? overtimeOpen(save) : training ? trainingOpen(save, r) : inspect ? inspectionOpen(save, r) : factoryOpen(save, r), past = r => late(r) ? save.overtime.runs.length ? save.overtime : null : save[mode][r];
+  const need = r => late(r) ? "Earn a Factory star first" : inspect ? promotions(save) < CONFIG.inspect.opens ? `Clear Workshop rank ${CONFIG.inspect.opens} first` : `Clear rank ${r ? r - 1 : CONFIG.dailyOpens.inspection} first` : `Clear ${training ? "rank" : "Workshop rank"} ${training ? r ? r - 1 : CONFIG.dailyOpens.training : FACTORY_NEEDS[r - 1]} first`;
+  const begin = r => late(r) ? new OvertimeGame() : training ? new TrainingGame(r) : inspect ? r ? new InspectGame(r) : dailyJob() : new FactoryGame(r), name = r => r ? titles[r - 1] : DAILY_NAMES[mode], called = r => r ? `rank ${r}, ${titles[r - 1]}` : DAILY_NAMES[mode];
+  pick = pick ?? (ranks.filter(r => open(r) && r).pop() || 1);
   show("ranks", `<div class="top"><canvas id="portrait" aria-hidden="true"></canvas><div><h1>${training ? "Workshop" : inspect ? "Inspection" : "Factory"}</h1><p id="chosen"></p><div class="small"></div></div></div>
     <div class="chart ${mode === "factory" ? "pay" : ""}"></div><p class="about"></p><ol></ol>`);
   addButton(page.querySelector(".top .small"), "Back", showTitle);
   if (mode === "factory") autoButton(page.querySelector(".top .small"));
   const list = page.querySelector("ol"), about = r => {
     if (!open(r)) return `${need(r)} to open this one.`;
-    if (extra(r)) return `No closing time. Fold as many boxes as you can before the shredder jams. Pays ${money(new Shift(topFloor(save)).pay)} a box.`;
-    if (inspect) return `${INSPECT_RULES[r - 1]} Pays ${money(CONFIG.inspectRanks[r - 1].pay)} for each right answer.`;
-    if (training) return `Ten puzzles in ${clock(CONFIG.rankLimitMs(r))}.${r > 14 ? " " + MASTER_RULES[r - 15] : ""}`;
+    if (late(r)) return `No closing time. Fold as many boxes as you can before the shredder jams. Pays ${money(new Shift(topFloor(save)).pay)} a box.`;
+    const style = r || (mode === "factory" ? 0 : styleOn(mode, today())), fresh = r ? "" : "New every day, and hardest on Sundays. ";
+    if (inspect) return `${fresh}${INSPECT_RULES[style - 1]} Pays ${money(r ? inspectRules(r).pay : dailyJob().job.pay)} for each right answer.`;
+    if (training) return `${fresh}Ten puzzles in ${clock(CONFIG.rankLimitMs(style))}.${style > 14 ? " " + MASTER_RULES[style - 15] : ""}`;
     const s = new Shift(r);
     return `${money(s.pay)} a box. Each wasted square costs ${money(s.waste)}.${floorRules(s)}`;
   };
   const choose = r => {
     const runs = !past(r) ? [] : training ? past(r).runs.map(a => a.reduce((x, y) => x + y, 0)) : past(r).runs;
-    $("#chosen").textContent = extra(r) ? "Overtime" : `Rank ${r}, ${titles[r - 1]}`;
-    page.querySelector(".chart").innerHTML = runs.length ? graph(runs, training ? { max: 100, target: CONFIG.passScore, name: "Scores for this rank" } : inspect ? { max: CONFIG.inspect.count, target: CONFIG.inspect.pass, name: "Scores for this rank" } : extra(r) ? { max: Math.max(1, ...runs), name: "Boxes in each Overtime" } : { max: Math.max(...runs), label: money, name: "Earnings for this rank" }) : "<p>No results yet</p>";
-    page.querySelector(".about").innerHTML = `${training && r <= 11 && open(r) ? netPicture(r - 1) : ""}<span>${about(r)}</span>`;
+    $("#chosen").textContent = r ? `Rank ${r}, ${titles[r - 1]}` : `${name(0)}${late(0) ? "" : `, ${dateName(today())}`}`;
+    page.querySelector(".chart").innerHTML = runs.length ? graph(runs, training ? { max: 100, target: CONFIG.passScore, name: "Scores for this rank" } : inspect ? { max: CONFIG.inspect.count, target: CONFIG.inspect.pass, name: "Scores for this rank" } : late(r) ? { max: Math.max(1, ...runs), name: "Boxes in each Overtime" } : { max: Math.max(...runs), label: money, name: "Earnings for this rank" }) : "<p>No results yet</p>";
+    page.querySelector(".about").innerHTML = `${training && r && r <= 11 && open(r) ? netPicture(r - 1) : ""}<span>${about(r)}</span>`;
     drawGraphs();
-    list.querySelectorAll(".num").forEach((b, i) => b.setAttribute("aria-pressed", i + 1 === r));
+    list.querySelectorAll(".num").forEach((b, i) => b.setAttribute("aria-pressed", i === r));
   };
   for (const r of ranks) {
-    const li = document.createElement("li"), num = addButton(li, extra(r) ? "+" : r, () => choose(r));
+    const li = document.createElement("li"), num = addButton(li, r || "", () => choose(r));
+    if (!r) num.innerHTML = icon(late(r) ? "late" : "date");
     num.className = "num"; num.setAttribute("aria-label", `Show results for ${called(r)}`);
     if (open(r)) {
-      const was = past(r), star = extra(r) ? 0 : rated(save, mode, r), time = (training || inspect || extra(r)) && was && was.best && was.time ? clock(was.time) : "", best = !was ? "" : extra(r) ? `${was.best} ${was.best === 1 ? "box" : "boxes"}` : inspect ? `${was.best}/${CONFIG.inspect.count}` : training ? was.best : `$${Math.floor(was.best / 100).toLocaleString("en-US")}`;
+      const was = late(r) ? past(r) : resultsOf(save, mode, r, today()), star = late(r) ? 0 : was ? starsAt(mode, r, was.best) : 0, time = mode === "factory" && r ? "" : was && was.best && was.time ? clock(was.time) : "", best = !was ? "" : late(r) ? `${was.best} ${was.best === 1 ? "box" : "boxes"}` : inspect ? `${was.best}/${CONFIG.inspect.count}` : training ? was.best : `$${Math.floor(was.best / 100).toLocaleString("en-US")}`;
       const b = addButton(li, "", () => play(begin(r)));
       b.className = `go ${star ? "gold" : ""}`;
-      b.innerHTML = `<b>${titles[r - 1]}</b><span>${best}${time ? `<small>${time}</small>` : ""}</span>${extra(r) ? "" : starRow(mode, r)}`;
-      b.setAttribute("aria-label", `Start ${called(r)}${was ? `. Best ${best}${time ? ` in ${time}` : ""}` : ""}${extra(r) ? "" : `. ${star} of 3 stars`}`);
+      b.innerHTML = `<b>${name(r)}</b><span>${best}${time ? `<small>${time}</small>` : ""}</span>${late(r) ? "" : starRow(mode, r, was ? was.best : 0)}`;
+      b.setAttribute("aria-label", `Start ${called(r)}${was ? `. Best ${best}${time ? ` in ${time}` : ""}` : ""}${late(r) ? "" : `. ${star} of 3 stars`}`);
     } else li.insertAdjacentHTML("beforeend", `<p class="lock">${need(r)}</p>`);
     list.append(li);
   }
   choose(pick); drawPortrait($("#portrait"), outfitWorn(save));
-  const row = list.children[pick - 1];
+  const row = list.children[pick];
   list.scrollTop = row.offsetTop - (list.clientHeight - row.offsetHeight) / 2;
 }
 
@@ -2487,6 +2763,7 @@ const SHOP = { left: -CONFIG.sheetHalf - 1, right: CONFIG.sheetHalf + 1, top: 0,
 // What is new on the Factory floors past the original's eight.
 const floorRules = s => (s.belt ? ` The paper moves down by itself every ${s.belt / 1000} seconds.` : "") + (s.orderMs < CONFIG.orderMs ? " Customers are in a rush, and pay double." : "");
 class FactoryGame {
+  get tune() { return 20 + this.rank; }
   constructor(rank, shift = new Shift(rank)) { this.shift = shift; this.rank = rank; this.slide = shift.scroll; this.riders = []; this.slot = ROUND; }
   pack() { return packShift(this.shift); }
   start() {
@@ -2653,7 +2930,7 @@ class OvertimeGame extends FactoryGame {
   }
   get overtime() { return true; }
   get redo() { return () => { if (this.shift.boxes) { recordShift(save, this.shift); changed(); } return new OvertimeGame(); }; }
-  quit() { if (this.waiting) { dropRound(this); return showRanks("factory", OVERTIME); } this.shift.over = true; this.done(); }
+  quit() { if (this.waiting) { dropRound(this); return showRanks("factory", 0); } this.shift.over = true; this.done(); }
   done() {
     dropRound(this);
     const prizesHad = prizes(save), best = save.overtime.best, s = this.shift;
@@ -2667,7 +2944,7 @@ class OvertimeGame extends FactoryGame {
       ${homeNews(gained(prizesHad))}
       <div class="chart pay">${graph(overtime.runs, { max: Math.max(1, ...overtime.runs), name: `Boxes in each Overtime. Latest ${s.boxes}.` })}</div>
       <p>Lifetime income ${money(save.income)}</p><p id="filed" role="status"></p>`,
-      [["Go Again", () => play(new OvertimeGame())], ["All Ranks", () => showRanks("factory", OVERTIME)], ["Home", showTitle]]);
+      [["Go Again", () => play(new OvertimeGame())], ["All Ranks", () => showRanks("factory", 0)], ["Home", showTitle]]);
   }
 }
 // A steel drum that fills with red as its fuse burns, with a countdown so colour is not the only sign.
@@ -2741,9 +3018,12 @@ function showSlip(s, star, extra, opens) {
 }
 
 // ---------- inspection ----------
-const INSPECT_TITLES = ["Box Checker", "Shape Checker", "Square Counter", "Fake Finder", "Print Checker", "Pattern Matcher", "Mirror Spotter", "Chief of Quality"];
+const INSPECT_TITLES = ["Box Checker", "Shape Checker", "Square Counter", "Fake Finder", "Print Checker", "Pattern Matcher", "Mirror Spotter", "Chief of Quality",
+  "Speed Checker", "Quick-Change Checker", "Customer's Champion", "Flip Sider", "Eagle Eye", "Reverse Reader", "Master of Mirrors", "Inspector General"];
 const INSPECT_RULES = ["Does it fold into a box? A row of four with one square on each side always does.", "All eleven shapes, turned any way.", "Count too: a box takes exactly six squares.", "The bad ones look almost right.",
-  "Match the customer's box. Prints that end up on opposite sides can't be seen together.", "The same again, with trickier shapes and less time.", "Watch for mirror images. The prints have to go round the same way.", "Everything at once, at full speed."];
+  "Match the customer's box. Prints that end up on opposite sides can't be seen together.", "The same again, with trickier shapes and less time.", "Watch for mirror images. The prints have to go round the same way.", "Everything at once, at full speed.",
+  "No prints this time, but the belt has never been faster.", "The customer changes every five shapes.", "A new customer every five shapes, and mirror images to catch.", "Brown shapes lie print side down. You see their prints through the paper, so they go round the other way.",
+  "Prints and mirror images, at nearly twice the speed.", "Print side down again, with a new customer every five shapes.", "Some lie print side up. The brown ones lie print side down.", "The brown ones lie print side down. Five shapes to a customer, and no time to spare."];
 // The prints: a colour, the colour of the mark on it, and the mark, as shapes on a square from 0 to 1. Turning the square doesn't change any of them.
 const box01 = (a, b, c = a, d = b) => [[a, c], [b, c], [b, d], [a, d]];
 const DESIGNS = [
@@ -2753,9 +3033,12 @@ const DESIGNS = [
 // A design's marks, each as [points, colour]. The second part of a frame is its middle.
 const marksOf = d => d.shapes.map((pts, i) => [pts, d.shapes.length === 2 && d.colour !== "#e0322b" && i ? d.colour : d.on]);
 // One square, with its print if it has one and that side is showing.
-function face(q, design) {
-  const front = quad(q, design ? design.paper : PAPERS[0]), [a, b, , d] = q;
-  if (design && front) for (const [pts, colour] of marksOf(design)) { path(pts.map(([u, v]) => a.map((n, i) => n + (b[i] - n) * u + (d[i] - n) * v))); ctx.fillStyle = colour; ctx.fill(); }
+// A sheet that lies print `down` is brown from behind, and its prints show through.
+const BROWN = hex("#c79a63"), through = (c, k) => css(mix(hex(c), BROWN, k)), shades3 = c => [1, 0.86, 0.74].map(k => c.map(v => v * k));
+function face(q, design, down) {
+  const under = down && { in: shades3(design ? mix(hex(design.colour), BROWN, 0.42) : BROWN), out: design ? design.paper.in : PAPERS[0].in };
+  const front = quad(q, under || (design ? design.paper : PAPERS[0])), [a, b, , d] = q;
+  if (design && (front || down)) for (const [pts, tone] of marksOf(design)) { const colour = front && down ? through(tone, tone === design.colour ? 0.42 : 0.3) : tone; path(pts.map(([u, v]) => a.map((n, i) => n + (b[i] - n) * u + (d[i] - n) * v))); ctx.fillStyle = colour; ctx.fill(); }
 }
 // The box the customer wants, drawn where the stopwatch usually is.
 function drawWanted(order) {
@@ -2778,7 +3061,8 @@ function shapePicture({ cells, marks }) {
   return `<svg class="net" viewBox="0 0 ${w * 4 + 1} ${h * 4 + 1}" style="--w:${w * 4 + 1};--h:${h * 4 + 1}" aria-hidden="true"><path class="line" d="${cells.map(c => at(c, 5)).join("")}"/>${cells.map((c, i) => `<path d="${at(c, 3)}" fill="${marks ? marks[i] === null ? "#fbfaf6" : DESIGNS[marks[i]].colour : "#e0322b"}"/>`).join("")}</svg>`;
 }
 class InspectGame {
-  constructor(rank, job = new Inspection(rank)) { this.job = job; this.rank = rank; this.slot = ROUND; this.gone = []; this.roll = 0; this.leave = "Quit"; }
+  get tune() { const { style } = this.job; return style > 8 ? style + 52 : style + 5; }
+  constructor(rank, job = new Inspection(rank)) { this.job = job; this.rank = rank; this.rule = INSPECT_RULES[job.style - 1]; this.slot = ROUND; this.gone = []; this.roll = 0; this.leave = "Quit"; }
   pack() { return packJob(this.job); }
   start() {
     theme(RANK_PAPER[0], "#e3e6ec");
@@ -2788,11 +3072,11 @@ class InspectGame {
       b.className = pass ? "pass" : "reject";
       b.addEventListener("pointerdown", e => { e.preventDefault(); b.used = true; this.stamp(pass); });
     }
-    this.note = INSPECT_RULES[this.rank - 1]; this.hud();
+    this.note = this.rule; this.hud();
     if (this.back) return;
     this.waiting = paused = true;
     const { pay, fine, item } = this.job, { count, pass, streak } = CONFIG.inspect;
-    cover(`Inspection ${this.rank}`, `${INSPECT_RULES[this.rank - 1]}${item.order && this.rank === 5 ? " Fold with the print on the outside." : ""} ${money(pay)} for each right answer, and more after ${streak} in a row. A mistake costs ${money(fine)}. ${pass} right out of ${count} clears the rank.</p><p>${starRow("inspection", this.rank)}`,
+    cover(this.rank ? `Inspection ${this.rank}` : "Daily Inspection", `${this.rule}${item.order && this.job.style === 5 ? " Fold with the print on the outside." : ""} ${money(pay)} for each right answer, and more after ${streak} in a row. A mistake costs ${money(fine)}. ${pass} right out of ${count} ${this.rank ? "clears the rank" : "earns a star"}.</p><p>${starRow("inspection", this.rank)}`,
       [["Start Shift", resume], ["Back", () => this.quit()]]);
   }
   tip() { return this.note; }
@@ -2837,14 +3121,14 @@ class InspectGame {
     sfx("stamp", right ? 1 + Math.min(9, job.row % CONFIG.inspect.streak) : 0);
     if (right && job.row % CONFIG.inspect.streak === 0 && job.row <= CONFIG.inspect.streak * (CONFIG.inspect.most - 1)) { sfx("bonus"); this.note = `${job.row} in a row! Pay is now ×${job.times}.`; }
     if (next && next.order && next.order !== item.order) { this.fresh = true; sfx("order"); this.note = `${right ? "" : this.note + " "}New customer, new box.`; }
-    this.note = this.note || INSPECT_RULES[this.rank - 1];
+    this.note = this.note || this.rule;
     say(right ? "" : this.note);
     if (job.over) setTimeout(() => { if (game === this) this.done(); }, 900);
     redraw();
   }
   hud() {
     const { job } = this, { count, streak, most } = CONFIG.inspect, order = (job.item || job.items[count - 1]).order;
-    put("#where", `Inspection<small>${INSPECT_TITLES[this.rank - 1]}</small>`);
+    put("#where", `Inspection<small>${this.rank ? INSPECT_TITLES[this.rank - 1] : "Daily"}</small>`);
     $("#clock").classList.remove("late"); put("#clock", `${Math.min(count, job.at + 1)}/${count}`);
     put("#needs", `<div class="money">${money(job.total)}</div><table class="count">${[["Right", job.score], ["Wrong", job.at - job.score], ["Streak", job.row], ["Pay", `× ${job.times}`]].map(([k, n]) => `<tr><td>${k}</td><td>${n}</td></tr>`).join("")}</table>`);
     put("#chain", job.times > 1 ? `×${job.times}` : "");
@@ -2871,11 +3155,11 @@ class InspectGame {
   piece(item, high, side = 0, fold = 0) {
     const { cells, marks } = item, at = this.spanOf(cells), snap = v => Math.round(v / PIXEL) * PIXEL, look = i => marks && marks[i] !== null ? DESIGNS[marks[i]] : null;
     view.ox = snap(this.mid - (at.left + at.right) * view.w / 4 + side); view.oy = snap(high - at.top);
-    if (!fold) return cells.map((c, i) => [c, i]).sort((a, b) => a[0][0] + a[0][1] - b[0][0] - b[0][1]).forEach(([c, i]) => face(square(key(...c)), look(i)));
-    // Folding away from us, so that the print ends up outside.
+    if (!fold) return cells.map((c, i) => [c, i]).sort((a, b) => a[0][0] + a[0][1] - b[0][0] - b[0][1]).forEach(([c, i]) => face(square(key(...c)), look(i), item.down));
+    // Folding away from us, or towards us if it lies print side down, so that the print ends up outside.
     const ks = cells.map(c => key(...c)), next = k => nbrs(k).filter(n => ks.includes(n)), root = [...ks].sort((a, b) => next(b).length - next(a).length)[0];
-    const pose = foldPose(ks.flatMap(k => next(k).filter(n => k < n).map(n => [k, n])), root, () => -fold * Math.PI / 2);
-    ks.map((k, i) => [pose.get(k).map(([x, y, z]) => [x, y, z + fold]), i]).map(([q, i]) => [q.reduce((s, p) => s + p.reduce((n, v, j) => n + v * view.toEye[j], 0), 0), q, i]).sort((a, b) => a[0] - b[0]).forEach(([, q, i]) => face(q, look(i)));
+    const pose = foldPose(ks.flatMap(k => next(k).filter(n => k < n).map(n => [k, n])), root, () => (item.down ? 1 : -1) * fold * Math.PI / 2);
+    ks.map((k, i) => [pose.get(k).map(([x, y, z]) => [x, y, item.down ? z : z + fold]), i]).map(([q, i]) => [q.reduce((s, p) => s + p.reduce((n, v, j) => n + v * view.toEye[j], 0), 0), q, i]).sort((a, b) => a[0] - b[0]).forEach(([, q, i]) => face(q, look(i), item.down));
   }
   // Passed shapes leave to the right and rejected ones to the left. Any that make a box fold up as they go.
   sendOff(g) {
@@ -2887,21 +3171,21 @@ class InspectGame {
     ctx.label(`${g.pay > 0 ? "+" : ""}${money(g.pay)}`, x, y + 13 * big, big, right ? INK : TINT.cut, "#ffffff");
   }
   get mode() { return "inspection"; }
-  get redo() { return () => new InspectGame(this.rank); }
+  get redo() { return () => this.rank ? new InspectGame(this.rank) : new InspectGame(0, new Inspection(0, this.job.date, this.job.pay)); }
   quit() { dropRound(this); showRanks("inspection", this.rank); }
   done() {
     dropRound(this);
     const { job } = this, had = rated(save, "inspection", this.rank), prizesHad = prizes(save), { count, pass } = CONFIG.inspect;
     recordInspection(save, job); changed();
-    const t = save.inspection[this.rank], star = rated(save, "inspection", this.rank) > had, missed = job.items.map((item, i) => [item, job.results[i]]).filter(m => m[1] !== 1), onward = job.passed && this.rank < INSPECT_TITLES.length, extra = gained(prizesHad);
-    const again = ["Try Again", () => play(new InspectGame(this.rank))];
+    const t = save.inspection[this.rank], star = rated(save, "inspection", this.rank) > had, missed = job.items.map((item, i) => [item, job.results[i]]).filter(m => m[1] !== 1), onward = this.rank && job.passed && this.rank < INSPECT_TITLES.length, extra = gained(prizesHad);
+    const again = ["Try Again", () => play(this.redo())];
     sfx(job.passed ? "win" : "lose");
-    show("report", `<div class="result"><canvas id="portrait" aria-hidden="true"></canvas><div><h1>Inspection<small>Rank ${this.rank}</small></h1><div class="plate"><b>${job.score}/${count}</b><span>Right</span></div></div></div>
+    show("report", `<div class="result"><canvas id="portrait" aria-hidden="true"></canvas><div><h1>Inspection<small>${this.rank ? `Rank ${this.rank}` : `Daily, ${dateName(job.date)}`}</small></h1><div class="plate"><b>${job.score}/${count}</b><span>Right</span></div></div></div>
       <p class="verdict">${job.score === count ? "Perfect!" : job.passed ? "Good Job!" : "Look Closer!"}</p>
       <p>${starRow("inspection", this.rank, job.score)}</p>
-      ${star ? `<p class="news">${starNews(rated(save, "inspection", this.rank), `Inspection ${this.rank}`)}${onward && !had ? ` Rank ${this.rank + 1} is open: ${INSPECT_TITLES[this.rank]}.` : ""}</p>` : job.passed ? "" : `<p class="news">${pass} right clears the rank.</p>`}${homeNews(extra)}
+      ${star ? `<p class="news">${starNews(rated(save, "inspection", this.rank), this.rank ? `Inspection ${this.rank}` : "today")}${onward && !had ? ` Rank ${this.rank + 1} is open: ${INSPECT_TITLES[this.rank]}.${this.rank === CONFIG.dailyOpens.inspection ? " The Daily Inspection is open too, at the top of the list." : ""}` : ""}</p>` : job.passed ? "" : `<p class="news">${pass} right ${this.rank ? "clears the rank" : "earns a star"}.</p>`}${homeNews(extra)}
       <table class="eval"><tr><th colspan="2">Evaluation</th></tr><tr><td>Right × ${job.score}</td><td>${money(job.basePay)}</td></tr><tr><td>In a row bonus</td><td>${money(job.rowPay)}</td></tr><tr><td>Mistakes × ${missed.length}</td><td class="${missed.length ? "minus" : ""}">${money(-job.fines || 0)}</td></tr>
-      <tr><td>Pay</td><td>${money(job.total)}</td></tr><tr><td>Time</td><td>${clock(job.t)}</td></tr><tr><td>Best run, ${t.best} right</td><td>${clock(t.time)}</td></tr></table>
+      <tr><td>Pay</td><td>${money(job.total)}</td></tr><tr><td>Time</td><td>${clock(job.t)}</td></tr><tr><td>Best run${this.rank ? "" : " today"}, ${t.best} right</td><td>${clock(t.time)}</td></tr></table>
       ${missed.length ? `<h2>Your Mistakes</h2><div class="nets why">${missed.slice(0, 12).map(([item, r]) => `<figure>${shapePicture(item)}<figcaption>${r < 0 ? "Too slow. " : ""}${WHY[item.why]}</figcaption></figure>`).join("")}</div>` : ""}
       <div class="chart">${graph(t.runs, { max: count, target: pass, name: `Scores for this rank. Latest ${job.score}.` })}</div>
       <p>Lifetime income ${money(save.income)}</p><p id="filed" role="status"></p>`,
@@ -3208,6 +3492,23 @@ HOUSES.push(["Gift-Wrapped Manor", () => { const P = "#d8433a/stripe/#f3a093", G
     [3, 3, 4.76, 1, 1, 0.6, G], [1.5, 3.05, 4.76, 1.5, 0.9, 1.1, "#ffd95a", [0.1, 0.5, 0.15, 0.15]], [4, 3.05, 4.76, 1.5, 0.9, 1.1, "#ffd95a", [0.5, 0.1, 0.15, 0.15]], [3.05, 4, 4.76, 0.9, 1.5, 1.1, "#ffd95a", [0.15, 0.15, 0.5, 0.1]],
     ...doorL(1.65, 5.92, "#2f6d62", 0.9, 1.5), winL(4.5, 5.9, 0.9), winL(1.65, 5.9, 2.4), winL(4.5, 5.9, 2.4), winR(5.9, 1.6, 0.9), winR(5.9, 4.6, 0.9), winR(5.9, 1.6, 2.4), winR(5.9, 4.6, 2.4), [4.2, 6.1, 2.9, 0.05, 0.05, 0.05, G]],
     [[0.2, 6.3, 0, 0.6, 0.6, 0.5, "#3b78c9"], [0.42, 6.28, 0, 0.16, 0.64, 0.52, PAPER]], [[6.4, 0.6, 0, 0.5, 0.5, 0.45, "#2f8f4e"], [6.38, 0.77, 0, 0.54, 0.16, 0.47, G]]]; }]);
+// And one more from finishing a set of Blueprints.
+PETS.push(["Square Owl", () => { const owl = (x, y, z, k, c, chest, d) => sized(x, y, k, [[1.1, 0.25, 0, 0.7, 0.4, 0.2, "#f2a62e"], [1.1, 0.95, 0, 0.7, 0.4, 0.2, "#f2a62e"], ...soft(0, 0, 0.18, 1.5, 1.6, 1.6, c + "/scale", 0.12), [1.5, 0.25, 0.35, 0.05, 1.1, 1.2, chest + "/scale"], [0.15, 1.6, 0.4, 1, 0.14, 1.2, d],
+    ...soft(-0.06, -0.08, 1.75, 1.62, 1.76, 1.3, c, 0.14), [1.56, 0, 2.02, 0.06, 0.74, 0.78, chest], [1.56, 0.86, 2.02, 0.06, 0.74, 0.78, chest], [1.62, 0.2, 2.18, 0.05, 0.42, 0.46, DARK], [1.62, 0.98, 2.18, 0.05, 0.42, 0.46, DARK], [1.62, 0.66, 1.86, 0.24, 0.28, 0.34, "#f2a62e"], [0.7, -0.05, 3.05, 0.5, 0.4, 0.45, d, [0, 0.2, 0.1, 0.1]], [0.7, 1.25, 3.05, 0.5, 0.4, 0.45, d, [0, 0.2, 0.1, 0.1]]]).map(b => [b[0], b[1], b[2] + z, ...b.slice(3)]);
+  const book = (x, y, z, c, w = 2.3, d = 1.7) => [[x, y, z, w, d, 0.07, c], [x + 0.06, y + 0.06, z + 0.07, w - 0.12, d - 0.14, 0.2, PAPER], [x, y, z + 0.27, w, d, 0.07, c]];
+  return [[...book(2.3, 2.7, 0, "#a83a32"), ...book(2.45, 2.8, 0.34, "#2f62b5", 2.05, 1.55), ...book(2.4, 2.75, 0.68, "#2f8f4e", 2.15, 1.6), ...owl(3.5, 3.55, 1.02, 0.95, "#9a6a45", "#f3e2c2", "#7a5032")], [...book(0.7, 4.9, 0, "#e0a030", 1.5, 1.2), ...owl(1.45, 5.5, 0.34, 0.5, "#c9b8a4", "#fbf7ec", "#a8937c")], owl(5.7, 5.7, 0, 0.42, "#8d99a8", "#eef2f6", "#6c7886"),
+    [...book(5.1, 1.3, 0, "#6b46ad", 1.5, 1.2), ...book(5.2, 1.35, 0.34, "#d8453a", 1.3, 1.05)], lamp(1.1, 1.5, 2.2), grass(2.4, 6.2, 1.4, 0.5), grass(4.9, 3.4, 1.2, 0.5)]; }]);
+FIELDS.push(["Square Stone Circle", () => { const S = "#a9adb0/stone", T = "#bcc0c2/stone", archX = (x, y, h = 2.3) => [[x, y, 0, 0.55, 0.6, h, S], [x + 1.3, y, 0, 0.55, 0.6, h, S], [x - 0.12, y - 0.04, h, 2.09, 0.68, 0.45, T]], archY = (x, y, h = 2.3) => [[x, y, 0, 0.6, 0.55, h, S], [x, y + 1.3, 0, 0.6, 0.55, h, S], [x - 0.04, y - 0.12, h, 0.68, 2.09, 0.45, T]];
+  return [[[0.4, 0.4, 0, 6.2, 6.2, 0.06, "#6fb84e/leaf"]], archX(1.6, 0.6), archX(4.4, 0.6), archY(0.6, 1.9), archY(0.6, 4.4), [[2.7, 2.7, 0.06, 1.7, 1.7, 0.2, T], [3, 3, 0.26, 1.1, 1.1, 0.4, S], [3.2, 3.2, 0.66, 0.7, 0.7, 0.5, "#5b636b", [0.1, 0.1, 0.1, 0.1]], [3.42, 3.42, 1.16, 0.26, 0.26, 0.2, GOLD]],
+    [[5.8, 2.5, 0, 0.55, 0.6, 1.5, S]], [[5.8, 4.1, 0, 0.55, 0.6, 1.1, S, [0, 0.1, 0.1, 0]]], [[2.4, 5.8, 0, 0.6, 0.55, 1.4, S]], [[4.1, 5.8, 0, 0.6, 0.55, 0.9, S]], [[5.1, 5.4, 0, 1.4, 0.6, 0.4, T]], stone(5, 2.1, 0.4), stone(2.1, 5.1, 0.35), grass(4.7, 4.7, 0.8, 0.4), grass(1.6, 3.6, 0.8, 0.4)]; }]);
+VEHICLES.push(["Flat-Pack Rocket", () => [[[2.9, 2.9, 0.3, 1.2, 1.2, 0.4, "#4b545d", [-0.2, -0.2, -0.2, -0.2]], [2.65, 2.65, 0.7, 1.7, 1.7, 3.9, "#f4f1e8/slab"], [2.61, 2.61, 1.75, 1.78, 1.78, 0.25, "#d8453a"], [2.61, 2.61, 4.2, 1.78, 1.78, 0.4, "#2f62b5"], [2.65, 2.65, 4.6, 1.7, 1.7, 1.6, "#d8453a", [0.65, 0.65, 0.65, 0.65]], [3.4, 3.4, 6.2, 0.2, 0.2, 0.4, GOLD],
+      [4.35, 3.35, 0.05, 1, 0.3, 1.7, "#d8453a", [0, 0.75, 0, 0]], [3.35, 4.35, 0.05, 0.3, 1, 1.7, "#d8453a", [0, 0, 0, 0.75]], [1.65, 3.35, 0.05, 1, 0.3, 1.7, "#d8453a", [0.75, 0, 0, 0]], [3.35, 1.65, 0.05, 0.3, 1, 1.7, "#d8453a", [0, 0, 0.75, 0]], winL(3.05, 4.35, 2.7, 0.9, 0.95, GOLD), winR(4.35, 3.05, 2.7, 0.9, 0.95, GOLD)],
+    [[1, 1, 0, 5, 5, 0.05, "#8d949d/slab"]], [[5.5, 0.6, 0, 1.2, 1, 0.8, "#c98f56/box"], [5.6, 0.7, 0.8, 1, 0.8, 0.06, "#2f62b5/slab"]], [[0.5, 5.5, 0, 1.3, 1, 0.12, "#f4f1e8/slab"], [0.6, 5.6, 0.12, 0.5, 0.8, 0.1, "#d8453a"], [1.2, 5.6, 0.12, 0.5, 0.8, 0.1, "#d8453a"]], [[5.8, 5.6, 0, 0.7, 0.9, 0.05, "#2f62b5"], [5.95, 5.75, 0.05, 0.4, 0.1, 0.02, "#d6e8fb"], [5.95, 6, 0.05, 0.4, 0.1, 0.02, "#d6e8fb"]], grass(3, 6.4, 1.4, 0.5)]]);
+HOUSES.push(["Blueprint House", () => { const W = "#f4f5f2/slab", B = "#2f62b5/slab", G = "#d9e6ee/grid/#4fb0dc";
+  return [[[0.6, 0.6, 0, 5.6, 5.2, 0.2, "#c9c5bb/slab"], [1, 1, 0.2, 3.4, 4, 2, W], [4.4, 1.2, 0.2, 0.06, 3.5, 1.8, G], ...doorL(1.4, 5, "#e0a030", 0.95, 1.6), winL(2.8, 5, 0.6, 1.3, 1.2, "#2f62b5", "pane"),
+      [0.9, 0.8, 2.2, 5.2, 4.4, 0.2, "#d6d9da"], [1, 0.9, 2.4, 5, 3.2, 1.8, B], [1.3, 4.1, 2.6, 4.4, 0.06, 1.4, G], [6, 1.2, 2.6, 0.06, 2.6, 1.4, G], [5.6, 4.6, 0.2, 0.25, 0.25, 2, "#4b545d"], [5.6, 1.1, 0.2, 0.25, 0.25, 2, "#4b545d"],
+      [0.9, 0.8, 4.2, 5.2, 3.4, 0.16, "#d6d9da"], [1.2, 1.1, 4.36, 2.6, 2.6, 1.7, W], winL(1.5, 3.7, 4.8, 0.9, 0.95, "#2f62b5"), winL(2.6, 3.7, 4.8, 0.9, 0.95, "#2f62b5"), winR(3.8, 1.5, 4.8, 1.7, 0.95, "#2f62b5"), [1.05, 0.95, 6.06, 2.9, 2.9, 0.18, "#2f62b5"], [4.5, 1.4, 4.36, 1.1, 1.5, 0.3, "#4c9a3a/leaf"]],
+    fenceX(0.95, 5.05, 5.1, "#e8ebee/rail", 0.5).map(b => [b[0], b[1], 2.4, ...b.slice(3)]), [[6.4, 5.35, 0, 0.6, 0.6, 0.35, "#8d949d"], ...soft(6.45, 5.4, 0.35, 0.5, 0.5, 0.7, LEAF + "/leaf", 0.12)], pad(1.35, 5.8, 1.1, 1.1, "#c9c5bb/slab"), bush(3.4, 6.3, 0.7), bush(4.4, 6.3, 0.7), tree(6.55, 1.1, 1.8, 0.8)]; }]);
 
 // ---------- the worker ----------
 // Everyone is one straight column seen from a corner: a front, a side and a top, painted by hand, one letter to a pixel.
@@ -3231,7 +3532,10 @@ const LOOKS = [
   ["Knight", "#8d99a3", "#a9b5be", RED, "long", "tabard", "helm", "#b4c0c9"],
   // With Training ranks 15 to 20.
   ["", "#3a434d", "#66727e", GOLD, "long", "suit", "weight", "#8d9aa8"], ["", "#fbf7ec", "#fbf7ec", "#5b8fd6", "long", "grid", "boat", "#fbf7ec"], ["", "#4a2f63", "#7a4a9a", "#f4e9c8", "long", "holes", "round", "#4a2f63"],
-  ["", "#22304a", "#22304a", "#d9dee4", "long", "baron", "top", "#22304a", "specs"], ["", "#1f5c48", "#1f5c48", GOLD, "long", "chain", "mortar", "#1f5c48", "cape"], ["", "#e0a820", "#f7c62e", WHITE, "long", "legend", "jewels", GOLD, "cape"]
+  ["", "#22304a", "#22304a", "#d9dee4", "long", "baron", "top", "#22304a", "specs"], ["", "#1f5c48", "#1f5c48", GOLD, "long", "chain", "mortar", "#1f5c48", "cape"], ["", "#e0a820", "#f7c62e", WHITE, "long", "legend", "jewels", GOLD, "cape"],
+  // With ranks 25 and 30, then the Architect and the Scientist from GOALS.
+  ["", "#fbf7ec", "#fbf7ec", "#c9302a", "long", "gi", "sash", "#c9302a"], ["", "#241d3f", "#2f2654", GOLD, "long", "final", "tower", GOLD, "cape"],
+  ["Architect", "#4e5862", "#2f62b5", "#a9cdf5", "long", "draft", "hard", "#ffffff", "specs"], ["Scientist", "#37414b", "#f7f9fb", "#5fb4a0", "long", "lab", "goggles", "#4b545d"]
 ];
 const HAIR = "#5b3d26", SKIN = "#f0bd94";
 // Seven pixels across each side of the head, starting from the corner that faces us.
@@ -3261,10 +3565,14 @@ const HATS = {
   fedora: [[9, "HHHHHHHHH"], [6, "HHHHHH/HHHHHH/HHHHHH/DDDDDD/DDDDDD"]], night: [[7, "wwwwwww/wwwwwww/wwwwwww"], [5, "HHHHH/HHHHH/HHHHH/HHHHH"], [3, "www/www/www"]],
   weight: [[8, "HHHHHHHH/HHHHHHHH/gggggggg"], [3, "GGG/GGG/GGG"]], boat: [[9, "HHHHHHHHH/HHHHHHHHH/rrrrrrrrr"], [5, "HHHHH/HHHHH/HHHHH/HHHHH"]],
   round: [[8, "HHHHHHHH"], [7, "HHHHHHH/HrrHrrH/HrrHrrH/HHHHHHH"]], jewels: [[8, "HHHHHHHH/HBBHHRRH/HBBHHRRH/HHHHHHHH"], [5, "wwwww/wwwww"], [3, "LLL/LLL/LLL"]],
-  box: [[6, "TTwwTT/TTwwTT/TTwwTT/TTTTTT/TTTTTT"]]
+  box: [[6, "TTwwTT/TTwwTT/TTwwTT/TTTTTT/TTTTTT"]],
+  sash: [[8, "HHHHHHHH/HHHHHHHH"], [6, "hhhhhh"]], goggles: [[8, "HHHHHHHH/HooHHooH/HooHHooH/HHHHHHHH", "HHHHHHHH/HHHHHHHH/HHHHHHHH/HHHHHHHH"], [6, "hhhhhh"]],
+  tower: [[8, "HHHHHHHH"], [6, "HHHHHH/HLLLLH/HLLLLH/HHHHHH"], [4, "HHHH/HRRH/HRRH/HHHH"], [2, "ww/ww"]]
 };
 // Six across each side of the body, 19 rows from neck to hem. The last row given is repeated to the hem.
 const CUTS = {
+  gi: "rtssdt/ttrsdt/tttrdt/tttdrt/ttdttt/ttdttt/ttdttt/ttdttt/ttdttt/KKKKKK/KKKKKK/ttKKtt/ttKtKt/ttKtKt/ttdttt/ttdttt/tttttt", draft: "wwRRww/twRRwt/twRRwt/ttwwtt/trttrt/rrrrrr/trttrt/trttrt/trttrt/rrrrrr/trttrt/trttrt/trttrt/DDGGDD/llllll",
+  lab: "twrrwt/twrrwt/twrrwt/ttrrtt/tttdtt/tttKtt/tRtdtt/tBtKtt/ggtdtt/ggtdtt/tttKtt/tttdtt/tttdtt/tttKtt/tttdtt/tttdtt/tttdtt/tttdtt", final: "rrwwrr/trwwrt/trrrrt/ttrrtt/tttttt/ttrrtt/trLLrt/trLLrt/ttrrtt/tttttt/rrrrrr/rrRRrr/rrrrrr/tttttt/ttrrtt/ttrrtt/tttttt",
   tee: "ttsstt/tttttt/tttttt/tttttt/tttrrt/tttrrt/tttttt", zip: "trrrrt/ttrttt/ttrttt/ttrttt/ttrttt/ttrrrt/ttrttt",
   vest: "trsstr/trttrt/trttrt/trttrt/trttrt/trttrt/rrrrrr/rrrrrr/tttttt/tttttt/tttttt/rrrrrr/rrrrrr/tttttt",
   apron: "ttsstt/trttrt/trttrt/trttrt/rrrrrr/rrrrrr/rrrrrr/rrrrrr/rrrrrr/rddddr/rdrrdr/rdrrdr/rddddr/rrrrrr",
@@ -3296,7 +3604,7 @@ const INKS = { K: "#1b1819", W: "#ffffff", w: "#f4f0ef", M: "#b5594e", G: GOLD, 
 // Returns the figure as { wide, high, dots }, where dots is [x, y, colour] for each pixel.
 function worker(n, back = false) {
   const [legs, top, trim, sleeves, cut, hat, hc, ...extra] = n.look || (n < 15 ? OUTFITS[n] : LOOKS[n - 15].slice(1)), has = e => extra.includes(e), all = new Map();
-  const inks = { ...INKS, l: legs, t: top, r: trim, c: n === 14 || n === 35 ? "#f4f0ef" : n === 34 ? "#8c1f2b" : n === 28 ? "#f08a2e" : RED, H: hc, ...n.ink };
+  const inks = { ...INKS, l: legs, t: top, r: trim, c: n === 14 || n === 35 ? "#f4f0ef" : n === 34 ? "#8c1f2b" : n === 28 ? "#f08a2e" : n === 37 ? "#7a2f8a" : RED, H: hc, ...n.ink };
   let layer = new Map();
   const dot = (x, y, k, light = 1) => { if (k !== ".") layer.set(x + "," + y, k === "d" ? css(hex(trim), 0.7) : css(hex(inks[k] || k), light)); };
   const seal = () => {                                       // put a dark line around what was just painted
@@ -3473,6 +3781,14 @@ const BACKDROPS = [
     }
     const haze = wave(a, 0.28, 1) * 0.9 + 4.6 - z, mist = 1 - Math.abs(haze) / 2.2 + 0.18 * Math.sin(a * 2.1 + z * 1.7);
     return star(a, z, 0.07) || (mist > 0.25 + dot * 0.7 ? blend(["#5a2f8a", "#8a3f9e", "#c45aa8"], mist - 0.3, dot) : blend(["#0a0820", "#120e30", "#1c1442"], 1 - z / SKY, dot));
+  }],
+  ["Drawing Board", null, (a, z) => {                        // white lines on blue: a flattened box, a finished one, a plan and its measurements
+    const box = (x, y, w, h) => a > x - 0.07 && a < x + w + 0.07 && z > y - 0.07 && z < y + h + 0.07 && !(a > x + 0.07 && a < x + w - 0.07 && z > y + 0.07 && z < y + h - 0.07), line = (x, y, i, j) => { const t = Math.max(0, Math.min(1, ((a - x) * i + (z - y) * j) / (i * i + j * j))); return Math.hypot(a - x - i * t, z - y - j * t) < 0.09; };
+    const net = (x, y, k, cells) => cells.some(([i, j]) => box(x + i * k, y + j * k, k, k)), size = (x, y, w) => line(x, y, w, 0) || line(x, y - 0.25, 0, 0.5) || line(x + w, y - 0.25, 0, 0.5);
+    // The corners of a cube seen like the ones on the lawn, and the nine edges that show.
+    const cube = (x, y, k) => { const up = 1.1, at = [[0, 0], [1, 0.5], [-1, 0.5], [0, up], [1, up + 0.5], [-1, up + 0.5], [0, up + 1]].map(([i, j]) => [x + i * k, y + j * k]); return [[0, 1], [0, 2], [0, 3], [1, 4], [2, 5], [3, 4], [3, 5], [4, 6], [5, 6]].some(([i, j]) => line(...at[i], at[j][0] - at[i][0], at[j][1] - at[i][1])); };
+    const drawn = net(-9.6, 3.2, 1.25, [[0, 1], [1, 1], [2, 1], [3, 1], [1, 2], [1, 0]]) || size(-9.6, 7.5, 5) || cube(5, 3.3, 1.7) || size(3.3, 2.6, 3.4) || net(9.2, 4.2, 1.1, [[0, 0], [0, 1], [1, 1], [1, 2], [2, 2], [2, 3]]) || net(-14.6, 3.8, 1, [[0, 0], [1, 0], [1, 1], [1, 2], [2, 2], [0, 2]].slice(0, 5));
+    return drawn ? "#eaf3fd" : part(a, 3.2) < 0.03 || part(z, 3.2) < 0.03 ? "#4f82cf" : part(a, 0.8) < 0.09 || part(z, 0.8) < 0.09 ? "#3a6cbc" : "#2a5aa8";
   }]
 ];
 const mixTo = (a, b, k) => { const q = mix(hex(a), hex(b), k).map(v => Math.round(v).toString(16).padStart(2, "0")); return "#" + q.join(""); };
@@ -3785,7 +4101,9 @@ const BADGES = [
   ["#ecdfc3", "#cdb486", "aa...../aaa..../aaa..aa/aa..aaa/....aaa/aa...aa/aa...../.....aa"], ["#2b3040", "#525a74", "....a..../...aa..../...aa...a/aaaa.aaa./.aa...aa./.aaa.aaaa/a...aa.../....aa.../....a...."], ["#c3dcf6", "#8fb9e4", "#fff6cf", "aaaaa..../...a...../..a..bbb./.a.....b./aaaaa.b../.....bbb."],
   ["#dfb582", "#d3a36c", "#eccda2", "card"], ["#573690", "#7a58b8", "...aaa./..aaa../.aaa.../aaaaaa./...aaa./..aaa../.aaa.../.aa..../aa...../a......"], ["#ccd4db", "#acb8c3", "bricks"], ["#d2d8df", "#a7b3c0", "...aaa.../...a.a.../..aaaaa../.aaaaaaa./.aaaaaaa./aaaaaaaaa/aaaaaaaaa/aaaaaaaaa"],
   ["#eaf2fc", "#a4c4ea", "#ffffff", ".....a...../....aaa..../...aabaa.../a.aabbbaa.a/aaabbbbbaaa/.aaaaaaaaa./..aaaaaaa.."], ["#4a2f63", "#6d4c8c", "holes"], ["#22304a", "#435a82", "...aaa.../...a.a.../...aaa.../..aaaaa../....a..../a...a...a/aa..a..aa/.aaaaaaa./...aaa..."],
-  ["#1c5744", "#2f7a60", "#7d732c", "....a..../...aaa.../..aabaa../.aabbbaa./aabbbbbaa/.aabbbaa./..aabaa../...aaa.../....a...."], ["#f9cd45", "#e9ad25", "#d3f1fb", "#ffffff", "aaaaaaaaaaa/abbbbbbbbba/abccbbbbbba/abcbbbbbbba/.abbbbbbba./..abbbbba../...abbba.../....aba..../.....a....."]
+  ["#1c5744", "#2f7a60", "#7d732c", "....a..../...aaa.../..aabaa../.aabbbaa./aabbbbbaa/.aabbbaa./..aabaa../...aaa.../....a...."], ["#f9cd45", "#e9ad25", "#d3f1fb", "#ffffff", "aaaaaaaaaaa/abbbbbbbbba/abccbbbbbba/abcbbbbbbba/.abbbbbbba./..abbbbba../...abbba.../....aba..../.....a....."],
+  ["#f7efe0", "#e9b9ae", "#dc9a8e", "a.........a/aa.......aa/.aaa...aaa./..aabbbaa../...bbbbb.../....bbb..../.....b....."], ["#1f1a36", "#6d5a20", "#544518", "#3f3412", "....a..../..aaaaa../aaaaaaaaa/bbaaaaacc/bbbbacccc/bbbb.cccc/bbbb.cccc/.bbb.ccc./...b.c..."],
+  ["#2a56a0", "#3c69b4", "grid"], ["#e4f2ed", "#b4dccd", "#8ccab4", "..aaaaa../...a.a.../...a.a.../...a.a.../..a...a../..abbba../.abbbbba./.aaaaaaa."]
 ];
 const glow = c => hex(c).map(v => (v /= 255) <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4).reduce((sum, v, i) => sum + v * [0.2126, 0.7152, 0.0722][i], 0);
 const contrast = (a, b) => { const [low, high] = [glow(a), glow(b)].sort((x, y) => x - y); return (high + 0.05) / (low + 0.05); };
@@ -3830,7 +4148,7 @@ function drawScene(el, [l, r, t, b, tall], paint) {
   return v;
 }
 // What a small picture of an item shows: one of its things, or the whole plot.
-const HERO = { pet: [1, 0, 4, 5, 1, 4, 1, 1, 0, 1, 1, 1, 0, 0, 0, 0], vehicle: [2, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1] };
+const HERO = { pet: [1, 0, 4, 5, 1, 4, 1, 1, 0, 1, 1, 1, 0, 0, 0, 0, 0], vehicle: [2, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0] };
 function drawItem(el, kind, n) {
   if (kind === "sky") {                                       // a flat patch of the left wall
     const w = el.clientWidth, h = el.clientHeight, c = el.pixels || (el.pixels = new Pixels(el));
@@ -3853,7 +4171,7 @@ function pick(kind) {
   if (!box) { box = document.createElement("div"); box.id = "pick"; $(".menu").after(box); }
   $(".menu").hidden = true;
   const at = KINDS.indexOf(kind);
-  box.innerHTML = `<h2>${grand(kind)}</h2><p role="status"></p><div class="items ${ITEMS[kind].length > 15 ? "six" : ""}">${ITEMS[kind].map(([name], i) => `<button ${itemOpen(save, kind, i) ? `aria-label="${name}"><canvas data-n="${i}" aria-hidden="true"></canvas>` : `class="shut" aria-label="${grand(kind)} ${i + 1}, not unlocked yet">${goalOf(kind, i) ? "?" : "$"}`}</button>`).join("")}</div><div class="row"><button aria-label="Previous">&lt;</button><button class="dark">Done</button><button aria-label="Next">&gt;</button></div>`;
+  box.innerHTML = `<h2>${grand(kind)}</h2><p role="status"></p><div class="items ${ITEMS[kind].length > 10 ? "six" : ""}">${ITEMS[kind].map(([name], i) => `<button ${itemOpen(save, kind, i) ? `aria-label="${name}"><canvas data-n="${i}" aria-hidden="true"></canvas>` : `class="shut" aria-label="${grand(kind)} ${i + 1}, not unlocked yet">${goalOf(kind, i) ? "?" : "$"}`}</button>`).join("")}</div><div class="row"><button aria-label="Previous">&lt;</button><button class="dark">Done</button><button aria-label="Next">&gt;</button></div>`;
   const buttons = [...box.querySelectorAll(".items button")], say = html => { box.querySelector("p").innerHTML = html; };
   const update = () => {
     const now = tierShown(save, kind);
@@ -3900,9 +4218,9 @@ function showTitle() {
     <canvas id="home" role="img" aria-label="Your home. Tap the pet, house, field, vehicle or sky to change it."></canvas>
     <div class="menu">${fresh ? `<button id="start">New Here? Play the Tutorial</button>` : `<p id="news" role="status"></p>`}
     <button id="wear" title="Change Outfit"><i><canvas id="photo" aria-hidden="true"></canvas></i><em><canvas id="paper" aria-hidden="true"></canvas></em><span>${myTitle()}<span>${money(save.income)}</span></span></button>
-    <div class="modes">${modeButton("shop", "blue", "cut", "Workshop", Math.min(20, promotions(save) + 1))}${modeButton("plant", "gold", "plant", "Factory", floors)}${modeButton("check", "teal", "look", "Inspection", INSPECT_TITLES.filter((_, i) => inspectionOpen(save, i + 1)).length)}<button id="daily"></button></div>
+    <div class="modes">${modeButton("shop", "blue", "cut", "Workshop", Math.min(RANKS, promotions(save) + 1))}${modeButton("plant", "gold", "plant", "Factory", floors)}${modeButton("check", "teal", "look", "Inspection", INSPECT_TITLES.filter((_, i) => inspectionOpen(save, i + 1)).length)}<button id="plans" class="main"></button></div>
     <div class="tail"><button id="file"></button><button id="guide">Help</button><button class="icon" data-mute>${$("#icons [data-mute]").innerHTML}</button><button class="icon" id="sound" title="Settings" aria-label="Settings">${icon("sliders")}</button></div></div>`);
-  for (const [id, go] of Object.entries({ start: () => showTutorial(0), wear: showWardrobe, shop: () => showRanks("training"), plant: () => showRanks("factory"), check: () => showRanks("inspection"), daily: openDaily, guide: showHelp, file: showSaves, sound: showSettings })) if ($("#" + id)) $("#" + id).addEventListener("click", go);
+  for (const [id, go] of Object.entries({ start: () => showTutorial(0), wear: showWardrobe, shop: () => showRanks("training"), plant: () => showRanks("factory"), check: () => showRanks("inspection"), plans: () => showBlueprints(), guide: showHelp, file: showSaves, sound: showSettings })) if ($("#" + id)) $("#" + id).addEventListener("click", go);
   showMute(); sizeLogo();
   gather();
   if (!fresh) put("#news", itemsOwned(save).length ? "" : "Pass Inspection or work Factory shifts to furnish your plot.");
@@ -3918,10 +4236,10 @@ function showTitle() {
   const point = at => { pointing = at; if (stage) { drawPeople(); stage.c.finish(); } };
   $("#home").addEventListener("pointermove", e => { if (e.pointerType !== "mouse") return; const r = e.target.getBoundingClientRect(); point([e.clientX - r.left, e.clientY - r.top]); });
   $("#home").addEventListener("pointerleave", () => point(null));
-  drawDaily(); drawHome(); showFile();
+  drawPlans(); drawHome(); showFile();
 }
 // Everything earned so far, and how to say what is new since an earlier list. Outfits are numbers, and things at home are [kind, number].
-const prizes = save => [...GOALS.map((_, i) => i).filter(i => outfitOpen(save, i + 15)), ...itemsOwned(save).map(q => q.join(" "))];
+const prizes = save => [...GOALS.map((_, i) => goalOutfit(i) - 15).filter(i => outfitOpen(save, i + 15)), ...itemsOwned(save).map(q => q.join(" "))];
 const gained = had => prizes(save).filter(p => !had.includes(p));
 function newsOf(list) {
   const outfits = list.filter(p => p in LOOKS).map(p => LOOKS[p][0]), home = list.filter(p => !(p in LOOKS)).map(p => { const [kind, n] = p.split(" "); return ITEMS[kind][n][0]; });
@@ -3936,38 +4254,37 @@ function homeNews(list) {
 }
 // Every outfit, on a page of its own.
 const toEarn = goal => progress(goal, save) ? `${goal[0]}<small>${progress(goal, save)}</small>` : `${goal[0]} to earn it.`;
-const outfitName = n => n > 14 && n < 30 ? LOOKS[n - 15][0] : n ? TRAINING_TITLES[outfitRank(n) - 1] : "New Starter";
+const outfitName = n => outfitGoal(n) ? LOOKS[n - 15][0] : n ? TRAINING_TITLES[outfitRank(n) - 1] : "New Starter";
 const DID = { Clear: "Cleared", Fill: "Filled", Fold: "Folded", Collect: "Collected", Reach: "Reached", Score: "Scored", Make: "Made", waste: "wasted", Solve: "Solved", Earn: "Earned" }, didIt = goal => goal.replace(/[A-Za-z]+/g, w => DID[w] || w);
 function showWardrobe() {
   const upTo = (from, to) => Array.from({ length: to - from }, (_, i) => i + from), rack = list => `<div class="items">${list.map(n => outfitOpen(save, n) ? `<button data-n="${n}" aria-label="${outfitName(n)}"><canvas aria-hidden="true"></canvas></button>` : `<button data-n="${n}" class="shut" aria-label="Outfit ${n + 1}, not earned yet">?</button>`).join("")}</div>`;
   show("wardrobe", `<div class="top"><canvas id="portrait" aria-hidden="true"></canvas><div><h1>Outfits</h1><p id="chosen" role="status"></p><div class="small"></div></div></div>
-    <div class="rack"><h2>From Promotions</h2>${rack([...upTo(0, 15), ...upTo(30, 36)])}<h2>Earned Other Ways</h2>${rack(upTo(15, 30))}</div>`);
+    <div class="rack"><h2>From Promotions</h2>${rack([...upTo(0, 15), ...upTo(30, 38)])}<h2>Earned Other Ways</h2>${rack([...upTo(15, 30), ...upTo(38, OUTFITS_ALL)])}</div>`);
   addButton(page.querySelector(".top .small"), "Done", showTitle, true);
   const buttons = [...page.querySelectorAll(".items button")], say = (text, how) => { $("#chosen").innerHTML = text + (how ? `<small>${how}</small>` : ""); };
   const update = () => {
     const now = outfitWorn(save);
     buttons.forEach(b => { const n = +b.dataset.n; b.classList.toggle("on", n === now); b.setAttribute("aria-pressed", n === now); });
-    say(outfitName(now), outfitRank(now) ? `Cleared Workshop rank ${outfitRank(now)}` : now ? didIt(GOALS[now - 15][0]) : "Yours from the start"); drawPortrait($("#portrait"), now);
+    say(outfitName(now), outfitRank(now) ? `Cleared Workshop rank ${outfitRank(now)}` : now ? didIt(outfitGoal(now)[0]) : "Yours from the start"); drawPortrait($("#portrait"), now);
   };
   buttons.forEach(b => b.addEventListener("click", () => {
     const n = +b.dataset.n;
     if (!outfitOpen(save, n)) {
       if (outfitRank(n)) return say(`Clear Workshop rank ${outfitRank(n)} to earn it.`);
-      return say(toEarn(GOALS[n - 15]));
+      return say(toEarn(outfitGoal(n)));
     }
     if (n === rankOutfit(promotions(save))) delete save.wear; else save.wear = n;            // the newest promotion: keep following new ones
     changed(); update();
   }));
   update(); drawRack();
 }
-const drawRack = () => { for (const b of document.querySelectorAll(".rack button:not(.shut)")) drawPortrait(b.firstChild, +b.dataset.n, true); };
-// The home screen's button for the Daily Sheet.
-function drawDaily() {
-  const b = $("#daily"), now = today(), done = dailyDone(save, now), left = dailyLeft(), n = streakNow(save, now);
+const drawRack = () => { for (const c of document.querySelectorAll(".rack .items canvas")) drawPortrait(c, +c.parentNode.dataset.n, true); };
+// The home screen's button for Blueprints. It shows a calendar while the day's sheet is waiting, and otherwise how many blueprints are solved.
+function drawPlans() {
+  const b = $("#plans"), done = dailyDone(save, today()), n = sheetsSolved(save);
   if (!b) return;
-  b.className = done && !left ? "dark" : "main";
-  b.innerHTML = `${icon("date")}<b>Daily</b><small>${left ? "Finish" : done ? icon("tick") + n : n ? n > 99 ? n : `${n} day${n > 1 ? "s" : ""}` : "New"}</small>`;
-  b.setAttribute("aria-label", `${left ? "Finish the " : ""}Daily Sheet${done && !left ? ", solved today" : ""}${n > 1 ? `. Streak: ${n} days` : ""}`);
+  b.innerHTML = `${icon("plan")}<b>Blueprints</b><small>${done ? n : icon("date")}</small>`;
+  b.setAttribute("aria-label", `Blueprints, ${n} of ${SHEETS.length} solved${done ? "" : ". The Daily Sheet is ready"}`);
 }
 
 // Everything that arrived while earnings went from one sum to another, cheapest first.
@@ -3999,6 +4316,7 @@ const LESSONS = [
 ];
 class LessonGame extends FactoryGame {
   constructor(n) { super(n === 6 ? 2 : 1, LessonGame.shift(n)); this.n = n; this.lesson = LESSONS[n]; this.slot = null; }
+  get tune() { return 40; }
   static shift(n) {
     const { cells, cuts = [], bomb } = LESSONS[n], s = new Shift(n === 6 ? 2 : 1, Math.random, { cells: typeof cells === "string" ? parseSheet(cells) : cells });
     for (const [a, b] of cuts) s.sheet.cuts.add(edgeKey(a, b));
@@ -4065,16 +4383,18 @@ function showHelp() {
     <p><b>Mend</b> by dragging across a cut, from one square to the next.</p>
     <h2>Workshop</h2><p>Use every square to clear a puzzle for 10 points. The bar fills as you work: points start to go once it reaches -1, up to 5 of them. Skipping costs all 10. ${CONFIG.passScore} points clears the rank, opens the next and earns a star. ${CONFIG.passStars[0]} earns two, and a perfect ${CONFIG.passStars[1]} earns all three. Each rank has a time limit too. The shapes you need appear at the exclamation mark, or once you finish a box. The lamps on the stopwatch show how each puzzle went.</p>
     <p>From rank 15, some squares have a paperweight. The box made from that square has to be finished on it, so no box can hold two. Some sheets have holes, and a cut can start from one.</p>
-    <h2>Daily Sheet</h2><p>One new puzzle a day, the same for everyone and made from the date, so it needs no internet. Mondays are small and Sundays are big. You get one scored try, starting at 100 points. You can leave it and finish later: its clock stops while it is closed. Solve it several days running to earn things money can’t buy.</p>
+    <h2>Blueprints</h2><p>${SHEETS.length} sheets with no clock, so take as long as you like. Each has to be cut into boxes with no square left over, and most have only one answer. Solve ${CONFIG.sheetsToOpen} in a set to open the next. You can undo a box, or start the sheet again, at no cost. Solving with no hints earns 3 stars. Seeing which shapes to make leaves 2, and seeing where a box goes leaves 1. Blueprints pay no money, but finishing a set earns something for your home or a new outfit.</p>
+    <h2>Rule Cards</h2><p>Some sheets come with a card. Not This means you can’t use the shape on it. Use 3+ means you need at least that many of it. All Different means no shape twice. Turning a shape or flipping it over doesn’t make it a different one.</p>
+    <h2>Daily Puzzles</h2><p>Workshop, Inspection and Blueprints each have one at the top of their page. They are new every day and the same for everyone. They are made from the date, so they need no internet. Mondays are easiest and Sundays hardest. The Daily Sheet is one more blueprint. Solve it several days running to earn things money can’t buy. The other two don’t count towards that.</p>
     <h2>Factory</h2><p>Each shift lasts three minutes. Boxes made within three seconds of each other pay 1, 2, 4, 8, then 16 times as much. Send moves the paper down to the shredder. Paper that is shredded, blown up or left in small pieces is charged as waste, and each wasted square costs about as much as a box pays, so use up the paper before you send it down. End a shift with any money to earn the rank's first star. The list of ranks shows how much the other two take.</p>
     <p>Auto-Fold is on to begin with: cut a shape loose and, if it makes a box, it folds itself, on a bomb's square if it has one. For a chain, leave the last cut of each shape and then make them one after another. You can turn it off above the list of Factory ranks, or in the settings, and fold by hand.</p>
     <p>Customers ask for one shape at a time, shown on a card above the sheet. Fold that shape before its bar runs out for five boxes' extra pay. Turned or flipped is fine, and missing an order costs nothing.</p>
     <p>Finish a box on a bomb's square to collect it for ten boxes' pay. Bombs that land where there is no paper do nothing, and the marked spot stays still while the paper moves.</p>
     <p>On some floors from Factory 9 the paper moves down by itself. The Send buttons fill up as the next row comes due, and it waits while your finger is on the paper. On others customers are in a rush and pay double.</p>
-    <h2>Overtime</h2><p>Your first Factory star opens Overtime, at the end of the Factory list. It has no closing time. The paper comes down by itself, faster and faster. Wasted squares cost no money here, but the shredder jams at ${CONFIG.overtime.jam} squares of scrap and that ends it. Each box you fold clears ${CONFIG.overtime.clears}. Your record is the most boxes folded, and you can clock out from the pause menu and keep your pay.</p>
+    <h2>Overtime</h2><p>Your first Factory star opens Overtime, at the top of the Factory list. It has no closing time. The paper comes down by itself, faster and faster. Wasted squares cost no money here, but the shredder jams at ${CONFIG.overtime.jam} squares of scrap and that ends it. Each box you fold clears ${CONFIG.overtime.clears}. Your record is the most boxes folded, and you can clock out from the pause menu and keep your pay.</p>
     <h2>Inspection</h2><p>Opens when you clear Workshop rank ${CONFIG.inspect.opens}. Shapes come down a belt, ${CONFIG.inspect.count} to a shift. Pass the ones that fold into a box and reject the rest before they reach the shredder. ${CONFIG.inspect.streak} right in a row doubles your pay and ${2 * CONFIG.inspect.streak} triples it. A mistake costs three times the pay and ends the run. ${CONFIG.inspect.pass} right clears the rank, opens the next and earns a star. ${CONFIG.inspect.stars[0]} earns two, and all ${CONFIG.inspect.stars[1]} earns three.</p>
-    <p>From rank 5 the shapes are printed, and a good one has to match the customer's box too, with the print on the outside. Prints that end up on opposite sides can never be seen together. From rank 7 some are mirror images: check that the prints go round in the same order.</p>
-    <h2>Your Character and Home</h2><p>Your badge on the home screen changes your outfit. Promotions bring family and townsfolk to your home: tap someone, or point at them with a mouse, to see who they are. Most outfits come with Workshop promotions, and the rest are earned in other ways: tap a question mark to see how. Tap your pet, house, field, vehicle or sky to change those. Most of them arrive as your earnings grow, marked $ until they do. The ones marked ? are earned by playing: mostly pets from Inspection, houses from the Workshop, fields from Overtime and vehicles from the Factory. Tap one to see how.</p>
+    <p>From rank 5 the shapes are printed, and a good one has to match the customer's box too, with the print on the outside. Prints that end up on opposite sides can never be seen together. From rank 7 some are mirror images: check that the prints go round in the same order. From rank 11 some shapes are brown. They lie print side down and you see the print through the paper, so it goes round the other way.</p>
+    <h2>Your Character and Home</h2><p>Your badge on the home screen changes your outfit. Promotions bring family and townsfolk to your home: tap someone, or point at them with a mouse, to see who they are. Most outfits come with Workshop promotions, and the rest are earned in other ways: tap a question mark to see how. Tap your pet, house, field, vehicle or sky to change those. Most of them arrive as your earnings grow, marked $ until they do. The ones marked ? are earned by playing: mostly pets from Inspection, houses from the Workshop, fields from Overtime, vehicles from the Factory, and one of each from Blueprints. Tap one to see how.</p>
     <h2>Keeping Your Progress</h2><p>If the game closes during a round, the round is waiting when you open it again. The game remembers your progress in this browser. Save File on the home screen keeps it in a file too. In Chrome or Edge on a computer, choose a file once and the game saves to it after every round and loads it when you open the game. Phones and other browsers don’t allow that, so there you save and load copies yourself. The button turns red when you have something new to copy.</p>
     <h2>Keys</h2><p>Hold a key to use that tool, and let go to return to the last one.</p>
     <table><tr><td></td><td>Pointer in right hand</td><td>Pointer in left hand</td></tr>
@@ -4145,7 +4465,7 @@ const shelf = (mode, act) => new Promise((ok, no) => {
   };
 });
 const mine = who => ({ ...who, music: save.music, effects: save.effects, muted: save.muted, tune: save.tune });      // sound belongs to the device
-const blank = who => !promotions(who) && !Object.keys(who.training).length && !who.income && !who.daily.solved;
+const blank = who => !promotions(who) && !Object.keys(who.training).length && !who.income && !who.daily.solved && !sheetsSolved(who);
 const sum = who => `${myTitle(who)}, ${money(who.income)} earned`;
 // Call after any change to the player's progress.
 function changed() { save.stamp = Math.max(Date.now(), save.stamp + 1); keep(); sync(); }
@@ -4222,7 +4542,7 @@ function showSaves() {
   file.redraw = () => { if (box.isConnected && !asking) menu(); };
   const swap = (next, said) => {
     const old = save;
-    const rounds = [ROUND, DAILY].map(k => [k, stashedText(k)]);
+    const rounds = [ROUND, DAILY, PLAN].map(k => [k, stashedText(k)]);
     save = mine(next); changed(); rounds.forEach(([k]) => stash(k));
     ask(said, ["Undo", () => { save = mine(old); changed(); rounds.forEach(q => stash(...q)); menu("Your progress is back as it was."); }], ["Done", () => menu(), "main"])[1].focus();
     $("#mine").textContent = `You have: ${sum(save)}.`;
@@ -4274,7 +4594,7 @@ function showSaves() {
 }
 // Another tab of the game saved something: use it here too, so neither overwrites the other.
 addEventListener("storage", e => { if (e.key === STORE && e.newValue) { save = readSave(e.newValue); if (document.body.className === "title") showTitle(); } });
-document.addEventListener("visibilitychange", () => { if (!document.hidden && !game) { drawDaily(); sync(); } });
+document.addEventListener("visibilitychange", () => { if (!document.hidden && !game) { drawPlans(); sync(); } });
 
 // ---------- controls ----------
 function showTool() {
@@ -4344,8 +4664,8 @@ new ResizeObserver(layout).observe(canvas);
 new ResizeObserver(() => { sizeLogo(); drawGraphs(); drawHome(); drawItems(); drawRack(); if (!$("#home") && $("#portrait")) drawPortrait($("#portrait"), $("#portrait").look); }).observe(page);
 
 showMute();
-const left = stashed(ROUND) || dailyLeft();
-if (left && !left.left) comeBack(left); else showTitle();
+const left = [stashed(ROUND), dailyLeft(), stashed(PLAN)].find(q => q && !q.left);
+if (left) comeBack(left); else showTitle();
 sync();
 </script>
 </body>
