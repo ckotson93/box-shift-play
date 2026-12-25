@@ -1,0 +1,15 @@
+{
+  "name": "Box Shift",
+  "short_name": "Box Shift",
+  "description": "Cut paper into nets and fold them into boxes.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#dad2d2",
+  "theme_color": "#dad2d2",
+  "icons": [
+    { "src": "icon-270.png", "sizes": "270x270", "type": "image/png" },
+    { "src": "icon-540.png", "sizes": "540x540", "type": "image/png" }
+  ]
+}
