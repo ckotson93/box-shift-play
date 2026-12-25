@@ -101,8 +101,7 @@ body:not(.factory) #order, body:not(.training) #bar, .lesson #watch, .lesson #ne
 #page > * { width: 100%; max-width: 620px; margin-inline: auto; flex: none; }
 .actions { padding-top: 4px; } .actions button { min-height: 50px; padding: 0 16px 4px; }
 .chart { background-color: #1c7fe0; background-image: linear-gradient(#9ecbf7 1px, transparent 1px), linear-gradient(90deg, #3a93ea 1px, transparent 1px), linear-gradient(#3a93ea 1px, transparent 1px); background-size: 100% 60px, 15px 15px, 15px 15px; padding: 12px; border-top: 10px solid #2e2b2c; min-height: 150px; display: grid; align-items: center; }
-.chart.pay { background-color: #c9505f; background-image: linear-gradient(#f3b3ba 1px, transparent 1px), linear-gradient(90deg, #d8697a 1px, transparent 1px), linear-gradient(#d8697a 1px, transparent 1px); }
-.chart p { color: #fff; text-align: center; }
+.chart[hidden] { display: none; }
 .graph { display: block; width: 100%; height: 132px; }
 .result { display: flex; align-items: center; gap: 14px; } .result canvas { width: 84px; height: 118px; } .result > div { flex: 1; }
 .plate { background: var(--plate); color: #fff; border: 4px solid var(--red); padding: 12px 14px 8px; margin-top: 8px; display: flex; align-items: baseline; justify-content: space-between; gap: 10px; } .plate b { font-size: var(--big); line-height: 1; } .plate span { color: #1b1819; }
@@ -147,6 +146,7 @@ kbd { font: inherit; display: inline-block; min-width: 26px; padding: 2px 7px 0;
 .items { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; } .items button { padding: 3px 3px 7px; height: 62px; min-width: 0; min-height: 0; } .items canvas { display: block; width: 100%; height: 100%; } .items.six { grid-template-columns: repeat(6, 1fr); } .wardrobe #page > .rack { flex: 1 1 0; min-height: 210px; overflow: auto; display: grid; gap: 8px; align-content: start; padding: 0 4px 4px 1px; } .rack .items button { height: 118px; } .rack button:not(.shut) { padding: 2px 0 4px; } .wardrobe .top .small { margin-top: 0; } .wardrobe #chosen { min-height: 2.2em; }
 .week { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; } .week span { height: 56px; display: grid; align-content: space-between; justify-items: center; padding: 6px 0 5px; line-height: 1; font-size: 15px; background: var(--card); border: 1.5px solid var(--line); } .week .art { --px: 2px; } .week .full { background: #f7c62e; } .week .now { outline: 3px solid var(--blue); outline-offset: -1px; }
 
+.items button { position: relative; } .items .new { position: absolute; top: -6px; right: -3px; padding: 2px 4px 4px 5px; font-size: 15px; line-height: 1; background: var(--cut); color: #fff; border: 1.5px solid var(--ink); pointer-events: none; }
 .items .shut { color: #6c6872; } .items .on { background: #fff; outline: 3px solid var(--ink); outline-offset: -1px; }
 #news { line-height: 1.1; min-height: 2.2em; } #news:empty { display: none; } #news small { line-height: 1.2; }
 
@@ -834,7 +834,7 @@ class DailyRun extends SheetRun {
   make() { return []; }
 }
 // Scores from when the Daily Sheet had a clock are between these. Above 80 had no hint.
-const dailyStars = score => score > 80 ? 3 : score >= CONFIG.hintScores[1] ? 2 : 1;
+const dailyHints = score => score > 80 ? 0 : score >= CONFIG.hintScores[1] ? 1 : 2;
 // Scored already? A day far ahead can only come from a clock that was wrong, so it doesn't count.
 const dailyDone = (save, day) => save.daily.last >= day && save.daily.last <= day + 1;
 const streakNow = (save, day) => save.daily.last === day - 1 || dailyDone(save, day) ? save.daily.streak : 0;
@@ -1067,7 +1067,7 @@ class Inspection {
   get score() { return this.results.filter(r => r === 1).length; }
   get passed() { return this.score >= CONFIG.inspect.pass; }
   get times() { return Math.min(CONFIG.inspect.most, 1 + Math.floor(this.row / CONFIG.inspect.streak)); }
-  get total() { return Math.max(0, this.basePay + this.rowPay - this.fines); }
+  get total() { return this.basePay + this.rowPay - this.fines; }
   get fine() { return this.pay * CONFIG.inspect.fine; }
   // The time there is to judge the shape on the belt. The first for a new customer gets half as much again.
   get limit() { const [a, b] = inspectRules(this.style).ms, i = this.at; return Math.round((a + (b - a) * i / (CONFIG.inspect.count - 1)) * (this.item && this.item.order && i % customerEvery(this.style) === 0 ? 1.5 : 1)); }
@@ -1085,10 +1085,10 @@ class Inspection {
   }
   stamp(pass) { return this.judge(this.item.good === pass ? 1 : 0); }
   judge(result) {
-    const times = this.times;
-    if (result === 1) { this.basePay += this.pay; this.rowPay += this.pay * (times - 1); this.row++; } else { this.fines += this.fine; this.row = 0; }
+    const times = this.times, lost = result === 1 ? 0 : Math.min(this.fine, this.total);      // no more than the shift has made, so that it never owes
+    if (result === 1) { this.basePay += this.pay; this.rowPay += this.pay * (times - 1); this.row++; } else { this.fines += lost; this.row = 0; }
     this.results.push(result); this.began = this.t;
-    return { right: result === 1, pay: result === 1 ? this.pay * times : -this.fine };
+    return { right: result === 1, pay: result === 1 ? this.pay * times : 0 - lost };
   }
 }
 
@@ -1168,7 +1168,7 @@ function readPuzzle(raw, puzzle, paper, must) {
 // `stamp` changes whenever progress does, so two copies can be compared. `opened` counts Training ranks passed on the easier rules that version 1 of the save also had.
 const RANKS = 30;                                           // in the Workshop
 const newSave = () => ({ v: 2, training: {}, factory: {}, inspection: {}, sheets: {}, overtime: { best: 0, time: null, runs: [] }, opened: 0, stamp: 0, income: 0, show: {},
-  daily: { last: 0, streak: 0, best: 0, solved: 0, clean: 0, top: 0, runs: [] }, tally: { boxes: 0, orders: 0, bombs: 0, chain: 0, neat: 0 }, music: 0.5, effects: 0.7, muted: false, tune: 0, auto: true });
+  daily: { last: 0, streak: 0, best: 0, solved: 0, clean: 0, top: 0, runs: [] }, tally: { boxes: 0, orders: 0, bombs: 0, chain: 0, neat: 0 }, music: 0.5, effects: 0.7, muted: false, tune: 0, auto: true, seen: [] });
 // Read a saved game, falling back to a new one for anything missing or damaged.
 function readSave(text) {
   const out = newSave();
@@ -1196,6 +1196,8 @@ function readSave(text) {
   }
   if (num(raw.stamp, 0, 1e15)) out.stamp = raw.stamp;
   if (num(raw.opened, 0, 14)) out.opened = Math.floor(raw.opened);
+  const all = choices(out);
+  out.seen = Array.isArray(raw.seen) ? all.filter(q => raw.seen.includes(q)) : all;         // a save from before the badges: nothing in it is news
   return out;
 }
 function readScores(from, to) {
@@ -1235,9 +1237,10 @@ const checked = (save, r) => !!save.inspection[r] && save.inspection[r].best >= 
 const inspectionOpen = (save, r) => promotions(save) >= CONFIG.inspect.opens && (r === 1 || checked(save, r ? r - 1 : CONFIG.dailyOpens.inspection));
 const topInspect = save => CONFIG.inspectRanks.findLast((_, i) => inspectionOpen(save, i + 1)).pay;
 // The scores that earn one, two and three stars. One star is a pass, or a Factory shift that made any money. Three in the Workshop or Inspection is a perfect score.
+// The daily ones, rank 0, have none: they show only the score.
 const starsFor = (mode, r) => mode === "training" ? [CONFIG.passScore, ...CONFIG.passStars] : mode === "inspection" ? [CONFIG.inspect.pass, ...CONFIG.inspect.stars] : [1, ...CONFIG.factory[r - 1].stars];
 const starsAt = (mode, r, score) => starsFor(mode, r).filter(n => score >= n).length;
-const rated = (save, mode, r) => save[mode][r] ? starsAt(mode, r, save[mode][r].best) : 0, starred = (save, mode, r) => rated(save, mode, r) > 0;
+const rated = (save, mode, r) => r && save[mode][r] ? starsAt(mode, r, save[mode][r].best) : 0, starred = (save, mode, r) => rated(save, mode, r) > 0;
 // `time` belongs to the best score: the quickest run that reached it.
 // The daily ones, kept as rank 0, start their best again each day, and keep the days before for the graph.
 function scoresOf(save, mode, run) {
@@ -1338,6 +1341,10 @@ function bestOpen(save, kind) {
 // The one on show: the player's pick, or the best.
 const tierShown = (save, kind) => { const pick = save.show[kind]; return pick !== undefined && itemOpen(save, kind, pick) ? pick : bestOpen(save, kind); };
 const itemsOwned = save => KINDS.flatMap(kind => Array.from({ length: COUNTS[kind] }, (_, n) => [kind, n])).filter(([kind, n]) => (n || kind !== "sky") && itemOpen(save, kind, n));
+// Everything there is to choose from in the outfit and home selectors, as "wear 3" or "pet 0", but for what a new player starts with.
+// `seen` in the save lists those the player has had on screen there. The rest get a badge.
+const choices = save => [...Array.from({ length: OUTFITS_ALL }, (_, n) => n).filter(n => n && outfitOpen(save, n)).map(n => `wear ${n}`), ...itemsOwned(save).map(q => q.join(" "))];
+const unseen = save => choices(save).filter(q => !save.seen.includes(q));
 
 // Put blocks in drawing order. A block goes before another if it is wholly behind, left of or below it.
 function sortBlocks(list) {
@@ -1629,7 +1636,7 @@ function pause(why = "") {
   if (!game) return;
   paused = true; stroke = null; folds = []; stopSend(); keepRound();
   const { redo, mode, rank } = game;
-  cover("Paused", [why, game.overtime ? "Your pay is kept whether you clock out or start over." : mode ? starRow(mode, rank) : ""].filter(Boolean).join("</p><p>"), [["Resume", resume], ...(redo ? [["Start Over", () => startOver(redo)]] : []), [game.leave || "Quit", () => game.quit()]]);
+  cover("Paused", [why, game.overtime ? "Your pay is kept whether you clock out or start over." : mode && rank ? starRow(mode, rank) : ""].filter(Boolean).join("</p><p>"), [["Resume", resume], ...(redo ? [["Start Over", () => startOver(redo)]] : []), [game.leave || "Quit", () => game.quit()]]);
 }
 // Drop this round and begin the same one again. `redo` makes the new round.
 function startOver(redo) { dropRound(game); play(redo()); }
@@ -2472,15 +2479,15 @@ function showReport(run, before, opened, star, extra) {
   const news = [now > before && `You are now ${/^[AEIOU]/.test(TRAINING_TITLES[now - 1]) ? "an" : "a"} ${TRAINING_TITLES[now - 1]}.`, ...arrivals(before, now).map(p => p.news),
     before < CONFIG.inspect.opens && now >= CONFIG.inspect.opens && "Inspection is open on the home screen.",
     newFactory > opened && `Factory ${newFactory} is open: ${FACTORY_TITLES[newFactory - 1]}.`,
-    star && starNews(rated(save, "training", run.rank), run.rank ? `rank ${run.rank}` : "today"),
-    !run.passed && (run.rank ? `${CONFIG.passScore} points clears the rank.` : `${CONFIG.passScore} points earns a star.`), before < CONFIG.dailyOpens.training && now >= CONFIG.dailyOpens.training && "The Daily Workshop is open, at the top of the list.", newsOf(extra)].filter(Boolean).join(" ");
+    star && starNews(rated(save, "training", run.rank), `rank ${run.rank}`),
+    run.rank && !run.passed && `${CONFIG.passScore} points clears the rank.`, before < CONFIG.dailyOpens.training && now >= CONFIG.dailyOpens.training && "The Daily Workshop is open, at the top of the list.", newsOf(extra)].filter(Boolean).join(" ");
   sfx(run.passed ? "win" : "lose");
   const again = ["Try Again", () => play(new TrainingGame(run.rank))], next = ["Next Rank", () => play(new TrainingGame(run.rank + 1))];
   const onward = run.rank && run.passed && run.rank < RANKS;
   show("report", `<div class="result"><canvas id="portrait" aria-hidden="true"></canvas><div><h1>Results<small>${run.rank ? `Rank ${run.rank}` : `Daily Workshop, ${dateName(run.date)}`}</small></h1>
       <div class="plate"><b>${run.score}</b><span>Points</span></div></div></div>
     <p class="verdict">${run.score === 100 ? "Perfect!" : run.passed ? now > before ? "Promoted!" : "Good Job!" : "Do Your Best!"}</p>
-    <p>${starRow("training", run.rank, run.score)}</p>
+    ${run.rank ? `<p>${starRow("training", run.rank, run.score)}</p>` : ""}
     <div class="chart">${graph(t.runs.map(a => a.reduce((x, y) => x + y, 0)), { max: 100, target: CONFIG.passScore, name: `Scores for this rank. Latest ${run.score}.` })}</div>
     ${news ? `<p class="news">${news}</p>` : ""}
     <table class="eval"><tr><th colspan="2">Evaluation</th></tr><tr><td>Puzzles cleared × ${run.results.filter(r => r.how === "clear").length}</td><td>${10 * run.results.filter(r => r.how === "clear").length}</td></tr>${why}
@@ -2494,6 +2501,7 @@ function showReport(run, before, opened, star, extra) {
 // One sheet, with no clock. Hints cost stars, boxes can be put back, and a sheet can be left and finished later.
 const PLAN = "box-shift-sheet", DAILY = "box-shift-daily", today = () => dayOf(new Date());
 const dateName = (day, look = { month: "long", day: "numeric" }) => new Date(day * 864e5).toLocaleDateString("en-US", { ...look, timeZone: "UTC" });
+const HINTS = ["None", "Shapes", "A box"], HINTED = ["No Hints", "Saw Shapes", "Saw a Box"];
 const starsOut = n => `<span class="stars" role="img" aria-label="${n} of 3 stars">${[1, 2, 3].map(i => `<i class="${i > n ? "off" : ""}">${STAR}</i>`).join("")}</span>`;
 class SheetGame extends TrainingGame {
   constructor(run) { super(run.sheet, run); this.slot = PLAN; this.leave = "Finish Later"; this.folded = []; }
@@ -2537,11 +2545,12 @@ class SheetGame extends TrainingGame {
     if (this.dead) return "No more boxes fit in what's left. Undo puts the last one back.";
     return this.made.length ? "" : [ruleWords(rule), weights.length ? "Finish a box on each paperweight's square." : ""].filter(Boolean).join(" ") || `Use every square to make ${this.run.boxes} boxes.`;
   }
+  get mark() { return starsOut(this.run.over ? this.run.stars : 3 - this.run.hints); }
   get stuck() { return false; }                              // finding that out is part of the puzzle
   beat(ms) { if (!this.between) this.run.advance(ms); }
   get title() { return `Blueprint ${this.run.sheet}<small>${SETS[setOf(this.run.sheet)][0]}</small>`; }
   hud() {
-    put("#where", this.title); put("#clock", starsOut(this.run.over ? this.run.stars : 3 - this.run.hints)); $("#clock").classList.remove("late");
+    put("#where", this.title); put("#clock", this.mark); $("#clock").classList.remove("late");
     put("#rule", ruleCard(this.puzzle.rule));
     const { made, goal } = this, todo = goal ? [...goal] : [];
     for (const n of made) if (todo.includes(n)) todo.splice(todo.indexOf(n), 1);
@@ -2560,7 +2569,7 @@ class SheetGame extends TrainingGame {
     if (this.run.hints === 2) return this.showBox();
     this.waiting = paused = true;
     const lose = n => n === 1 ? "1 star" : `${n} stars`;
-    cover("Hint", this.run.hints ? `Seeing where one box goes leaves you ${lose(1)}, however many you look at.` : `Seeing which shapes to make leaves you ${lose(2)}. Seeing where a box goes leaves ${lose(1)}.`,
+    cover("Hint", this.run.day ? "Your result for the day shows the hints you used." : this.run.hints ? `Seeing where one box goes leaves you ${lose(1)}, however many you look at.` : `Seeing which shapes to make leaves you ${lose(2)}. Seeing where a box goes leaves ${lose(1)}.`,
       [...(this.run.hints ? [] : [["Show Shapes", () => { this.run.hints = 1; resume(); this.settle(); }]]), ["Show a Box", () => { resume(); this.showBox(); }], ["Cancel", resume]]);
   }
   // Mark a box that is part of an answer. Any folded since the last point with an answer go back first.
@@ -2599,7 +2608,6 @@ function openSheet(n) {
   if (back && back.mode === "sheet" && back.run.sheet === n) return comeBack(back);
   play(new SheetGame(new SheetRun(n)));
 }
-// What each number of stars means, in a line.
 function showSheet(run, was, extra, opened) {
   const n = run.sheet, set = setOf(n), left = 8 - solvedIn(set)(save), next = SHEETS.findIndex((_, i) => i >= n && setOpen(save, setOf(i + 1)) && !sheetStars(save, i + 1)) + 1 || SHEETS.findIndex((_, i) => setOpen(save, setOf(i + 1)) && !sheetStars(save, i + 1)) + 1;
   sfx("win");
@@ -2609,7 +2617,7 @@ function showSheet(run, was, extra, opened) {
       <div class="plate">${starsOut(run.stars)}</div></div></div>
     <p class="verdict">${run.hints ? "Solved!" : "Perfect!"}</p>
     ${news ? `<p class="news">${news}</p>` : ""}
-    <table class="eval"><tr><th colspan="2">Evaluation</th></tr><tr><td>Boxes</td><td>${run.boxes}</td></tr><tr><td>Hints</td><td>${["None", "Shapes", "A box"][run.hints]}</td></tr>${was ? `<tr><td>Your best</td><td>${sheetStars(save, n)} of 3 stars</td></tr>` : ""}
+    <table class="eval"><tr><th colspan="2">Evaluation</th></tr><tr><td>Boxes</td><td>${run.boxes}</td></tr><tr><td>Hints</td><td>${HINTS[run.hints]}</td></tr>${was ? `<tr><td>Your best</td><td>${sheetStars(save, n)} of 3 stars</td></tr>` : ""}
     <tr><td>${SETS[set][0]}</td><td>${left ? `${8 - left} of 8 solved` : "All solved"}</td></tr><tr><td>All your stars</td><td>${total} of ${SHEETS.length * 3}</td></tr></table>
     ${run.hints ? "<p>Solve it with no hints to earn all 3 stars.</p>" : ""}<p id="filed" role="status"></p>`,
     [...(next ? [["Next Sheet", () => openSheet(next)]] : []), again, ["All Blueprints", () => showBlueprints(n)], ["Home", showTitle]]);
@@ -2620,7 +2628,7 @@ function showBlueprints(at) {
   const left = stashed(PLAN), now = today(), done = dailyDone(save, now), back = dailyLeft(), days = streakNow(save, now), total = Object.values(save.sheets).reduce((a, b) => a + b, 0);
   const prize = i => i ? ITEMS[["", "pet", "field", "vehicle", "house"][i]][16][0] : LOOKS[goalOutfit(15) - 15][0];
   show("blueprints", `<div class="top"><canvas id="portrait" aria-hidden="true"></canvas><div><h1>Blueprints</h1><p id="chosen">${total} of ${SHEETS.length * 3} stars</p><div class="small"></div></div></div>
-    <button id="daily" class="go special">${icon("date")}<b>Daily Sheet<small>${back ? "Not finished yet" : done ? `Solved. ${dailyStars((save.daily.runs.find(r => r[0] === save.daily.last) || [0, 0])[1])} of 3 stars` : `Today: ${dailyBoxes(now)} boxes`}</small></b><span>${days ? `Streak ${days}` : "New"}</span></button>
+    <button id="daily" class="go special">${icon("date")}<b>Daily Sheet<small>${back ? "Not finished yet" : done ? `Solved, ${HINTED[dailyHints((save.daily.runs.find(r => r[0] === save.daily.last) || [0, 0])[1])].toLowerCase()}` : `Today: ${dailyBoxes(now)} boxes`}</small></b><span>${days ? `Streak ${days}` : "New"}</span></button>
     <div class="rack"><p>Take as long as you like. No hints earns 3 stars, seeing the shapes 2, and seeing where a box goes 1.</p>
     ${SETS.map(([name, about], i) => { const open = setOpen(save, i), n = solvedIn(i)(save); return `<section><h2>${name}</h2><p>${open ? about : `Solve ${CONFIG.sheetsToOpen} of ${SETS[i - 1][0]} to open these.`} ${n < 8 ? `All 8 earn ${i ? "a new " + ["", "pet", "field", "vehicle", "house"][i] : "a new outfit"}: ${prize(i)}.` : `You earned: ${prize(i)}.`}</p><div class="sheets">${Array.from({ length: 8 }, (_, j) => { const k = i * 8 + j + 1, stars = sheetStars(save, k), half = left && left.mode === "sheet" && left.run.sheet === k;
       return open ? `<button data-n="${k}" class="${stars ? "gold" : ""} ${half ? "half" : ""}" aria-label="Blueprint ${k}, ${half ? "not finished yet, " : ""}${stars} of 3 stars"><b>${k}</b>${starsOut(stars)}</button>` : `<button class="shut" disabled aria-label="Blueprint ${k}, locked">${icon("lock")}</button>`; }).join("")}</div></section>`; }).join("")}</div>`);
@@ -2641,6 +2649,7 @@ class DailyGame extends SheetGame {
   get paper() { return dailyPaper(this.run.day); }
   get title() { return `Daily Sheet<small>${dateName(this.run.day)}${this.again ? ", practice" : ""}</small>`; }
   get redo() { return this.again ? () => new DailyGame(new DailyRun(this.run.day), true) : null; }      // the scored try is the only one
+  get mark() { return `<small>${HINTED[this.run.hints]}</small>`; }
   home() { showBlueprints(); }
   done() {
     dropRound(this);
@@ -2663,17 +2672,17 @@ function openDaily() {
 }
 // The result of a day's sheet, just finished or looked up later. `practice` is a run that isn't scored.
 function showDaily(day, { news, practice } = {}) {
-  const { daily } = save, now = today(), run = daily.runs.find(r => r[0] === day) || daily.runs[daily.runs.length - 1], stars = dailyStars(run[1]), streak = streakNow(save, now), done = new Set(daily.runs.map(r => r[0]));
+  const { daily } = save, now = today(), run = daily.runs.find(r => r[0] === day) || daily.runs[daily.runs.length - 1], hints = practice ? practice.hints : dailyHints(run[1]), boxes = dailyBoxes(day), streak = streakNow(save, now), done = new Set(daily.runs.map(r => r[0]));
   const next = Object.entries(STREAK_ITEMS).map(([kind, n]) => [n, ITEMS[kind][15][0]]).concat(GOALS.flatMap((g, i) => /in a row$/.test(g[0]) ? [[g[2], "Outfit: " + LOOKS[goalOutfit(i) - 15][0]]] : [])).filter(q => q[0] > daily.best).sort((a, b) => a[0] - b[0])[0];
   const days = n => n === 1 ? "1 day" : `${n} days`;
   if (news || practice) sfx("win");
   show("report", `<div class="result"><canvas id="portrait" aria-hidden="true"></canvas><div><h1>Daily Sheet<small>${dateName(day)}</small></h1>
-      <div class="plate">${starsOut(practice ? practice.stars : stars)}</div></div></div>
-    <p class="verdict">${(practice ? practice.stars : stars) === 3 ? "Perfect!" : "Solved!"}</p>
-    ${practice ? "<p>That one was for practice, so your stars for the day stay as they were.</p>" : ""}
+      <div class="plate"><b>${boxes}</b><span>Boxes</span></div></div></div>
+    <p class="verdict">${hints ? "Solved!" : "Perfect!"}</p>
+    ${practice ? "<p>That one was for practice, so your result for the day stays as it was.</p>" : ""}
     <div class="week" role="img" aria-label="Streak: ${days(streak)}">${Array.from({ length: 7 }, (_, i) => { const d = now - 6 + i; return `<span class="${done.has(d) ? "full" : d === now ? "now" : ""}">${dateName(d, { weekday: "short" }).slice(0, 2)}${done.has(d) ? icon("tick") : ""}</span>`; }).join("")}</div>
     ${news && news.length ? `<p class="news">${newsOf(news)}</p>` : ""}
-    <table class="eval"><tr><th colspan="2">Evaluation</th></tr><tr><td>Streak</td><td>${days(streak)}</td></tr><tr><td>Longest streak</td><td>${days(daily.best)}</td></tr><tr><td>Sheets solved</td><td>${daily.solved.toLocaleString("en-US")}</td></tr><tr><td>With no hints</td><td>${daily.clean.toLocaleString("en-US")}</td></tr></table>
+    <table class="eval"><tr><th colspan="2">Evaluation</th></tr><tr><td>Hints</td><td>${HINTS[hints]}</td></tr><tr><td>Streak</td><td>${days(streak)}</td></tr><tr><td>Longest streak</td><td>${days(daily.best)}</td></tr><tr><td>Sheets solved</td><td>${daily.solved.toLocaleString("en-US")}</td></tr><tr><td>With no hints</td><td>${daily.clean.toLocaleString("en-US")}</td></tr></table>
     ${next ? `<p>${next[0]} days running earns a new ${next[1].startsWith("Outfit") ? "outfit" : "item"}: ${next[1].replace("Outfit: ", "")}.</p>` : ""}
     <p>${dailyDone(save, now) ? "The next sheet comes at midnight." : "Today’s sheet is ready."}</p><p id="filed" role="status"></p>`,
     [...(dailyDone(save, now) ? [] : [["Today’s Sheet", openDaily]]), ["All Blueprints", () => showBlueprints()], ["Home", showTitle], ["Practice It Again", () => play(new DailyGame(new DailyRun(day), true))]]);
@@ -2705,7 +2714,7 @@ function showRanks(mode, pick) {
   const begin = r => late(r) ? new OvertimeGame() : training ? new TrainingGame(r) : inspect ? r ? new InspectGame(r) : dailyJob() : new FactoryGame(r), name = r => r ? titles[r - 1] : DAILY_NAMES[mode], called = r => r ? `rank ${r}, ${titles[r - 1]}` : DAILY_NAMES[mode];
   pick = pick ?? (ranks.filter(r => open(r) && r).pop() || 1);
   show("ranks", `<div class="top"><canvas id="portrait" aria-hidden="true"></canvas><div><h1>${training ? "Workshop" : inspect ? "Inspection" : "Factory"}</h1><div class="small"></div></div></div>
-    <ul class="pinned"></ul><p id="chosen"></p><div class="chart ${mode === "factory" ? "pay" : ""}"></div><p class="about"></p><ol></ol>`);
+    <ul class="pinned"></ul><p id="chosen"></p><div class="chart"></div><p class="about"></p><ol></ol>`);
   addButton(page.querySelector(".top .small"), "Back", showTitle);
   if (mode === "factory") autoButton(page.querySelector(".top .small"));
   const list = page.querySelector("ol"), about = r => {
@@ -2720,9 +2729,12 @@ function showRanks(mode, pick) {
   const choose = r => {
     const runs = !past(r) ? [] : training ? past(r).runs.map(a => a.reduce((x, y) => x + y, 0)) : past(r).runs;
     $("#chosen").textContent = r ? `Rank ${r}, ${titles[r - 1]}` : `${name(0)}${late(0) ? "" : `, ${dateName(today())}`}`;
-    page.querySelector(".chart").innerHTML = runs.length ? graph(runs, training ? { max: 100, target: CONFIG.passScore, name: "Scores for this rank" } : inspect ? { max: CONFIG.inspect.count, target: CONFIG.inspect.pass, name: "Scores for this rank" } : late(r) ? { max: Math.max(1, ...runs), name: "Boxes in each Overtime" } : { max: Math.max(...runs), label: money, name: "Earnings for this rank" }) : "<p>No results yet</p>";
+    // Until there are results there is no graph. The list keeps its place on screen as the graph comes and goes.
+    const chart = page.querySelector(".chart"), was = list.getBoundingClientRect().top;
+    chart.hidden = !runs.length;
+    chart.innerHTML = runs.length ? graph(runs, training ? { max: 100, target: CONFIG.passScore, name: "Scores for this rank" } : inspect ? { max: CONFIG.inspect.count, target: CONFIG.inspect.pass, name: "Scores for this rank" } : late(r) ? { max: Math.max(1, ...runs), name: "Boxes in each Overtime" } : { max: Math.max(...runs), label: money, name: "Earnings for this rank" }) : "";
     page.querySelector(".about").innerHTML = `${training && r && r <= 11 && open(r) ? netPicture(r - 1) : ""}<span>${about(r)}</span>`;
-    drawGraphs();
+    drawGraphs(); list.scrollTop += list.getBoundingClientRect().top - was;
     page.querySelectorAll(".num").forEach((b, i) => b.setAttribute("aria-pressed", i === r));
   };
   // The daily or Overtime comes first, then all about the chosen rank, then the list, which opens part way down.
@@ -2731,11 +2743,11 @@ function showRanks(mode, pick) {
     if (!r) num.innerHTML = icon(late(r) ? "late" : "date");
     num.className = "num"; num.setAttribute("aria-label", `Show results for ${called(r)}`);
     if (open(r)) {
-      const was = late(r) ? past(r) : resultsOf(save, mode, r, today()), star = late(r) ? 0 : was ? starsAt(mode, r, was.best) : 0, time = mode === "factory" && r ? "" : was && was.best && was.time ? clock(was.time) : "", best = !was ? "" : late(r) ? `${was.best} ${was.best === 1 ? "box" : "boxes"}` : inspect ? `${was.best}/${CONFIG.inspect.count}` : training ? was.best : `$${Math.floor(was.best / 100).toLocaleString("en-US")}`;
+      const was = late(r) ? past(r) : resultsOf(save, mode, r, today()), star = rated(save, mode, r), time = mode === "factory" && r ? "" : was && was.best && was.time ? clock(was.time) : "", best = !was ? "" : late(r) ? `${was.best} ${was.best === 1 ? "box" : "boxes"}` : inspect ? `${was.best}/${CONFIG.inspect.count}` : training ? was.best : `$${Math.floor(was.best / 100).toLocaleString("en-US")}`;
       const b = addButton(li, "", () => play(begin(r)));
       b.className = `go ${r ? star ? "gold" : "" : "special"}`;
-      b.innerHTML = `<b>${name(r)}</b><span>${best || (r ? "" : "New")}${time ? `<small>${time}</small>` : ""}</span>${late(r) ? "" : starRow(mode, r, was ? was.best : 0)}`;
-      b.setAttribute("aria-label", `Start ${called(r)}${was ? `. Best ${best}${time ? ` in ${time}` : ""}` : ""}${late(r) ? "" : `. ${star} of 3 stars`}`);
+      b.innerHTML = `<b>${name(r)}</b><span>${best || (r ? "" : "New")}${time ? `<small>${time}</small>` : ""}</span>${r ? starRow(mode, r) : ""}`;
+      b.setAttribute("aria-label", `Start ${called(r)}${was ? `. Best ${best}${time ? ` in ${time}` : ""}` : ""}${r ? `. ${star} of 3 stars` : ""}`);
     } else li.insertAdjacentHTML("beforeend", `<p class="lock">${r ? "" : `<b>${name(r)}</b>`}${need(r)}</p>`);
     (r ? list : page.querySelector(".pinned")).append(li);
   }
@@ -2940,11 +2952,12 @@ class OvertimeGame extends FactoryGame {
     sfx(s.boxes ? "win" : "lose");
     show("report", `<h1>Overtime<small>${s.jam >= CONFIG.overtime.jam ? "The shredder jammed" : "You clocked out"} after ${clock(s.t)}</small></h1><p class="verdict">${record ? "New Record!" : s.boxes ? "Good Job!" : "Try Again!"}</p>
       <div class="plate"><b>${s.boxes}</b><span>${s.boxes === 1 ? "Box" : "Boxes"}</span></div>
+      ${paidNews(s.total)}
       <table class="eval"><tr><th colspan="2">Evaluation</th></tr>${[[`Boxes × ${s.boxes}`, s.basePay], [`Chain bonus × ${s.chained}`, s.chainPay], [`Bombs × ${s.bombs}`, s.bonus], [`Orders × ${s.orders}`, s.orderPay], ["Pay", s.total]].map(([k, v]) => `<tr><td>${k}</td><td>${money(v)}</td></tr>`).join("")}
       <tr><td>Best run, ${overtime.best} ${overtime.best === 1 ? "box" : "boxes"}</td><td>${clock(overtime.time)}</td></tr></table>
       ${homeNews(gained(prizesHad))}
-      <div class="chart pay">${graph(overtime.runs, { max: Math.max(1, ...overtime.runs), name: `Boxes in each Overtime. Latest ${s.boxes}.` })}</div>
-      <p>Lifetime income ${money(save.income)}</p><p id="filed" role="status"></p>`,
+      <div class="chart">${graph(overtime.runs, { max: Math.max(1, ...overtime.runs), name: `Boxes in each Overtime. Latest ${s.boxes}.` })}</div>
+      <p id="filed" role="status"></p>`,
       [["Go Again", () => play(new OvertimeGame())], ["All Ranks", () => showRanks("factory", 0)], ["Home", showTitle]]);
   }
 }
@@ -3008,13 +3021,14 @@ function showSlip(s, star, extra, opens) {
   show("report", `<h1>Shift Results<small>${FACTORY_TITLES[s.rank - 1]}</small></h1><p class="verdict">${s.total ? !first && s.total === best ? "High Score!" : "Good Job!" : "Try Again!"}</p>
     <p>${starRow("factory", s.rank, s.total)}</p>
     <div class="plate"><b>$</b><b>${money(s.total).slice(1)}</b></div>
+    ${paidNews(s.total)}
     <table class="eval"><tr><th colspan="2">Evaluation</th></tr>${row(`Boxes × ${s.boxes}`, s.basePay)}${row(`Chain bonus × ${s.chained}`, s.chainPay)}${row(`Bombs × ${s.bombs}`, s.bonus)}
     ${row(`Orders × ${s.orders}`, s.orderPay)}${row(`Wasted squares × ${s.wasted}`, -s.wasted * s.waste)}</table>
     ${s.scraps ? `<p>That includes ${s.scraps} ${s.scraps === 1 ? "square" : "squares"} left in pieces too small to use.</p>` : ""}
-    ${star ? `<p class="news">${starNews(rated(save, "factory", s.rank), `Factory ${s.rank}`)}${opens ? " Overtime is open: find it at the end of the Factory list." : ""}</p>` : ""}
+    ${star ? `<p class="news">${starNews(rated(save, "factory", s.rank), `Factory ${s.rank}`)}${opens ? " Overtime is open: it is the blue row above the Factory list." : ""}</p>` : ""}
     ${homeNews(extra)}
-    <div class="chart pay">${graph(runs, { max: best, label: money, name: `Earnings for this rank. Latest ${money(s.total)}.` })}</div>
-    <p>Lifetime income ${money(save.income)}</p><p id="filed" role="status"></p>`,
+    <div class="chart">${graph(runs, { max: best, label: money, name: `Earnings for this rank. Latest ${money(s.total)}.` })}</div>
+    <p id="filed" role="status"></p>`,
     [["Another Shift", () => play(new FactoryGame(s.rank))], ["All Ranks", () => showRanks("factory", s.rank)], ["Home", showTitle]]);
 }
 
@@ -3077,7 +3091,7 @@ class InspectGame {
     if (this.back) return;
     this.waiting = paused = true;
     const { pay, fine, item } = this.job, { count, pass, streak } = CONFIG.inspect;
-    cover(this.rank ? `Inspection ${this.rank}` : "Daily Inspection", `${this.rule}${item.order && this.job.style === 5 ? " Fold with the print on the outside." : ""} ${money(pay)} for each right answer, and more after ${streak} in a row. A mistake costs ${money(fine)}. ${pass} right out of ${count} ${this.rank ? "clears the rank" : "earns a star"}.</p><p>${starRow("inspection", this.rank)}`,
+    cover(this.rank ? `Inspection ${this.rank}` : "Daily Inspection", `${this.rule}${item.order && this.job.style === 5 ? " Fold with the print on the outside." : ""} ${money(pay)} for each right answer, and more after ${streak} in a row. A mistake costs up to ${money(fine)}.${this.rank ? ` ${pass} right out of ${count} clears the rank.</p><p>${starRow("inspection", this.rank)}` : ""}`,
       [["Start Shift", resume], ["Back", () => this.quit()]]);
   }
   tip() { return this.note; }
@@ -3183,13 +3197,14 @@ class InspectGame {
     sfx(job.passed ? "win" : "lose");
     show("report", `<div class="result"><canvas id="portrait" aria-hidden="true"></canvas><div><h1>Inspection<small>${this.rank ? `Rank ${this.rank}` : `Daily, ${dateName(job.date)}`}</small></h1><div class="plate"><b>${job.score}/${count}</b><span>Right</span></div></div></div>
       <p class="verdict">${job.score === count ? "Perfect!" : job.passed ? "Good Job!" : "Look Closer!"}</p>
-      <p>${starRow("inspection", this.rank, job.score)}</p>
-      ${star ? `<p class="news">${starNews(rated(save, "inspection", this.rank), this.rank ? `Inspection ${this.rank}` : "today")}${onward && !had ? ` Rank ${this.rank + 1} is open: ${INSPECT_TITLES[this.rank]}.${this.rank === CONFIG.dailyOpens.inspection ? " The Daily Inspection is open too, at the top of the list." : ""}` : ""}</p>` : job.passed ? "" : `<p class="news">${pass} right ${this.rank ? "clears the rank" : "earns a star"}.</p>`}${homeNews(extra)}
+      ${this.rank ? `<p>${starRow("inspection", this.rank, job.score)}</p>` : ""}
+      ${paidNews(job.total)}
+      ${star ? `<p class="news">${starNews(rated(save, "inspection", this.rank), `Inspection ${this.rank}`)}${onward && !had ? ` Rank ${this.rank + 1} is open: ${INSPECT_TITLES[this.rank]}.${this.rank === CONFIG.dailyOpens.inspection ? " The Daily Inspection is open too, at the top of the list." : ""}` : ""}</p>` : job.passed || !this.rank ? "" : `<p class="news">${pass} right clears the rank.</p>`}${homeNews(extra)}
       <table class="eval"><tr><th colspan="2">Evaluation</th></tr><tr><td>Right × ${job.score}</td><td>${money(job.basePay)}</td></tr><tr><td>In a row bonus</td><td>${money(job.rowPay)}</td></tr><tr><td>Mistakes × ${missed.length}</td><td class="${missed.length ? "minus" : ""}">${money(-job.fines || 0)}</td></tr>
       <tr><td>Pay</td><td>${money(job.total)}</td></tr><tr><td>Time</td><td>${clock(job.t)}</td></tr><tr><td>Best run${this.rank ? "" : " today"}, ${t.best} right</td><td>${clock(t.time)}</td></tr></table>
       ${missed.length ? `<h2>Your Mistakes</h2><div class="nets why">${missed.slice(0, 12).map(([item, r]) => `<figure>${shapePicture(item)}<figcaption>${r < 0 ? "Too slow. " : ""}${WHY[item.why]}</figcaption></figure>`).join("")}</div>` : ""}
       <div class="chart">${graph(t.runs, { max: count, target: pass, name: `Scores for this rank. Latest ${job.score}.` })}</div>
-      <p>Lifetime income ${money(save.income)}</p><p id="filed" role="status"></p>`,
+      <p id="filed" role="status"></p>`,
       [...(onward ? [["Next Rank", () => play(new InspectGame(this.rank + 1))], again] : [again]), ["All Ranks", () => showRanks("inspection", this.rank)], ["Home", showTitle]]);
     drawPortrait($("#portrait"), outfitWorn(save));
   }
@@ -4186,8 +4201,26 @@ function pick(kind) {
   }));
   const ends = [...box.querySelectorAll(".row button")];
   [() => pick(KINDS[(at + 4) % 5]), endPick, () => pick(KINDS[(at + 1) % 5])].forEach((go, i) => ends[i].addEventListener("click", go));
-  update(); drawHome(); drawItems();
+  badge(kind, buttons); update(); drawHome(); drawItems();
   if (was !== kind) (box.querySelector(".on") || ends[1]).focus({ preventScroll: true });
+}
+// Put a badge on whatever is in a selector for the first time. It stays for this visit, and is gone the next time.
+// Those further down a scrolling list keep theirs until they have come into view.
+let watching = null;
+function badge(kind, buttons) {
+  const fresh = unseen(save), at = new Map();
+  if (watching) watching.disconnect();
+  watching = new IntersectionObserver(list => {
+    const now = list.filter(e => e.isIntersecting && at.has(e.target)).map(e => at.get(e.target)).filter(q => !save.seen.includes(q));
+    for (const e of list) if (e.isIntersecting) watching.unobserve(e.target);
+    if (now.length) { save.seen.push(...now); keep(); }
+  }, { threshold: 0.6 });
+  buttons.forEach((b, i) => {
+    const q = `${kind} ${b.dataset.n || i}`;
+    if (!fresh.includes(q)) return;
+    b.insertAdjacentHTML("beforeend", `<span class="new" aria-hidden="true">New</span>`); b.setAttribute("aria-label", `${b.getAttribute("aria-label")}, new`);
+    at.set(b, q); watching.observe(b);
+  });
 }
 const drawItems = () => { if (picking) document.querySelectorAll("#pick .items canvas").forEach(el => drawItem(el, picking, +el.dataset.n)); };
 function endPick() { picking = null; $("#pick").remove(); $(".menu").hidden = false; drawHome(); }
@@ -4247,6 +4280,8 @@ function newsOf(list) {
   return [home.length && `New at home: ${home.length > 4 ? `${home.slice(0, 3).join(", ")} and ${home.length - 3} more` : home.join(", ")}.`,
     outfits.length && `New ${outfits.length > 1 ? "outfits" : "outfit"}: ${outfits.join(", ")}. Tap your badge on the home screen to change.`].filter(Boolean).join(" ");
 }
+// What a shift did to the total on the home screen.
+const paidNews = pay => `<p class="news">${pay ? `${money(pay)} added to your total. You now have ${money(save.income)}.` : `No pay this time. Your total is still ${money(save.income)}.`}</p>`;
 // What a shift brought home, or what the money is going towards.
 function homeNews(list) {
   if (list.length) return `<p class="news">${newsOf(list)}</p>`;
@@ -4277,7 +4312,7 @@ function showWardrobe() {
     if (n === rankOutfit(promotions(save))) delete save.wear; else save.wear = n;            // the newest promotion: keep following new ones
     changed(); update();
   }));
-  update(); drawRack();
+  badge("wear", buttons); update(); drawRack();
 }
 const drawRack = () => { for (const c of document.querySelectorAll(".rack .items canvas")) drawPortrait(c, +c.parentNode.dataset.n, true); };
 // The home screen's button for Blueprints. It shows a calendar while the day's sheet is waiting, and otherwise how many blueprints are solved.
@@ -4386,16 +4421,16 @@ function showHelp() {
     <p>From rank 15, some squares have a paperweight. The box made from that square has to be finished on it, so no box can hold two. Some sheets have holes, and a cut can start from one.</p>
     <h2>Blueprints</h2><p>${SHEETS.length} sheets with no clock, so take as long as you like. Each has to be cut into boxes with no square left over, and most have only one answer. Solve ${CONFIG.sheetsToOpen} in a set to open the next. You can undo a box, or start the sheet again, at no cost. Solving with no hints earns 3 stars. Seeing which shapes to make leaves 2, and seeing where a box goes leaves 1. Blueprints pay no money, but finishing a set earns something for your home or a new outfit.</p>
     <h2>Rule Cards</h2><p>Some sheets come with a card. Not This means you can’t use the shape on it. Use 3+ means you need at least that many of it. All Different means no shape twice. Turning a shape or flipping it over doesn’t make it a different one.</p>
-    <h2>Daily Puzzles</h2><p>Workshop, Inspection and Blueprints each have one, in blue above the list. They are new every day and the same for everyone. They are made from the date, so they need no internet. Mondays are easiest and Sundays hardest. The Daily Sheet is one more blueprint. Solve it several days running to earn things money can’t buy. The other two don’t count towards that.</p>
+    <h2>Daily Puzzles</h2><p>Workshop, Inspection and Blueprints each have one, in blue above the list. They are new every day and the same for everyone. They are made from the date, so they need no internet. Mondays are easiest and Sundays hardest. The Daily Sheet is one more blueprint. Solve it several days running to earn things money can’t buy. The other two don’t count towards that. Daily puzzles have no stars, only your score or the hints you used.</p>
     <h2>Factory</h2><p>Each shift lasts three minutes. Boxes made within three seconds of each other pay 1, 2, 4, 8, then 16 times as much. Send moves the paper down to the shredder. Paper that is shredded, blown up or left in small pieces is charged as waste, and each wasted square costs about as much as a box pays, so use up the paper before you send it down. End a shift with any money to earn the rank's first star. The list of ranks shows how much the other two take.</p>
     <p>Auto-Fold is on to begin with: cut a shape loose and, if it makes a box, it folds itself, on a bomb's square if it has one. For a chain, leave the last cut of each shape and then make them one after another. You can turn it off above the list of Factory ranks, or in the settings, and fold by hand.</p>
     <p>Customers ask for one shape at a time, shown on a card above the sheet. Fold that shape before its bar runs out for five boxes' extra pay. Turned or flipped is fine, and missing an order costs nothing.</p>
     <p>Finish a box on a bomb's square to collect it for ten boxes' pay. Bombs that land where there is no paper do nothing, and the marked spot stays still while the paper moves.</p>
     <p>On some floors from Factory 9 the paper moves down by itself. The Send buttons fill up as the next row comes due, and it waits while your finger is on the paper. On others customers are in a rush and pay double.</p>
     <h2>Overtime</h2><p>Your first Factory star opens Overtime, the blue row above the Factory list. It has no closing time. The paper comes down by itself, faster and faster. Wasted squares cost no money here, but the shredder jams at ${CONFIG.overtime.jam} squares of scrap and that ends it. Each box you fold clears ${CONFIG.overtime.clears}. Your record is the most boxes folded, and you can clock out from the pause menu and keep your pay.</p>
-    <h2>Inspection</h2><p>Opens when you clear Workshop rank ${CONFIG.inspect.opens}. Shapes come down a belt, ${CONFIG.inspect.count} to a shift. Pass the ones that fold into a box and reject the rest before they reach the shredder. ${CONFIG.inspect.streak} right in a row doubles your pay and ${2 * CONFIG.inspect.streak} triples it. A mistake costs three times the pay and ends the run. ${CONFIG.inspect.pass} right clears the rank, opens the next and earns a star. ${CONFIG.inspect.stars[0]} earns two, and all ${CONFIG.inspect.stars[1]} earns three.</p>
+    <h2>Inspection</h2><p>Opens when you clear Workshop rank ${CONFIG.inspect.opens}. Shapes come down a belt, ${CONFIG.inspect.count} to a shift. Pass the ones that fold into a box and reject the rest before they reach the shredder. ${CONFIG.inspect.streak} right in a row doubles your pay and ${2 * CONFIG.inspect.streak} triples it. A mistake costs up to three times the pay, but never more than the shift has made, and ends the run. The pay is added to your total when the shift ends. A bad shift never takes money away, but quitting early pays nothing. ${CONFIG.inspect.pass} right clears the rank, opens the next and earns a star. ${CONFIG.inspect.stars[0]} earns two, and all ${CONFIG.inspect.stars[1]} earns three.</p>
     <p>From rank 5 the shapes are printed, and a good one has to match the customer's box too, with the print on the outside. Prints that end up on opposite sides can never be seen together. From rank 7 some are mirror images: check that the prints go round in the same order. From rank 11 some shapes are brown. They lie print side down and you see the print through the paper, so it goes round the other way.</p>
-    <h2>Your Character and Home</h2><p>Your badge on the home screen changes your outfit. Promotions bring family and townsfolk to your home: tap someone, or point at them with a mouse, to see who they are. Most outfits come with Workshop promotions, and the rest are earned in other ways: tap a question mark to see how. Tap your pet, house, field, vehicle or sky to change those. Most of them arrive as your earnings grow, marked $ until they do. The ones marked ? are earned by playing: mostly pets from Inspection, houses from the Workshop, fields from Overtime, vehicles from the Factory, and one of each from Blueprints. Tap one to see how.</p>
+    <h2>Your Character and Home</h2><p>Your badge on the home screen changes your outfit. Anything you haven’t seen yet is marked New where you choose it. Promotions bring family and townsfolk to your home: tap someone, or point at them with a mouse, to see who they are. Most outfits come with Workshop promotions, and the rest are earned in other ways: tap a question mark to see how. Tap your pet, house, field, vehicle or sky to change those. Most of them arrive as your earnings grow, marked $ until they do. The ones marked ? are earned by playing: mostly pets from Inspection, houses from the Workshop, fields from Overtime, vehicles from the Factory, and one of each from Blueprints. Tap one to see how.</p>
     <h2>Keeping Your Progress</h2><p>If the game closes during a round, the round is waiting when you open it again. The game remembers your progress in this browser. Save File on the home screen keeps it in a file too. In Chrome or Edge on a computer, choose a file once and the game saves to it after every round and loads it when you open the game. Phones and other browsers don’t allow that, so there you save and load copies yourself. The button turns red when you have something new to copy.</p>
     <h2>Keys</h2><p>Hold a key to use that tool, and let go to return to the last one.</p>
     <table><tr><td></td><td>Pointer in right hand</td><td>Pointer in left hand</td></tr>
