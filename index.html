@@ -139,6 +139,22 @@ kbd { font: inherit; display: inline-block; min-width: 26px; padding: 2px 7px 0;
 #wear { display: grid; grid-template-columns: 74px 1fr; gap: 14px; align-items: center; height: 76px; padding: 0; text-align: left; line-height: 1.15; overflow: hidden; background: var(--card); box-shadow: inset 0 0 0 2px var(--ink); } #wear canvas { display: block; width: 72px; height: 72px; margin-left: 2px; background: #a5dcfa; } #wear { position: relative; } #wear em { position: absolute; inset: 2px 2px 2px 74px; overflow: hidden; border-left: 2px solid var(--ink); } #wear #paper { width: auto; height: auto; margin: 0; background: none; image-rendering: pixelated; } #wear > span { position: relative; } #wear i { font-style: normal; border-right: 2px solid var(--ink); } #wear span span { display: block; color: var(--red); }
 .modes { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; } .modes button { height: 62px; min-width: 0; min-height: 0; display: flex; align-items: center; gap: 9px; padding: 0 12px 4px; line-height: 1; white-space: nowrap; } .modes small { flex: none; margin-left: auto; min-width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; gap: 5px; padding: 0 7px; background: #0000002b; color: inherit; line-height: 1; } .modes .art { flex: none; } .modes .star { width: 15px; height: 15px; }
 .modes .blue { background: #42b4f0; box-shadow: inset 0 3px #a5dcfa, inset 0 -5px #1b78ad; } .modes .gold { background: #f7c62e; box-shadow: inset 0 3px #fde68f, inset 0 -5px #b98a0c; } .modes .main { background: var(--blue); color: #fff; box-shadow: inset 0 3px #5b78f0, inset 0 -5px #0a1a78; } .modes .dark { background: #4a4446; color: #fff; box-shadow: inset 0 3px #7a7276, inset 0 -5px #1b1819; } .modes .teal { background: #3cc4a8; box-shadow: inset 0 3px #a0ecdc, inset 0 -5px #1c7d6a; } .modes .shut { background: #c9c1c2; color: #55505a; box-shadow: inset 0 -5px #a9a0a2; }
+.modes .violet { background: #a765dc; color: #fff; box-shadow: inset 0 3px #d3aef2, inset 0 -5px #5f2f8a; } .modes #party { grid-column: 1 / -1; justify-content: center; }
+
+/* ---- shift change ---- */
+.hd { display: flex; align-items: center; justify-content: space-between; gap: 10px; } .hd h1 { margin: 0; } .hd .small { display: flex; flex: none; margin: 0; } .hd .icon { padding: 0; } #law { color: var(--red); line-height: 1.1; min-height: 1.1em; }
+.setup .boards, .setup .levels, .setup .rivals { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; } .setup .levels button { min-height: 48px; padding-bottom: 3px; } .setup .boards button { padding: 5px 4px 8px; display: grid; gap: 6px; line-height: 1; font-size: 15px; } .setup .boards canvas { width: 100%; height: 46px; } .setup .side p { font-size: 15px; line-height: 1.1; margin: 0; }
+.setup [aria-pressed="true"] { background: #42b4f0; box-shadow: inset 0 3px #a5dcfa, inset 0 -5px #1b78ad; } .setup .rivals small { color: inherit; } .setup h2 { margin-bottom: -2px; } .turns { display: grid; grid-template-columns: minmax(auto, 1fr) repeat(4, minmax(0, 54px)); gap: 8px; align-items: center; } .turns button { min-height: 40px; padding: 0 0 3px; } .side { display: grid; gap: 10px; } .side .small button { min-height: 38px; } .side .hd { margin-bottom: -2px; } .pays { display: grid; grid-template-columns: repeat(4, 1fr); background: var(--card); border: 1.5px solid var(--line); } .pays div { text-align: center; line-height: 1.1; padding: 7px 2px 6px; } .pays div + div { border-left: 1.5px solid var(--line); } .pays p { grid-column: 1 / -1; text-align: center; padding: 8px 6px 7px; line-height: 1.1; } .pays small { color: var(--ink); } 
+.rivals button { background: var(--card); border: 1.5px solid var(--line); display: grid; justify-items: center; gap: 5px; padding: 8px 2px 9px; text-align: center; line-height: 1.05; align-content: end; } .rivals canvas { width: 37px; height: 58px; } .rivals small { color: var(--ink); } .setup .left { background: var(--card); border: 2px solid var(--ink); padding: 10px 12px 12px; display: grid; gap: 8px; } tr.you td { background: #fff3a8; }
+.board #page { gap: 8px; overflow: hidden; } .who { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 16px; } .who > div { background: var(--card); border: 1.5px solid var(--line); display: grid; grid-template: "name name" auto "face safe" 1fr "face load" 1fr / 40px 1fr; line-height: 1; position: relative; }
+.who .lots b, .who .lots small { font-size: 15px; letter-spacing: -0.5px; } .helps { position: absolute; left: 4px; top: calc(100% - 2px); display: flex; gap: 2px; z-index: 1; } .helps .chip { width: 22px; height: 18px; padding: 0; } #choices .chip { display: inline-grid; vertical-align: middle; } #choices .chip.held { padding: 1px 3px; } .board .hd h1 { white-space: nowrap; } .who > div.on { outline: 3px solid var(--blue); outline-offset: -1px; }
+.who em { grid-area: name; font-style: normal; font-size: 15px; padding: 4px 5px 4px; white-space: nowrap; } .who canvas { width: 40px; height: 40px; grid-area: face; display: block; align-self: end; } .who span { display: flex; align-items: center; justify-content: space-between; padding: 0 5px 0 2px; } .who .art { --px: 1.3333px; } .who span:nth-of-type(1) { color: #14713a; fill: #14713a; } .who .art path { fill: currentColor; } .who .art .white { fill: #dca86c; } .who b, .who small { font-size: var(--mid); color: inherit; line-height: 1; display: inline; margin: 0; }
+.board .table { flex: 1 1 0 !important; min-height: 0; position: relative; } #board { position: absolute; inset: 0; width: 100%; height: 100%; display: block; } #say { text-align: center; line-height: 1.15; min-height: 2.3em; display: grid; align-content: center; } #say b { display: contents; }
+#choices { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 8px; min-height: 56px; } #choices.lots { grid-auto-flow: row; grid-template-columns: 1fr 1fr; } #choices button { min-height: 56px; padding: 4px 6px 8px; line-height: 1.05; } #choices button small { color: inherit; margin-top: 4px; } #choices small:has(span) { display: flex; justify-content: center; gap: 5px; } #choices .chip { padding: 3px 6px; } #choices .main { background: var(--blue); color: #fff; box-shadow: inset 0 3px #5b78f0, inset 0 -5px #0a1a78; }
+#card { position: absolute; inset: 0; display: grid; place-items: center; padding: 16px; background: #dad2d2b8; z-index: 2; } #card > div { background: var(--card); border: 3px solid var(--ink); padding: 18px 16px; display: grid; gap: 10px; justify-items: center; text-align: center; width: 100%; max-width: 420px; max-height: 100%; overflow: auto; } #card .text { display: grid; gap: 8px; width: 100%; } #card p { line-height: 1.2; } #card .name { color: var(--red); } #card .eval { width: 100%; text-align: left; }
+.how .step { display: grid; grid-template-columns: 92px 1fr; gap: 12px; align-items: center; } .how .step h2 { padding: 0 0 4px; } .pic { display: flex; justify-content: center; align-items: center; gap: 6px; } .pic > .art { --px: 3px; } .step .pic { flex-wrap: wrap; } .counts { display: grid; gap: 5px; background: var(--card); border: 1.5px solid var(--line); padding: 7px 9px; font-size: var(--mid); } .counts span { display: flex; align-items: center; gap: 7px; } .counts .art .white { fill: #dca86c; } #card .counts { background: #fff; } #card .small { display: flex; gap: 8px; }
+.chip { display: grid; place-items: center; padding: 8px 10px; border: 1.5px solid var(--ink); }
+.spot #foot button { background: var(--blue); box-shadow: inset 0 3px #5b74ee, inset 0 -6px #0c1a78; } .who > div { min-width: 0; } .job #watch { margin-top: 0; } @media (max-width: 480px) { .who > div { grid-template-columns: 34px 1fr; } .who canvas { width: 34px; height: 34px; } .who span { padding: 0 4px 0 1px; } } @media (max-width: 350px) { .board .hd h1 { font-size: 26px; } .who .lots b, .who .lots small { letter-spacing: -1px; } .helps { gap: 1px; left: 2px; } .helps .chip { width: 20px; } .who { gap: 4px; } .who em { padding-left: 3px; letter-spacing: -0.5px; } .who > div { grid-template-columns: 30px 1fr; } .who canvas { width: 30px; height: 30px; } .who .art { --px: 1px; } }
 .modes button:active { box-shadow: inset 0 5px #00000055; }
 .tail { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)) 46px 46px; gap: 8px; } .tail button { width: auto; height: 46px; padding-bottom: 3px; white-space: nowrap; line-height: 1; } #guide { padding-left: 0; padding-right: 0; } #file { padding-left: 0; padding-right: 0; display: flex; align-items: center; justify-content: center; gap: 9px; background: #1f7a45; color: #fff; box-shadow: inset 0 3px #4fae76, inset 0 -5px #0f4c29; } #file.alert { background: var(--cut); box-shadow: inset 0 3px #f0786f, inset 0 -5px #7e130e; }
 #start { min-height: 46px; padding-bottom: 3px; background: var(--blue); color: #fff; box-shadow: inset 0 3px #5b78f0, inset 0 -5px #0a1a78; }
@@ -197,6 +213,11 @@ kbd { font: inherit; display: inline-block; min-width: 26px; padding: 2px 7px 0;
   #info, .factory #info { gap: 6px 8px; } #watch canvas { height: 104px; } .factory #watch canvas { height: 100px; } #tools button { height: 54px; gap: 1px; padding-bottom: 6px; } #foot button { height: 46px; margin-top: 4px; }
   #cover { gap: 8px; } .count, .factory #order, .factory #tip { font-size: 15px; }
   .ranks #page { display: grid; grid-template: "top pinned" auto "top list" auto "chosen list" auto "chart list" auto "about list" 1fr / 1fr 1fr; gap: 8px 16px; } .ranks #page > * { max-width: none; } .ranks #page > ol { grid-area: list; min-height: 0; } .pinned { grid-area: pinned; } .ranks #chosen { grid-area: chosen; margin-block: 0; } .top { grid-area: top; } .ranks .chart { grid-area: chart; } .about { grid-area: about; align-self: start; }
+  .board .who { margin-bottom: 0; } .helps { left: auto; right: 3px; top: 3px; }
+  .board #page { display: grid; grid-template: "table head" auto "table law" auto "table who" auto "table say" 1fr "table pick" auto / minmax(0, 1.35fr) minmax(0, 1fr); gap: 6px 16px; } .board #page > * { max-width: none; } .board .table { grid-area: table; } .board .hd { grid-area: head; } .board #law { grid-area: law; font-size: 15px; } .board .hd h1 { font-size: var(--mid); white-space: nowrap; } #choices button { height: auto; } .board .who { grid-area: who; grid-template-columns: 1fr 1fr; } .board #say { grid-area: say; } .board #choices { grid-area: pick; min-height: 46px; align-items: stretch; } .board #choices button:not(.main) { font-size: 17px; padding: 3px 4px 7px; } .board #choices button small { font-size: 14px; line-height: 1; margin-top: 3px; } .board #choices small .chip { float: left; margin-right: 4px; } .board #card { position: absolute; }
+  #card .counts { grid-auto-flow: column; gap: 14px; } #card { padding: 8px 16px; } #card > div { gap: 7px; padding: 12px 20px; max-width: 620px; } #card .text { gap: 6px; } #card p { line-height: 1.1; font-size: 18px; } #card .small button { min-height: 42px; }
+  .setup #page { gap: 5px 20px !important; padding-top: 8px; padding-bottom: 8px; display: grid; grid-template: "head head" auto "about about" auto "left left" auto "one two" auto "acts two" 1fr / 1fr 1fr; gap: 8px 20px; } .setup #page > * { max-width: none; } .setup #page > .hd { grid-area: head; } .setup .side .small button { min-height: 30px; padding: 0 12px 2px; } .setup .turns { grid-area: about; } .setup .turns button { min-height: 34px; } .setup .left { grid-area: left; } .setup .side { grid-area: one; gap: 7px; align-content: start; } .setup .side + .side { grid-area: two; } .setup .actions { grid-area: acts; align-self: start; } .setup .rivals canvas { height: 54px; width: 35px; } .setup .rivals button { padding: 5px 2px 6px; } .setup .levels button { min-height: 40px; } .setup .boards canvas { height: 40px; }
+  .title #wear { height: 64px; grid-template-columns: 62px 1fr; } .title #wear canvas { width: 60px; height: 60px; } .title #wear em { left: 62px; } .title .modes button { height: 48px; } .title .tail button { height: 40px; } .title .modes, .title .menu { gap: 6px; }
   .wardrobe #page { flex-direction: row; } .wardrobe #page > .top { flex: 0 0 38%; align-items: flex-start; flex-wrap: wrap; align-content: flex-start; } .wardrobe #page > .rack { max-width: none; min-height: 0; }
   .title #page { display: grid; grid-template: "home head" auto "home menu" 1fr / minmax(0, 1fr) minmax(0, 1fr); gap: 6px 20px; } .title #page > * { max-width: none; } .title header { grid-area: head; } .title #page > #home { grid-area: home; height: 100%; min-height: 0; } #pick { grid-area: menu; align-content: start; } .menu { grid-area: menu; align-content: center; }
 }
@@ -1168,7 +1189,7 @@ function readPuzzle(raw, puzzle, paper, must) {
 // `stamp` changes whenever progress does, so two copies can be compared. `opened` counts Training ranks passed on the easier rules that version 1 of the save also had.
 const RANKS = 30;                                           // in the Workshop
 const newSave = () => ({ v: 2, training: {}, factory: {}, inspection: {}, sheets: {}, overtime: { best: 0, time: null, runs: [] }, opened: 0, stamp: 0, income: 0, show: {},
-  daily: { last: 0, streak: 0, best: 0, solved: 0, clean: 0, top: 0, runs: [] }, tally: { boxes: 0, orders: 0, bombs: 0, chain: 0, neat: 0 }, music: 0.5, effects: 0.7, muted: false, tune: 0, auto: true, seen: [] });
+  daily: { last: 0, streak: 0, best: 0, solved: 0, clean: 0, top: 0, runs: [] }, tally: { boxes: 0, orders: 0, bombs: 0, chain: 0, neat: 0 }, music: 0.5, effects: 0.7, muted: false, tune: 0, auto: true, seen: [], party: { games: 0, wins: 0, told: 0 } });
 // Read a saved game, falling back to a new one for anything missing or damaged.
 function readSave(text) {
   const out = newSave();
@@ -1183,6 +1204,7 @@ function readSave(text) {
   for (const k of KINDS) if (raw.show && num(raw.show[k], 0, COUNTS[k] - 1)) out.show[k] = Math.floor(raw.show[k]);
   if (num(raw.wear, 0, OUTFITS_ALL - 1)) out.wear = Math.floor(raw.wear);
   for (const k in out.tally) if (raw.tally && num(raw.tally[k], 0, 1e9)) out.tally[k] = Math.floor(raw.tally[k]);
+  for (const k in out.party) if (raw.party && num(raw.party[k], 0, 1e9)) out.party[k] = Math.floor(raw.party[k]);
   const d = raw.daily;
   if (d) {
     for (const k of ["last", "streak", "best", "solved", "clean", "top"]) if (num(d[k], 0, 1e5)) out.daily[k] = Math.floor(d[k]);
@@ -1407,6 +1429,211 @@ class Swipe {
   stop(n) { const out = this.go(n); this.on = this.rested = false; this.low = this.wait.length ? this.wait[this.wait.length - 1].s : 0; this.wait = []; return [...out, ["end", ...this.at]]; }
 }
 
+// ---------- shift change ----------
+// A board game for one against three townsfolk. Boxes are earned in jobs, carried, and only count once the truck has taken them.
+// `turns` is by how many real people are playing, so that a full table takes no longer. `lengths` are the ones to choose from. Every fifth turn there is a job for everybody, and
+// `prize` is what that pays, delivered.
+// `bonus` is what the truck adds for landing right on it, and `job` how likely they are to make each of a job's five boxes, on the three levels.
+// `rate` and `share` are what a level and a place pay, as a part of one decent Factory shift.
+const PARTY = { turns: [0, 10, 10, 5, 5], lengths: [5, 10, 15, 20], hands: 5, prize: [5, 3, 1, 0], last: 3, bonus: 2, job: [0.35, 0.5, 0.68], rate: [0.6, 1, 1.5], share: [1, 0.6, 0.35, 0.15], least: 6000, cutMs: 45000, spotMs: [9000, 9000, 8000, 7000, 6000] };
+const LEVELS = ["Easy", "Normal", "Hard"];
+const SPACES = {
+  job: ["Job", "Do a quick job to earn up to 5 boxes."], van: ["Delivery", "The truck banks every box you are carrying as you pass. Land right on it for 2 extra."], shred: ["Shredder", "It eats half the boxes you are carrying."],
+  swap: ["Swap", "Somebody is picked at random. Trade boxes with them, or trade places. You have to do one."], cup: ["Break Room", "Pick one of two helpers."], clock: ["Shift Change", "A new rule for everybody."],
+  belt: ["Belt", "On the Conveyor. It carries you along to its end."], bay: ["Empty Bay", "On the Loading Dock. No truck just now, but you find 1 spare box."], dark: ["In the Dark", "On the Night Shift. You can't see what it is until somebody gets near."]
+};
+const RULES = {
+  pay: ["Double Pay", "Jobs earn twice as many boxes."], half: ["Half the Time", "Every job has half as long on the clock."], jam: ["Hungry Shredders", "Shredders eat every box you are carrying, not just half."],
+  flat: ["Flat Tire", "The trucks can't take any boxes."], far: ["Long Strides", "Everybody moves twice as far as the die says."]
+};
+const HELPERS = { guard: ["Shredder Guard", "No loss at your next shredder."], double: ["Extra Hands", "Your next job counts double."], courier: ["Courier", "Delivers up to 3 boxes now."], snack: ["Lucky Find", "Carry 2 more boxes."], dice: ["Two Dice", "Roll twice and pick one."] };
+// How each rival plays: what they are like, then how much they care about the truck, jobs and shredders when the board forks,
+// the helper they take if they can, and what they add to their chance at a job.
+const RIVALS = { Neighbor: ["Takes it easy", 1, 0.8, 0.7, "snack", -0.06], Postie: ["In a rush", 0.7, 1.5, 0.6, "dice", 0], Gardener: ["Careful", 1.1, 0.9, 2, "guard", 0], Baker: ["Delivers early", 1.8, 1, 1.2, "courier", 0], Builder: ["Loves a job", 0.9, 1.9, 1, "double", 0.06], Mayor: ["Takes risks", 0.45, 1.2, 0.2, "double", 0] };
+// Each board is a list of [x, y, where it leads, kind if it is always the same, names for the ways on]. All of them go round for ever.
+// Spaces along straight lines from corner to corner, each leading to the next and the last to the first, with some kinds settled.
+const line = pts => pts.flatMap(([x, y], i) => { if (!i) return [[x, y]]; const [a, b] = pts[i - 1], n = Math.abs(x - a) + Math.abs(y - b); return Array.from({ length: n }, (_, k) => [a + (x - a) * (k + 1) / n, b + (y - b) * (k + 1) / n]); });
+const round = (pts, kinds = []) => { const all = line(pts), out = all.map(([x, y], i) => [x, y, [(i + 1) % all.length]]); for (const [i, kind] of kinds) out[i][3] = kind; return out; };
+// A second way on from space `from`, along a line, to space `to`.
+const fork = (all, from, pts, to, ways) => { const more = line(pts), n = all.length; Object.assign(all[from], { 2: [...all[from][2], n], 3: all[from][3] || "", 4: ways }); return [...all, ...more.map(([x, y], i) => [x, y, [i < more.length - 1 ? n + i + 1 : to]])]; };
+const BOARDS = {
+  loop: { name: "Factory Loop", about: "One way round, so the truck is never far.", vans: 3, rest: { shred: 3, swap: 1, cup: 2, clock: 2 },
+    spaces: Array.from({ length: 20 }, (_, i) => { const s = i / 5 | 0, k = i % 5; return [[5 - k, 5], [0, 5 - k], [k, 0], [5, k]][s].concat([[(i + 1) % 20]]); }) },
+  path: { name: "Paper Path", about: "Two loops, with short cuts past the shredders.", vans: 0, rest: { shred: 2, swap: 1, cup: 3, clock: 3 },
+    spaces: [[0, 0, [1]], [1, 0, [2]], [2, 0, [3]], [3, 0, [4]], [3, 1, [5]], [3, 2, [6]], [3, 3, [7, 14], "job", ["Upper Loop", "Lower Loop"]], [2, 3, [8]], [1, 3, [9, 12], "", ["Long Way", "Short Cut"]], [0, 3, [10]], [0, 2, [11], "van"], [0, 1, [0]],
+      [1, 2, [13], "shred"], [1, 1, [1], "van"], [4, 3, [15]], [5, 3, [16, 24], "", ["Long Way", "Short Cut"]], [6, 3, [17]], [6, 4, [18]], [6, 5, [19], "van"], [6, 6, [20]], [5, 6, [21]], [4, 6, [22]], [3, 6, [23]], [3, 5, [26]], [5, 4, [25], "shred"], [5, 5, [20], "van"], [3, 4, [6]]] },
+  belts: { name: "Conveyor", about: "Land on a belt and it carries you to its end.", vans: 3, rest: { shred: 3, swap: 1, cup: 2, clock: 2 },
+    spaces: round([[0, 0], [6, 0], [6, 6], [4, 6], [4, 2], [2, 2], [2, 6], [0, 6], [0, 1]], [2, 3, 4, 8, 9, 10, 15, 16, 17, 21, 22, 23].map(i => [i, "belt"])) },
+  dock: { name: "Loading Dock", about: "The trucks drive on to the next bay every turn.", vans: 0, rest: { shred: 4, swap: 1, cup: 3, clock: 3 }, bays: [1, 3, 5, 19, 21, 23],
+    spaces: fork(round([[0, 0], [6, 0], [6, 6], [0, 6], [0, 1]]), 9, [[5, 3], [1, 3]], 21, ["Round the Yard", "Cut Across"]) },
+  night: { name: "Night Shift", about: "You only see a few spaces ahead. Jobs pay 1 extra box.", vans: 0, rest: { shred: 4, swap: 1, cup: 3, clock: 3 },
+    spaces: fork(round([[0, 0], [6, 0], [6, 6], [0, 6], [0, 1]], [[9, "van"], [17, "van"], [21, "van"]]), 3, [[3, 1], [3, 5]], 15, ["Long Way", "Short Cut"]) }
+};
+// The spaces of a board, shuffled by a seed. Trucks on the loop are spread out, and only jobs come two in a row.
+function layBoard(name, seed) {
+  const { spaces, vans, rest } = BOARDS[name], rand = rng(seed), out = spaces.map(([x, y, to, kind = "", ways]) => ({ x, y, to, kind, ways })), any = n => Math.floor(rand() * n);
+  if (vans) { const from = 1 + any(6); for (let i = 0; i < vans; i++) { let j = from + Math.floor(i * out.length / vans); while (out[j % out.length].kind || !(j % out.length)) j++; out[j % out.length].kind = "van"; } }
+  (BOARDS[name].bays || []).forEach((i, j) => Object.assign(out[i], { kind: "bay", bay: j % 3 }));
+  const free = out.map((s, i) => i).filter(i => i && !out[i].kind), back = i => out.flatMap((s, j) => s.to.includes(i) ? [j] : []);
+  out[0].kind = "job";
+  for (const [kind, n] of Object.entries(rest)) for (let k = 0; k < n; k++) {
+    const good = free.filter(i => ![...out[i].to, ...back(i)].some(j => out[j].kind === kind)), i = (good.length ? good : free)[any((good.length ? good : free).length)];
+    out[i].kind = kind; free.splice(free.indexOf(i), 1);
+  }
+  for (const i of free) out[i].kind = "job";
+  return out;
+}
+class Party {
+  constructor({ board, level, rivals, people = [], turns, rate, seed = Math.floor(Math.random() * 2 ** 31) }) {
+    Object.assign(this, { board, level, rivals, rate, seed, spaces: layBoard(board, seed), n: 0, round: 1, who: 0, phase: "roll", moves: 0, rule: null, offer: null, scores: [], seen: [0] });
+    // `people` holds the names of the locals that a real person is playing as.
+    this.players = ["", ...rivals].map(name => ({ name, cpu: name && !people.includes(name) ? 1 : 0, at: 0, held: 0, banked: 0, guard: 0, double: 0, dice: 0 }));
+    this.turns = turns || PARTY.turns[this.people];
+  }
+  rand() { return rng(Math.imul(this.seed + ++this.n * 7919, 0x9E3779B1 | 0))(); }
+  any(list) { return list[Math.floor(this.rand() * list.length)]; }
+  on(kind) { return !!this.rule && this.rule.kind === kind; }
+  get now() { return this.players[this.who]; }
+  get people() { return this.players.filter(p => !p.cpu).length; }
+  get stride() { return this.on("far") ? 2 : 1; }
+  // What a space is just now. On the Loading Dock the trucks move on every turn.
+  kind(i, round = this.round) { const s = this.spaces[i]; return s.bay === undefined ? s.kind : (s.bay + round) % 3 ? "bay" : "van"; }
+  // The spaces up to n steps on from i.
+  ahead(i, n) { return n ? [i, ...this.spaces[i].to.flatMap(j => this.ahead(j, n - 1))] : [i]; }
+  // Whether a space can be made out by whoever is playing.
+  lit(i) { return this.board !== "night" || this.seen.includes(i) || this.ahead(this.now.at, 3).includes(i); }
+  // Where a belt leads, for a move that ends on one.
+  lands(i) { while (this.kind(i) === "belt") i = this.spaces[i].to[0]; return i; }
+  // How many spaces it is to the nearest truck.
+  toTruck(i) { let now = [i]; for (let n = 0; n < 40; n++) { if (n && now.some(j => this.kind(j) === "van")) return n; now = [...new Set(now.flatMap(j => this.spaces[j].to))]; } return 40; }
+  // Every way to go n spaces from i, as lists of spaces.
+  routes(i, n) { return n ? this.spaces[i].to.flatMap(j => this.routes(j, n - 1).map(r => [j, ...r])) : [[]]; }
+  // The kinds of space that a number on the die could end on.
+  reach(n, i = this.now.at) { return [...new Set(this.routes(i, n * this.stride).map(r => this.lands(r.length ? r[r.length - 1] : i)).map(j => this.lit(j) ? this.kind(j) : "dark"))]; }
+  // What the die says: one number, or two to choose from.
+  roll(p = this.now) { const one = () => 1 + Math.floor(this.rand() * 6), out = p.dice ? [one(), one()] : [one()]; p.dice = 0; return out; }
+  // One space on. Returns how many boxes the truck took there.
+  step(j, p = this.now) { p.at = j; if (!this.seen.includes(j)) this.seen.push(j); if (!--this.moves && this.kind(j) === "belt") this.moves = 1; return this.kind(j) === "van" && !this.on("flat") ? this.deliver(p) : 0; }
+  // Landing right on a truck. Its extra boxes go straight on it.
+  tip(p = this.now) { if (this.on("flat")) return 0; p.banked += PARTY.bonus; return PARTY.bonus; }
+  deliver(p = this.now, most = Infinity) { const n = Math.min(p.held, most); p.held -= n; p.banked += n; return n; }
+  earn(boxes, p = this.now) { const n = (boxes && boxes + (this.board === "night" ? 1 : 0)) * (this.on("pay") ? 2 : 1) * (p.double ? 2 : 1); p.double = 0; p.held += n; return n; }
+  shred(p = this.now) { if (p.guard) { p.guard = 0; return 0; } const n = this.on("jam") ? p.held : Math.ceil(p.held / 2); p.held -= n; return n; }
+  // Somebody to swap with, by luck. Then it is boxes or places.
+  mate(p = this.now) { return this.any(this.players.filter(q => q !== p)); }
+  swap(q, what = "held", p = this.now) { [p[what], q[what]] = [q[what], p[what]]; }
+  // Two different helpers to pick from, the same two if asked again.
+  helpers() { if (!this.offer) { const all = Object.keys(HELPERS), a = this.any(all); this.offer = [a, this.any(all.filter(k => k !== a))]; } return this.offer; }
+  help(kind, p = this.now) { this.offer = null; if (kind === "courier") return this.deliver(p, 3); if (kind === "snack") return p.held += 2; p[kind] = 1; }
+  change() { this.rule = { kind: this.any(Object.keys(RULES).filter(k => !this.on(k) && (k !== "flat" || this.round < this.turns - PARTY.last))), left: PARTY.last }; return this.rule.kind; }
+  // On to whoever is next. A rule lasts out the turn it came in, and then its full number.
+  next() {
+    this.moves = 0; this.offer = null; this.phase = "roll";
+    if (++this.who < this.players.length) return;
+    this.who = 0;
+    if (this.round % PARTY.hands === 0 || this.round === this.turns) this.phase = "hands"; else this.turn();
+  }
+  turn() { if (this.rule && --this.rule.left < 0) this.rule = null; this.scores = []; this.phase = this.round < this.turns ? "roll" : "over"; if (this.phase === "roll") this.round++; }
+  // Who is still to do the job for everybody, of the real people, or -1.
+  get due() { return this.players.findIndex((p, i) => !p.cpu && this.scores[i] == null); }
+  // A job for everybody: `scores` has what the real people made. Equal scores share a prize. Returns each one's [score, boxes].
+  hands(scores = this.scores) {
+    const all = this.players.map((p, i) => p.cpu ? this.toil(p) + this.rand() * 0.99 : scores[i]), out = all.map(s => [s, s >= 1 ? PARTY.prize[all.filter(q => q > s).length] : 0]);
+    out.forEach(([, n], i) => { this.players[i].banked += n; }); this.turn();
+    return out;
+  }
+  // How many of a job's five boxes a rival makes.
+  toil(p = this.now) { const q = PARTY.job[this.level] + RIVALS[p.name][5] - (this.on("half") ? 0.12 : 0); let n = 0; for (let i = 0; i < 5; i++) n += this.rand() < q; return n; }
+  worth(kind, p) {
+    const [, van, job, fear] = RIVALS[p.name], late = this.round >= this.turns - 1, most = Math.max(...this.players.filter(q => q !== p).map(q => q.held));
+    return kind === "van" ? p.held * van * (late ? 3 : 1) : kind === "job" ? 5 * PARTY.job[this.level] * (this.on("pay") || p.double ? 2 : 1) * job * (late ? 0.25 : 0.6) : kind === "shred" ? p.guard ? 0 : -p.held * (this.on("jam") ? 1 : 0.5) * fear : kind === "swap" ? (most - p.held) * 0.2 : 1;
+  }
+  // A rival's whole turn. Returns what happened, so that it can be shown.
+  rival() {
+    const p = this.now, value = r => this.worth(this.kind(this.lands(r[r.length - 1])), p) + (!this.on("flat") && r.some(j => this.kind(j) === "van") ? this.worth("van", p) : 0);
+    const best = n => this.routes(p.at, n * this.stride).map(r => [value(r), r]).sort((a, b) => b[0] - a[0])[0], n = this.roll().sort((a, b) => best(b)[0] - best(a)[0])[0];
+    const route = best(n)[1], from = p.at; this.moves = route.length;
+    const took = route.map(j => this.step(j, p)); while (this.moves) { route.push(this.spaces[p.at].to[0]); took.push(this.step(route[route.length - 1], p)); }
+    const kind = this.kind(p.at), out = { who: this.who, n, from, route, kind, took };
+    if (kind === "job") out.boxes = this.earn(this.toil());
+    if (kind === "van") out.boxes = this.tip();
+    if (kind === "shred") { out.safe = !!p.guard; out.boxes = this.shred(); }
+    if (kind === "bay") p.held += out.boxes = 1;
+    if (kind === "swap") {                                  // a bigger pile, or a better place for the pile they have
+      const q = this.mate(), pile = (q.held - p.held) * 0.8, place = (this.toTruck(p.at) - this.toTruck(q.at)) * p.held * 0.12;
+      out.other = this.players.indexOf(q); out.what = pile >= place ? "held" : "at"; this.swap(q, out.what);
+    }
+    if (kind === "cup") { const two = this.helpers(), like = RIVALS[p.name][4], pick = two.includes(like) ? like : two[0]; out.help = pick; this.help(pick); }
+    if (kind === "clock") out.rule = this.change();
+    this.next();
+    return out;
+  }
+  // 0 for first. Boxes still being carried settle a tie, and a tie after that is shared.
+  place(i) { const score = p => p.banked * 1000 + p.held; return this.players.filter(p => score(p) > score(this.players[i])).length; }
+  get pay() { return partyPay(this.rate, this.level, this.place(0), this.people, this.turns); }
+}
+// One decent Factory shift for this player, or nothing before their first Factory star: their best on any rank, but no more than its two stars take. In cents.
+const partyRate = save => !partyPays(save) ? 0 : Math.max(PARTY.least, ...Object.entries(save.factory).map(([r, f]) => Math.min(f.best, CONFIG.factory[r - 1].stars[0])));
+// A real person in a seat pays the same as an Easy neighbor, whatever the level.
+const partyPay = (rate, level, place, people = 1, turns = 10) => rate && Math.max(100, Math.round(rate * turns / 10 * (PARTY.rate[level] * (4 - people) + PARTY.rate[0] * (people - 1)) / 3 * PARTY.share[place] / 500) * 500);
+const partyPays = save => overtimeOpen(save);
+function recordParty(save, party) { save.income += party.pay; save.party.games++; if (!party.place(0)) save.party.wins++; }
+const packParty = ({ spaces, ...p }) => JSON.stringify({ v: 3, ...p });
+function readParty(text) {
+  try {
+    const raw = JSON.parse(text), must = ok => { if (!ok) throw Error("damaged"); }, whole = (v, lo, hi) => { must(Number.isInteger(v) && v >= lo && v <= hi); return v; };
+    must(raw.v === 3 && Object.hasOwn(BOARDS, raw.board) && ["roll", "move", "space", "hands", "over"].includes(raw.phase) && raw.rivals.length === 3 && new Set(raw.rivals).size === 3 && raw.rivals.every(n => Object.hasOwn(RIVALS, n)) && raw.players.length === 4);
+    const p = new Party({ board: raw.board, level: whole(raw.level, 0, 2), rivals: raw.rivals, people: raw.rivals.filter((n, i) => !raw.players[i + 1].cpu), turns: whole(raw.turns || [0, 10, 8, 6, 6][raw.players.filter(q => !q.cpu).length], 1, 20), rate: whole(raw.rate, 0, 1e9), seed: whole(raw.seed, 0, 2 ** 31) });
+    Object.assign(p, { n: whole(raw.n, 0, 1e6), round: whole(raw.round, 1, p.turns), who: whole(raw.who, 0, 3), phase: raw.phase, moves: whole(raw.moves, 0, 12) });
+    p.seen = raw.seen.slice(0, 99).map(i => whole(i, 0, p.spaces.length - 1));
+    p.scores = raw.scores.slice(0, 4).map(v => { must(v === null || v >= 0 && v < 6); return v; });
+    if (raw.rule) { must(Object.hasOwn(RULES, raw.rule.kind)); p.rule = { kind: raw.rule.kind, left: whole(raw.rule.left, 0, PARTY.last) }; }
+    if (raw.offer) { must(raw.offer.length === 2 && raw.offer.every(k => Object.hasOwn(HELPERS, k))); p.offer = raw.offer; }
+    p.players.forEach((q, i) => { const o = raw.players[i]; whole(o.at, 0, p.spaces.length - 1); Object.assign(q, { at: o.at, held: whole(o.held, 0, 1e5), banked: whole(o.banked, 0, 1e5), guard: whole(o.guard, 0, 1), double: whole(o.double, 0, 1), dice: whole(o.dice, 0, 1) }); });
+    return p;
+  } catch { return null; }
+}
+// The three kinds of job, each worth up to five boxes: a sheet of three boxes to cut, five shapes with a square missing, and five shapes to judge.
+const JOBS = { cut: ["Quick Cut", "Cut the sheet into three boxes and fold them. One box for each, one for using every square, and one more for speed."], spot: ["Last Square", "Five shapes are each one square short. Pick the only place where the last square makes a box. One box for each right answer."], look: ["Quick Look", "Five shapes come down the belt. Does a plain one fold into a box? Does a printed one make the customer's box? One box for each right answer."] };
+const makeCutJob = seed => makePuzzle(11, 5, 9, seed, 3);
+// Boxes for the cutting sheet: one each, one for using every square, and one for doing that in half the time.
+const sheetBoxes = (made, done, t, limit) => made + (done ? t <= limit / 2 ? 2 : 1 : 0);
+// Five shapes of five squares, each with four places to put a sixth. Only one of them makes a box. Only the first has a row of four, and the rest have wrong places that look right.
+function makeSpots(seed) {
+  const rand = rng(seed), any = list => list[Math.floor(rand() * list.length)], out = [], easy = new Set(FAKES.easy.map(canonical)), seen = new Set();
+  const long = cells => cells.some(([x, y]) => [[1, 0], [0, 1]].some(([a, b]) => [1, 2, 3].every(n => cells.some(c => c[0] === x + a * n && c[1] === y + b * n))));
+  while (out.length < 5) {
+    const net = any([...orientations(any(NETS)).values()]).map(c => [...c]), gone = any(net), cells = net.filter(c => c !== gone), ks = cells.map(c => key(...c)), id = canonical(cells);
+    if (seen.has(id) || new Sheet(ks).piece(ks[0]).size !== 5 || long(cells) !== !out.length) continue;
+    const wrong = [...new Set(ks.flatMap(nbrs))].filter(k => !ks.includes(k)).map(xy).filter(c => !NET_IDS.has(canonical([...cells, c]))).map(c => [rand() + (out.length && easy.has(canonical([...cells, c])) ? 1 : 0), c]).sort((a, b) => a[0] - b[0]).slice(0, 3).map(q => q[1]);
+    if (wrong.length < 3) continue;
+    const spots = [gone, ...wrong].sort((a, b) => a[0] - a[1] - b[0] + b[1] || a[0] - b[0]);      // lettered from left to right as they are seen
+    seen.add(id); out.push({ cells, spots, right: spots.indexOf(gone) });
+  }
+  return out;
+}
+class LastSquare extends Inspection {
+  constructor(seed, pace = 1) { super(1, seed); this.items = makeSpots(seed); this.pace = pace; }
+  get over() { return this.at === 5; }
+  get limit() { return Math.round(PARTY.spotMs[Math.min(4, this.at)] * this.pace); }
+  stamp(i) { return this.judge(this.item.right === i ? 1 : 0); }
+}
+// Five shapes from up and down the Inspection ranks: a plain one first, a printed one last, and a mix between. Tougher rivals bring trickier prints.
+class QuickLook extends Inspection {
+  constructor(level, seed, pace = 1) {
+    super(1, seed); this.pace = pace;
+    const rand = rng(seed + 1), any = list => list[Math.floor(rand() * list.length)], print = 5 + level, from = (style, list = makeShapes(style, rand)) => ({ ...any(list), style });
+    do {
+      const prints = makeShapes(print, rand).slice(0, customerEvery(print)), middle = [from(2), from(print, prints), any([0, 1]) ? from(any([3, 4])) : from(print, prints)].sort(() => rand() - 0.5);
+      this.items = [from(any([1, 2])), ...middle, from(print, prints)];
+    } while (new Set(this.items.map(q => q.cells)).size < 5 || !this.items.some(q => q.good) || this.items.every(q => q.good));
+    this.first = this.items.findIndex(q => q.order);
+  }
+  get over() { return this.at === this.items.length; }
+  // The first printed shape gets half as much time again, to learn what the customer wants.
+  get limit() { return Math.round(inspectRules((this.item || this.items[4]).style).ms[0] * this.pace * (this.at === this.first ? 1.5 : 1)); }
+}
+
 // ===== END OF PURE LOGIC =====
 
 // ===== SCREEN =====
@@ -1592,7 +1819,7 @@ let game = null, paused = false, lastBeat = 0, lastKept = 0;              // the
 let tint = new Map();                                       // each cell's colour of paper
 let fresh = new Map(), scrap = null, fx = [];               // glowing cuts, squares in pieces too small to use, effects
 let sheet = new Sheet([]), extent, view, folds = [], flying = [], stroke, hover, base = "cut", held = [], dirty = false, last = 0;
-const tool = () => held.length ? held[held.length - 1].tool : base;
+const tool = () => (held.length ? held[held.length - 1].tool : base);
 const touched = () => { if (game && game.touched) game.touched(); };
 
 // Lay a sheet on the table. `outline` overrides the part of the grid to fit on screen.
@@ -1623,7 +1850,7 @@ setInterval(beat, 100);
 function play(g) {
   game = g; paused = false; lastBeat = performance.now(); held = [];
   covered(false);
-  document.body.className = "playing " + (g instanceof LessonGame ? "lesson" : g instanceof InspectGame ? "factory inspect" : g instanceof FactoryGame ? "factory" : g instanceof SheetGame ? "plan" : "training"); page.hidden = true; page.innerHTML = ""; cover();
+  document.body.className = "playing " + (g.look || (g instanceof LessonGame ? "lesson" : g instanceof InspectGame ? "factory inspect" : g instanceof FactoryGame ? "factory" : g instanceof SheetGame ? "plan" : "training")); page.hidden = true; page.innerHTML = ""; cover();
   $("#foot").innerHTML = "";
   for (const id of ["#chain", "#rule", "#needs", "#bar", "#count", "#order", "#clock"]) put(id, "");
   setTune(g.tune);
@@ -1698,7 +1925,10 @@ const ART = {
   plant: ".###........../.###........../.###....#....#/.###...##...##/.###..###..###/.###.####.####/.#############/##############/##############/##..##..##..##/##..##..##..##/##############/##############",
   look: "...#####....../..#######...../.###...###..../.##.....##..../##.......##.../##.......##.../##.......##.../.##.....##..../.###...###..../..#########.../...#########../.........####./..........####/...........##.",
   date: "..##......##../..##......##../##############/##############/##############/##..........##/##.##.##.##.##/##.##.##.##.##/##..........##/##.##.##....##/##.##.##....##/##..........##/##############",
+  van: "######...../######...../######.###./######.#..#/###########/###########/.##....##../.##....##..",
+  carton: "###########/#ooo###ooo#/#ooo###ooo#/#ooo###ooo#/#ooooooooo#/#ooooooooo#/#ooooooooo#/###########",
   plan: "##............/###.........../####........../#####........./######......../#######......./###.####....../###..####...../###...####..../###....####.../###########.../############../#############./##############",
+  dice: "##############/#............#/#.##......##.#/#.##......##.#/#............#/#............#/#.....##.....#/#.....##.....#/#............#/#............#/#.##......##.#/#.##......##.#/#............#/##############",
   late: ".....####...../...########.../..##......##../.##....#...##./.##....#...##./##.....#....##/##.....#....##/##.....####.##/##..........##/.##........##./.##........##./..##......##../...########.../.....####.....",
   tick: "..........##/.........###/........###./##.....###../###...###.../.###.###..../..#####...../...###....../....#......",
   lock: "..#####../.##...##./.##...##./#########/#########/####.####/####.####/#########/#########",
@@ -1941,37 +2171,65 @@ const VOICES = {
   pluck: (o, f, t, len, v = 1) => { note(o, f, t, 0.14, "sawtooth", 0.1 * v); note(o, f * 2, t, 0.07, "triangle", 0.12 * v); },
   bell: (o, f, t, len, v = 1) => { note(o, f, t, 1.1, "sine", 0.24 * v); note(o, f * 3, t, 0.35, "sine", 0.06 * v); }
 };
+// The tunes for Shift Change, in the order of BOARDS and then one for its start page. Three parts each. `alt` is the chords for the second, and `rest` a sound for the gap at the end.
+const PARTY_SONGS = [
+  // Factory Loop: a stamping press and a chugging bass
+  { bpm: 112, root: -4, scale: MINOR, chords: [0, 0, 3, 4], alt: [5, 3, 6, 4], order: [0, 1, 0, 2, 1, null], kick: "x...x...x...x.x.", press: "....x.......x...", clank: "..........x..x..", hat: "x.x.x.x.x.x.x.x.", bass: "0..00.7.0..04.6.", voice: "chip", rest: ["clank", "x...x...x.x.x..."],
+    lead: ["7.7...9.b...9.7.4...7...9.4.....a.a...9.a...7.5.8...6.8.b.......", "c...b.9.7...9...a...9.7.5...7...8...a...d...a...b...a.8.6.8.....", "7..9..7.4.......7..9..b.9.......a..9..7.5.......8..6..4.b......."] },
+  // Paper Path: light, with sheets sliding over each other
+  { bpm: 96, swing: 0.1, root: 5, scale: MAJOR, chords: [0, 5, 3, 4], alt: [3, 4, 2, 5], order: [0, 1, 0, 2, 1, null], kick: "x.......x.......", soft: true, swish: "....x.......x..x", bass: "0.......4.......", arp: "0.2.4.7.4.2.4.2.", pick: "pluck", voice: "bell", rest: ["swish", "x.x.x.x...x.x..."],
+    lead: ["b...9.7.9.......c...b.9.7.......a...7.5.7...9...8.......b.......", "a.a.c...a...9...b.b.d...b...a...9.9.b...9...8...c...9...7.......", "7.....9.b.......c.....b.9.......a.....9.7.......8...9...b......."] },
+  // Conveyor: it never stops moving
+  { bpm: 132, root: -2, scale: MINOR, chords: [0, 6, 5, 6], alt: [3, 3, 0, 4], order: [0, 1, 0, 2, 1, null], kick: "x...x...x...x...", hat: "..x...x...x...x.", clank: "............x.x.", bass: "0.0.7.0.0.0.7.0.", arp: "0247b74202479742", voice: "reed", rest: ["clank", "x.....x.....x..."],
+    lead: ["7.......b...9...8...6...a.......c.......9...b...a...8...6.......", "a...a.c.a...9...7...7.a.7...6...b...b.9.7...9...8...8.b.8.......", "..b...b...b.9.7...a...a...a.8.6...c...c...c.b.9...d...d...d.a.8."] },
+  // Loading Dock: an easy roll, and a truck backing up in the gap
+  { bpm: 92, swing: 0.2, root: -3, scale: [0, 2, 4, 5, 7, 9, 10], chords: [0, 3, 0, 4], alt: [5, 3, 0, 4], order: [0, 1, 0, 2, 1, null], kick: "x.....x.x.......", snare: "....x.......x...", hat: "x.x.x.x.x.x.x.x.", bass: "0...2...4...5...", comp: "..x.....x.x.....", voice: "reed", rest: ["beep", "x...x...x...x..."],
+    lead: ["7..9b...9.7.....a..97...5.......4..7b...9.7.....8..b8...6.......", "c...c.b.9.......a...a.9.7.......b...b.9.7.9.....8...b...8.......", "b.....9.7...4...a.....7.5...3...9.....7.4...2...b.....8.6...4..."] },
+  // Night Shift: a ticking clock, a few notes with an echo, and an owl
+  { bpm: 68, root: -5, scale: MINOR, chords: [0, 5, 3, 4], alt: [5, 6, 0, 0], order: [0, 1, 0, 2, 1, null], kick: "x........x......", soft: true, tick: "x...x...x...x...", bass: "0.......4.......", comp: "x...............", pad: true, echo: true, voice: "bell", rest: ["hoot", "........x..x...................."],
+    lead: ["7.....b.......9.c.......9.......a.....7.......5.8.......b.......", "9.......c.......a.......d.......b.....9.7.......4...............", "....7...b...........7...c...........7...a...........6...8......."] },
+  // The start page and the results
+  { bpm: 128, root: 0, scale: MAJOR, chords: [0, 5, 3, 4], alt: [3, 4, 5, 4], order: [0, 0, 1, 2, 1, null], kick: "x...x...x...x...", snare: "....x.......x.xx", hat: "..x...x...x...x.", bass: "0..0..4.7..4..2.", comp: "..x...x...x...x.", voice: "chip",
+    lead: ["7.7.9.b...9.7...c.c.b.9...7.9...a.a.c.a...9.7...8.9.b...8.......", "a...c...a.9.7...b...d...b.a.8...c...e...c.b.9...b.......8.9.a...", "b.b...b.b.9...7.c.c...c.c.9...7.a.a...a.a.7...5.8.8...b.8......."] }
+];
+// Sounds of the rooms, kept in time with the music.
+const ROOM = {
+  press: (o, t) => { hiss(o, t, 0.12, 0.3, 900, "lowpass", 300); note(o, 190, t, 0.1, "square", 0.08, 90); },
+  clank: (o, t) => { note(o, 1180, t, 0.09, "square", 0.022); note(o, 1730, t, 0.06, "square", 0.016); hiss(o, t, 0.03, 0.09, 4200); },
+  swish: (o, t) => hiss(o, t, 0.16, 0.13, 2600, "bandpass", 6500),
+  tick: (o, t) => { note(o, 2100, t, 0.025, "triangle", 0.07); hiss(o, t, 0.015, 0.05, 6000, "highpass"); },
+  beep: (o, t) => note(o, 990, t, 0.24, "square", 0.028),
+  hoot: (o, t) => note(o, 392, t, 0.32, "sine", 0.13, 349)
+}, ROOM_SOUNDS = Object.keys(ROOM);
 // Play one step of a chosen tune at time t.
 function playScore(o, s, step, t, len) {
-  const bar = s.bar || 16, i = step % bar, n = Math.floor(step / bar), chord = s.chords[n % s.chords.length], at = (row, k = step) => row ? row[k % row.length] : ".", hit = row => at(row, i) === "x";
+  const bar = s.bar || 16, i = step % bar, n = Math.floor(step / bar), whole = s.chords.length * bar, order = s.order || [0, 0, 1, 0, null], turn = order[Math.floor(step / whole) % order.length], chords = turn === 1 && s.alt || s.chords, chord = chords[n % chords.length], at = (row, k = step) => row ? row[k % row.length] : ".", hit = row => at(row, i) === "x";
   const f = (d, up) => pitch(s.root + s.scale[(d % 7 + 7) % 7] + 12 * Math.floor(d / 7) + up), deg = c => c === "." ? null : parseInt(c, 36);
   if (i % 2 && s.swing) t += len * 2 * s.swing;
   if (hit(s.kick)) note(o, 130, t, 0.12, "sine", s.soft ? 0.35 : 0.7, 42);
   if (hit(s.snare)) hiss(o, t, 0.1, 0.28, 1700);
   if (hit(s.rim)) note(o, 1700, t, 0.03, "triangle", 0.12, 1100);
   if (hit(s.hat)) hiss(o, t, 0.025, 0.09, 8000, "highpass");
+  for (const k of ROOM_SOUNDS) if (hit(s[k]) || turn === null && s.rest && s.rest[0] === k && at(s.rest[1]) === "x") ROOM[k](o, t);
   const low = deg(at(s.bass, i)), arp = deg(at(s.arp, i));
   if (low !== null) note(o, f(low + chord, -12), t, len * (s.bar ? 8 : 2), "triangle", 0.5);
-  if (arp !== null) VOICES[s.bar ? "bell" : "chip"](o, f(arp + chord, 0), t, len, 0.5);
+  if (arp !== null) VOICES[s.bar ? "bell" : s.pick || "chip"](o, f(arp + chord, 0), t, len, 0.5);
   if (hit(s.comp)) for (const k of s.pad ? [0, 2, 4, 6] : [0, 2, 4]) for (const [late, v] of s.echo ? [[0, 1], [3, 0.5], [6, 0.25]] : [[0, 1]]) note(o, f(chord + k, 0), t + late * len, s.pad ? len * 15 : len * 1.1, "triangle", (s.pad ? 0.06 : 0.09) * v);
   // The first tune twice, its answer, the first tune again, then a rest.
-  const whole = s.chords.length * bar, turn = [0, 0, 1, 0, null][Math.floor(step / whole) % 5], d = turn === null || !s.lead[turn] ? null : deg(at(s.lead[turn]));
+  const d = turn === null || !s.lead[turn] ? null : deg(at(s.lead[turn]));
   if (d !== null) for (const [late, v] of s.echo ? [[0, 1], [3, 0.5], [6, 0.25]] : [[0, 1]]) VOICES[s.voice](o, f(d, 12), t + late * len, len, v);
 }
 // `save.tune` is 0 to give each rank its own tune, 1 to 8 for one of SONGS, or 9 for a different one each round.
-const songFor = n => save.tune ? SONGS[save.tune === 9 ? Math.floor(Math.random() * SONGS.length) : save.tune - 1] : makeSong(n);
-function setTune(n) {
-  const same = tune === n || save.tune > 0 && save.tune < 9;
-  tune = n;
-  if (audio && !same) audio.song = null;
-}
+const songFor = n => save.tune ? SONGS[save.tune === 9 ? Math.floor(Math.random() * SONGS.length) : save.tune - 1] : n >= 80 ? PARTY_SONGS[n - 80] : makeSong(n);
+const setTune = n => { tune = n; };                         // the next beat picks it up, so passing through another page doesn't start a tune again
 function playMusic() {
   const a = audio;
   if (!a || a.c.state !== "running" || !save.music || save.muted) { if (a) a.next = 0; return; }
-  if (!a.song) { a.song = songFor(tune); a.step = 0; a.next = 0; }
+  if (a.song && a.on !== tune && !(save.tune > 0 && save.tune < 9)) a.song = null;
+  if (!a.song) { a.song = songFor(tune); a.on = tune; a.step = 0; a.next = 0; }
   const s = a.song, now = a.c.currentTime, late = game && game.shift && !game.shift.lesson && game.shift.late;
   if (a.next < now) a.next = now + 0.05;
-  const len = 15 / (s.bpm * (late ? 1.18 : 1));
+  const len = 15 / (s.bpm * (late ? 1.18 : game && game.rush ? 1.12 : 1));
   const tone = d => s.root + s.scale[((d % 7) + 7) % 7] + 12 * Math.floor(d / 7);
   for (; a.next < now + 0.2; a.next += len, a.step++) {
     const i = a.step % 16, bar = Math.floor(a.step / 16), chord = s.chords[Math.floor(bar / (tune ? 1 : 2)) % 4], t = a.next, o = a.music;
@@ -3183,7 +3441,7 @@ class InspectGame {
     if (pass !== null && !(still && k > 0.6)) this.piece(item, g.high, side, folds);
     const x = Math.max(74, Math.min(W - 74, this.mid + side * 0.35)), y = Math.max(this.rail + 34, Math.min(this.teeth - 30, g.high + (at.low - at.top) / 2)), big = view.w > 60 ? 2.5 : 2;
     ctx.label(pass === null ? "Missed" : pass ? "Pass" : "Reject", x, y, big, right ? TINT.mend : TINT.cut, "#ffffff");
-    ctx.label(`${g.pay > 0 ? "+" : ""}${money(g.pay)}`, x, y + 13 * big, big, right ? INK : TINT.cut, "#ffffff");
+    ctx.label(this.worth ? this.worth(g) : `${g.pay > 0 ? "+" : ""}${money(g.pay)}`, x, y + 13 * big, big, right ? INK : TINT.cut, "#ffffff");
   }
   get mode() { return "inspection"; }
   get redo() { return () => this.rank ? new InspectGame(this.rank) : new InspectGame(0, new Inspection(0, this.job.date, this.job.pay)); }
@@ -4252,9 +4510,9 @@ function showTitle() {
     <canvas id="home" role="img" aria-label="Your home. Tap the pet, house, field, vehicle or sky to change it."></canvas>
     <div class="menu">${fresh ? `<button id="start">New Here? Play the Tutorial</button>` : `<p id="news" role="status"></p>`}
     <button id="wear" title="Change Outfit"><i><canvas id="photo" aria-hidden="true"></canvas></i><em><canvas id="paper" aria-hidden="true"></canvas></em><span>${myTitle()}<span>${money(save.income)}</span></span></button>
-    <div class="modes">${modeButton("shop", "blue", "cut", "Workshop", Math.min(RANKS, promotions(save) + 1))}${modeButton("plant", "gold", "plant", "Factory", floors)}${modeButton("check", "teal", "look", "Inspection", INSPECT_TITLES.filter((_, i) => inspectionOpen(save, i + 1)).length)}<button id="plans" class="main"></button></div>
+    <div class="modes">${modeButton("shop", "blue", "cut", "Workshop", Math.min(RANKS, promotions(save) + 1))}${modeButton("plant", "gold", "plant", "Factory", floors)}${modeButton("check", "teal", "look", "Inspection", INSPECT_TITLES.filter((_, i) => inspectionOpen(save, i + 1)).length)}<button id="plans" class="main"></button><button id="party" class="violet" aria-label="Shift Change, a board game">${icon("dice")}<b>Shift Change</b></button></div>
     <div class="tail"><button id="file"></button><button id="guide">Help</button><button class="icon" data-mute>${$("#icons [data-mute]").innerHTML}</button><button class="icon" id="sound" title="Settings" aria-label="Settings">${icon("sliders")}</button></div></div>`);
-  for (const [id, go] of Object.entries({ start: () => showTutorial(0), wear: showWardrobe, shop: () => showRanks("training"), plant: () => showRanks("factory"), check: () => showRanks("inspection"), plans: () => showBlueprints(), guide: showHelp, file: showSaves, sound: showSettings })) if ($("#" + id)) $("#" + id).addEventListener("click", go);
+  for (const [id, go] of Object.entries({ start: () => showTutorial(0), wear: showWardrobe, shop: () => showRanks("training"), plant: () => showRanks("factory"), check: () => showRanks("inspection"), plans: () => showBlueprints(), party: showShift, guide: showHelp, file: showSaves, sound: showSettings })) if ($("#" + id)) $("#" + id).addEventListener("click", go);
   showMute(); sizeLogo();
   gather();
   if (!fresh) put("#news", itemsOwned(save).length ? "" : "Pass Inspection or work Factory shifts to furnish your plot.");
@@ -4407,6 +4665,484 @@ class LessonGame extends FactoryGame {
 }
 function showTutorial(n) { play(new LessonGame(n)); }
 
+// ---------- shift change ----------
+// The board is a page. The jobs are played on the paper, and come back to it.
+const PARTY_SLOT = "box-shift-party", stashedParty = () => readParty(stashedText(PARTY_SLOT));
+const SPACE_ART = {
+  job: ["#f7c62e", "....###....|...#...#...|..#######..|.#########.|.#...#...#.|.#..###..#.|.#########.|.#########."], van: ["#3fae62", "######.....|######.....|######.###.|######.#..#|###########|###########|.##....##..|.##....##.."],
+  shred: ["#e0322b", "###########|###########|...........|#.#.#.#.#.#|###########|.#.#.#.#.#.|...........|.#..#..#.#.|..#.#.#..#."], swap: ["#a765dc", "......#....|......##...|.########..|......##...|...#..#....|..##.......|.########..|..##.......|...#......."],
+  belt: ["#5b6069", "##...##....|.##...##...|..##...##..|...##...##.|...##...##.|..##...##..|.##...##...|##...##...."], bay: ["#b9b4b6", "##..##..##.|#.........#|...........|#.........#|#.........#|...........|#.........#|.##..##..##"], dark: ["#39406b", "...#####...|..##...##..|.......##..|.....###...|.....##....|...........|.....##....|.....##...."],
+  guard: ["#0f8f86", "###########|#....#....#|#....#....#|#....#....#|#####.#####|.#...#...#.|.#...#...#.|..##.#.##..|....###...."], double: ["#ef7f2c", ".......###.|#...#.#...#|.#.#......#|..#......#.|..#.....#..|.#.#...#...|#...#.#####"], dice: ["#fbfaf6", "#########|#.......#|#.#...#.#|#.......#|#...#...#|#.......#|#.#...#.#|#.......#|#########"],
+  cup: ["#42b4f0", "..#..#.....|...#..#....|...........|.########..|.########.#|.########.#|.########..|..######..."], clock: ["#fbfaf6", "...#####...|..#.....#..|.#...#...#.|.#...#...#.|.#...###.#.|.#.......#.|..#.....#..|...#####..."]
+};
+for (const k in SPACE_ART) SPACE_ART[k] = { colour: SPACE_ART[k][0], ink: k === "dark" ? "#aab2e6" : ["van", "shred", "swap", "belt", "guard"].includes(k) ? "#ffffff" : INK, rows: SPACE_ART[k][1].split("|") };
+const spaceIcon = (k, px = 2) => { const { rows, ink: fill } = SPACE_ART[k]; return `<svg class="art" viewBox="0 0 ${rows[0].length} ${rows.length}" style="width:${rows[0].length * px}px;height:${rows.length * px}px;fill:${fill}" aria-hidden="true"><path d="${squares(rows, "#")}"/></svg>`; };
+const spaceChip = (k, px) => `<i class="chip" style="background:${SPACE_ART[k].colour}">${spaceIcon(k, px)}</i>`;
+const whoIs = name => name ? CAST.find(p => p.name === name) : outfitWorn(save), boxesOf = n => `${n} ${n === 1 ? "box" : "boxes"}`;
+let party = null, seat = null, table = null, hurry = false;
+const keepParty = () => stash(PARTY_SLOT, party && packParty(party));
+
+// The page before a game: who to play against, where, and what it pays.
+const wish = { level: 1, board: "loop", rivals: null, real: [false, false, false] };
+// What to call somebody. Real people go by number once there is more than one of them.
+const nameOf = (g, i) => g.players[i].cpu ? g.players[i].name : g.people > 1 ? `Player ${g.players.slice(0, i + 1).filter(p => !p.cpu).length}` : "You";
+function showShift() {
+  party = null; seat = null;
+  const paid = partyPays(save), back = stashedParty(), any = () => Object.keys(RIVALS).map(n => [Math.random(), n]).sort((a, b) => a[0] - b[0]).slice(0, 3).map(q => q[1]);
+  if (!wish.rivals) wish.rivals = any();
+  show("setup", `<div class="hd"><h1>Shift Change</h1><div class="small"></div></div>
+    <div class="turns"><h2>Turns</h2>${PARTY.lengths.map(n => `<button data-t="${n}" aria-label="${n} turns">${n}</button>`).join("")}</div>
+    ${back ? `<div class="left"><p>You left a game on turn ${back.round} of ${back.turns}.</p><div class="small"></div></div>` : ""}
+    <div class="side"><h2>Board</h2><div class="boards">${[...Object.keys(BOARDS), "any"].map(b => `<button data-b="${b}"><canvas aria-hidden="true"></canvas><b>${b === "any" ? "Surprise Me" : BOARDS[b].name}</b></button>`).join("")}</div><p id="about"></p></div>
+    <div class="side"><div class="hd"><h2>Rivals</h2><div class="small"></div></div><div class="levels">${LEVELS.map((n, i) => `<button data-l="${i}">${n}</button>`).join("")}</div>
+    <div class="rivals">${wish.rivals.map((n, i) => `<button data-r="${i}"><canvas aria-hidden="true"></canvas><b></b><small></small></button>`).join("")}</div>
+    <p>Tap a rival to make them a real person.</p><div class="pays"></div></div>`, [["Clock In", startParty], ["How to Play", showHow]]);
+  addButton(page.querySelector(".side .small"), "Change", () => { wish.rivals = any(); showShift(); page.querySelector(".rivals").scrollIntoView({ block: "center" }); });
+  addButton(page.querySelector(".hd .small"), "Back", showTitle);
+  if (back) { addButton(page.querySelector(".left .small"), "Continue Game", () => { party = back; showBoard(); }, true); page.querySelector(".actions .main").textContent = "New Game"; }
+  const pick = () => {
+    const people = 1 + wish.real.filter(Boolean).length; let n = 1;
+    page.querySelectorAll("[data-r]").forEach((b, i) => { const real = wish.real[i]; b.setAttribute("aria-pressed", real); put(b.querySelector("b"), real ? `Player ${++n}` : wish.rivals[i]); put(b.querySelector("small"), real ? "Real Person" : RIVALS[wish.rivals[i]][0]); });
+    put("#about", wish.board === "any" ? "A board picked by luck." : BOARDS[wish.board].about); page.querySelectorAll("[data-t]").forEach(b => b.setAttribute("aria-pressed", +b.dataset.t === (wish.turns || PARTY.turns[people]))); page.querySelector(".levels").inert = people === 4; page.querySelector(".levels").style.opacity = people === 4 ? 0.45 : "";
+    page.querySelectorAll("[data-b]").forEach(b => b.setAttribute("aria-pressed", b.dataset.b === wish.board)); page.querySelectorAll("[data-l]").forEach(b => b.setAttribute("aria-pressed", +b.dataset.l === wish.level));
+    page.querySelector(".pays").innerHTML = !paid ? `<p>Pay starts with your first Factory star.</p>` : ["1st", "2nd", "3rd", "4th"].map((n, i) => `<div><small>${n}</small><b>${money(partyPay(partyRate(save), wish.level, i, people, wish.turns || PARTY.turns[people]))}</b></div>`).join("");
+  };
+  page.querySelectorAll("[data-b]").forEach(b => b.addEventListener("click", () => { wish.board = b.dataset.b; pick(); }));
+  page.querySelectorAll("[data-t]").forEach(b => b.addEventListener("click", () => { wish.turns = +b.dataset.t; pick(); }));
+  page.querySelectorAll("[data-l]").forEach(b => b.addEventListener("click", () => { wish.level = +b.dataset.l; pick(); }));
+  page.querySelectorAll("[data-r]").forEach(b => b.addEventListener("click", () => { wish.real[b.dataset.r] = !wish.real[b.dataset.r]; pick(); }));
+  pick(); drawSetup(); setTune(PARTY_TUNE);
+}
+function drawSetup() {
+  if (document.body.className !== "setup") return;
+  page.querySelectorAll(".rivals canvas").forEach((el, i) => drawPortrait(el, whoIs(wish.rivals[i])));
+  page.querySelectorAll("[data-b] canvas").forEach(el => {
+    const b = el.parentNode.dataset.b, c = el.pixels || (el.pixels = new Pixels(el)), w = el.clientWidth, h = el.clientHeight;
+    if (!w || !h) return;
+    c.start(w, h);
+    if (b === "any") { c.label("?", w / 2, h / 2 + 20, 4, INK); return c.finish(); }
+    const spaces = layBoard(b, 5).map(s => ({ ...s, kind: b === "night" ? "dark" : s.bay === 0 ? "van" : s.kind })), across = spaces.map(s => s.x - s.y), down = spaces.map(s => s.x + s.y), l = Math.min(...across) - 1, r = Math.max(...across) + 1, t = Math.min(...down), low = Math.max(...down) + 2;
+    const cell = Math.min((w - 4) * 2 / (r - l), (h - 4) * 4 / (low - t)), v = new View(cell, 0.5, w / 2 - (l + r) * cell / 4, h / 2 - (t + low) * cell / 8);
+    for (const s of spaces) slab(c, v, [s.x, s.y], [s.x + 1, s.y + 1], 0, SPACE_ART[s.kind].colour);
+    c.finish();
+  });
+}
+function startParty() {
+  const names = Object.keys(BOARDS);
+  party = new Party({ board: wish.board === "any" ? names[Math.floor(Math.random() * names.length)] : wish.board, level: wish.level, rivals: wish.rivals, people: wish.rivals.filter((n, i) => wish.real[i]), turns: wish.turns, rate: partyRate(save) });
+  wish.rivals = null; keepParty(); showBoard();
+}
+
+// ---------- the board ----------
+function slab(c, v, [x, y], [X, Y], h, colour) {
+  const side = (pts, k) => { c.beginPath(); pts.forEach(p => c.lineTo(...v.toScreen(p))); c.closePath(); c.fillStyle = css(hex(colour), k); c.fill(); c.strokeStyle = INK; c.lineWidth = 1.5; c.stroke(); };
+  if (h) { side([[X, y, 0], [X, Y, 0], [X, Y, h], [X, y, h]], 0.72); side([[x, Y, 0], [X, Y, 0], [X, Y, h], [x, Y, h]], 0.55); }
+  side([[x, y, h], [X, y, h], [X, Y, h], [x, Y, h]], 1);
+}
+const PIPS = [[], [[1, 1]], [[0, 0], [2, 2]], [[0, 0], [1, 1], [2, 2]], [[0, 0], [2, 0], [0, 2], [2, 2]], [[0, 0], [2, 0], [0, 2], [2, 2], [1, 1]], [[0, 0], [2, 0], [0, 1], [2, 1], [0, 2], [2, 2]]];
+// A die to be folded from one of the eleven shapes, so that `n` ends up on top. The number is settled before this: the shape is only for show.
+// Opposite sides add up to seven.
+function dieShape(n) {
+  const any = list => list[Math.floor(Math.random() * list.length)], cells = any([...orientations(any(NETS)).values()]), face = facings(cells), near = i => cells.filter(c => Math.abs(c[0] - cells[i][0]) + Math.abs(c[1] - cells[i][1]) === 1).length;
+  const root = any(cells.map((c, i) => i).filter(i => near(i) === Math.max(...cells.map((c, i) => near(i))))), way = (a, b) => face[a].reduce((s, v, i) => s + v * face[b][i], 0), left = [1, 2, 3].filter(m => m !== n && m !== 7 - n), num = [];
+  cells.forEach((c, i) => { if (num[i]) return; const o = cells.findIndex((c, k) => way(i, k) < 0), m = way(i, root) ? 0 : left.pop(); num[i] = m || (i === root ? 7 - n : n); num[o] = 7 - num[i]; });
+  const keys = cells.map(c => key(...c));
+  return { n, t: 0, root: keys[root], num: new Map(keys.map((k, i) => [k, num[i]])), links: keys.flatMap(k => nbrs(k).filter(b => k < b && keys.includes(b)).map(b => [k, b])) };
+}
+// Draws it with its bottom square in the middle of a place on the screen. `t` is how far folded it is, up to 1.
+function drawDie(c, X, Y, die, size) {
+  const [x, y] = xy(die.root), v = new View(size, 0.5, X - (x - y) * size / 2, Y - (x + y + 1) * size / 4), t = Math.min(1, Math.max(0, (die.t - 0.25) / 0.75)), bend = t * t * (3 - 2 * t) * Math.PI / 2;
+  const shape = (pts, fill) => { c.beginPath(); pts.forEach(p => c.lineTo(...v.toScreen(p))); c.closePath(); c.fillStyle = fill; c.fill(); }, sum = p => p.reduce((d, w, i) => d + w * v.toEye[i], 0);
+  for (const [k, q] of [...foldPose(die.links, die.root, () => bend)].sort((a, b) => a[1].reduce((d, p) => d + sum(p), 0) - b[1].reduce((d, p) => d + sum(p), 0))) {
+    const at = (a, b) => q[0].map((o, i) => o + (q[1][i] - o) * a + (q[3][i] - o) * b), flat = Math.abs((q[1][0] - q[0][0]) * (q[3][1] - q[0][1]) - (q[1][1] - q[0][1]) * (q[3][0] - q[0][0])), east = Math.abs((q[1][1] - q[0][1]) * (q[3][2] - q[0][2]) - (q[1][2] - q[0][2]) * (q[3][1] - q[0][1]));
+    shape(q, css([251, 250, 246], 0.66 + 0.34 * flat + 0.14 * east * (1 - flat))); c.strokeStyle = INK; c.lineWidth = 2; c.stroke();
+    for (const [i, j] of PIPS[die.num.get(k)]) { const a = 0.16 + i * 0.25, b = 0.16 + j * 0.25; shape([at(a, b), at(a + 0.18, b), at(a + 0.18, b + 0.18), at(a, b + 0.18)], INK); }
+  }
+}
+const CARTON = ["########", "#oo##oo#", "#oo##oo#", "#oooooo#", "#oooooo#", "########"];
+// Copy a small picture onto a drawing, its middle at a dot.
+function stampOn(c, X, Y, rows, colour) { const q = ink(colour), l = X - (rows[0].length >> 1), t = Y - (rows.length >> 1); rows.forEach((r, j) => [...r].forEach((s, i) => { const x = l + i, y = t + j; if (s === "#" && x >= 0 && y >= 0 && x < c.W && y < c.H) c.data[y * c.W + x] = q; })); }
+// The rooms the boards are in. Everything is in blocks, as at home, with the board from 0 to 16 and an aisle along the two walls behind it.
+const STEEL = "#8d99a3", HAZARD = "#f7c62e/stripe/#2a2628";
+const carton = (x, y, s = 1.1, z = 0) => [[x, y, z, s, s, s * 0.8, "#dca86c/box"]], pile = (x, y) => [...carton(x, y), ...carton(x + 1.15, y + 0.05), ...carton(x + 0.55, y, 1.1, 0.88)];
+const press = (x, y, colour = "#2f8f78") => [[x, y, 0, 2.6, 1.7, 1.5, colour], [x + 0.2, y + 0.15, 1.5, 2.2, 1.3, 0.6, STEEL], [x + 0.25, y + 1.7, 0.75, 1.1, 0.04, 0.5, "#24303a/pane/#8fe3a8"], [x + 1.75, y + 1.7, 0.9, 0.22, 0.04, 0.22, "#e0322b"], [x + 2.1, y + 1.7, 0.9, 0.22, 0.04, 0.22, "#f7c62e"]];
+const robot = (x, y) => [[x, y, 0, 1.2, 1.2, 0.4, STEEL], [x + 0.35, y + 0.35, 0.4, 0.5, 0.5, 1.5, "#ef7f2c"], [x + 0.35, y + 0.35, 1.9, 1.9, 0.5, 0.4, "#ef7f2c"], [x + 1.85, y + 0.42, 1.35, 0.32, 0.32, 0.55, "#37414b"]];
+const reel = (x, y, h = 1.5, colour = "#f4efe4") => [...soft(x, y, 0, 1.5, 1.5, h, colour, 0.15, 0.3), [x + 0.55, y + 0.55, h, 0.4, 0.4, 0.05, "#8a6a48"]], sheets = (x, y, colour, h = 0.8) => [[x, y, 0, 1.7, 1.3, 0.18, "#a9824f/plank"], [x + 0.08, y + 0.08, 0.18, 1.54, 1.14, h, colour + "/band"]];
+const runner = (x, y, w, d) => [[x, y, 0, w, d, 0.5, "#5b6069"], [x + 0.08, y + 0.08, 0.5, w - 0.16, d - 0.16, 0.06, "#3a3d44/tread/#6d727b"]], drum = (x, y, colour) => soft(x, y, 0, 0.95, 0.95, 1.2, colour + "/band/#ffffff", 0.08, 0.15);
+const lifter = (x, y) => [[x + 0.15, y - 0.05, 0, 0.45, 1.2, 0.45, "#2a2628"], [x + 1.25, y - 0.05, 0, 0.45, 1.2, 0.45, "#2a2628"], [x, y, 0.3, 1.9, 1.1, 0.55, "#f7c62e"], [x + 0.15, y + 0.1, 0.85, 0.9, 0.9, 0.9, "#f7c62e/cab/#8ecdf0"], [x + 1.95, y + 0.1, 0.1, 0.12, 0.9, 1.7, "#4b5058/rail"], [x + 2.07, y + 0.15, 0.12, 0.9, 0.8, 0.08, "#4b5058"]];
+const cupboard = (x, y, colour = "#4a6fa5") => [[x, y, 0, 1.6, 0.9, 2, colour + "/coach"]], deskLamp = (x, y) => [[x, y, 0, 0.18, 0.18, 2.3, "#2a2628"], [x - 0.25, y - 0.25, 2.3, 0.7, 0.7, 0.3, "#ffe08a"]];
+const turned = q => q.map(([x, y, z, w, d, h, look, lean]) => [y, x, z, d, w, h, look, lean]);      // the same thing along the other wall
+// Flat things on the walls: a window, a poster and a clock, `u` along from the back corner. `side` 0 is the right wall and 1 the left.
+const onWall = (u, z, w, h, look, out = 0.05) => side => side ? [-2.2, u, z, out, w, h, look] : [u, -2.2, z, w, out, h, look], pane = (u, look = "#eef3f6/pane/#8ecdf0") => onWall(u, 1.5, 2.2, 1.3, look);
+const poster = (u, colour) => [onWall(u, 1.5, 1.3, 1.3, colour), onWall(u + 0.2, 2.2, 0.9, 0.35, "#fbfaf6", 0.08), onWall(u + 0.2, 1.75, 0.6, 0.15, "#fbfaf6", 0.08)], wallClock = u => [onWall(u, 1.9, 0.95, 0.95, "#2a2628"), onWall(u + 0.12, 2.02, 0.7, 0.7, "#fbfaf6", 0.08), onWall(u + 0.42, 2.35, 0.12, 0.33, "#2a2628", 0.11), onWall(u + 0.42, 2.32, 0.3, 0.1, "#2a2628", 0.11)];
+const pipe = (z, colour) => onWall(-2, z, 16, 0.22, colour, 0.25);
+const HANDS = [["#37414b", "#0b8a5f", GOLD, "", "vest", "hard", GOLD], ["#26364d", "#ef7f2c", "#e8f04a", "long", "vest", "hard", "#ef7f2c"], ["#4b545d", "#f1eee8", "#2f8f78", "", "apron", "visor", "#2f8f78"], ["#37414b", "#3f6fb0", "#e8f04a", "", "vest", "hard", "#ffffff"]].map((look, i) => ({ name: "Hand " + i, look, ink: [FAIR, DEEP, TAN, ASHEN][i] }));
+// Each room: the floor, the walls with the band along the bottom of them, what hangs on the right wall and the left, what stands about, and who works there as [x, y, who].
+const LAMPS = [[-0.8, -0.8], [-0.7, 9.8], [11.6, -0.8]];
+const SHOPS = {
+  loop: { floor: "#a9a4a8/slab", wall: "#c4714f/brick", band: "#7d4634", walls: [[pane(1), pane(4.4), ...wallClock(7.9), pane(10.2), pipe(3.1, STEEL)], [pane(1), ...poster(4.6, "#1733c4"), pane(7.2), pane(10.6), pipe(3.1, STEEL)]],
+    things: () => [press(0.6, -2), pile(4.4, -1.7), cupboard(8, -2), drum(10.4, -1.6, "#3b78c9"), drum(11.6, -1.6, "#c9402f"), turned(press(1, -2, "#4a6fa5")), turned(pile(5.2, -1.7)), turned(cupboard(9, -2, "#c9402f")),
+      runner(3.7, 8.4, 8.8, 1.5), carton(4.2, 8.6, 1.05, 0.56), carton(7.4, 8.6, 1.05, 0.56), carton(10.6, 8.6, 1.05, 0.56), press(5.6, 5.6), robot(9.4, 5.5), drum(4.2, 11.2, "#f7c62e"), pile(9.6, 11)], hands: [[6.6, 11.4, 0], [12.4, 6.8, 1], [3.4, -0.5, 2], [-0.5, 4.2, 3]] },
+  path: { floor: "#b7a98f/plank", wall: "#e3d3ae", band: "#9c7a4b", walls: [[pane(1), ...poster(4.6, "#0b8a5f"), pane(7), pane(10.6)], [...wallClock(1.4), pane(3.8), pane(7.4), ...poster(11, "#c9402f")]],
+    things: () => [...[0.4, 2.2, 4].map(x => reel(x, -1.8, 1.8)), sheets(6.4, -1.6, "#f39ac6", 1.1), sheets(8.6, -1.6, "#7cc9ee", 0.7), cupboard(11, -2, "#0b8a5f"), ...[0.6, 2.4].map(y => turned(reel(y, -1.8, 1.8, "#d8c08a"))), turned(sheets(5, -1.6, "#8fdc62", 0.9)), turned(press(8.4, -2, "#c9402f")),
+      reel(10, 2, 1.2), reel(12, 2, 1.2, "#f0706c"), reel(14, 2.4, 1.2), sheets(10.2, 4.6, "#f7e04b", 0.5), sheets(13, 5, "#8fdc62", 0.4), press(1, 10.6, "#2f62b5"), sheets(1.4, 13.6, "#7cc9ee", 0.5), sheets(4.2, 13.8, "#f5a44a", 0.7), carton(5, 11, 1)], hands: [[12.6, 5.4, 0], [4.4, 12.8, 1], [8.2, -0.4, 2]] },
+  belts: { floor: "#9fb3ae/slab", wall: "#6f9c98", band: "#3f6663", walls: [[pane(0.6), pane(4), pane(7.4), pane(10.8), pipe(3.05, "#ef7f2c")], [...poster(1, "#f7c62e"), pane(3.4), ...wallClock(6.6), pane(8.6), pipe(3.05, "#ef7f2c")]],
+    things: () => [runner(0.4, -1.8, 13, 1.2), ...[1, 3.4, 5.8, 8.2, 10.6].map(x => carton(x, -1.7, 0.95, 0.56)), turned(robot(1, -1.7)), turned(pile(4.4, -1.7)), turned(robot(7.6, -1.7)), turned(drum(11, -1.6, "#c9402f")),
+      carton(2.9, 6, 1), carton(2.9, 9.6, 1), carton(12, 5, 1), drum(12, 10.6, "#3b78c9"), carton(7.4, 9.4, 1), drum(7.4, 14, "#f7c62e"), carton(7.4, 2.9, 1), drum(10, 2.9, "#0b8a5f")], hands: [[2.8, -0.35, 0], [-0.45, 3.5, 1], [-0.45, 10.2, 3], [9.2, -0.35, 2]] },
+  dock: { floor: "#7b7d85/grit", wall: "#8fa3b5", band: "#50657a", walls: [[pipe(3.15, "#f7c62e")], [pipe(3.15, "#f7c62e")]],
+    things: () => [lifter(4, 3.6), pile(9, 3.6), sheets(6.9, 4.8, "#8fdc62", 0.5), drum(12.2, 4, "#c9402f"), pile(3.4, 10.6), lifter(9.6, 11), carton(7.2, 11.2), drum(12.6, 10, "#3b78c9")], hands: [[12, 6, 1], [6.4, 11.6, 0], [-0.5, 10.2, 3]] },
+  night: { floor: "#6d7396/slab", wall: "#565d8c", band: "#3b4170", walls: [[...[0.8, 4.4, 8, 11.2].map(u => pane(u, "#8a90b5/pane/#10152f")), onWall(5, 2.1, 0.5, 0.5, "#fff3b0", 0.09), onWall(1.4, 2.3, 0.15, 0.15, "#ffffff", 0.09), onWall(9.2, 2, 0.15, 0.15, "#ffffff", 0.09)], [...[1, 4.6, 8.2].map(u => pane(u, "#8a90b5/pane/#10152f")), ...wallClock(11.6), onWall(2, 2.2, 0.15, 0.15, "#ffffff", 0.09), onWall(5.4, 1.9, 0.15, 0.15, "#ffffff", 0.09)]],
+    things: () => [press(1, -2), cupboard(5.4, -2), pile(8.4, -1.7), turned(press(2, -2, "#4a6fa5")), turned(pile(6.6, -1.7)), ...LAMPS.map(q => deskLamp(...q)), press(3, 7.6, "#4a6fa5"), pile(10, 5), reel(3.6, 11.4, 1), drum(10.4, 11.4, "#c9402f")], hands: [[5.6, 12, 3], [12.2, 9.4, 1]] }
+};
+// Behind the Loading Dock are its doors: a truck backed up to each one that is open, and shutters on the rest.
+function dockDoors(g, turn) {
+  return BOARDS.dock.bays.map((i, j) => { const { x, y } = g.spaces[i], side = +!x, u = (side ? y : x) * 16 / 7, open = g.kind(i, turn) === "van", flip = side ? turned : q => q;
+    return open ? flip([[u + 0.2, -2.15, 0.35, 1.9, 1.7, 1.9, "#f4f1ea"], [u + 0.2, -0.44, 0.45, 1.9, 0.05, 1.7, "#3fae62/coach/#dff3e4"], [u + 0.3, -0.42, 0.18, 0.35, 0.05, 0.2, "#e0322b"], [u + 1.65, -0.42, 0.18, 0.35, 0.05, 0.2, "#e0322b"], [u + 0.35, -0.9, 0, 0.4, 0.4, 0.4, "#2a2628"], [u + 1.55, -0.9, 0, 0.4, 0.4, 0.4, "#2a2628"]])
+      : flip([[u + 0.1, -2.2, 0, 2.1, 0.12, 2.4, "#59646f"], [u + 0.25, -2.08, 0, 1.8, 0.05, 2.2, "#c9ced3/tile"]]); });
+}
+// What is being shown decides when the board has to be drawn again: the turn moves the trucks, and light follows whoever is playing.
+const litNow = () => new Set([...seat.seen, ...party.ahead(seat.at[Math.max(0, seat.who)], 3)]);
+const boardKey = () => party.board === "dock" ? seat.turn : party.board === "night" ? [...litNow()].sort().join() : "";
+function drawBoard() {
+  const el = $("#board");
+  if (!el || !party || !seat) return;
+  const g = party, { spaces } = g, room = SHOPS[g.board], s = 16 / (g.board === "loop" ? 6 : 7), high = 0.22, night = g.board === "night", lit = night && litNow(), W = el.clientWidth, H = el.clientHeight, wall = Math.max(3.3, Math.min(5, (H / (W / 16.6) - 9.3) / 0.612));
+  table = null;
+  const v = drawScene(el, [-16.7, 16.7, -4.8, 32.9, wall + 0.1], (c, v) => {
+    const put = list => list.forEach(b => solid(c, v, b)), floor = room.floor;
+    put([[-2.4, -2.4, -0.35, 16.6, 2.4, 0.35, floor], [-2.4, 0, -0.35, 2.4, 14.2, 0.35, floor], [0, 0, -0.35, 16, 16, 0.35, floor], [-2.4, 14.2, -0.35, 2.4, 0.06, 0.35, HAZARD], [14.2, -2.4, -0.35, 0.06, 2.4, 0.35, HAZARD], [0, 16, -0.35, 16.2, 0.2, 0.35, HAZARD], [16, 0, -0.35, 0.2, 16.2, 0.35, HAZARD]]);
+    put([[-2.4, -2.4, 0, 0.2, 16.6, wall, room.wall], [-2.2, -2.4, 0, 16.4, 0.2, wall, room.wall], onWall(-2.2, 0, 16.4, 0.7, room.band, 0.04)(0), onWall(-2.2, 0, 16.4, 0.7, room.band, 0.04)(1)]);
+    room.walls.forEach((list, side) => list.forEach(f => solid(c, v, f(side))));
+    drawThings(c, v, [...room.things(), ...(g.board === "dock" ? dockDoors(g, seat.turn) : [])]);
+    const dot = (x, y, q) => { if (x >= 0 && y >= 0 && x < c.W && y < c.H) c.data[y * c.W + x] = q; };
+    for (const [x, y, who] of [...room.hands].sort((a, b) => a[0] + a[1] - b[0] - b[1])) { const [sx, sy] = v.toScreen([x, y, 0]).map(n => Math.round(n * c.k)); for (const [i, j, q] of shrink(HANDS[who], false)) dot(sx + i, sy + j, q); }
+    if (night) {                                            // dark, but for a pool of light round each lamp, in steps
+      const pools = LAMPS.map(([x, y]) => v.toScreen([x + 0.1, y + 0.1, 1.2]).map(n => n * c.k)), far = 3.4 * v.toScreen([1, 0, 0])[0] * c.k - 3.4 * v.toScreen([0, 0, 0])[0] * c.k;
+      for (let i = 0; i < c.data.length; i++) {
+        const p = c.data[i], x = i % c.W, y = Math.floor(i / c.W); if (!(p >>> 24)) continue;
+        const d = Math.min(...pools.map(([a, b]) => Math.hypot(x - a, (y - b) * 1.3))) / far, w = d < 0.45 ? 1 : d < 0.75 ? 0.6 : d < 1 ? 0.3 : 0, on = (n, dark, lit) => Math.min(255, n * (dark + (lit - dark) * w));
+        c.data[i] = (p & 0xff000000 | on(p >> 16 & 255, 0.62, 0.72) << 16 | on(p >> 8 & 255, 0.5, 0.96) << 8 | on(p & 255, 0.46, 1.08)) >>> 0;
+      }
+    }
+    for (const i of spaces.map((q, i) => i).sort((a, b) => spaces[a].x + spaces[a].y - spaces[b].x - spaces[b].y)) {
+      const q = spaces[i], kind = night && !lit.has(i) ? "dark" : g.kind(i, seat.turn), art = SPACE_ART[kind], [x, y] = v.toScreen([(q.x + 0.5) * s, (q.y + 0.5) * s, high]).map(n => Math.round(n * c.k));
+      slab(c, v, [q.x * s + 0.05, q.y * s + 0.05], [(q.x + 1) * s - 0.05, (q.y + 1) * s - 0.05], high, art.colour);
+      if (kind !== "belt") { stampOn(c, x, y, art.rows, art.ink); continue; }
+      const to = spaces[q.to[0]], a = to.x - q.x, b = to.y - q.y, at = (u, w) => v.toScreen([(q.x + 0.5 + a * u - b * w) * s, (q.y + 0.5 + b * u + a * w) * s, high]);      // arrows along the belt
+      for (const u of [-0.3, 0.02]) { c.beginPath(); [[u, -0.3], [u + 0.28, 0], [u, 0.3], [u + 0.12, 0.3], [u + 0.4, 0], [u + 0.12, -0.3]].forEach(p => c.lineTo(...at(...p))); c.closePath(); c.fillStyle = "#ffffff"; c.fill(); }
+    }
+    table = { c, still: c.data.slice(), s, high };
+  });
+  if (v && table) { Object.assign(table, { v, w: el.clientWidth, h: el.clientHeight, key: boardKey() }); drawSeats(); }
+}
+// Draw it again if the words under it have changed its size.
+function fitBoard() { const el = $("#board"); if (el && (!table || table.w !== el.clientWidth || table.h !== el.clientHeight)) drawBoard(); }
+// Where somebody stands: [x, y] on the board, a little apart from anybody on the same space.
+function seatAt(i) {
+  const at = seat.at[i], q = party.spaces[at], same = seat.at.map((a, j) => a === at ? j : -1).filter(j => j >= 0), k = same.indexOf(i), n = same.length, d = n > 1 ? (k - (n - 1) / 2) * 0.32 : 0;
+  return [(q.x + 0.5 + d) * table.s, (q.y + 0.5 - d) * table.s];
+}
+function drawSeats() {
+  if (table.key !== boardKey()) return drawBoard();
+  const { c, v, still, high } = table;
+  c.data.set(still); c.labels = [];
+  const all = seat.at.map((_, i) => ({ i, at: seat.slide && seat.slide.i === i ? seat.slide.at : seatAt(i) })).sort((a, b) => a.at[0] + a.at[1] - b.at[0] - b.at[1]);
+  for (const p of all) {
+    const [sx, sy] = v.toScreen([...p.at, high]).map(n => Math.round(n * c.k)), dot = (x, y, q) => { if (x >= 0 && y >= 0 && x < c.W && y < c.H) c.data[y * c.W + x] = q(c.data[y * c.W + x]); };
+    for (let j = -2; j <= 2; j++) for (let i = -7; i < 7; i++) if (Math.abs(i + 0.5) + Math.abs(j) * 2 < 8) dot(sx + i, sy + j, q => (q & 0xff000000 | (q >> 16 & 255) * 0.6 << 16 | (q >> 8 & 255) * 0.6 << 8 | (q & 255) * 0.6) >>> 0);
+    const hop = seat.slide && seat.slide.i === p.i ? seat.slide.hop : 0; let top = 0;
+    for (const [i, j, q] of shrink(whoIs(party.players[p.i].name), false)) { dot(sx + i, sy + j - hop, () => q); top = Math.min(top, j); }
+    // What they are carrying, stacked beside them: a box for one or two, another from three, and a third from six.
+    const held = seat.held[p.i], load = held > 5 ? 3 : held > 2 ? 2 : held ? 1 : 0;
+    for (let b = 0; b < load; b++) CARTON.forEach((row, j) => [...row].forEach((q, i) => dot(sx + 5 + i, sy - 3 - b * 5 + j - hop, () => ink(q === "#" ? INK : "#dca86c"))));
+    p.mark = [sx, sy + top - hop];
+  }
+  const p = all.find(q => q.i === seat.who);
+  if (p) { const [x, y] = p.mark, q = ink(party.players[seat.who].cpu ? INK : "#1733c4"); for (let j = 0; j < 6; j++) for (let i = -6 + j; i <= 6 - j; i++) if (y - 9 + j >= 0) c.data[(y - 9 + j) * c.W + x + i] = q; if (seat.pop) c.label(seat.pop[0], Math.max(60, Math.min(c.W / c.k - 60, x / c.k)), Math.max(26, (y - 18) / c.k), 2, seat.pop[1], "#ffffff"); else if (seat.die) c.label(String(seat.die), x / c.k, Math.max(26, (y - 18) / c.k), 2, "#ffffff", INK); }
+  // Folding happens in the middle of the board. Then the die waits in the corner while its number is used.
+  const W = c.W / c.k, H = c.H / c.k, two = seat.cubes && seat.cubes.length > 1;
+  (seat.cubes || []).forEach((die, i) => die.done ? drawDie(c, 34 + i * 54, H - 14, die, 40) : drawDie(c, W / 2 + (two ? (i - 0.5) * W * 0.46 : 0), H * 0.55, die, Math.floor(Math.min(two ? W / 9 : W / 6, H / 5) / 2) * 2));
+  c.finish();
+}
+const nap = ms => new Promise(r => setTimeout(r, hurry ? Math.min(ms, 15) : ms));
+// Everything on the board page, as `seat` has it: what has been shown so far, which can be behind the game itself.
+const helpNow = () => party.players.map(p => ["guard", "double", "dice"].filter(k => p[k]));
+const sitDown = () => ({ help: helpNow(), turn: party.round, seen: [...party.seen], at: party.players.map(p => p.at), held: party.players.map(p => p.held), banked: party.players.map(p => p.banked), who: party.phase === "roll" || party.phase === "move" || party.phase === "space" ? party.who : -1 });
+function hudBoard() {
+  const { rule } = party, last = rule && (rule.left ? `${rule.left} More ${rule.left === 1 ? "Turn" : "Turns"}` : "Last Turn");
+  put("#turn", `Turn ${party.round}/${party.turns}`); put("#law", rule ? `${RULES[rule.kind][0]}: ${last}` : "");
+  if (!(seat.who >= 0 && party.players[seat.who].cpu) && !seat.busy) seat.help = helpNow();      // a rival's turn is worked out before it is shown
+  page.querySelectorAll(".who > div").forEach((el, i) => { put(el.querySelector(".helps"), seat.help[i].map(k => spaceChip(k, 1.3333)).join("")); el.classList.toggle("on", i === seat.who); el.classList.toggle("lots", seat.banked[i] > 99 || seat.held[i] > 99); put(el.querySelector("b"), seat.banked[i]); put(el.querySelector("small"), String(seat.held[i])); put(el.querySelector("em"), nameOf(party, i)); el.setAttribute("aria-label", `${nameOf(party, i)}: ${seat.banked[i]} banked, carrying ${seat.held[i]}${seat.help[i].map(k => `, ${HELPERS[k][0]}`).join("")}`); });
+}
+function drawFaces() { page.querySelectorAll(".who canvas").forEach((el, i) => { drawPhoto(el, whoIs(party.players[i].name)); }); }
+// Words under the board, and what can be pressed. Each button is [label, what it does, a line under the label].
+function ask(text, buttons = []) {
+  put("#say", text);
+  const el = $("#choices"); el.innerHTML = ""; el.classList.toggle("lots", buttons.length > 2);
+  buttons.forEach(([label, go, more], i) => { const b = addButton(el, label, go, i === 0 && !more); if (more) b.insertAdjacentHTML("beforeend", `<small>${more}</small>`); });
+  fitBoard();
+}
+// How it works, a step at a time: a picture, a heading and a few words. A first game opens with them, and the start page has them all together.
+const boxesPic = (safe, load) => `<span class="counts"><span>${icon("van")} ${safe}</span><span>${icon("carton")} ${load}</span></span>`;
+const HOW = () => [
+  [spaceChip("van", 3), "The Goal", "Bank more boxes than anybody else before the last turn is over."],
+  [icon("dice"), "Your Turn", "Roll the die. It folds itself up, and the number on top is how far you go. What you land on is what you get. Everybody plays by the same rules."],
+  [spaceChip("job", 3), "Earn Boxes", "A Job is a quick puzzle worth up to 5 boxes. You carry those with you. They don't count yet!"],
+  [boxesPic(12, 4), "Bank Boxes", "Reach or pass a green truck and it banks everything you're carrying. By each name, the truck counts boxes banked and the carton counts boxes still being carried."],
+  [spaceChip("shred", 3) + spaceChip("swap", 3), "Watch Out", "A shredder eats half of what you're carrying, and a Swap makes two people trade boxes or places. Banked boxes are always safe."],
+  [spaceChip("cup", 3) + spaceChip("clock", 3), "Surprises", "A Break Room gives you a helper. One that waits its turn has a badge under your name card. Shift Change brings a new rule for a few turns. Every fifth turn, everybody does a job for bonus boxes. Tap any space to see what it does."]
+];
+async function howCards() { const all = HOW(); for (const [i, [pic, title, text]] of all.entries()) if (await card("", title, `${i + 1} of ${all.length}`, `<div class="pic">${pic}</div><p>${text}</p>`, i < all.length - 1 ? "Next" : "Start", i < all.length - 1 ? "Skip" : "")) return; }
+function showHow() {
+  show("help how", `<div class="hd"><h1>How to Play</h1><div class="small"></div></div>${HOW().map(([pic, title, text]) => `<div class="step"><div class="pic">${pic}</div><div><h2>${title}</h2><p>${text}</p></div></div>`).join("")}
+    <h2>The Spaces</h2>${spaceTable()}`, [["Back", showShift]]);
+  addButton(page.querySelector(".hd .small"), "Back", showShift);
+}
+const spaceTable = () => `<table class="spaces">${Object.entries(SPACES).map(([k, [name, text]]) => `<tr><td>${spaceChip(k, 2)}</td><td><b>${name}.</b> ${text}</td></tr>`).join("")}</table>`;
+// Ask, and wait for the answer: the number of the button.
+const pickOne = (text, buttons) => new Promise(done => ask(text, buttons.map(([label, more], i) => [label, () => { sfx("tick", 1); done(i); }, more])));
+// A card over the board, which has to be read.
+const card = (kind, title, name, text, button = "Got It", skip = "") => new Promise(done => {
+  const el = $("#card"); el.hidden = false; $("#choices").inert = true;
+  el.innerHTML = `<div>${kind ? spaceChip(kind, 4) : ""}<h2>${title}</h2>${name ? `<p class="name">${name}</p>` : ""}<div class="text">${text}</div><div class="small"></div></div>`;
+  addButton(el.querySelector(".small"), button, () => { el.hidden = true; $("#choices").inert = false; done(false); }, true).focus({ preventScroll: true });
+  if (skip) addButton(el.querySelector(".small"), skip, () => { el.hidden = true; $("#choices").inert = false; done(true); });
+});
+function showBoard(news, still) {
+  hurry = false; seat = sitDown();
+  show("board", `<div class="hd"><h1 id="turn"></h1><div class="small"></div></div><p id="law"></p>
+    <div class="who">${party.players.map(p => `<div role="img"><em></em><canvas aria-hidden="true"></canvas><span>${icon("van")}<b></b></span><span>${icon("carton")}<small></small></span><div class="helps"></div></div>`).join("")}</div>
+    <div class="table"><canvas id="board" role="img" aria-label="The board. Tap a space to see what it does."></canvas></div>
+    <p id="say" role="status"></p><div id="choices"></div><div id="card" hidden></div>`);
+  setTune(boardTune());
+  const mute = document.createElement("button"); mute.className = "icon"; mute.dataset.mute = ""; mute.innerHTML = $("#icons [data-mute]").innerHTML; page.querySelector(".hd .small").append(mute); showMute();
+  addButton(page.querySelector(".hd .small"), "Leave", showShift);
+  $("#board").addEventListener("click", e => {
+    if (!table || !table.v || seat.busy) return;
+    const r = e.target.getBoundingClientRect(), [x, y] = table.v.toGrid(e.clientX - r.left, e.clientY - r.top + table.high * table.v.up), q = party.spaces.find(q => q.x === Math.floor(x / table.s) && q.y === Math.floor(y / table.s));
+    if (q) { const i = party.spaces.indexOf(q), kind = party.board === "night" && !litNow().has(i) ? "dark" : party.kind(i, seat.turn); put("#say", `<b>${SPACES[kind][0]}.</b> ${SPACES[kind][1]}`); }
+  });
+  page.querySelectorAll(".who > div").forEach((el, i) => el.addEventListener("click", () => { if (!seat.busy) put("#say", seat.help[i].length ? seat.help[i].map(k => `<b>${HELPERS[k][0]}.</b> ${HELPERS[k][1]}`).join(" ") : `${nameOf(party, i)}: no helper just now.`); }));
+  hudBoard(); drawFaces(); drawBoard();
+  if (!still) runParty(party, seat, news).catch(e => { if (e !== GONE) throw e; });
+}
+// Plays the game on from wherever it is, until the player has something to do on the paper. If the page is left meanwhile, it stops.
+const GONE = {};
+async function runParty(g, mine, news = "") {
+  const here = q => { if (party !== g || seat !== mine || document.body.className !== "board") throw GONE; return q; }, wait = async p => here(await p);
+  const show = () => { Object.assign(mine, sitDown(), { slide: null, die: 0 }); hudBoard(); drawBoard(); };
+  const walk = async (i, to, ms = 230) => {
+    const from = seatAt(i); mine.at[i] = to; if (!mine.seen.includes(to)) mine.seen.push(to); const end = seatAt(i), n = calm.matches || hurry ? 0 : 6;
+    for (let k = 1; k < n; k++) { mine.slide = { i, at: from.map((a, j) => a + (end[j] - a) * k / n), hop: Math.round(Math.sin(k / n * Math.PI) * 4) }; drawSeats(); await wait(nap(ms / n)); }
+    mine.slide = null; sfx("tick"); drawSeats(); if (n < 1) await wait(nap(ms));
+  };
+  // A few words over whoever is playing, with the scores brought up to date.
+  const pop = (text, colour = TINT.mend) => { mine.pop = text ? [text, colour] : null; hudBoard(); drawSeats(); };
+  const bank = async (i, n) => { mine.held[i] = Math.max(0, mine.held[i] - n); mine.banked[i] += n; sfx("deliver"); pop(`Banked ${n}!`); await wait(nap(800)); pop(""); };
+  const throwDice = async (list, ms) => {
+    const dice = mine.cubes = list.map(dieShape), show = (t, done) => { dice.forEach(d => Object.assign(d, { t, done })); drawSeats(); };
+    if (!calm.matches) for (let k = 0; k < 20 && !hurry; k++) { show(k / 20); if (k > 5 && k % 5 === 0) sfx("fold", k / 5); await wait(nap(ms / 20)); }
+    show(1); sfx("box"); await wait(nap(500)); show(1, true);
+  };
+  if (g.round === 1 && !g.who && g.phase === "roll" && !save.party.told) { show(); await wait(howCards()); save.party.told = 1; keep(); }
+  if (g.round === 1 && !g.who && g.phase === "roll" && ["belts", "dock", "night"].includes(g.board)) { show(); await wait(card({ belts: "belt", dock: "bay", night: "dark" }[g.board], BOARDS[g.board].name, "", `<p>${BOARDS[g.board].about}</p>`)); }
+  for (;;) {
+    keepParty();
+    if (g.phase === "over") return endParty();
+    if (g.phase === "hands") {
+      show(); const i = g.due, job = Object.keys(JOBS)[Math.floor(rng(g.seed + g.round)() * 3)], first = !g.scores.length;
+      if (i < 0) { const out = g.hands(); keepParty(); return handsCard(out, g); }
+      mine.who = i; hudBoard(); drawSeats();
+      await wait(card("job", g.people > 1 ? `${nameOf(g, i)}'s Go!` : "All Hands!", JOBS[job][0], `<p>${JOBS[job][1]}</p>${first ? `<p>Everybody does this one. The best three have ${PARTY.prize[0]}, ${PARTY.prize[1]} and ${PARTY.prize[2]} boxes banked on the spot.</p>` : ""}`, "Start the Job"));
+      return startJob(job, i, (boxes, score) => { for (let k = 0; k <= i; k++) g.scores[k] = g.scores[k] ?? null; g.scores[i] = score; keepParty(); if (party === g) showBoard(); });
+    }
+    if (g.now.cpu) {                                        // a rival. The game has their whole turn at once, and the board shows it bit by bit
+      const p = g.now, turn = g.rival(); keepParty();
+      mine.who = turn.who; mine.busy = true; hudBoard(); ask(`${news ? news + " " : ""}${p.name}'s turn.`, [["Skip Ahead", () => { hurry = true; }]]); news = "";
+      await wait(nap(350)); await throwDice([turn.n], 700); mine.die = turn.n; drawSeats(); await wait(nap(150));
+      for (const [k, to] of turn.route.entries()) { await walk(turn.who, to, 150); if (turn.took[k]) await bank(turn.who, turn.took[k]); }
+      mine.die = 0; mine.cubes = null; put("#say", rivalNews(p, turn, g)); sfx(turn.kind === "shred" && turn.boxes ? "shred" : turn.kind === "job" ? "box" : turn.kind === "van" ? "deliver" : "tick");
+      Object.assign(mine, { held: g.players.map(q => q.held), banked: g.players.map(q => q.banked), at: g.players.map(q => q.at), help: helpNow() }); pop(turn.kind === "cup" ? "Helper!" : turn.safe ? "Saved!" : turn.kind === "job" || turn.kind === "bay" ? `+${turn.boxes}` : turn.kind === "shred" && turn.boxes ? `-${turn.boxes}` : turn.kind === "van" && turn.boxes ? `Banked ${turn.boxes}` : turn.other !== undefined ? "Swap!" : "", turn.kind === "shred" ? TINT.cut : TINT.mend);
+      await wait(nap(turn.kind === "swap" ? 1900 : 1300)); mine.pop = null; mine.busy = false;
+      if (turn.rule) await wait(card("clock", "Shift Change!", RULES[turn.rule][0], `<p>${RULES[turn.rule][1]}</p>`));
+      continue;
+    }
+    hurry = false; show();
+    const p = g.now, me = g.who, many = g.people > 1, You = nameOf(g, me);
+    if (g.phase === "roll") {
+      await wait(pickOne(`${news ? news + " " : ""}${many ? `${You}'s turn.` : "Your turn."} ${p.held ? g.round === g.turns ? `Last turn! Get past a truck to bank your ${boxesOf(p.held)}.` : `Carrying ${boxesOf(p.held)}.` : ""}`, [[p.dice ? "Roll Two Dice" : "Roll the Die"]]));
+      const two = g.roll(), leads = n => [...g.reach(n)].map(k => `<span title="${SPACES[k][0]}">${spaceChip(k, 2)}</span>`).join(""); mine.busy = true; ask(""); await throwDice(two, 1000); mine.busy = false;
+      const n = two.length > 1 ? two[await wait(pickOne("Two Dice. Pick one.", two.map(n => [`Move ${n * g.stride}`, leads(n)])))] : two[0];
+      g.moves = n * g.stride; g.phase = "move"; keepParty(); if (two.length < 2) { ask(`You rolled a ${n}.${g.stride > 1 ? ` Long Strides makes that ${g.moves}.` : ""}`.replace("You", You)); await wait(nap(450)); }
+    }
+    if (g.phase === "move") {
+      mine.busy = true; ask(`${g.moves} to go.`);
+      let riding = g.kind(p.at) === "belt" && g.moves === 1 && p.at !== mine.from;
+      while (g.moves) {
+        const left = g.moves, s = g.spaces[p.at]; let to = s.to[0];
+        if (s.to.length > 1) { mine.busy = false; const ends = s.to.map(j => g.reach((g.moves - 1) / g.stride, j)); to = s.to[await wait(pickOne(`Which way? ${g.moves} to go.`, s.ways.map((w, i) => [w, ends[i].map(k => `<span title="${SPACES[k][0]}">${spaceChip(k, 2)}</span>`).join("")])))]; mine.busy = true; ask(`${g.moves} to go.`); }
+        const took = g.step(to); mine.die = riding ? 0 : g.moves; await walk(me, to, riding ? 130 : 230); if (g.kind(p.at) === "belt" && g.moves === 1 && left === 1) riding = true; put("#say", riding && g.moves ? "Riding the belt!" : g.moves ? `${g.moves} to go.` : "");
+        if (took) await bank(me, took);
+        keepParty();
+      }
+      g.phase = "space"; keepParty(); mine.busy = false; mine.die = 0; mine.cubes = null; drawSeats();
+    }
+    if (g.phase === "space") {
+      const kind = g.kind(p.at), done = text => { news = text; g.next(); }; mine.who = me; hudBoard();
+      if (kind === "job") {
+        const job = Object.keys(JOBS)[Math.floor(rng(g.seed + g.round * 101 + p.at)() * 3)], times = (g.on("pay") ? 2 : 1) * (p.double ? 2 : 1);
+        await wait(card("job", "Job", JOBS[job][0], `<p>${JOBS[job][1]}</p>${times > 1 ? `<p>Every box counts ${times === 2 ? "double" : "four times"} this time.</p>` : ""}`, "Start the Job"));
+        return startJob(job, me, boxes => { const n = g.earn(boxes); g.next(); keepParty(); if (party === g) showBoard(`${You} earned ${n ? `${boxesOf(n)}. Pass a truck to bank them` : "nothing that time"}.`); });
+      }
+      if (kind === "van") { const n = g.tip(); sfx(n ? "deliver" : "tick"); mine.banked[me] = p.banked; pop(n ? `Banked ${n} Extra!` : ""); done(n ? `${You} landed right on the truck. ${n} extra boxes banked!` : "Flat Tire: the truck can't take anything."); }
+      else if (kind === "shred") { const safe = p.guard, n = g.shred(); sfx(n ? "shred" : "tick"); mine.held[me] = p.held; pop(n ? `-${n}` : safe ? "Saved!" : "", n ? TINT.cut : TINT.mend); done(safe ? "The Shredder Guard jammed it. Nothing lost." : n ? `The shredder ate ${boxesOf(n)}.` : "The shredder had nothing to eat."); }
+      else if (kind === "bay") { p.held++; mine.held[me] = p.held; sfx("box"); pop("+1"); done(`No truck in this bay, but ${many ? You : "you"} found a spare box.`); }
+      else if (kind === "swap") {
+        const q = g.mate(), them = g.players.indexOf(q), name = nameOf(g, them), off = i => g.toTruck(i);
+        const what = ["held", "at"][await wait(pickOne(`Swap with ${name}! Which one?`, [["Boxes", `Carry ${q.held}, not ${p.held}`], ["Places", `Truck in ${off(q.at)}, not ${off(p.at)}`]]))];
+        g.swap(q, what); sfx("mend"); show(); mine.who = me; pop("Swap!"); done(what === "held" ? `${You} traded boxes with ${name}, and now ${many ? "has" : "have"} ${p.held}.` : `${You} traded places with ${name}.`);
+      } else if (kind === "cup") {
+        const two = g.helpers(); keepParty(); const pick = two[await wait(pickOne("Break Room. Pick a helper.", two.map(k => [HELPERS[k][0], `${SPACE_ART[k] ? spaceChip(k, 1.3333).replace('"chip"', '"chip held"') + " " : ""}${HELPERS[k][1]}`])))], n = g.help(pick); sfx("bonus"); show(); mine.who = me; pop("Helper!");
+        done(pick === "courier" ? n ? `The courier banked ${boxesOf(n)}.` : "The courier found nothing to take." : pick === "snack" ? `${You} found 2 more boxes.` : `${HELPERS[pick][0]} is ready.`);
+      } else { const rule = g.change(); hudBoard(); sfx("order"); await wait(card("clock", "Shift Change!", RULES[rule][0], `<p>${RULES[rule][1]}</p>`)); done(""); }
+      keepParty();
+      if (news) { ask(news); await wait(nap(1100)); mine.pop = null; }
+    }
+  }
+}
+function rivalNews(p, t, g) {
+  const got = t.took.reduce((a, b) => a + b, 0), by = got ? ` ${boxesOf(got)} banked on the way.` : "";
+  return `<b>${p.name}</b> ` + ({ job: () => `earned ${boxesOf(t.boxes)} from a job.`, van: () => t.boxes ? `landed right on the truck: ${t.boxes} extra banked.` : "found the truck with a flat tire.", shred: () => t.safe ? "was saved by a Shredder Guard." : t.boxes ? `lost ${boxesOf(t.boxes)} to the shredder.` : "had nothing to shred.",
+    bay: () => "found a spare box in an empty bay.", swap: () => `traded ${t.what === "held" ? "boxes" : "places"} with ${nameOf(g, t.other).replace("You", "you")}.`, cup: () => `took a break: ${HELPERS[t.help][0]}.`, clock: () => "changed the rules." })[t.kind]() + by;
+}
+// Everybody's results, best first, then back to the board.
+async function handsCard(out, g) {
+  showBoard("", true); const order = out.map((q, i) => [...q, i]).sort((a, b) => b[0] - a[0]);
+  await card("van", "All Hands!", "", `<table class="eval">${order.map(([s, n, i]) => `<tr class="${g.players[i].cpu ? "" : "you"}"><td>${nameOf(g, i)}</td><td>${Math.floor(s + 1e-9)}/5</td><td>${n ? `+${n}` : "0"}</td></tr>`).join("")}</table>`);
+  if (party === g && document.body.className === "board") showBoard();
+}
+function endParty() {
+  const g = party, many = g.people > 1, wins = g.players.map((p, i) => i).filter(i => !g.place(i)), top = many ? wins[0] : 0, place = g.place(0), pay = g.pay, had = prizes(save), names = ["1st", "2nd", "3rd", "4th"], order = g.players.map((p, i) => [g.place(i), p, i]).sort((a, b) => a[0] - b[0]);
+  recordParty(save, g); changed(); party = null; stash(PARTY_SLOT); sfx(place < 2 ? "win" : "lose");
+  show("report", `<div class="result"><canvas id="portrait" aria-hidden="true"></canvas><div><h1>Shift Change<small>${BOARDS[g.board].name}${g.people < 4 ? `, ${LEVELS[g.level]}` : ""}</small></h1><div class="plate"><b>${many ? nameOf(g, top) : names[place]}</b><span>${many ? "1st" : "Place"}</span></div></div></div>
+    <p class="verdict">${many ? wins.length > 1 ? "It's a Tie!" : `${nameOf(g, top)} Wins!` : ["You Win!", "So Close!", "Good Shift!", "Better Luck Next Shift!"][place]}</p>${pay ? paidNews(pay) : ""}
+    <table class="eval"><tr><th colspan="2">Boxes Banked</th></tr>${order.map(([n, p, i]) => `<tr class="${g.players[i].cpu ? "" : "you"}"><td>${names[n]}, ${nameOf(g, i)}</td><td>${p.banked}</td></tr>`).join("")}</table>
+    ${homeNews(gained(had))}<p id="filed" role="status"></p>`, [["Play Again", showShift], ["Home", showTitle]]);
+  drawPortrait($("#portrait"), whoIs(g.players[top].name)); setTune(PARTY_TUNE);
+}
+
+// ---------- quick jobs ----------
+function startJob(kind, i, done) {
+  const g = party, seed = g.seed % 1e6 + g.round * 7 + g.players[i].at * 211 + i * 1e4 + (g.phase === "hands" ? 5e5 : 0), pace = g.on("half") ? 0.5 : 1;
+  play(kind === "look" ? new LookJob(new QuickLook(g.level, seed, pace), done) : kind === "spot" ? new SpotJob(new LastSquare(seed, pace), done) : new CutJob(seed, pace, done));
+}
+// The board's tune carries on through its jobs, a little faster.
+const boardTune = () => 80 + Object.keys(BOARDS).indexOf(party.board), PARTY_TUNE = 85;
+// A sheet with its own clock, standing in for a Workshop run.
+class CutJob extends TrainingGame {
+  constructor(seed, pace, done) {
+    super(1, { puzzles: [makeCutJob(seed)], at: 0, style: 1, results: [] });
+    Object.assign(this, { kind: "cut", finish: done, t: 0, limit: PARTY.cutMs * pace, slot: null, look: "plan job", leave: "Leave Game", rush: true });
+  }
+  get tune() { return boardTune(); }
+  start() {
+    theme(RANK_PAPER[5]);
+    addButton($("#foot"), "Reset", () => { if (!this.between && !paused) this.reset(); });
+    addButton($("#foot"), "Finish", () => { if (!this.between && !paused) this.end(false); });
+    this.load();
+  }
+  load() { this.between = false; this.shown = false; this.puzzle = this.run.puzzles[0]; base = "cut"; this.reset(); showTool(); }
+  tip() { return this.stuck ? "What's left won't all fit now, but every box still counts." : "Cut out three boxes and fold them. Use every square."; }
+  beat(ms) { if (this.between) return; this.t = Math.min(this.limit, this.t + ms); this.hud(); if (this.t >= this.limit) { stroke = null; this.end(false); } }
+  hud() {
+    const left = this.limit - this.t; $("#clock").classList.toggle("late", left < 6000);
+    put("#where", `${JOBS.cut[0]}<small>Up to 5 Boxes</small>`); put("#clock", clock(left)); this.shapes(this.puzzle.solution.length);
+  }
+  shapes(count) { put("#needs", this.made.map(i => netPicture(i, "done")).join("") + `<span class="unknown">?</span>`.repeat(Math.max(0, count - this.made.length))); }
+  box(cells) { sheet.remove(cells); this.made.push(netId(new Set(cells))); sfx("box", 0); this.think(); say(); this.hud(); if (!sheet.cells.size) this.end(true); }
+  end(done) {
+    if (this.between) return;
+    this.between = true; const n = sheetBoxes(this.made.length, done, this.t, this.limit), limit = this.limit;
+    fx.push({ t: 0, life: 1300, run: done ? `${boxesOf(n)}!` : boxesOf(n), colour: n ? TINT.mend : TINT.cut }); if (done) fx.push({ t: 0, life: 1200, ring: true }); sfx(n > 2 ? "bonus" : "late"); this.hud(); redraw();
+    setTimeout(() => { if (game === this) this.finish(n, n + 0.99 * (1 - this.t / limit)); }, 1400);
+  }
+  get mode() { return null; }
+  get redo() { return null; }
+  quit() { showShift(); }
+}
+class LookJob extends InspectGame {
+  constructor(job, done) { super(1, job); Object.assign(this, { finish: done, slot: null, look: "factory inspect job", leave: "Leave Game", back: true, rush: true, title: JOBS.look[0] }); }
+  get tune() { return boardTune(); }
+  hud() {
+    const { job } = this, { order } = job.item || job.items[4];
+    put("#where", `${this.title}<small>Up to 5 Boxes</small>`); $("#clock").classList.remove("late"); put("#clock", `${Math.min(5, job.at + (this.last ? 0 : 1))}/5`);
+    put("#needs", `<div class="money">${boxesOf(job.score)}</div>`); put("#chain", "");
+    if (order) drawWanted(order); else watch(job.over ? 0 : job.spent / job.limit, Array.from({ length: 10 }, (_, i) => { const r = job.results[i >> 1]; return r === undefined ? i >> 1 === job.at ? "now" : "" : r === 1 ? "ok" : "none"; }));
+  }
+  tip() { return (this.job.item || this.job.items[4]).order ? "Printed: does it make the customer's box, print side out?" : "Plain: does it fold into a box?"; }
+  left(...all) { const was = all[0]; super.left(...all); if (this.job.item && !this.job.item.order !== !was.order) say(); }      // a different question comes first
+  worth(g) { return g.right ? "+1 Box" : "0"; }
+  done() { const { job } = this; this.finish(job.score, job.score + 0.99 * Math.max(0, 1 - job.t / (5 * (this.most || 12000)))); }
+  get mode() { return null; }
+  get redo() { return null; }
+  quit() { showShift(); }
+}
+// Five squares lie on the bench with four places marked round them. The clock stops while the answer is shown.
+class SpotJob extends LookJob {
+  constructor(job, done) { super(job, done); Object.assign(this, { title: JOBS.spot[0], look: "factory inspect job spot", most: 9000, last: null }); }
+  start() {
+    theme(RANK_PAPER[3]); folds = []; flying = []; fx = []; stroke = null; hover = null;
+    [..."ABCD"].forEach((name, i) => addButton($("#foot"), name, () => this.choose(i)));
+    this.hud();
+  }
+  tip() { return this.last ? this.last.pick < 0 ? "Too slow! It went there." : this.last.right ? "Yes, that makes a box." : "Not that one. It went there." : "Where does the last square go?"; }
+  span(item) { return this.spanOf([...item.cells, ...item.spots]); }
+  fit(w, h) {
+    const like = matchMedia("(orientation: portrait)").matches ? CONFIG.ratioPortrait : CONFIG.ratioLandscape, floor = $("#foot").offsetTop - 10, top = 36, snap = v => Math.round(v / PIXEL) * PIXEL, whole = v => Math.max(1, Math.floor(v / (2 * PIXEL))) * 2 * PIXEL;
+    view = new View(1, 2, 0, 0); const spans = this.job.items.map(q => this.span(q)), wide = Math.max(...spans.map(q => q.right - q.left)), deep = Math.max(...spans.map(q => q.low - q.top));      // measured in squares
+    const cell = whole(Math.min(CONFIG.maxCell, (w - 20) * 2 / wide, (floor - top) * 2 / (deep * like))), high = whole(cell * like + 0.01);
+    view = new View(cell, high / cell, snap(w / 2), 0); view.up = snap(view.up); this.mid = snap(w / 2); this.middle = snap((top + floor) / 2);
+  }
+  beat(ms) {
+    const { job, last } = this;
+    if (last || job.over) return;
+    const { item } = job;
+    if (job.advance(ms)) this.show(item, -1, false);
+    this.hud();
+  }
+  choose(i) {
+    if (paused || this.last || this.job.over || game !== this) return;
+    beat();
+    if (this.last || this.job.spent < 150) return;          // a double tap must not answer the next one
+    const { item } = this.job; this.show(item, i, this.job.stamp(i).right);
+  }
+  tap(p) { const { item } = this.job, i = item && !this.last ? item.spots.findIndex(([x, y]) => x === Math.floor(p[0]) && y === Math.floor(p[1])) : -1; if (i >= 0) this.choose(i); }
+  show(item, pick, right) { this.last = { item, pick, right, t: 0 }; sfx("stamp", right ? 1 : 0); if (right) sfx("box", this.job.score - 1); this.hud(); say(right ? "" : this.tip()); redraw(); }
+  glide(dt) {
+    const { last } = this;
+    if (!last || paused) return false;
+    last.t += dt;
+    if (last.t > (last.right ? 1000 : 1500)) { this.last = null; say(); this.job.over ? this.done() : this.hud(); }
+    return true;
+  }
+  paint() {
+    const { last } = this, item = last ? last.item : this.job.item; if (!item) return;
+    const all = this.span(item), square6 = [...item.cells, item.spots[item.right]], own = this.spanOf(square6), snap = v => Math.round(v / PIXEL) * PIXEL, top = snap(this.middle - (all.top + all.low) / 2);
+    view.ox = snap(this.mid - (all.left + all.right) * view.w / 4); view.oy = top;
+    const spot = (c, fill, line) => { path(square(key(...c), 0, 0.06)); ctx.fillStyle = fill; ctx.fill(); ctx.strokeStyle = line; ctx.lineWidth = 2; ctx.setLineDash([6, 4]); ctx.stroke(); ctx.setLineDash([]); };
+    if (!last || !last.right) item.spots.forEach((c, i) => {
+      const [x, y] = view.toScreen([c[0] + 0.5, c[1] + 0.5, 0]), here = last && i === item.right, bad = last && i === last.pick;
+      spot(c, here ? "#8fe07a" : bad ? "#f0806f" : "#ffffff", INK); ctx.label("ABCD"[i], x, y + (view.w > 80 ? 9 : 6), view.w > 80 ? 3 : 2, INK);
+    });
+    if (last && last.right) { const k = calm.matches ? 0 : Math.min(1, Math.max(0, last.t / 1000 - 0.15) / 0.45); // folding, and coming to the middle as it does
+      const near = c => square6.filter(q => Math.abs(q[0] - c[0]) + Math.abs(q[1] - c[1]) === 1).length, [x, y] = square6.reduce((a, b) => near(b) > near(a) ? b : a), [X, Y] = view.toScreen([x + 0.5, y + 0.5, 0]);
+      this.piece({ cells: square6, marks: null }, top + own.top + snap((this.middle + view.h / 2 - Y) * k), (own.left + own.right - all.left - all.right) * view.w / 4 + snap((this.mid - X) * k), k);
+    }
+    else for (const c of [...item.cells].sort((a, b) => a[0] + a[1] - b[0] - b[1])) face(square(key(...c)), null);
+    if (last) { const x = this.mid, big = view.w > 60 ? 2.5 : 2; ctx.label(last.right ? "+1 Box" : last.pick < 0 ? "Missed" : "0", x, Math.max(30, last.right ? this.middle - view.h * 1.6 - 14 : top + all.top - 8), big, last.right ? TINT.mend : TINT.cut, "#ffffff"); }
+  }
+}
+
 // ---------- help and settings ----------
 function showHelp() {
   const key = (...k) => k.map(c => `<kbd>${c}</kbd>`).join(" ");
@@ -4430,6 +5166,10 @@ function showHelp() {
     <h2>Overtime</h2><p>Your first Factory star opens Overtime, the blue row above the Factory list. It has no closing time. The paper comes down by itself, faster and faster. Wasted squares cost no money here, but the shredder jams at ${CONFIG.overtime.jam} squares of scrap and that ends it. Each box you fold clears ${CONFIG.overtime.clears}. Your record is the most boxes folded, and you can clock out from the pause menu and keep your pay.</p>
     <h2>Inspection</h2><p>Opens when you clear Workshop rank ${CONFIG.inspect.opens}. Shapes come down a belt, ${CONFIG.inspect.count} to a shift. Pass the ones that fold into a box and reject the rest before they reach the shredder. ${CONFIG.inspect.streak} right in a row doubles your pay and ${2 * CONFIG.inspect.streak} triples it. A mistake costs up to three times the pay, but never more than the shift has made, and ends the run. The pay is added to your total when the shift ends. A bad shift never takes money away, but quitting early pays nothing. ${CONFIG.inspect.pass} right clears the rank, opens the next and earns a star. ${CONFIG.inspect.stars[0]} earns two, and all ${CONFIG.inspect.stars[1]} earns three.</p>
     <p>From rank 5 the shapes are printed, and a good one has to match the customer's box too, with the print on the outside. Prints that end up on opposite sides can never be seen together. From rank 7 some are mirror images: check that the prints go round in the same order. From rank 11 some shapes are brown. They lie print side down and you see the print through the paper, so it goes round the other way.</p>
+    <h2>Shift Change</h2><p>A board game against three of the locals. Roll the die to move, do jobs to earn boxes, and pass a truck to bank them. How to Play on its start page goes through it step by step.</p>
+    ${spaceTable()}
+    <p>Only banked boxes count, and boxes you are still carrying settle a tie. Every fifth turn there is a job for everybody. A longer game pays more. The better you finish and the tougher the rivals, the more it pays. You can leave a game and carry on later.</p>
+    <p>To play with other people, tap a rival on the start screen to give that seat to a real person. Pass the phone round, and everybody rolls for themselves and does their own jobs. The pay is Player 1's, and a real person counts the same as an Easy rival. Pay starts with your first Factory star.</p>
     <h2>Your Character and Home</h2><p>Your badge on the home screen changes your outfit. Anything you haven’t seen yet is marked New where you choose it. Promotions bring family and townsfolk to your home: tap someone, or point at them with a mouse, to see who they are. Most outfits come with Workshop promotions, and the rest are earned in other ways: tap a question mark to see how. Tap your pet, house, field, vehicle or sky to change those. Most of them arrive as your earnings grow, marked $ until they do. The ones marked ? are earned by playing: mostly pets from Inspection, houses from the Workshop, fields from Overtime, vehicles from the Factory, and one of each from Blueprints. Tap one to see how.</p>
     <h2>Keeping Your Progress</h2><p>If the game closes during a round, the round is waiting when you open it again. The game remembers your progress in this browser. Save File on the home screen keeps it in a file too. In Chrome or Edge on a computer, choose a file once and the game saves to it after every round and loads it when you open the game. Phones and other browsers don’t allow that, so there you save and load copies yourself. The button turns red when you have something new to copy.</p>
     <h2>Keys</h2><p>Hold a key to use that tool, and let go to return to the last one.</p>
@@ -4652,6 +5392,7 @@ addEventListener("keydown", e => {
   if (!game) return document.body.className === "wardrobe" && e.code === "Escape" ? showTitle() : titleKey(e);
   if (e.code === "Escape" || e.code === "KeyP") return paused ? resume() : pause();
   if (paused) return;
+  if (game.choose && !paused && !e.repeat) { const i = "ABCD".indexOf(e.code.replace("Key", "")), n = "1234".indexOf(e.code.replace("Digit", "")); if (i >= 0 || n >= 0) return game.choose(Math.max(i, n)); }
   if (e.code === "Space" && game.shift && !e.target.closest("button:not(.send)")) { e.preventDefault(); if (!e.repeat) startSend(); return; }
   const t = KEYS[e.code];
   if (!t || t === "fold" && game.auto) return;
@@ -4690,6 +5431,7 @@ canvas.addEventListener("pointermove", e => {
 });
 canvas.addEventListener("pointerdown", () => { if (swipe.on) swiped(swipe.stop(swipe.wait.length)); });
 canvas.addEventListener("pointerdown", strokeStart);
+canvas.addEventListener("pointerdown", e => { if (game && game.tap && !paused && !e.button) game.tap(gridAt(e)); });
 canvas.addEventListener("pointermove", strokeMove);
 canvas.addEventListener("pointerup", strokeEnd);
 canvas.addEventListener("pointercancel", strokeEnd);
@@ -4697,7 +5439,7 @@ canvas.addEventListener("pointerleave", () => { hover = null; redraw(); });
 for (const el of [canvas, $("#foot")]) el.addEventListener("contextmenu", e => e.preventDefault());      // holding a finger down must not open a menu
 canvas.addEventListener("touchstart", e => e.preventDefault(), { passive: false });      // no magnifier, page swipe or zoom from the paper
 new ResizeObserver(layout).observe(canvas);
-new ResizeObserver(() => { sizeLogo(); drawGraphs(); drawHome(); drawItems(); drawRack(); if (!$("#home") && $("#portrait")) drawPortrait($("#portrait"), $("#portrait").look); }).observe(page);
+new ResizeObserver(() => { drawBoard(); drawSetup(); sizeLogo(); drawGraphs(); drawHome(); drawItems(); drawRack(); if (!$("#home") && $("#portrait")) drawPortrait($("#portrait"), $("#portrait").look); }).observe(page);
 
 showMute();
 const left = [stashed(ROUND), dailyLeft(), stashed(PLAN)].find(q => q && !q.left);
