@@ -154,7 +154,8 @@ kbd { font: inherit; display: inline-block; min-width: 26px; padding: 2px 7px 0;
 @media (max-width: 430px) { .modes button { padding: 0 7px 4px; gap: 6px; } .modes small { min-width: 24px; padding: 0 4px; } }
 @media (max-width: 385px), (max-width: 400px) and (max-resolution: 2.4dppx) { .modes button { padding: 0 5px 3px; gap: 4px; } .modes button > .art { margin-right: 2px; } .modes small { min-width: 0; padding: 0; background: none; } }
 @media (max-width: 620px) and (orientation: landscape) { .modes button > .art { display: none; } }
-@media (max-width: 429px), (max-width: 700px) and (orientation: landscape) { #file > .art { display: none; } }
+@media (max-width: 429px), (max-width: 999px) and (orientation: landscape) { #file > .art { display: none; } }
+@media (max-height: 600px) and (orientation: portrait) { .title #page > #home { min-height: 190px; } }
 @media (max-width: 385px), (max-height: 600px) { .title header { padding-top: 4px; } .modes button { height: 56px; } }
 @media (max-width: 350px), (max-height: 400px) and (orientation: landscape) { .modes button { height: 52px; padding: 0 7px 3px; gap: 6px; } .modes small { min-width: 0; padding: 0; background: none; } #wear { height: 52px; grid-template-columns: 50px 1fr; gap: 10px; line-height: 1.05; } #wear canvas { width: 48px; height: 48px; } #wear em { left: 50px; } #start { min-height: 40px; } }
 @media (max-height: 340px) and (orientation: landscape) { .modes button { height: 48px; } .menu .tail { grid-template-columns: repeat(2, minmax(0, 1fr)) 36px 36px; gap: 6px; } #start { min-height: 34px; } .tail button { height: 40px; } .title #page { padding-top: 6px; padding-bottom: 6px; } .title header { padding-top: 2px; } #cover p { font-size: 15px; } #cover { padding: 6px; } }
@@ -3807,8 +3808,8 @@ function pick(kind) {
 }
 const drawItems = () => { if (picking) document.querySelectorAll("#pick .items canvas").forEach(el => drawItem(el, picking, +el.dataset.n)); };
 function endPick() { picking = null; $("#pick").remove(); $(".menu").hidden = false; drawHome(); }
-// The logo's letters, each cut from thick paper: o is its white face, x its blue edge one square deep, and # the ink round it. tools/make-icon.js uses this line too.
-const raise = logo => { const rows = logo.split("/"), out = []; for (let x = 0, from = -1; x <= rows[0].length; x++) { const ink = rows.some(r => r[x] === "#"); if (ink && from < 0) from = x; if (ink || from < 0) continue; const face = (i, j) => (rows[j] || "")[from + i] === "#" && i >= 0 && from + i < end, end = x, body = (i, j) => face(i, j) || face(i - 1, j - 1); out.push(Array.from({ length: rows.length + 3 }, (_, j) => Array.from({ length: x - from + 3 }, (_, i) => face(i - 1, j - 1) ? "o" : body(i - 1, j - 1) ? "x" : [-2, -1, 0].some(a => [-2, -1, 0].some(b => body(i + a, j + b))) ? "#" : ".").join(""))); from = -1; } return out; };
+// The logo's letters: o is the white face, and # the ink round it, one square thicker below and to the right. tools/make-icon.js uses this line too.
+const raise = logo => { const rows = logo.split("/"), out = []; for (let x = 0, from = -1; x <= rows[0].length; x++) { const ink = rows.some(r => r[x] === "#"); if (ink && from < 0) from = x; if (ink || from < 0) continue; const face = (i, j) => (rows[j] || "")[from + i] === "#" && i >= 0 && from + i < end, end = x, body = (i, j) => face(i, j) || face(i - 1, j - 1); out.push(Array.from({ length: rows.length + 3 }, (_, j) => Array.from({ length: x - from + 3 }, (_, i) => face(i - 1, j - 1) ? "o" : [-2, -1, 0].some(a => [-2, -1, 0].some(b => body(i + a, j + b))) ? "#" : ".").join(""))); from = -1; } return out; };
 const LOGO = raise(ART.logo);
 // The logo is as wide as the plot and the buttons. Its pixels stay whole, so any width left over goes between the letters.
 function sizeLogo() {
@@ -3816,10 +3817,10 @@ function sizeLogo() {
   if (!el) return;
   const sharp = devicePixelRatio || 1, wide = Math.floor(el.getBoundingClientRect().width * sharp), high = LOGO[0].length, gaps = LOGO.length - 1, ink = LOGO.reduce((n, l) => n + l[0].length, 0);
   // The gap between the words, after the X, counts as five.
-  const least = ink + (gaps + 4) * 2, px = Math.max(1, Math.floor(Math.min(wide / least, page.clientHeight * 0.16 * sharp / high))), spare = wide - least * px;
+  const least = ink + gaps + 4, px = Math.max(1, Math.floor(Math.min(wide / least, page.clientHeight * 0.16 * sharp / high))), spare = wide - least * px;
   const w = spare <= (gaps + 4) * px * 3 ? wide : least * px, step = (w - ink * px) / (gaps + 4), at = LOGO.map((l, i) => LOGO.slice(0, i).reduce((n, q) => n + q[0].length * px, 0) + Math.round(step * (i + (i > 2 ? 4 : 0))));
   const part = kind => LOGO.map((l, i) => squares(l, kind, px, at[i])).join("");
-  el.innerHTML = `<svg class="art" viewBox="0 0 ${w} ${high * px}" style="width:${w / sharp}px;height:${high * px / sharp}px" aria-hidden="true"><path d="${part("#")}"/><path fill="#fff" d="${part("o")}"/><path fill="#1c62c0" d="${part("x")}"/></svg>`;
+  el.innerHTML = `<svg class="art" viewBox="0 0 ${w} ${high * px}" style="width:${w / sharp}px;height:${high * px / sharp}px" aria-hidden="true"><path d="${part("#")}"/><path fill="#fff" d="${part("o")}"/></svg>`;
 }
 function titleKey(e) {
   const kind = { ArrowLeft: "pet", ArrowUp: "house", ArrowRight: "field", ArrowDown: "vehicle" }[e.code];
