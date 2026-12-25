@@ -110,7 +110,9 @@ table { border-collapse: collapse; } td { padding: 7px 10px 6px; border: 1.5px s
 .ranks #page > ol { flex: 1 1 0; min-height: 210px; overflow: auto; position: relative; list-style: none; padding: 0; display: grid; gap: 5px; align-content: start; }
 .ranks li { display: grid; grid-template-columns: 44px 1fr; gap: 4px; } .ranks li button { min-height: 48px; line-height: 1; } .num { background: var(--card); box-shadow: inset 0 0 0 2px var(--line); } .num[aria-pressed="true"] { background: var(--ink); color: #fff; box-shadow: none; }
 .go { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 5px 9px 8px; } .go span { text-align: right; } .go small { color: inherit; margin-top: 2px; } .go b { font-weight: inherit; text-align: left; } .go.gold { background: #f7c62e; color: var(--ink); box-shadow: inset 0 -4px #a87c10; }
-.star { display: block; flex: none; width: 30px; height: 30px; margin-left: auto; shape-rendering: crispEdges; } .lock { display: grid; place-items: center; background: #a49c9e; color: #37302f; line-height: 1; }
+.star { display: block; flex: none; width: 30px; height: 30px; shape-rendering: crispEdges; } .stars { display: flex; justify-content: center; gap: 14px; line-height: 1; white-space: nowrap; } .stars i { display: flex; align-items: center; gap: 5px; font-style: normal; } .stars .off path + path { fill: none; } .stars .off .star { opacity: 0.5; }
+.ranks .go { display: grid; grid-template-columns: 1fr auto; gap: 5px 8px; padding: 7px 9px 9px; } .ranks .go .stars { grid-column: 1 / -1; justify-content: flex-start; font-size: 15px; text-align: left; } .ranks .go .stars .star { width: 15px; height: 15px; } .ranks .go:has(small) > span:not(.stars) { grid-row: 1 / 3; grid-column: 2; align-self: center; } .ranks .go:has(small) .stars { grid-column: 1; }
+.lock { display: grid; place-items: center; background: #a49c9e; color: #37302f; line-height: 1; }
 .nets { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 8px; }
 .nets figure { background: var(--card); border: 1.5px solid var(--line); padding: 12px 6px 6px; display: grid; justify-items: center; gap: 8px; } .nets .net { --px: 3px; } .nets figcaption { font-size: 15px; line-height: 1; }
 kbd { font: inherit; display: inline-block; min-width: 26px; padding: 2px 7px 0; text-align: center; background: var(--slab); border-bottom: 3px solid var(--edge); }
@@ -134,13 +136,13 @@ kbd { font: inherit; display: inline-block; min-width: 26px; padding: 2px 7px 0;
 #start { min-height: 46px; padding-bottom: 3px; background: var(--blue); color: #fff; box-shadow: inset 0 3px #5b78f0, inset 0 -5px #0a1a78; }
 #pick { display: grid; gap: 6px; text-align: center; } #pick[hidden], .menu[hidden] { display: none; } #pick h2, #pick p { margin: 0; line-height: 1.1; } #pick p { min-height: calc(1.1em + 18px); } #pick p small, #chosen small { display: block; color: var(--ink); line-height: 1.2; } #pick .row { display: grid; grid-template-columns: 1fr 3fr 1fr; gap: 6px; } #pick .row button { min-height: 44px; padding-bottom: 3px; }
 .items { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; } .items button { padding: 3px 3px 7px; height: 62px; min-width: 0; min-height: 0; } .items canvas { display: block; width: 100%; height: 100%; } .items.six { grid-template-columns: repeat(6, 1fr); } .wardrobe #page > .rack { flex: 1 1 0; min-height: 210px; overflow: auto; display: grid; gap: 8px; align-content: start; padding: 0 4px 4px 1px; } .rack .items button { height: 118px; } .rack button:not(.shut) { padding: 2px 0 4px; } .wardrobe .top .small { margin-top: 0; } .wardrobe #chosen { min-height: 2.2em; }
-.week { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; } .week span { height: 56px; display: grid; align-content: space-between; justify-items: center; padding: 6px 0 5px; line-height: 1; font-size: 15px; background: var(--card); border: 1.5px solid var(--line); } .week .star { margin: 0; } .week .full { background: #f7c62e; } .week .now { outline: 3px solid var(--blue); outline-offset: -1px; }
+.week { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; } .week span { height: 56px; display: grid; align-content: space-between; justify-items: center; padding: 6px 0 5px; line-height: 1; font-size: 15px; background: var(--card); border: 1.5px solid var(--line); } .week .art { --px: 2px; } .week .full { background: #f7c62e; } .week .now { outline: 3px solid var(--blue); outline-offset: -1px; }
 
 .items .shut { color: #6c6872; } .items .on { background: #fff; outline: 3px solid var(--ink); outline-offset: -1px; }
 #news { line-height: 1.1; min-height: 2.2em; } #news:empty { display: none; } #news small { line-height: 1.2; }
 
-@media (min-resolution: 2dppx) { .modes .star { width: 22.5px; height: 22.5px; } }
-@media (min-resolution: 2.5dppx) { .modes .star { width: 20px; height: 20px; } :root { --mid: 20px; --big: 35px; } }
+@media (min-resolution: 2dppx) { .ranks .go .stars .star { width: 22.5px; height: 22.5px; } }
+@media (min-resolution: 2.5dppx) { .ranks .go .stars .star { width: 20px; height: 20px; } :root { --mid: 20px; --big: 35px; } }
 @media (max-width: 350px) { :root { --mid: 15px; --big: 30px; } }
 @media (orientation: landscape) {
   body { grid-template: minmax(0, 1fr) / minmax(0, 1fr) clamp(250px, 28vw, 340px); }
@@ -163,6 +165,8 @@ kbd { font: inherit; display: inline-block; min-width: 26px; padding: 2px 7px 0;
 @media (max-width: 600px) { .help table { width: 100%; table-layout: fixed; } .help td { padding: 6px 5px 5px; font-size: 15px; white-space: normal !important; } .help kbd { padding: 2px 5px 0; min-width: 22px; } }
 @media (max-width: 350px) { .tail { grid-template-columns: repeat(2, minmax(0, 1fr)) 36px 36px; gap: 6px; } #file { gap: 6px; } .modes { gap: 6px; } }
 @media (max-height: 340px) and (orientation: landscape) { .ranks .chart { height: 72px; } .ranks .graph { height: 56px; } .ranks .top canvas { height: 84px; } .about { font-size: 15px; } }
+@media (max-width: 350px), (max-width: 620px) and (orientation: landscape) { .stars { gap: 8px; } .stars i { gap: 3px; } .ranks .go .stars { gap: 6px; } .ranks .go .stars i { gap: 2px; } }
+@media (max-width: 620px) and (orientation: landscape) { .ranks .go .stars .star { width: 15px; height: 15px; } }
 @media (max-width: 370px) { #foot button { width: 72px; font-size: 15px; } }
 @media (max-width: 350px), (max-width: 620px) and (orientation: landscape) { #foot button { width: 62px; font-size: 15px; } }
 @media (max-height: 740px) and (orientation: portrait), (max-width: 500px) and (orientation: portrait) {   /* phones: leave the paper as much room as possible, for fingers */
@@ -248,7 +252,7 @@ const CONFIG = {
     { boxes: [4, 5], weights: 2, limit: 570, pace: 1.3 }, { boxes: [6, 6], limit: 660, pace: 1.5 }, { boxes: [5, 6], holes: true, limit: 660, pace: 1.5 },
     { boxes: [5, 6], weights: 9, limit: 750, pace: 1.7 }, { boxes: [6, 7], weights: 3, holes: true, limit: 900, pace: 2 }, { boxes: [7, 8], weights: 9, holes: true, limit: 1080, pace: 2.4 }
   ],
-  passScore: 70,
+  passScore: 70, passStars: [85, 100],        // points that clear a rank and earn one star, then two and three
   // Factory
   wasteBoxes: 1.125,                          // cost of a wasted square, in boxes, to the nearest dollar
   // The paper moves straight down the screen, so a row is every cell with the same x + y: 7 or 8 of them.
@@ -264,26 +268,28 @@ const CONFIG = {
   // Lifetime income that unlocks the home item in place i of the 40 for sale: $150 more for the first, and 12% more again for each one after,
   // so that an item is worth about one good shift at the rank a player has reached by then. Rounded to a tidy number of dollars.
   itemCents: i => { const d = 1250 * (1.12 ** (i + 1) - 1), to = d < 1000 ? 10 : d < 10000 ? 50 : 500; return Math.round(d / to) * to * 100; },
+  // `stars` is the pay, in cents, that earns two and three stars. Any money at all earns one. From simulated shifts: about what a good player
+  // makes on a decent day, and what an expert makes on most.
   factory: [                                  // cents per box; bomb gap and fuse in ms
-    { pay: 100, every: 20000, fuse: 35000 },
-    { pay: 200, every: 19000, fuse: 30000 },
-    { pay: 300, every: 18000, fuse: 26000 },
-    { pay: 500, every: 17000, fuse: 22000 },
-    { pay: 800, every: 16000, fuse: 18000 },
-    { pay: 1200, every: 14500, fuse: 15000 },
-    { pay: 1800, every: 12500, fuse: 12500 },
-    { pay: 2500, every: 11000, fuse: 11000 },
+    { pay: 100, stars: [12000, 25000], every: 20000, fuse: 35000 },
+    { pay: 200, stars: [25000, 50000], every: 19000, fuse: 30000 },
+    { pay: 300, stars: [35000, 75000], every: 18000, fuse: 26000 },
+    { pay: 500, stars: [60000, 125000], every: 17000, fuse: 22000 },
+    { pay: 800, stars: [90000, 190000], every: 16000, fuse: 18000 },
+    { pay: 1200, stars: [110000, 260000], every: 14500, fuse: 15000 },
+    { pay: 1800, stars: [150000, 340000], every: 12500, fuse: 12500 },
+    { pay: 2500, stars: [180000, 420000], every: 11000, fuse: 11000 },
     // Past the original: `belt` moves the paper down a row by itself, and rushed customers wait less and pay more.
-    { pay: 3200, every: 12000, fuse: 13000, belt: 14000 },
-    { pay: 4000, every: 10500, fuse: 10500, orderMs: 20000, orderBonus: 10 },
-    { pay: 5000, every: 12000, fuse: 12500, belt: 13000 },
-    { pay: 6500, every: 12000, fuse: 12500, belt: 12000, orderMs: 20000, orderBonus: 10 }
+    { pay: 3200, stars: [200000, 450000], every: 12000, fuse: 13000, belt: 14000 },
+    { pay: 4000, stars: [280000, 600000], every: 10500, fuse: 10500, orderMs: 20000, orderBonus: 10 },
+    { pay: 5000, stars: [300000, 650000], every: 12000, fuse: 12500, belt: 13000 },
+    { pay: 6500, stars: [325000, 850000], every: 12000, fuse: 12500, belt: 12000, orderMs: 20000, orderBonus: 10 }
   ],
   // Overtime: a shift with no end. `belt` is the time between rows, halving every `halfMs`. Wasted squares fill the shredder, and boxes clear it.
   overtime: { every: 16000, fuse: 16000, belt: 12000, halfMs: 240000, beltMin: 1200, jam: 50, clears: 2 },
   // Inspection: shapes in a shift, how many right clears a rank, the Workshop rank that opens it, how many right in a row raise the pay (up to `most`
   // times), what a mistake costs in shapes, and how often a new customer comes. Each rank: cents per shape, and ms to judge the first and last one.
-  inspect: { count: 30, pass: 27, opens: 3, streak: 10, most: 3, fine: 3, customer: 10, waitMs: 220, enterMs: 460 },
+  inspect: { count: 30, pass: 27, stars: [28, 30], opens: 3, streak: 10, most: 3, fine: 3, customer: 10, waitMs: 220, enterMs: 460 },
   inspectRanks: [
     { pay: 100, ms: [6500, 4000], nets: 6, fakes: "easy" }, { pay: 200, ms: [5500, 3000], fakes: "all" },
     { pay: 200, ms: [5500, 3000], fakes: "all", odd: 0.4 }, { pay: 300, ms: [4500, 2500], fakes: "hard", odd: 0.25 },
@@ -1101,8 +1107,10 @@ const factoryOpen = (save, r) => promotions(save) >= FACTORY_NEEDS[r - 1];
 const overtimeOpen = save => stars(save) > 0, topFloor = save => Math.max(1, ...Object.keys(save.factory).filter(r => save.factory[r].best > 0));
 const checked = (save, r) => !!save.inspection[r] && save.inspection[r].best >= CONFIG.inspect.pass;
 const inspectionOpen = (save, r) => promotions(save) >= CONFIG.inspect.opens && (r === 1 || checked(save, r - 1));
-// A passing score, or a shift that made money, earns the rank its star.
-const starred = (save, mode, r) => mode === "training" ? passed(save, r) : mode === "inspection" ? checked(save, r) : !!save.factory[r] && save.factory[r].best > 0;
+// The scores that earn one, two and three stars. One star is a pass, or a Factory shift that made any money. Three in the Workshop or Inspection is a perfect score.
+const starsFor = (mode, r) => mode === "training" ? [CONFIG.passScore, ...CONFIG.passStars] : mode === "inspection" ? [CONFIG.inspect.pass, ...CONFIG.inspect.stars] : [1, ...CONFIG.factory[r - 1].stars];
+const starsAt = (mode, r, score) => starsFor(mode, r).filter(n => score >= n).length;
+const rated = (save, mode, r) => save[mode][r] ? starsAt(mode, r, save[mode][r].best) : 0, starred = (save, mode, r) => rated(save, mode, r) > 0;
 // `time` belongs to the best score: the quickest run that reached it.
 function setBest(t, score, time) { if (score > t.best) { t.best = score; t.time = time; } else if (score === t.best) t.time = Math.min(t.time || Infinity, time); }
 function recordInspection(save, job) {
@@ -1133,7 +1141,7 @@ function recordShift(save, shift) {
   if (!shift.wasted && shift.boxes >= 10) tally.neat++;
 }
 // Outfits beyond the fifteen that come with promotions. Each is earned by reaching a number: [what to do, how far along, how far to go].
-const bestOf = (list, from) => Math.max(0, ...Object.values(list).map(from)), stars = save => Object.values(save.factory).filter(f => f.best > 0).length;
+const bestOf = (list, from) => Math.max(0, ...Object.values(list).map(from)), stars = save => Object.values(save.factory).filter(f => f.best > 0).length;      // Factory ranks with a star, however many each has
 const GOALS = [
   ["Fill 15 customer orders", s => s.tally.orders, 15],                                              // Postie
   ["Solve 3 Daily Sheets", s => s.daily.solved, 3],                                                  // Baker: daily bread
@@ -1147,7 +1155,7 @@ const GOALS = [
   ["Fold 25 boxes in Overtime", s => s.overtime.best, 25],                                 // Pyjamas: a late night
   ["Fold 1,000 boxes", s => s.tally.boxes, 1000],                                                    // Box Suit
   ["Fill 75 customer orders", s => s.tally.orders, 75],                                              // Superhero: always there to help
-  ["Earn 8 Factory stars", stars, 8]                                                                 // Knight: honours
+  ["Earn a star on 8 Factory ranks", stars, 8]                                                            // Knight: honours
 ];
 // How far along a goal is, in words. Nothing for the ones that are simply done or not.
 const progress = ([what, far, all], save) => all < 2 || /^Clear/.test(what) ? "" : /Overtime|in a row/.test(what) ? `Your best ${/row/.test(what) ? "streak" : "shift"} is ${far(save).toLocaleString("en-US")}` : `${far(save).toLocaleString("en-US")} of ${all.toLocaleString("en-US")} so far`;
@@ -1161,7 +1169,7 @@ const STREAK_ITEMS = { pet: 3, vehicle: 7, field: 14, house: 30 };
 const HOME = ["pet", "house", "field", "vehicle"], KINDS = [...HOME, "sky"];
 // Every third thing on a plot, and every third backdrop, is earned in one mode of the game: what to do, where the player has got to, and the numbers to reach.
 const inspected = n => [`Clear Inspection rank ${n}`, s => Math.max(0, ...Object.keys(s.inspection).filter(r => checked(s, r))), n], built = n => [`Clear Workshop rank ${n}`, promotions, n];
-const late = n => [`Fold ${n} boxes in Overtime`, s => s.overtime.best, n], starry = n => [`Earn ${n} Factory stars`, stars, n], served = n => [`Fill ${n} customer orders`, s => s.tally.orders, n];
+const late = n => [`Fold ${n} boxes in Overtime`, s => s.overtime.best, n], starry = n => [`Earn a star on ${n} Factory ranks`, stars, n], served = n => [`Fill ${n} customer orders`, s => s.tally.orders, n];
 const MODE_GOALS = {
   pet: [2, 4, 6, 7, 8].map(inspected),
   house: [built(4), built(7), served(50), built(14), built(18)],                                     // the third is the Corner Shop
@@ -1475,8 +1483,11 @@ function pause(why = "") {
   beat();
   if (!game) return;
   paused = true; stroke = null; folds = []; stopSend(); keepRound();
-  cover("Paused", why, [["Resume", resume], [game.leave || "Quit", () => game.quit()]]);
+  const { redo, mode, rank } = game;
+  cover("Paused", [why, game.overtime ? "Your pay is kept whether you clock out or start over." : mode ? starRow(mode, rank) : ""].filter(Boolean).join("</p><p>"), [["Resume", resume], ...(redo ? [["Start Over", () => startOver(redo)]] : []), [game.leave || "Quit", () => game.quit()]]);
 }
+// Drop this round and begin the same one again. `redo` makes the new round.
+function startOver(redo) { dropRound(game); play(redo()); }
 function resume() { cover(); game.waiting = false; paused = false; lastBeat = performance.now(); redraw(); }
 
 // The round in play is kept on this device as it goes. If the game is closed part way through, it opens there again next time.
@@ -1533,6 +1544,7 @@ const ART = {
   plant: ".###........../.###........../.###....#....#/.###...##...##/.###..###..###/.###.####.####/.#############/##############/##############/##..##..##..##/##..##..##..##/##############/##############",
   look: "...#####....../..#######...../.###...###..../.##.....##..../##.......##.../##.......##.../##.......##.../.##.....##..../.###...###..../..#########.../...#########../.........####./..........####/...........##.",
   date: "..##......##../..##......##../##############/##############/##############/##..........##/##.##.##.##.##/##.##.##.##.##/##..........##/##.##.##....##/##.##.##....##/##..........##/##############",
+  tick: "..........##/.........###/........###./##.....###../###...###.../.###.###..../..#####...../...###....../....#......",
   lock: "..#####../.##...##./.##...##./#########/#########/####.####/####.####/#########/#########",
   sound: ".....##......./....###....#../...####.....#./#######.#...##/#######..#..##/#######..#..##/#######..#..##/#######.#...##/...####.....#./....###....#../.....##.......",
   muted: ".....##......./....###......./...####......./#######.##..##/#######..####./#######...##../#######..####./#######.##..##/...####......./....###......./.....##.......",
@@ -2280,12 +2292,14 @@ class TrainingGame {
   }
   wait() { this.between = true; setTimeout(() => { if (game === this) { this.run.over ? this.done() : this.load(); if (document.hidden) pause(); } }, 1250); }
   skip() { this.run.skip(); this.run.over ? this.done() : this.load(); }
+  get mode() { return this.run.day ? null : "training"; }
+  get redo() { return () => new TrainingGame(this.rank); }
   quit() { dropRound(this); showRanks("training", this.rank); }
   done() {
     dropRound(this);
-    const before = promotions(save), items = FACTORY_NEEDS.filter(n => n <= before).length, had = starred(save, "training", this.rank), prizesHad = prizes(save);
+    const before = promotions(save), items = FACTORY_NEEDS.filter(n => n <= before).length, had = rated(save, "training", this.rank), prizesHad = prizes(save);
     recordTraining(save, this.run); changed();
-    showReport(this.run, before, items, !had && starred(save, "training", this.rank), gained(prizesHad));
+    showReport(this.run, before, items, rated(save, "training", this.rank) > had, gained(prizesHad));
   }
 }
 
@@ -2297,7 +2311,7 @@ function showReport(run, before, opened, star, extra) {
   const news = [now > before && `You are now ${/^[AEIOU]/.test(TRAINING_TITLES[now - 1]) ? "an" : "a"} ${TRAINING_TITLES[now - 1]}.`, ...arrivals(before, now).map(p => p.news),
     before < CONFIG.inspect.opens && now >= CONFIG.inspect.opens && "Inspection is open on the home screen.",
     newFactory > opened && `Factory ${newFactory} is open: ${FACTORY_TITLES[newFactory - 1]}.`,
-    star && `You earned the star for rank ${run.rank}.`,
+    star && starNews(rated(save, "training", run.rank), `rank ${run.rank}`),
     !run.passed && `${CONFIG.passScore} points clears the rank.`, newsOf(extra)].filter(Boolean).join(" ");
   sfx(run.passed ? "win" : "lose");
   const again = ["Try Again", () => play(new TrainingGame(run.rank))], next = ["Next Rank", () => play(new TrainingGame(run.rank + 1))];
@@ -2305,6 +2319,7 @@ function showReport(run, before, opened, star, extra) {
   show("report", `<div class="result"><canvas id="portrait" aria-hidden="true"></canvas><div><h1>Results<small>Rank ${run.rank}</small></h1>
       <div class="plate"><b>${run.score}</b><span>Points</span></div></div></div>
     <p class="verdict">${run.score === 100 ? "Perfect!" : run.passed ? now > before ? "Promoted!" : "Good Job!" : "Do Your Best!"}</p>
+    <p>${starRow("training", run.rank, run.score)}</p>
     <div class="chart">${graph(t.runs.map(a => a.reduce((x, y) => x + y, 0)), { max: 100, target: CONFIG.passScore, name: `Scores for this rank. Latest ${run.score}.` })}</div>
     ${news ? `<p class="news">${news}</p>` : ""}
     <table class="eval"><tr><th colspan="2">Evaluation</th></tr><tr><td>Puzzles cleared × ${run.results.filter(r => r.how === "clear").length}</td><td>${10 * run.results.filter(r => r.how === "clear").length}</td></tr>${why}
@@ -2333,6 +2348,7 @@ class DailyGame extends TrainingGame {
     cover("Daily Sheet", this.again ? "This time is just for practice." : `${dateName(day)}: ${boxes} boxes in one sheet. You get one scored try. Points start to go after ${clock(boxes * CONFIG.dailyFreeMs)}, and Reset doesn’t stop the clock.`,
       [["Start", resume], ["Back", () => this.quit()]]);
   }
+  get redo() { return this.again ? () => new DailyGame(new DailyRun(this.run.day), true) : null; }      // the scored try is the only one
   get hinted() { return this.run.score <= CONFIG.dailyHint; }
   hud() {
     const { run } = this, late = 100 - run.score;
@@ -2371,7 +2387,7 @@ function showDaily(day, { news, practice } = {}) {
       <div class="plate"><b>${score}</b><span>Points</span></div></div></div>
     <p class="verdict">${practice ? `Solved in ${clock(practice.t)}!` : score === 100 ? "Perfect!" : "Good Job!"}</p>
     ${practice ? "<p>That one was for practice, so your score stays as it was.</p>" : ""}
-    <div class="week" role="img" aria-label="Streak: ${days(streak)}">${Array.from({ length: 7 }, (_, i) => { const d = now - 6 + i; return `<span class="${done.has(d) ? "full" : d === now ? "now" : ""}">${dateName(d, { weekday: "short" }).slice(0, 2)}${done.has(d) ? STAR : ""}</span>`; }).join("")}</div>
+    <div class="week" role="img" aria-label="Streak: ${days(streak)}">${Array.from({ length: 7 }, (_, i) => { const d = now - 6 + i; return `<span class="${done.has(d) ? "full" : d === now ? "now" : ""}">${dateName(d, { weekday: "short" }).slice(0, 2)}${done.has(d) ? icon("tick") : ""}</span>`; }).join("")}</div>
     ${news && news.length ? `<p class="news">${newsOf(news)}</p>` : ""}
     <table class="eval"><tr><th colspan="2">Evaluation</th></tr><tr><td>Time</td><td>${clock(ms)}</td></tr><tr><td>Streak</td><td>${days(streak)}</td></tr><tr><td>Longest streak</td><td>${days(daily.best)}</td></tr><tr><td>Sheets solved</td><td>${daily.solved.toLocaleString("en-US")}</td></tr></table>
     ${next ? `<p>${next[0]} days running earns a new ${next[1].startsWith("Outfit") ? "outfit" : "item"}: ${next[1].replace("Outfit: ", "")}.</p>` : ""}
@@ -2385,6 +2401,12 @@ function showDaily(day, { news, practice } = {}) {
 const STAR = (rows => `<svg class="star" viewBox="0 0 15 15" aria-hidden="true">${[["#", "#1b1819"], ["o", "#fff9dc"]].map(([k, colour]) =>
   `<path fill="${colour}" d="${rows.map((row, y) => [...row].map((c, x) => c === k ? `M${x} ${y}h1v1h-1z` : "").join("")).join("")}"/>`).join("")}</svg>`)(
   ".......#......./......#o#....../......#o#....../.....#ooo#...../.....#ooo#...../######ooo######/#ooooooooooooo#/.#ooooooooooo#./..#ooooooooo#../...#ooooooo#.../...#ooooooo#.../..#oooo#oooo#../..#ooo#.#ooo#../.#oo##...##oo#./.###.......###.".split("/"));
+// The three stars of a rank, each with the score it takes. Those reached by `score` (the best so far, if not given) are filled in.
+function starRow(mode, r, score) {
+  const goals = starsFor(mode, r), n = score === undefined ? rated(save, mode, r) : starsAt(mode, r, score), label = v => mode === "factory" ? v > 1 ? money(v) : "Any $" : v;
+  return `<span class="stars" role="img" aria-label="${n} of 3 stars. They take ${goals.map(v => v === 1 ? "any money" : label(v)).join(", ")}">${goals.map((v, i) => `<i class="${i < n ? "" : "off"}">${STAR}${label(v)}</i>`).join("")}</span>`;
+}
+const starNews = (n, what) => `You now have ${n === 3 ? "all 3 stars" : n === 2 ? "2 stars" : "1 star"} for ${what}.`;
 const OVERTIME = 13;                                        // its place in the Factory's list
 function showRanks(mode, pick) {
   const training = mode === "training", inspect = mode === "inspection", titles = training ? TRAINING_TITLES : inspect ? INSPECT_TITLES : [...FACTORY_TITLES, "Overtime"], ranks = titles.map((_, i) => i + 1), extra = r => mode === "factory" && r === OVERTIME;
@@ -2415,11 +2437,11 @@ function showRanks(mode, pick) {
     const li = document.createElement("li"), num = addButton(li, extra(r) ? "+" : r, () => choose(r));
     num.className = "num"; num.setAttribute("aria-label", `Show results for ${called(r)}`);
     if (open(r)) {
-      const was = past(r), star = !extra(r) && starred(save, mode, r), time = (training || inspect || extra(r)) && was && was.best && was.time ? clock(was.time) : "", best = !was ? "" : extra(r) ? `${was.best} ${was.best === 1 ? "box" : "boxes"}` : inspect ? `${was.best}/${CONFIG.inspect.count}` : training ? was.best : `$${Math.floor(was.best / 100).toLocaleString("en-US")}`;
+      const was = past(r), star = extra(r) ? 0 : rated(save, mode, r), time = (training || inspect || extra(r)) && was && was.best && was.time ? clock(was.time) : "", best = !was ? "" : extra(r) ? `${was.best} ${was.best === 1 ? "box" : "boxes"}` : inspect ? `${was.best}/${CONFIG.inspect.count}` : training ? was.best : `$${Math.floor(was.best / 100).toLocaleString("en-US")}`;
       const b = addButton(li, "", () => play(begin(r)));
       b.className = `go ${star ? "gold" : ""}`;
-      b.innerHTML = `<b>${titles[r - 1]}</b>${star ? STAR : ""}<span>${best}${time ? `<small>${time}</small>` : ""}</span>`;
-      b.setAttribute("aria-label", `Start ${called(r)}${was ? `. Best ${best}${time ? ` in ${time}` : ""}` : ""}${star ? ". Star earned" : ""}`);
+      b.innerHTML = `<b>${titles[r - 1]}</b><span>${best}${time ? `<small>${time}</small>` : ""}</span>${extra(r) ? "" : starRow(mode, r)}`;
+      b.setAttribute("aria-label", `Start ${called(r)}${was ? `. Best ${best}${time ? ` in ${time}` : ""}` : ""}${extra(r) ? "" : `. ${star} of 3 stars`}`);
     } else li.insertAdjacentHTML("beforeend", `<p class="lock">${need(r)}</p>`);
     list.append(li);
   }
@@ -2458,9 +2480,11 @@ class FactoryGame {
     if (this.back) return void this.hud();
     this.waiting = paused = true; this.hud();
     if (this.shift.overtime) return cover("Overtime", this.brief, [["Clock In", () => { this.waiting = false; resume(); }], ["Back", () => this.quit()]]);
-    cover(`Factory ${this.rank}`, `${money(pay)} a box, up to 16 times that in a chain. Each wasted square costs ${money(waste)}.${every ? " Watch for bombs." : ""} Fill customer orders for ${money(pay * this.shift.orderBonus)} extra.${floorRules(this.shift)}`,
+    cover(`Factory ${this.rank}`, `${money(pay)} a box, up to 16 times that in a chain. Each wasted square costs ${money(waste)}.${every ? " Watch for bombs." : ""} Fill customer orders for ${money(pay * this.shift.orderBonus)} extra.${floorRules(this.shift)}</p><p>${starRow("factory", this.rank)}`,
       [["Start Shift", () => { this.waiting = false; resume(); }], ["Back", () => this.quit()]]);
   }
+  get mode() { return "factory"; }
+  get redo() { return () => new FactoryGame(this.rank); }
   tip() { return ""; }
   unseen([x, y]) { return this.shift.endless && x + y < -this.shift.scroll; }
   // A finished box rides along the rail and away.
@@ -2557,8 +2581,8 @@ class FactoryGame {
   quit() { dropRound(this); showRanks("factory", this.rank); }
   done() {
     dropRound(this);
-    const had = starred(save, "factory", this.rank), prizesHad = prizes(save);
-    recordShift(save, this.shift); changed(); $("#clock").classList.remove("late"); showSlip(this.shift, !had && starred(save, "factory", this.rank), gained(prizesHad));
+    const had = rated(save, "factory", this.rank), open = overtimeOpen(save), prizesHad = prizes(save);
+    recordShift(save, this.shift); changed(); $("#clock").classList.remove("late"); showSlip(this.shift, rated(save, "factory", this.rank) > had, gained(prizesHad), !open && overtimeOpen(save));
   }
 
   // Bombs on the paper, as [depth, draw] so folded sides can pass in front of them.
@@ -2596,6 +2620,8 @@ class OvertimeGame extends FactoryGame {
     const { jam, clears } = CONFIG.overtime;
     return `No closing time. The paper comes down by itself, faster and faster. The shredder holds ${jam} squares of scrap, and then it jams. Each box you fold clears ${clears}. ${money(this.shift.pay)} a box, the rate of the highest Factory rank you have a star for.`;
   }
+  get overtime() { return true; }
+  get redo() { return () => { if (this.shift.boxes) { recordShift(save, this.shift); changed(); } return new OvertimeGame(); }; }
   quit() { if (this.waiting) { dropRound(this); return showRanks("factory", OVERTIME); } this.shift.over = true; this.done(); }
   done() {
     dropRound(this);
@@ -2666,16 +2692,17 @@ function addSends() {
   }
 }
 
-function showSlip(s, star, extra) {
+function showSlip(s, star, extra, opens) {
   const runs = save.factory[s.rank].runs, best = Math.max(...runs), first = runs.length === 1;
   const row = (label, cents) => `<tr><td>${label}</td><td class="${cents < 0 ? "minus" : ""}">${money(cents)}</td></tr>`;
   sfx(s.total ? "win" : "lose");
   show("report", `<h1>Shift Results<small>${FACTORY_TITLES[s.rank - 1]}</small></h1><p class="verdict">${s.total ? !first && s.total === best ? "High Score!" : "Good Job!" : "Try Again!"}</p>
+    <p>${starRow("factory", s.rank, s.total)}</p>
     <div class="plate"><b>$</b><b>${money(s.total).slice(1)}</b></div>
     <table class="eval"><tr><th colspan="2">Evaluation</th></tr>${row(`Boxes × ${s.boxes}`, s.basePay)}${row(`Chain bonus × ${s.chained}`, s.chainPay)}${row(`Bombs × ${s.bombs}`, s.bonus)}
     ${row(`Orders × ${s.orders}`, s.orderPay)}${row(`Wasted squares × ${s.wasted}`, -s.wasted * s.waste)}</table>
     ${s.scraps ? `<p>That includes ${s.scraps} ${s.scraps === 1 ? "square" : "squares"} left in pieces too small to use.</p>` : ""}
-    ${star ? `<p class="news">You earned the star for Factory ${s.rank}.${stars(save) === 1 ? " Overtime is open: find it at the end of the Factory list." : ""}</p>` : ""}
+    ${star ? `<p class="news">${starNews(rated(save, "factory", s.rank), `Factory ${s.rank}`)}${opens ? " Overtime is open: find it at the end of the Factory list." : ""}</p>` : ""}
     ${homeNews(extra)}
     <div class="chart pay">${graph(runs, { max: best, label: money, name: `Earnings for this rank. Latest ${money(s.total)}.` })}</div>
     <p>Lifetime income ${money(save.income)}</p><p id="filed" role="status"></p>`,
@@ -2734,7 +2761,7 @@ class InspectGame {
     if (this.back) return;
     this.waiting = paused = true;
     const { pay, fine, item } = this.job, { count, pass, streak } = CONFIG.inspect;
-    cover(`Inspection ${this.rank}`, `${INSPECT_RULES[this.rank - 1]}${item.order && this.rank === 5 ? " Fold with the print on the outside." : ""} ${money(pay)} for each right answer, and more after ${streak} in a row. A mistake costs ${money(fine)}. ${pass} right out of ${count} clears the rank.`,
+    cover(`Inspection ${this.rank}`, `${INSPECT_RULES[this.rank - 1]}${item.order && this.rank === 5 ? " Fold with the print on the outside." : ""} ${money(pay)} for each right answer, and more after ${streak} in a row. A mistake costs ${money(fine)}. ${pass} right out of ${count} clears the rank.</p><p>${starRow("inspection", this.rank)}`,
       [["Start Shift", resume], ["Back", () => this.quit()]]);
   }
   tip() { return this.note; }
@@ -2828,17 +2855,20 @@ class InspectGame {
     ctx.label(pass === null ? "Missed" : pass ? "Pass" : "Reject", x, y, big, right ? TINT.mend : TINT.cut, "#ffffff");
     ctx.label(`${g.pay > 0 ? "+" : ""}${money(g.pay)}`, x, y + 13 * big, big, right ? INK : TINT.cut, "#ffffff");
   }
+  get mode() { return "inspection"; }
+  get redo() { return () => new InspectGame(this.rank); }
   quit() { dropRound(this); showRanks("inspection", this.rank); }
   done() {
     dropRound(this);
-    const { job } = this, had = checked(save, this.rank), prizesHad = prizes(save), { count, pass } = CONFIG.inspect;
+    const { job } = this, had = rated(save, "inspection", this.rank), prizesHad = prizes(save), { count, pass } = CONFIG.inspect;
     recordInspection(save, job); changed();
-    const t = save.inspection[this.rank], star = !had && checked(save, this.rank), missed = job.items.map((item, i) => [item, job.results[i]]).filter(m => m[1] !== 1), onward = job.passed && this.rank < INSPECT_TITLES.length, extra = gained(prizesHad);
+    const t = save.inspection[this.rank], star = rated(save, "inspection", this.rank) > had, missed = job.items.map((item, i) => [item, job.results[i]]).filter(m => m[1] !== 1), onward = job.passed && this.rank < INSPECT_TITLES.length, extra = gained(prizesHad);
     const again = ["Try Again", () => play(new InspectGame(this.rank))];
     sfx(job.passed ? "win" : "lose");
     show("report", `<div class="result"><canvas id="portrait" aria-hidden="true"></canvas><div><h1>Inspection<small>Rank ${this.rank}</small></h1><div class="plate"><b>${job.score}/${count}</b><span>Right</span></div></div></div>
       <p class="verdict">${job.score === count ? "Perfect!" : job.passed ? "Good Job!" : "Look Closer!"}</p>
-      ${star ? `<p class="news">You earned the star for Inspection ${this.rank}.${onward ? ` Rank ${this.rank + 1} is open: ${INSPECT_TITLES[this.rank]}.` : ""}</p>` : job.passed ? "" : `<p class="news">${pass} right clears the rank.</p>`}${homeNews(extra)}
+      <p>${starRow("inspection", this.rank, job.score)}</p>
+      ${star ? `<p class="news">${starNews(rated(save, "inspection", this.rank), `Inspection ${this.rank}`)}${onward && !had ? ` Rank ${this.rank + 1} is open: ${INSPECT_TITLES[this.rank]}.` : ""}</p>` : job.passed ? "" : `<p class="news">${pass} right clears the rank.</p>`}${homeNews(extra)}
       <table class="eval"><tr><th colspan="2">Evaluation</th></tr><tr><td>Right × ${job.score}</td><td>${money(job.basePay)}</td></tr><tr><td>In a row bonus</td><td>${money(job.rowPay)}</td></tr><tr><td>Mistakes × ${missed.length}</td><td class="${missed.length ? "minus" : ""}">${money(-job.fines || 0)}</td></tr>
       <tr><td>Pay</td><td>${money(job.total)}</td></tr><tr><td>Time</td><td>${clock(job.t)}</td></tr><tr><td>Best run, ${t.best} right</td><td>${clock(t.time)}</td></tr></table>
       ${missed.length ? `<h2>Your Mistakes</h2><div class="nets why">${missed.slice(0, 12).map(([item, r]) => `<figure>${shapePicture(item)}<figcaption>${r < 0 ? "Too slow. " : ""}${WHY[item.why]}</figcaption></figure>`).join("")}</div>` : ""}
@@ -3903,7 +3933,7 @@ function drawDaily() {
   const b = $("#daily"), now = today(), done = dailyDone(save, now), left = dailyLeft(), n = streakNow(save, now);
   if (!b) return;
   b.className = done && !left ? "dark" : "main";
-  b.innerHTML = `${icon("date")}<b>Daily</b><small>${left ? "Finish" : done ? STAR + n : n ? n > 99 ? n : `${n} day${n > 1 ? "s" : ""}` : "New"}</small>`;
+  b.innerHTML = `${icon("date")}<b>Daily</b><small>${left ? "Finish" : done ? icon("tick") + n : n ? n > 99 ? n : `${n} day${n > 1 ? "s" : ""}` : "New"}</small>`;
   b.setAttribute("aria-label", `${left ? "Finish the " : ""}Daily Sheet${done && !left ? ", solved today" : ""}${n > 1 ? `. Streak: ${n} days` : ""}`);
 }
 
@@ -3956,6 +3986,8 @@ class LessonGame extends FactoryGame {
     say(); this.hud(); redraw();
   }
   reset() { this.shift = LessonGame.shift(this.n); this.won = false; this.nextButton.className = ""; this.lay(); }
+  get mode() { return null; }
+  get redo() { return () => new LessonGame(this.n); }
   tip() { return this.won ? this.lesson.praise : this.lesson.text; }
   hud() {
     put("#where", `${this.lesson.name}<small>Tutorial ${this.n + 1} / 7</small>`);
@@ -3998,15 +4030,15 @@ function showHelp() {
     <p><b>Cut</b> along grid lines, starting from an edge, a hole or an earlier cut. Loose pieces change colour, and hatched ones are too small to use.</p>
     <p><b>Fold</b> by dragging across a loose piece. Let go on the square you want at the bottom. If a long arm is still flat, you have a second to fold it in too.</p>
     <p><b>Mend</b> by dragging across a cut, from one square to the next.</p>
-    <h2>Workshop</h2><p>Use every square to clear a puzzle for 10 points. The bar fills as you work: points start to go once it reaches -1, up to 5 of them. Skipping costs all 10. ${CONFIG.passScore} points clears the rank, opens the next and earns a star. Each rank has a time limit too. The shapes you need appear at the exclamation mark, or once you finish a box. The lamps on the stopwatch show how each puzzle went.</p>
+    <h2>Workshop</h2><p>Use every square to clear a puzzle for 10 points. The bar fills as you work: points start to go once it reaches -1, up to 5 of them. Skipping costs all 10. ${CONFIG.passScore} points clears the rank, opens the next and earns a star. ${CONFIG.passStars[0]} earns two, and a perfect ${CONFIG.passStars[1]} earns all three. Each rank has a time limit too. The shapes you need appear at the exclamation mark, or once you finish a box. The lamps on the stopwatch show how each puzzle went.</p>
     <p>From rank 15, some squares have a paperweight. The box made from that square has to be finished on it, so no box can hold two. Some sheets have holes, and a cut can start from one.</p>
     <h2>Daily Sheet</h2><p>One new puzzle a day, the same for everyone and made from the date, so it needs no internet. Mondays are small and Sundays are big. You get one scored try, starting at 100 points. You can leave it and finish later: its clock stops while it is closed. Solve it several days running to earn things money can’t buy.</p>
-    <h2>Factory</h2><p>Each shift lasts three minutes. Boxes made within three seconds of each other pay 1, 2, 4, 8, then 16 times as much. Send moves the paper down to the shredder. Paper that is shredded, blown up or left in small pieces is charged as waste, and each wasted square costs about as much as a box pays, so use up the paper before you send it down. End a shift with any money to earn the rank's star.</p>
+    <h2>Factory</h2><p>Each shift lasts three minutes. Boxes made within three seconds of each other pay 1, 2, 4, 8, then 16 times as much. Send moves the paper down to the shredder. Paper that is shredded, blown up or left in small pieces is charged as waste, and each wasted square costs about as much as a box pays, so use up the paper before you send it down. End a shift with any money to earn the rank's first star. The list of ranks shows how much the other two take.</p>
     <p>Customers ask for one shape at a time, shown on a card above the sheet. Fold that shape before its bar runs out for five boxes' extra pay. Turned or flipped is fine, and missing an order costs nothing.</p>
     <p>Finish a box on a bomb's square to collect it for ten boxes' pay. Bombs that land where there is no paper do nothing, and the marked spot stays still while the paper moves.</p>
     <p>On some floors from Factory 9 the paper moves down by itself. The Send buttons fill up as the next row comes due, and it waits while your finger is on the paper. On others customers are in a rush and pay double.</p>
     <h2>Overtime</h2><p>Your first Factory star opens Overtime, at the end of the Factory list. It has no closing time. The paper comes down by itself, faster and faster. Wasted squares cost no money here, but the shredder jams at ${CONFIG.overtime.jam} squares of scrap and that ends it. Each box you fold clears ${CONFIG.overtime.clears}. Your record is the most boxes folded, and you can clock out from the pause menu and keep your pay.</p>
-    <h2>Inspection</h2><p>Opens when you clear Workshop rank ${CONFIG.inspect.opens}. Shapes come down a belt, ${CONFIG.inspect.count} to a shift. Pass the ones that fold into a box and reject the rest before they reach the shredder. ${CONFIG.inspect.streak} right in a row doubles your pay and ${2 * CONFIG.inspect.streak} triples it. A mistake costs three times the pay and ends the run. ${CONFIG.inspect.pass} right clears the rank and opens the next.</p>
+    <h2>Inspection</h2><p>Opens when you clear Workshop rank ${CONFIG.inspect.opens}. Shapes come down a belt, ${CONFIG.inspect.count} to a shift. Pass the ones that fold into a box and reject the rest before they reach the shredder. ${CONFIG.inspect.streak} right in a row doubles your pay and ${2 * CONFIG.inspect.streak} triples it. A mistake costs three times the pay and ends the run. ${CONFIG.inspect.pass} right clears the rank, opens the next and earns a star. ${CONFIG.inspect.stars[0]} earns two, and all ${CONFIG.inspect.stars[1]} earns three.</p>
     <p>From rank 5 the shapes are printed, and a good one has to match the customer's box too, with the print on the outside. Prints that end up on opposite sides can never be seen together. From rank 7 some are mirror images: check that the prints go round in the same order.</p>
     <h2>Your Character and Home</h2><p>Your badge on the home screen changes your outfit. Promotions bring family and townsfolk to your home: tap someone, or point at them with a mouse, to see who they are. Most outfits come with Workshop promotions, and the rest are earned in other ways: tap a question mark to see how. Tap your pet, house, field, vehicle or sky to change those. Most of them arrive as your earnings grow, marked $ until they do. The ones marked ? are earned by playing: mostly pets from Inspection, houses from the Workshop, fields from Overtime and vehicles from the Factory. Tap one to see how.</p>
     <h2>Keeping Your Progress</h2><p>If the game closes during a round, the round is waiting when you open it again. The game remembers your progress in this browser. Save File on the home screen keeps it in a file too. In Chrome or Edge on a computer, choose a file once and the game saves to it after every round and loads it when you open the game. Phones and other browsers don’t allow that, so there you save and load copies yourself. The button turns red when you have something new to copy.</p>
