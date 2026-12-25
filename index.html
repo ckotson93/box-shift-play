@@ -137,16 +137,15 @@ kbd { font: inherit; display: inline-block; min-width: 26px; padding: 2px 7px 0;
 
 /* ---- title ---- */
 .factory #foot .send { background-image: linear-gradient(#f0a03c 0 0); background-repeat: no-repeat; background-position: 0 100%; background-size: var(--due, 0%) 9px; } body.title #page { gap: 10px; }
-.title #page > #map { flex: 1 1 230px; min-height: 200px; max-width: 900px; width: 100%; position: relative; }
+.title #page > #map { flex: 1 1 230px; min-height: 200px; max-width: 900px; width: 100%; position: relative; clip-path: polygon(4px 0, calc(100% - 4px) 0, calc(100% - 4px) 2px, calc(100% - 2px) 2px, calc(100% - 2px) 4px, 100% 4px, 100% calc(100% - 4px), calc(100% - 2px) calc(100% - 4px), calc(100% - 2px) calc(100% - 2px), calc(100% - 4px) calc(100% - 2px), calc(100% - 4px) 100%, 4px 100%, 4px calc(100% - 2px), 2px calc(100% - 2px), 2px calc(100% - 4px), 0 calc(100% - 4px), 0 4px, 2px 4px, 2px 2px, 4px 2px); }
+/* The town's edge has the buttons' stepped corners, one step more for its size. */
+#map::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(var(--ink) 0 0) 2px 2px / 2px 2px, linear-gradient(var(--ink) 0 0) calc(100% - 2px) 2px / 2px 2px, linear-gradient(var(--ink) 0 0) 2px calc(100% - 2px) / 2px 2px, linear-gradient(var(--ink) 0 0) calc(100% - 2px) calc(100% - 2px) / 2px 2px; background-repeat: no-repeat; box-shadow: inset 0 0 0 2px var(--ink); }
 #home { position: absolute; inset: 0; width: 100%; height: 100%; cursor: grab; touch-action: none; } #home:active { cursor: grabbing; } #plot, #zoom { position: absolute; bottom: 8px; } #plot { left: 8px; display: flex; gap: 6px; } #plot button { white-space: nowrap; min-height: 0; height: 42px; padding: 0 14px 4px; background: #fff; } #zoom { right: 8px; display: grid; gap: 6px; } #zoom button { width: 42px; height: 42px; min-height: 0; padding: 0 0 4px; font-size: 24px; display: grid; place-items: center; } #zoom .away { visibility: hidden; } #zoom button:disabled { opacity: 0.55; }
 .menu { display: grid; gap: 8px; text-align: center; } .title header { padding-top: 10px; text-align: center; } .logo { display: grid; justify-content: center; }
 #wear { display: grid; grid-template-columns: 74px 1fr; gap: 14px; align-items: center; height: 76px; padding: 0; text-align: left; line-height: 1.15; overflow: hidden; background: var(--card); box-shadow: inset 0 0 0 2px var(--ink); } #wear canvas { display: block; width: 72px; height: 72px; margin-left: 2px; background: #a5dcfa; } #wear { position: relative; } #wear em { position: absolute; inset: 2px 2px 2px 74px; overflow: hidden; border-left: 2px solid var(--ink); } #wear #paper { width: auto; height: auto; margin: 0; background: none; image-rendering: pixelated; } #wear > span { position: relative; } #wear i { font-style: normal; border-right: 2px solid var(--ink); } #wear span span { display: block; color: var(--red); }
 .modes { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; } .modes button { height: 54px; min-width: 0; min-height: 0; display: grid; place-items: center; padding: 3px 0 7px; }
 .blue { --mode: #42b4f0; --lit: #a5dcfa; --low: #1b78ad; } .gold { --mode: #f7c62e; --lit: #fde68f; --low: #b98a0c; } .teal { --mode: #3cc4a8; --lit: #a0ecdc; --low: #1c7d6a; } .navy { --mode: #1733c4; --lit: #5b78f0; --low: #0a1a78; color: #fff; } .violet { --mode: #a765dc; --lit: #d3aef2; --low: #5f2f8a; color: #fff; }
 .modes button { background: var(--mode); box-shadow: inset 0 5px var(--lit), inset 0 -7px var(--low); }
-/* The signs over the buildings. They only show: a finger on one is a finger on the map, so the map can be dragged by them too. */
-#signs { position: absolute; inset: 0; overflow: hidden; pointer-events: none; } #signs span { position: absolute; left: 0; top: 0; height: 34px; display: flex; align-items: center; gap: 6px; padding: 1px 7px 5px; font-size: 18px; line-height: 1; white-space: nowrap; background: var(--mode); border: 2px solid var(--ink); box-shadow: inset 0 3px var(--lit), inset 0 -4px var(--low); } #signs .art { --px: 1px; flex: none; } #signs small { color: inherit; font-size: 15px; line-height: 1; padding: 1px 4px 3px; background: #0000002b; } #signs.far span { height: 28px; padding: 1px 4px 4px; } #signs.far b, #signs.far small { display: none; } @media (max-width: 350px) { #signs:not(.far) .art { display: none; } }
-
 /* ---- shift change ---- */
 .hd { display: flex; align-items: center; justify-content: space-between; gap: 10px; } .hd h1 { margin: 0; } .hd .small { display: flex; flex: none; margin: 0; } .hd .icon { padding: 0; } #law { color: var(--red); line-height: 1.1; min-height: 1.1em; }
 .setup .boards, .setup .levels, .setup .rivals { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; } .setup .levels button { min-height: 48px; padding-bottom: 3px; } .setup .boards button { padding: 5px 4px 8px; display: grid; gap: 6px; line-height: 1; font-size: 15px; } .setup .boards canvas { width: 100%; height: 46px; } .setup .side p { font-size: 15px; line-height: 1.1; margin: 0; }
@@ -171,9 +170,15 @@ kbd { font: inherit; display: inline-block; min-width: 26px; padding: 2px 7px 0;
 .title #page:has(#pick.shop) > #map { flex: 0 1 230px; } #pick.shop { flex: 1 1 330px; min-height: 0; grid-template-rows: auto auto minmax(0, 1fr) auto auto; } .till { display: flex; justify-content: space-between; align-items: center; gap: 8px; } .till b { color: #1a6a32; font-size: 19px; } .tabs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; } .tabs button { min-width: 0; min-height: 0; height: 54px; padding: 18px 0 7px; font-size: 17px; line-height: 1; position: relative; } .tabs .on { background: #42b4f0; box-shadow: inset 0 5px #a5dcfa, inset 0 -7px #1b78ad; } #pick.shop { row-gap: 9px; } .tabs i { position: absolute; top: 0; right: 0; min-width: 20px; font-style: normal; font-size: 14px; line-height: 1; padding: 1px 3px 3px; background: var(--cut); color: #fff; border: 1.5px solid var(--ink); }
 #pick.shop .items { grid-template-columns: repeat(3, 1fr); grid-auto-rows: max-content; overflow: auto; align-content: start; min-height: 0; padding: 7px 4px 4px 2px; } #pick.shop .items button { height: auto; min-height: 118px; display: grid; grid-template-rows: 62px auto auto; align-content: space-between; justify-items: center; align-items: center; gap: 2px; padding: 4px 5px 9px; font-size: 15px; line-height: 1.05; } #pick.shop .items canvas { width: 88px; max-width: 100%; height: 62px; } #pick.shop .items b { font-size: 16px; } #pick .dear b { color: #8a2a22; } #pick .far canvas { opacity: 0.45; } #pick .far { color: #55505a; } #pick.shop p { min-height: 2.3em; font-size: 17px; line-height: 1.15; }
 @media (max-width: 350px) { .till h2 { font-size: 22px; white-space: nowrap; } .till b { font-size: 16px; white-space: nowrap; } .tabs { gap: 3px; } .tabs button { font-size: 14px; } .title #page:has(#pick.shop) > #map { flex-basis: 150px; min-height: 150px; } #pick.shop p { font-size: 15px; } #pick.shop .items button { font-size: 13px; } }
-#pick .row.n2 { grid-template-columns: 1fr 2fr; } #pick .row.n3 { grid-template-columns: repeat(3, 1fr); } #pick .row.n1 { grid-template-columns: 1fr; } #pick .off { background: #c9c1c2; color: #6c6872; box-shadow: inset 0 -6px #a9a0a2; } #pick .main { background: var(--blue); color: #fff; box-shadow: inset 0 4px #5b78f0, inset 0 -6px #0a1a78; } #pick.card { gap: 10px; padding: 8px 0; } #pick.card p { font-size: 19px; line-height: 1.2; }
+#pick .row.n2 { grid-template-columns: 1fr 2fr; } #pick .row.n3 { grid-template-columns: repeat(3, 1fr); } #pick .row.n1 { grid-template-columns: 1fr; } #pick .row.n4 { grid-template-columns: 1fr 1fr; } #pick .off { background: #c9c1c2; color: #6c6872; box-shadow: inset 0 -6px #a9a0a2; } #pick .main { background: var(--blue); color: #fff; box-shadow: inset 0 4px #5b78f0, inset 0 -6px #0a1a78; } #pick.card { gap: 10px; padding: 8px 0; } #pick.card p { font-size: 19px; line-height: 1.2; }
 .items button { position: relative; } .items .new { position: absolute; top: 0; right: 0; padding: 2px 4px 4px 5px; font-size: 15px; line-height: 1; background: var(--cut); color: #fff; border: 1.5px solid var(--ink); pointer-events: none; }
 .items .shut { color: #6c6872; } .items .on { background: #fff; outline: 3px solid var(--ink); outline-offset: -1px; }
+#folk { display: flex; align-items: center; } #folk[hidden] { display: none; } #folk i { display: inline-block; min-width: 21px; margin-left: 8px; font-style: normal; font-size: 16px; line-height: 1; padding: 2px 4px 4px; background: var(--cut); color: #fff; border: 1.5px solid var(--ink); } #folk i:empty { display: none; }
+#pick h3 { margin: 0; font-size: 19px; line-height: 1; font-weight: normal; } .favor { display: grid; grid-template-columns: 48px minmax(0, 1fr) 62px; gap: 9px; align-items: center; text-align: left; background: var(--card); border: 1.5px solid var(--line); padding: 7px; } .favor canvas, .sides canvas { width: 48px; height: 48px; background: #a5dcfa; border: 1.5px solid var(--ink); } #pick .favor p { min-height: 0; font-size: 16px; line-height: 1.12; } .favor > div { display: grid; gap: 3px; } .favor button { width: auto; min-width: 0; min-height: 36px; padding: 0 0 3px; font-size: 17px; } #pick.folk { gap: 8px; } #pick.folk > p { min-height: 0; font-size: 17px; line-height: 1.15; }
+#pick.folk { max-height: 100%; overflow: auto; }
+@media (max-width: 390px), (max-width: 700px) and (max-height: 450px) { #plot { gap: 4px !important; } #plot button { padding: 0 8px 4px !important; font-size: 16px; } #folk i { margin-left: 5px; } }
+@media (max-width: 480px) and (max-height: 700px), (max-height: 450px) { .favor h3 + p { display: none; } #pick .favor { padding: 5px 7px; } .title #page:has(#pick.folk) > #map { min-height: 150px; } }
+.items.two { grid-template-columns: 1fr 1fr; } .items.two button { height: 118px; display: grid; grid-template-rows: 1fr auto; padding: 5px 5px 11px; line-height: 1; font-size: 17px; } .items.two canvas { height: 80px; } .sides { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .sides > div { background: var(--card); border: 1.5px solid var(--line); padding: 7px; display: grid; gap: 6px; align-content: start; } .sides > div > div { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; } .sides canvas { width: 36px; height: 36px; }
 #news { position: absolute; left: 8px; right: 8px; top: 8px; margin: 0; padding: 5px 8px 8px; line-height: 1.1; font-size: 17px; text-align: center; background: #fff; border: 1.5px solid var(--ink); pointer-events: none; } #page:has(#pick) #news, #page:has(#pick) #build { display: none; } #news:empty { display: none; } #news small { line-height: 1.2; }
 
 @media (min-resolution: 2dppx) { .plan #clock .star { width: 22.5px; height: 22.5px; } }
@@ -878,6 +883,8 @@ function recordSheet(save, run) {
 
 // ---------- the daily sheet ----------
 // One puzzle a day, made from the date alone, so everyone has the same one. Days are counted from 1 January 1970 by the calendar on the wall.
+// What a save file is called: the date and time, in an order that sorts, so every copy can sit in one folder. A file's name can't hold colons.
+const saveName = (at = new Date()) => { const two = n => String(n).padStart(2, "0"); return `Box Shift ${at.getFullYear()}-${two(at.getMonth() + 1)}-${two(at.getDate())} ${[at.getHours(), at.getMinutes(), at.getSeconds()].map(two).join(".")}.json`; };
 const dayOf = date => Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) / 864e5;
 const dailyBoxes = day => CONFIG.dailyBoxes[(day + 4) % 7];
 class DailyRun extends SheetRun {
@@ -1227,7 +1234,7 @@ function readPuzzle(raw, puzzle, paper, must) {
 // `stamp` changes whenever progress does, so two copies can be compared. `opened` counts Training ranks passed on the easier rules that version 1 of the save also had.
 const RANKS = 32;                                           // in the Workshop
 const newSave = () => ({ v: 3, training: {}, factory: {}, inspection: {}, sheets: {}, overtime: { best: 0, time: null, runs: [] }, opened: 0, stamp: 0, income: 0, show: {},
-  daily: { last: 0, streak: 0, best: 0, solved: 0, clean: 0, top: 0, runs: [] }, tally: { boxes: 0, orders: 0, bombs: 0, chain: 0, neat: 0 }, music: 0.5, effects: 0.7, muted: false, tune: 0, auto: true, seen: [], kept: [], party: { games: 0, wins: 0, told: 0 }, town: newTown() });
+  daily: { last: 0, streak: 0, best: 0, solved: 0, clean: 0, top: 0, runs: [] }, tally: { boxes: 0, orders: 0, bombs: 0, chain: 0, neat: 0, puzzles: 0, right: 0 }, music: 0.5, effects: 0.7, muted: false, tune: 0, auto: true, seen: [], kept: [], party: { games: 0, wins: 0, told: 0 }, town: newTown() });
 // Read a saved game, falling back to a new one for anything missing or damaged.
 function readSave(text) {
   const out = newSave();
@@ -1317,7 +1324,7 @@ function setBest(t, score, time) { if (score > t.best) { t.best = score; t.time 
 function recordInspection(save, job) {
   const t = scoresOf(save, "inspection", job);
   setBest(t, job.score, Math.round(job.t));
-  t.runs = [...t.runs, job.score].slice(-CONFIG.keepRuns);
+  t.runs = [...t.runs, job.score].slice(-CONFIG.keepRuns); save.tally.right += job.score;
   save.income += job.total;
 }
 // The daily one pays no more than the best rank the player has open.
@@ -1326,7 +1333,7 @@ function recordTraining(save, run) {
   const t = scoresOf(save, "training", run);
   setBest(t, run.score, Math.round(run.t));
   t.runs = [...t.runs, run.results.map(r => r.points)].slice(-CONFIG.keepRuns);
-  run.results.forEach((r, i) => { if (r.how === "clear") save.tally.boxes += run.puzzles[i].solution.length; });
+  run.results.forEach((r, i) => { if (r.how === "clear") { save.tally.puzzles++; save.tally.boxes += run.puzzles[i].solution.length; } });
   save.income += run.pay = trainingPay(save, run);
 }
 function recordShift(save, shift) {
@@ -1417,13 +1424,14 @@ const unseen = save => choices(save).filter(q => !save.seen.includes(q));
 // A map of lots, 10 by 10, named "i,j". The factory stands on one and a river runs down a column. The rest is forest until it is cleared.
 // In the save: `spent` of what was earned, `own` for things bought, `land` cleared, `put` for what stands where, `folk` for who has moved in, and
 // `free`, how many lots an older save's things may still have without paying.
-// `sites` are the lots with a building for each way to play. They are always there, and the player's own first lots are at their corners.
-const TOWN = { size: 10, factory: "4,4", river: 7, start: ["5,5", "3,3", "3,5", "5,3"], sites: { "4,4": "factory", "3,4": "training", "5,4": "inspection", "4,5": "plans", "4,3": "party" } };
-const isSite = at => Object.hasOwn(TOWN.sites, at);
-const newTown = () => ({ spent: 0, own: [], land: [...TOWN.start], put: {}, folk: [], free: 0, told: 0 });
+// `sites` are the lots with a building for each way to play. They are always there, and the player's own first lots are all round them. `FIRST` is how many of those the earliest towns had.
+// They can change places with other lots, so the save has its own `sites`, and `land` never has a lot that is in there.
+const TOWN = { size: 10, factory: "4,4", river: 7, start: ["5,5", "3,3", "3,5", "5,3", "6,4", "4,6", "2,4", "4,2", "6,5", "5,6", "6,3", "3,6", "5,2", "2,5", "3,2", "2,3"], sites: { "4,4": "factory", "3,4": "training", "5,4": "inspection", "4,5": "plans", "4,3": "party" } };
+const FIRST = 4, isSite = (save, at) => Object.hasOwn(save.town.sites, at);
+const newTown = () => ({ spent: 0, own: [], land: [...TOWN.start], sites: { ...TOWN.sites }, put: {}, folk: [], free: 0, told: 0, favors: [], done: 0, due: 0, helped: [], meets: 0, streets: [], street: -1 });
 const thingOf = id => { const [kind, n] = id.split(" "); return [kind, +n]; };
 const isThing = id => { if (typeof id !== "string") return false; const [kind, n] = thingOf(id); return KINDS.includes(kind) && n >= 0 && n < COUNTS[kind] && `${kind} ${n}` === id; };
-const isLot = at => { if (typeof at !== "string" || isSite(at)) return false; const [i, j] = at.split(",").map(Number); return `${i},${j}` === at && [i, j].every(n => n >= 0 && n < TOWN.size && n % 1 === 0) && i !== TOWN.river; };
+const isLot = at => { if (typeof at !== "string") return false; const [i, j] = at.split(",").map(Number); return `${i},${j}` === at && [i, j].every(n => n >= 0 && n < TOWN.size && n % 1 === 0) && i !== TOWN.river; };
 const funds = save => Math.max(0, save.income - save.town.spent);
 // Where a thing stands, and everything the player has that isn't standing anywhere yet.
 const lotWith = (save, id) => Object.keys(save.town.put).find(at => save.town.put[at] === id);
@@ -1433,7 +1441,7 @@ function beside(at) {
   const [i, j] = at.split(",").map(Number);
   return [[1, 0], [-1, 0], [0, 1], [0, -1]].map(([a, b]) => `${i + a + (i + a === TOWN.river ? a : 0)},${j + b}`);
 }
-const canClear = (save, at) => isLot(at) && !save.town.land.includes(at) && beside(at).some(q => isSite(q) || save.town.land.includes(q));
+const canClear = (save, at) => isLot(at) && !isSite(save, at) && !save.town.land.includes(at) && beside(at).some(q => isSite(save, q) || save.town.land.includes(q));
 // Anything earned by playing, not bought, comes with the land to put it on.
 const freeLand = save => save.town.free + itemsOwned(save).filter(([kind, n]) => kind !== "sky" && !save.town.own.includes(`${kind} ${n}`)).length;
 const landPrice = save => { const n = save.town.land.length - TOWN.start.length - freeLand(save); return n < 0 ? 0 : CONFIG.landCents(n); };
@@ -1454,6 +1462,13 @@ function putThing(save, id, at) {
   if (was) { if (there && there !== id) put[was] = there; else delete put[was]; }
   put[at] = id; return true;
 }
+// Two lots change places, with whatever is on them. One of them may be empty, and either can have a mode's building.
+function swapLots({ town }, a, b) {
+  const { land, sites, put } = town, cleared = at => land.includes(at) || Object.hasOwn(sites, at);
+  if (a === b || !cleared(a) || !cleared(b) || ![a, b].some(at => sites[at] || put[at])) return false;
+  for (const on of [sites, put]) { const [x, y] = [on[a], on[b]]; delete on[a]; delete on[b]; if (x) on[b] = x; if (y) on[a] = y; }
+  town.land = land.map(at => at === a && sites[a] ? b : at === b && sites[b] ? a : at); return true;
+}
 // What looks best where, for Tidy Town. Everything has a few tags, LIKES says which make good neighbors and which don't, and PLACES where in town a thing belongs.
 const TAGS = {
   shop: ["house 8", "house 12", "work 0", "work 2", "work 3", "work 5"], civic: ["work 4", "work 6", "work 7"], farm: ["field 1", "field 2", "field 5", "field 6", "field 7", "field 9", "house 7"], garden: ["field 0", "field 3", "field 4", "field 8", "field 10", "field 11", "field 13", "field 14"],
@@ -1471,7 +1486,7 @@ function tidyTown(save, tall) {
   const { land, put } = save.town, ids = Object.keys(put).map(at => put[at]).sort(), lots = [...land].sort(), n = lots.length, high = ids.map(tall), tags = ids.map(id => new Set(tagsOf(id))), spot = new Map(lots.map((at, i) => [at, i]));
   const like = ids.map((_, a) => ids.map((_, b) => LIKES.reduce((sum, [p, q, v]) => sum + (tags[a].has(p) && tags[b].has(q) || tags[a].has(q) && tags[b].has(p) ? v : 0), 0)));
   const near = lots.map(at => beside(at).filter(q => spot.has(q)).map(q => spot.get(q))), xy = lots.map(at => at.split(",").map(Number)), far = xy.map(([i, j]) => Math.hypot(i - 4, j - 4)), away = tags.map(t => PLACES.reduce((sum, [tag, v]) => sum + (t.has(tag) ? v : 0), 0));
-  const front = ([i, j], [x, y]) => i - x === 1 && j - y === 1 ? 1 : i - x === 1 && j === y || i === x && j - y === 1 ? 0.5 : 0, hides = [], modes = xy.map(at => Object.keys(TOWN.sites).reduce((sum, q) => sum + front(at, q.split(",").map(Number)), 0));
+  const front = ([i, j], [x, y]) => i - x === 1 && j - y === 1 ? 1 : i - x === 1 && j === y || i === x && j - y === 1 ? 0.5 : 0, hides = [], modes = xy.map(at => Object.keys(save.town.sites).reduce((sum, q) => sum + front(at, q.split(",").map(Number)), 0));
   for (let a = 0; a < n; a++) { hides.push([]); for (let b = 0; b < n; b++) { const f = front(xy[a], xy[b]); if (f) hides[a].push([b, f]); } }
   const seen = hides.map((_, b) => hides.flatMap((q, a) => q.filter(p => p[0] === b).map(p => [a, p[1]]))), over = (a, b) => Math.max(0, high[a] - 4.5) * Math.max(0, 6 - high[b]) * 0.6;
   // What one lot adds to the whole, with everything else where it is.
@@ -1512,6 +1527,65 @@ function moveIn(save) {
   for (const [name, wants] of MOVERS) if (folk.length < roomFor(save) && !folk.includes(name) && drawnBy(save, wants)) { folk.push(name); came.push(name); }
   return came;
 }
+// Neighbors ask for favors: things done by playing, counted from when they ask. Two are open at a time. They never run out, and skipping one costs nothing.
+// Every third favor calls a town meeting, to vote on what goes up along the roads. Whoever was helped since the last one votes with the player.
+// ASKS has what they can ask for: what to do, how many, how far the player has got, where to go for it, and whether it can be done now.
+const starsHeld = save => Object.values(save.sheets).reduce((a, b) => a + b, 0), starsLeft = save => SHEETS.filter((_, i) => setOpen(save, setOf(i + 1))).length * 3 - starsHeld(save);
+const ASKS = {
+  boxes: ["Fold 30 boxes", 30, s => s.tally.boxes, "factory"], orders: ["Fill 4 customer orders", 4, s => s.tally.orders, "factory"], bombs: ["Collect 3 bombs", 3, s => s.tally.bombs, "factory"],
+  puzzles: ["Solve 10 Workshop puzzles", 10, s => s.tally.puzzles, "training"], right: ["Get 30 right in Inspection", 30, s => s.tally.right, "inspection"],
+  stars: ["Earn 2 new Blueprint stars", 2, starsHeld, "plans", s => starsLeft(s) > 1], party: ["Finish a Shift Change game", 1, s => s.party.games, "party"],
+  build: ["Buy something for the town", 1, s => s.town.own.length, "shop", s => HOME.some(kind => Array.from({ length: COUNTS[kind] }, (_, n) => n).some(n => priceOf(kind, n) && !itemOpen(s, kind, n) && priceOf(kind, n) <= funds(s)))]
+};
+const FAVORS = {
+  Neighbor: [["boxes", "I'm still living out of bags."], ["party", "Fancy a game after work?"]], Partner: [["build", "Let's do the place up a little."], ["stars", "Show me how those plans work."]],
+  Kid: [["boxes", "I'm building a fort!"], ["bombs", "Can I see a big bang? A safe one."]], Gardener: [["right", "My seed trays keep falling apart."], ["build", "This town could use something new."]],
+  Shopkeeper: [["orders", "My customers are waiting."], ["right", "Bad boxes are bad for business."]], Farmer: [["boxes", "The eggs won't carry themselves."], ["puzzles", "I hate to see good paper wasted."]],
+  "Little One": [["party", "Play with me!"], ["boxes", "Boxes are the best toy."]], Baker: [["boxes", "I have cakes, and nowhere to put them."], ["orders", "The morning rush is on its way."]],
+  Postie: [["orders", "My bag is empty for once."], ["right", "One more split box and I'll cry."]], Gran: [["puzzles", "Keep that mind of yours sharp, dear."], ["party", "I'll beat you this time."]],
+  Miller: [["boxes", "Flour everywhere. Please help."], ["puzzles", "Waste not, want not."]], Builder: [["stars", "I need somebody who can read a plan."], ["build", "Give me something to put up!"]],
+  Teacher: [["puzzles", "My class wants to see how it's done."], ["stars", "Let's do some geometry."]], Vet: [["right", "Pets need boxes that hold."], ["boxes", "Every kitten wants one."]],
+  Sailor: [["bombs", "Clear the decks!"], ["orders", "Cargo sails on the tide."]], Driver: [["orders", "My van is standing empty."], ["party", "Let's have a race."]],
+  Firefighter: [["bombs", "Somebody has to deal with these."], ["right", "Safety first."]], "Film Star": [["party", "I do love an audience."], ["build", "My view is a little dull."]],
+  Clockmaker: [["puzzles", "Neat work, like clockwork."], ["right", "I notice every little fault."]], Explorer: [["stars", "Uncharted paper awaits."], ["boxes", "I'm packing for a trip."]],
+  Pilot: [["orders", "Air mail leaves soon."], ["bombs", "Clear my runway, would you?"]], Scientist: [["right", "I need more data."], ["stars", "I have a theory about cubes."]],
+  Mayor: [["build", "A growing town is a happy town."], ["party", "Come and meet the voters."]]
+};
+const askOf = f => ASKS[FAVORS[f.who][f.line][0]], favorDone = (save, f) => Math.max(0, Math.min(askOf(f)[1], askOf(f)[2](save) - f.from));
+// About half of what a good shift on the player's best floor pays.
+const favorPay = save => Math.round(partyRate(save) * 0.5 / 500) * 500;
+// Have neighbors ask until two favors are open. Someone who isn't asking already, for something else, and not the one just skipped if there is a choice.
+function askFavors(save, rand = Math.random, not = "") {
+  const { town } = save, { favors, folk } = town;
+  while (favors.length < 2) {
+    const all = folk.filter(who => !favors.some(f => f.who === who)).flatMap(who => FAVORS[who].map((q, line) => [who, line, q[0]])).filter(([, , what]) => !favors.some(f => FAVORS[f.who][f.line][0] === what) && (!ASKS[what][4] || ASKS[what][4](save)));
+    const list = [q => q[0] !== not && !town.helped.includes(q[0]), q => q[0] !== not, () => true].map(f => all.filter(f)).find(q => q.length);
+    if (!list) return;
+    const [who, line, what] = list[Math.floor(rand() * list.length)]; favors.push({ who, line, from: ASKS[what][2](save), pay: favorPay(save), seen: 0 });
+  }
+}
+// Pay for every favor that has been done, and give the list of them.
+function payFavors(save) {
+  const { town } = save, done = town.favors.filter(f => favorDone(save, f) >= askOf(f)[1]);
+  town.favors = town.favors.filter(f => !done.includes(f));
+  for (const f of done) { save.income += f.pay; town.done++; town.due++; if (!town.helped.includes(f.who)) town.helped.push(f.who); }
+  return done;
+}
+const STREETS = 8, MEET = 3, meetingDue = ({ town }) => town.due >= MEET && town.folk.length > 1;
+// The two things to vote on: ones the town hasn't got while there are any. The same two until the vote is held.
+function motion({ town }) {
+  const rand = rng(town.meets * 97 + 11), all = Array.from({ length: STREETS }, (_, n) => [rand(), n]).sort((a, b) => a[0] - b[0]).map(q => q[1]), mine = n => town.streets.includes(n);
+  return [...all.filter(n => !mine(n)), ...all.filter(n => mine(n) && n !== town.street)].slice(0, 2);
+}
+// Up to eight neighbors vote, those who were helped first. Gives who voted for which. The player's own vote settles a tie.
+function holdVote(save, mine) {
+  const { town } = save, two = motion(save), other = two.find(n => n !== mine), rand = rng(town.meets * 131 + 7), voters = [...town.helped, ...town.folk.filter(n => !town.helped.includes(n))].slice(0, 8), sides = new Map([[mine, ["You"]], [other, []]]);
+  for (const who of voters) sides.get(town.helped.includes(who) || rand() < 0.5 ? mine : other).push(who);
+  const won = sides.get(other).length > sides.get(mine).length ? other : mine;
+  if (!town.streets.includes(won)) town.streets.push(won);
+  Object.assign(town, { street: won, meets: town.meets + 1, due: 0, helped: [] });
+  return { won, sides };
+}
 // Read a town from a save, leaving out whatever makes no sense. `save` has everything else in it by now.
 function readTown(raw, save) {
   const town = save.town = newTown(), list = (q, ok) => Array.isArray(q) ? [...new Set(q.filter(ok))] : [], num = (v, hi) => typeof v === "number" && v >= 0 && v <= hi;
@@ -1519,13 +1593,24 @@ function readTown(raw, save) {
   town.told = raw.told ? 1 : 0;
   if (num(raw.free, 100)) town.free = Math.floor(raw.free);
   town.own = list(raw.own, isThing); town.folk = list(raw.folk, n => MOVERS.some(m => m[0] === n));
-  town.land = [...new Set([...TOWN.start, ...list(raw.land, isLot)])];
+  // Where the modes' buildings are, if the player has moved any: all five, each once, with nothing missing where the town began.
+  const core = [...TOWN.start.slice(0, FIRST), ...Object.keys(TOWN.sites)], ids = q => Object.values(q).sort().join(), sites = raw.sites && typeof raw.sites === "object" ? raw.sites : {};
+  const placed = ids(sites) === ids(TOWN.sites) && Object.keys(sites).every(isLot) && core.every(at => sites[at] || list(raw.land, isLot).includes(at));
+  if (placed) town.sites = { ...sites };
+  town.land = [...new Set([...(placed ? [] : TOWN.start.slice(0, FIRST)), ...list(raw.land, isLot)])].filter(at => !isSite(save, at));
   // In the first towns only the factory had a fixed place. Each lot that a mode's building now stands on is made up for with one beside the town, and what stood there moves.
-  const before = list(raw.land, at => isLot(at) || isSite(at) && at !== TOWN.factory), moved = before.some(isSite);
+  const before = list(raw.land, at => isLot(at) && at !== TOWN.factory), moved = !placed && before.some(at => isSite(save, at));
   if (moved) while (town.land.length < before.length) town.land.push(town.land.flatMap(beside).find(at => canClear(save, at)));
+  // Towns began with fewer lots once. The rest are given now, and any of them that had been paid for are paid back.
+  const more = TOWN.start.filter(at => !town.land.includes(at) && !isSite(save, at)), paid = town.land.length - FIRST - freeLand(save);
+  if (more.length) { for (let i = 0; i < Math.min(paid, TOWN.start.length - FIRST - more.length); i++) town.spent = Math.max(0, town.spent - CONFIG.landCents(i)); town.land.push(...more); }
   const fits = id => isThing(id) && !id.startsWith("sky") && itemOpen(save, ...thingOf(id)) && !lotWith(save, id), put = Object.entries(raw.put || {});
   for (const [at, id] of put) if (town.land.includes(at) && fits(id)) town.put[at] = id;
-  if (moved) for (const [at, id] of put) if (isSite(at) && fits(id)) { const free = town.land.find(q => !town.put[q]); if (free) town.put[free] = id; }
+  if (moved) for (const [at, id] of put) if (isSite(save, at) && fits(id)) { const free = town.land.find(q => !town.put[q]); if (free) town.put[free] = id; }
+  for (const k of ["done", "due", "meets"]) if (num(raw[k], 1e9)) town[k] = Math.floor(raw[k]);
+  town.helped = list(raw.helped, n => town.folk.includes(n)); town.streets = list(raw.streets, n => Number.isInteger(n) && n >= 0 && n < STREETS);
+  if (town.streets.includes(raw.street)) town.street = raw.street;
+  if (Array.isArray(raw.favors)) for (const f of raw.favors) if (f && town.folk.includes(f.who) && [0, 1].includes(f.line) && num(f.from, 1e12) && num(f.pay, 1e7) && f.pay % 100 === 0 && town.favors.length < 2 && !town.favors.some(q => q.who === f.who)) { const q = { who: f.who, line: f.line, from: 0, pay: f.pay, seen: f.seen ? 1 : 0 }; q.from = Math.min(f.from, askOf(q)[2](save)); town.favors.push(q); }
   return town;
 }
 // The town for a save from before there was one. All that was unlocked stays, the things on show are the first to stand, with whoever had come by then,
@@ -2125,6 +2210,7 @@ function show(name, html, buttons = []) {
 // Icons drawn by hand on a small grid, two screen units to a square: # is ink, o is white paper and x is its shaded side.
 const ART = {
   sliders: "...####......./...####......./##############/##############/...####......./...####......./............../.........####./.........####./##############/##############/.........####./.........####.",
+  folk: "..####...####../..####...####../..####...####../..####...####../.............../.######.######./#######.#######/#######.#######/#######.#######/#######.#######",
   disk: "#############./#xx#ooooo##xx#/#xx#ooooo##xx#/#xx#ooooo##xx#/#xx########xx#/#xxxxxxxxxxxx#/#xx########xx#/#x#oooooooo#x#/#x#o######o#x#/#x#oooooooo#x#/#x#o####ooo#x#/#x#oooooooo#x#/##############",
   cut: "..##........##../..#o#......#o#../..#oo#....#oo#../...#oo#..#oo#.../...#ooo##ooo#.../....#oooooo#..../.....#oooo#...../......#oo#....../.....#x##x#...../..####x##x####../.#xxxx#..#xxxx#./.#x##x#..#x##x#./.#x##x#..#x##x#./.#xxxx#..#xxxx#./..####....####..",
   fold: "....####......../..##....##....../.#........#...../.#.......#####../##........###.../...........#..../................/#.#.#.##########/.......#xxxxxxx#/#......#xxxxxxx#/.......#xxxxxxx#/#......#xxxxxxx#/.......#xxxxxxx#/#......#xxxxxxx#/#.#.#.##########",
@@ -4046,7 +4132,7 @@ const SITES = {
     [[2.1, 1.7, 3.5, 2.4, 2.4, 2.4, "#fffaf0"], [2.1, 4.1, 3.5, 2.4, 0.03, 2.4, INK + "/pips/5"], [4.5, 1.7, 3.5, 0.03, 2.4, 2.4, INK + "/pips/4"], [2.1, 1.7, 5.9, 2.4, 2.4, 0.03, RED + "/pips/1"]],
     row(6, i => [0.4 + i, 5.8, 0, 0.94, 0.94, 0.08, ["#42b4f0", "#ffcb38", "#e0483a", "#6fc24a"][i % 4]])]
 };
-const siteOf = at => SITES[TOWN.sites[at]];
+const siteOf = at => SITES[save.town.sites[at]];
 const ITEMS = { pet: PETS, house: HOUSES, field: FIELDS, vehicle: VEHICLES, work: WORKS };
 // One more for each plot, earned with a streak of Daily Sheets: all paper.
 const PAPER = "#fbf7ec", FOLD = "#d9e4ee";
@@ -4303,9 +4389,18 @@ function tileOf(id, make, s, k, night) {
   for (let i = 0; i < out.solid.length; i++) if (look[0][i] !== look[1][i]) { out.shade[i] = (look[1][i] & 255) < 250 ? 1 : 0; out.solid[i] = 0; }
   c.depth = null; tiles.set(name, out); return out;
 }
+// The ways to play stand out in town by an outline in their button's color. `rimOf` has the dots around a tile's picture, `wide` of them deep.
+const RIMS = { training: "#42b4f0", factory: "#f7c62e", inspection: "#3cc4a8", plans: "#2f4be0", party: "#a765dc" };
+function rimOf(tile, wide) {
+  if (tile.rim && tile.rim.wide === wide) return tile.rim;
+  const { W, H, solid } = tile, on = (i, j) => i >= 0 && j >= 0 && i < W && j < H && solid[j * W + i], near = [], rim = [];
+  for (let j = -wide; j <= wide; j++) for (let i = -wide; i <= wide; i++) if ((i || j) && Math.abs(i) + Math.abs(j) <= wide) near.push([i, j]);
+  for (let j = -wide; j < H + wide; j++) for (let i = -wide; i < W + wide; i++) if (!on(i, j) && near.some(([a, b]) => on(i + a, j + b))) rim.push([i, j]);
+  rim.wide = wide; return tile.rim = rim;
+}
 // Put a tile on the map with the corner of its lot at [x, y].
-function stick(c, v, tile, x, y) {
-  const [sx, sy] = v.toScreen([x, y, 0]).map(n => Math.round(n * c.k)), left = sx - tile.ox, top = sy - tile.oy, far = x + y;
+function stick(c, v, tile, x, y, far = x + y) {
+  const [sx, sy] = v.toScreen([x, y, 0]).map(n => Math.round(n * c.k)), left = sx - tile.ox, top = sy - tile.oy;
   for (let j = Math.max(0, -top); j < tile.H && top + j < c.H; j++) for (let i = Math.max(0, -left), a = j * tile.W + i, b = (top + j) * c.W + left + i; i < tile.W && left + i < c.W; i++, a++, b++) {
     if (tile.solid[a]) { c.data[b] = tile.solid[a]; if (c.depth) c.depth[b] = tile.depth[a] + far; }
     else if (tile.shade[a]) { const p = c.data[b]; c.data[b] = (p & 0xff000000 | (p >> 16 & 255) * 0.7 << 16 | (p >> 8 & 255) * 0.66 << 8 | (p & 255) * 0.62) >>> 0; }
@@ -4319,8 +4414,8 @@ function woodsIn(i, j) {
   return treeSpots.get(id);
 }
 // Paint the part of a town that `v` looks at: the ground, then lot by lot from back to front. Gives how the light changes a colour, and the tiles for finding what was tapped.
-function paintTown(c, v, { put, land }, season, roads) {
-  const look = SEASONS[season][1], { W, H, k } = c, all = [...land, ...Object.keys(TOWN.sites)], own = new Set(all), tone = q => [].concat(q).map(ink), placed = [];
+function paintTown(c, v, { put, land, sites = TOWN.sites, street = -1 }, season, roads) {
+  const look = SEASONS[season][1], { W, H, k } = c, all = [...land, ...Object.keys(sites)], own = new Set(all), tone = q => [].concat(q).map(ink), placed = [];
   const grass = tone(look.grass), lawn = tone(look.lawn)[0], path = tone(look.path), edge = ink(look.edge), water = tone(look.water), bank = ink(look.bank), deck = tone(["#b5804c", "#8f6238"]);
   const px = Math.round(v.ox * k), py = Math.round(v.oy * k), [x0, y0] = v.toGrid(0.5 / k, 0.5 / k), [xi, yi] = v.toGrid(1.5 / k, 0.5 / k).map((n, i) => n - [x0, y0][i]), [xj, yj] = v.toGrid(0.5 / k, 1.5 / k).map((n, i) => n - [x0, y0][i]);
   const mine = new Uint8Array(ROADS * ROADS); for (const at of all) { const [i, j] = at.split(",").map(Number); mine[(i + OFF) * ROADS + j + OFF] = 1; }
@@ -4337,16 +4432,21 @@ function paintTown(c, v, { put, land }, season, roads) {
     c.data[j * W + i] = q;
   }
   c.depth = new Float32Array(W * H).fill(-99);
-  const [ax, ay] = v.toGrid(0, 0), [bx] = v.toGrid(c.wide, c.high + v.up * 11), [, dy] = v.toGrid(0, c.high + v.up * 11), [, cy] = v.toGrid(c.wide, 0), [cx] = v.toGrid(0, 0), cells = [];
+  const [ax, ay] = v.toGrid(0, 0), [bx] = v.toGrid(c.wide, c.high + v.up * 11), [, dy] = v.toGrid(0, c.high + v.up * 11), [, cy] = v.toGrid(c.wide, 0), [cx] = v.toGrid(0, 0), cells = [], glow = [];
   for (let i = Math.floor(cx / PITCH) - 1; i <= bx / PITCH; i++) for (let j = Math.floor(cy / PITCH) - 1; j <= dy / PITCH; j++) {
     const [sx, sy] = v.toScreen([i * PITCH + 5, j * PITCH + 5]);
     if (sx > -v.w * 5.5 && sx < c.wide + v.w * 5.5 && sy > -v.h * 5.5 && sy < c.high + v.h * 6 + v.up * 11) cells.push([i, j]);
   }
   cells.sort((a, b) => a[0] + a[1] - b[0] - b[1]);
   for (const [i, j] of cells) {
-    const at = i + "," + j, x = i * PITCH, y = j * PITCH, id = TOWN.sites[at] || put[at];
+    const at = i + "," + j, x = i * PITCH, y = j * PITCH, id = sites[at] || put[at];
     if (own.has(at)) {
+      if (street >= 0) CORNERS.forEach(([a, b], q) => { const n = shadeOf(i, j, q); stick(c, v, tileOf(`street ${street} ${n}`, () => [ROADSIDE[street][1](n)], v.w, k, look.night), x + a, y + b); });
       const tile = id ? tileOf(id, SITES[id] || makeOf(id), v.w, k, look.night) : tileOf("sign", () => SIGN, v.w, k, false);
+      if (sites[at]) {
+        const [sx, sy] = v.toScreen([x + INNER, y + INNER, 0]).map(n => Math.round(n * k)), paint = ink(RIMS[sites[at]]);
+        for (const [a, b] of rimOf(tile, v.w < 13 ? 2 : 3)) { const X = sx - tile.ox + a, Y = sy - tile.oy + b; if (X >= 0 && Y >= 0 && X < W && Y < H) { c.data[Y * W + X] = paint; glow.push([Y * W + X, paint]); } }
+      }
       stick(c, v, tile, x + INNER, y + INNER); placed.push([at, tile, ...v.toScreen([x + INNER, y + INNER, 0]).map((n, q) => Math.round(n * k) - (q ? tile.oy : tile.ox))]);
     } else for (const [a, b, n] of woodsIn(i, j)) {
       if (onRoad(roads, a, b, 1.9)) continue;
@@ -4356,23 +4456,38 @@ function paintTown(c, v, { put, land }, season, roads) {
   const { light, sketch } = look;
   const lit = sketch ? p => { const m = ((p & 255) * 0.3 + (p >> 8 & 255) * 0.59 + (p >> 16 & 255) * 0.11) / 255, q = m < 0.2 ? 1 : m * 0.45; return (0xff000000 | 200 + 55 * q << 16 | 90 + 160 * q << 8 | 40 + 205 * q) >>> 0; }
     : light ? p => { const r = p & 255, g = p >> 8 & 255, b = p >> 16 & 255; if (look.night && r > 90 && g > r * 0.7 && b < r * 0.06) return (p & 0xff000000 | r * 0.42 << 16 | Math.min(255, g * 1.04) << 8 | r) >>> 0; return (p & 0xff000000 | Math.min(255, b * light[2]) << 16 | Math.min(255, g * light[1]) << 8 | Math.min(255, r * light[0])) >>> 0; } : p => p;
+  const bright = glow.filter(([a, paint]) => c.data[a] === paint);      // whatever the light, except where something stands in front
   if (lit(0xff808080) !== 0xff808080) for (let i = 0; i < c.data.length; i++) c.data[i] = lit(c.data[i]);
+  for (const [a, paint] of bright) c.data[a] = paint;
   return { lit, placed };
 }
+// What a vote can put up along the roads, at two corners of every lot. `n` is for a few different colors.
+const BRIGHT = ["#e8453a", "#f7c62e", "#3b8fd6", "#a765dc"], POST = "#3a4048";
+const ROADSIDE = [
+  ["Street Lamps", () => [[0.2, 0.2, 0, 0.4, 0.4, 0.25, POST], [0.32, 0.32, 0.25, 0.16, 0.16, 1.9, POST], [0.12, 0.12, 2.15, 0.56, 0.56, 0.6, "#ffd200"], [0.04, 0.04, 2.75, 0.72, 0.72, 0.14, POST]]],
+  ["Flower Boxes", n => [[0, 0, 0, 0.84, 0.84, 0.45, "#b07a42/plank"], ...[[0.06, 0.06], [0.46, 0.06], [0.06, 0.46], [0.46, 0.46]].map(([x, y], i) => [x, y, 0.45, 0.32, 0.32, 0.34, i % 3 ? BRIGHT[n] : "#4f9a45"])]],
+  ["Town Flags", n => [[0.1, 0.1, 0, 0.44, 0.44, 0.2, "#a7a49c"], [0.24, 0.24, 0.2, 0.16, 0.16, 2.7, "#f1eee8"], [0.4, 0.28, 2, 1.1, 0.08, 0.8, BRIGHT[n]]]],
+  ["Square Hedges", () => [[0.1, 0.1, 0, 0.6, 0.6, 0.4, "#c0673a"], [0, 0, 0.4, 0.8, 0.8, 0.75, "#4f9a45/leaf"], [0.18, 0.18, 1.15, 0.44, 0.44, 0.45, "#5aa84e/leaf"]]],
+  ["Paper Lanterns", n => [[0.3, 0.3, 0, 0.18, 0.18, 1.5, "#7b5433"], [0.18, 0.18, 1.5, 0.44, 0.44, 0.1, POST], [0.06, 0.06, 1.6, 0.68, 0.68, 0.75, n % 2 ? "#e8453a" : "#ff8a3c"], [0.18, 0.18, 2.35, 0.44, 0.44, 0.1, POST]]],
+  ["Pinwheels", n => [[0.3, 0.3, 0, 0.16, 0.16, 1.9, "#f1eee8"], [-0.18, 0.46, 1.75, 0.56, 0.08, 0.3, BRIGHT[n]], [0.38, 0.46, 1.75, 0.56, 0.08, 0.3, "#fbfaf6"], [0.23, 0.46, 1.34, 0.3, 0.08, 0.41, "#fbfaf6"], [0.23, 0.46, 2.05, 0.3, 0.08, 0.41, BRIGHT[n]]]],
+  ["Parcel Stacks", n => [[0, 0, 0, 0.82, 0.82, 0.7, "#d9a96a/crate"], n % 2 ? [0.1, 0.16, 0.7, 0.54, 0.54, 0.5, "#c98f56"] : [0.2, 0.06, 0.7, 0.56, 0.56, 0.44, "#e6bd84"]]],
+  ["Birdhouses", n => [[0.3, 0.3, 0, 0.18, 0.18, 1.5, "#7b5433"], [0.08, 0.1, 1.5, 0.62, 0.62, 0.6, BRIGHT[n]], [0.28, 0.72, 1.68, 0.22, 0.02, 0.24, "#2a211c"], [0, 0.02, 2.1, 0.78, 0.78, 0.14, "#f1eee8"], [0.16, 0.18, 2.24, 0.46, 0.46, 0.14, "#f1eee8"]]]
+];
+const CORNERS = [[1.15, 7.95], [7.95, 1.15]], shadeOf = (i, j, q) => (i * 3 + j * 5 + q * 2 + 40) % 4;
 const SIGN = [[[3.35, 3.4, 0, 0.3, 0.2, 1.2, "#7b5433/board"], [2.3, 3.6, 0.9, 2.4, 0.14, 1.3, "#c99a63/plank"], [2.55, 3.74, 1.15, 1.9, 0.03, 0.8, "#f6ecd4"]], bush(2.2, 4.6, 0.5), grass(4.3, 4.2, 0.8, 0.5)];
 // Where the map is looking: the spot in the middle, and which of the sizes. Kept while the game is open.
 const ZOOMS = [4.6, 6.5, 9, 12.5, 17, 23];
 let camera = null, homeView = null, townRoads = null, seen = null;
 const midOf = at => at.split(",").map(n => n * PITCH + 5);
 function bounds() {
-  const all = [...save.town.land, ...Object.keys(TOWN.sites)].map(midOf);
+  const all = [...save.town.land, ...Object.keys(save.town.sites)].map(midOf);
   return [0, 1].map(k => [Math.min(...all.map(p => p[k])) - 5, Math.max(...all.map(p => p[k])) + 5]);
 }
 function lookAt(x, y, zoom = camera.zoom) {
   const [a, b] = bounds(), keep = (n, [lo, hi]) => Math.max(lo - 4, Math.min(hi + 4, n));
   camera = { x: keep(x, a), y: keep(y, b), zoom: Math.max(0, Math.min(ZOOMS.length - 1, zoom)) };
 }
-// To begin with, the middle of town, as close as shows all five signs.
+// To begin with, the middle of town, as close as shows all five modes.
 const firstView = el => {
   const w = el.clientWidth, h = el.clientHeight;
   return { x: 44, y: 44, zoom: w > 640 && h > 420 ? 5 : w > 335 && h > 180 ? 4 : 3 };
@@ -4387,14 +4502,15 @@ function drawHome() {
   const v = new View(ZOOMS[camera.zoom], 0.5, 0, 0), [sx, sy] = v.toScreen([camera.x, camera.y]);
   v.ox = Math.round((w / 2 - sx) * c.k) / c.k; v.oy = Math.round((h / 2 - sy) * c.k) / c.k; homeView = v;
   if (!townRoads) surveyTown();
-  const { lit, placed } = paintTown(c, v, save.town, seasonOf(save), townRoads);
+  const { lit, placed } = paintTown(c, v, lift ? lift.town : save.town, seasonOf(save), townRoads);
   seen = placed;
   const ring = at => { const [x, y] = at.split(",").map(n => n * PITCH + INNER); mark(c, v, [[x, y], [x + 7, y], [x + 7, y + 7], [x, y + 7]]); };
-  if (picking) for (const at of picking.marks()) ring(at);
+  if (lift) { ring(lift.to || lift.from); drawLift(c, v, lit); }
+  else if (picking) for (const at of picking.marks()) ring(at);
   stage = { c, v, depth: c.depth, lit, still: c.data.slice() }; c.depth = null;
   settle(); drawPeople(); c.finish();
   if ($("#photo")) { drawPhoto($("#photo"), outfitWorn(save)); drawPaper($("#paper"), outfitWorn(save)); }
-  drawSigns(); showZoom(); $("#tidy").hidden = !!picking || Object.keys(save.town.put).length < 3; $("#build").hidden = !!(picking && picking.undo); stroll();
+  showZoom(); $("#arrange").hidden = !!picking || !Object.keys(save.town.put).length; $("#build").hidden = !!(picking && picking.undo); showFolk(); stroll();
 }
 // Several changes in one go need only one drawing.
 let drawing = 0;
@@ -4460,7 +4576,7 @@ const GRID = 4 * PITCH * TOWN.size + 41, node = at => Math.round(at[0] * 4) + Ma
 let ground = null;
 const changedTown = () => { townRoads = null; ground = null; };
 function surveyTown() {
-  const { put, land } = save.town, all = [...land, ...Object.keys(TOWN.sites)], room = 0.32;
+  const { put, land } = save.town, all = [...land, ...Object.keys(save.town.sites)], room = 0.32;
   townRoads = roadsOf(all);
   const clear = new Uint8Array(GRID * GRID), high = new Float32Array(GRID * GRID), spots = [], own = new Set(all);
   for (const at of all) {
@@ -4478,6 +4594,7 @@ function surveyTown() {
       if (i / 4 >= x && i / 4 <= x + w && j / 4 >= y && j / 4 <= y + d) high[at] = Math.max(high[at], z + h);
     }
   }
+  if (save.town.street >= 0) for (const at of all) for (const [a, b] of CORNERS) { const [x, y] = at.split(",").map((n, i) => n * PITCH + [a, b][i]); for (let j = Math.ceil((y - 0.1) * 4); j <= (y + 0.9) * 4; j++) for (let i = Math.ceil((x - 0.1) * 4); i <= (x + 0.9) * 4; i++) clear[i + j * GRID] = 0; }
   ground = { clear, high, spots, jobs: [] };
   for (const at of all) { const [i, j] = at.split(",").map(n => n * PITCH); for (const [a, b] of [[3.5, 0.6], [6.5, -0.6], [0.6, 3.5], [-0.6, 6.5], [3.5, 9.4], [6.5, 10.6], [9.4, 6.5], [10.6, 3.5]]) { const q = [i + a, j + b].map(n => Math.round(n * 4) / 4); if (q[0] > 0 && q[1] > 0 && clear[node(q)] && inView(q) > 0.6 && !spots.some(s => Math.hypot(s[0] - q[0], s[1] - q[1]) < 1)) spots.push(q); } }
   for (const at of all) ground.jobs.push(...jobsFor(at, things[at], put[at]));
@@ -4595,7 +4712,8 @@ function wander(s) {
   for (const q of people) if (!q.job && !q.path.length && q.spot >= 0 && Math.random() < s * 0.03) start(q, q.who && q.who.small ? "hop" : "sit");      // the others needn't just stand and wait
 }
 // Little pictures that show what someone is up to.
-const SIGNS = { heart: ".#.#./#####/#####/.###./..#..", shine: "..#../..#../#####/..#../..#..", dots: "......./.#.#.#./.......", box: "..#../.###./##.##/.###./..#..", note: "..##/..#./..#./###./###." };
+const SIGNS = { heart: ".#.#./#####/#####/.###./..#..", shine: "..#../..#../#####/..#../..#..", dots: "......./.#.#.#./.......", box: "..#../.###./##.##/.###./..#..", note: "..##/..#./..#./###./###.", ask: "##/##/##/../##" };
+const asking = p => p.who && save.town.favors.find(f => f.who === p.who.name);
 const clothes = n => n.look || (n < 15 ? OUTFITS[n] : LOOKS[n - 15].slice(1));
 // From far off a person is a few squares: a hat or hair, a face, a coat and legs.
 function tiny(p, wear, dot, lit, side, back, size) {
@@ -4638,8 +4756,12 @@ function drawPeople() {
     else if (p.waves > Date.now() && !p.path.length) limb([0, 1, 2, 3, 4].map(n => [4 + (n > 2 && Date.now() / 200 & 1), -size - n - lift, n > 3 ? skin(p) : sleeve]));
     if (does && job.about) signs.push([does, ...v.toScreen(job.about).map(q => Math.round(q * c.k)), job, sx, sy, dy ? back ? 1 : -1 : back ? -1 : 1]);
     if (does === "chat" && (beat >> 2 & 1) === (job.other ? 1 : 0)) signs.push(["chat", sx, sy - (p.who && p.who.small ? 21 : 29), job]);
+    else if (asking(p)) signs.push(["ask", sx, sy - (p.who.small ? 21 : 29), { t: 0 }]);
     if (p.named > Date.now() || p === over) { const [x, y] = v.toScreen([...at, 0]); c.label(p.who ? p.who.name : "You", x, y - (p.who && p.who.small ? 30 : 42) - lift, 1.5, INK, "#ffffff"); }
   }
+  // A mouse on a way to play shows its name.
+  const at = pointing && !over && !picking && lotAt(...pointing, true), spotted = at && isSite(save, at) && seen.find(q => q[0] === at);
+  if (spotted) c.label(MODES[save.town.sites[at]][2], (spotted[2] + spotted[1].W / 2) / c.k, Math.max(48, spotted[3] / c.k - 8), 1.5, INK, "#ffffff");
   for (const [does, x, y, job, sx, sy, way] of signs) {
     const spot = (i, j, colour) => { if (i >= 0 && j >= 0 && i < c.W && j < c.H) c.data[j * c.W + i] = ink(colour); };
     const sign = (name, x, y, colour, rim) => { const rows = SIGNS[name].split("/"), on = (i, j) => rows[j] && rows[j][i] === "#"; for (let j = -1; j <= rows.length; j++) for (let i = -1; i <= rows[0].length; i++) if (on(i, j)) spot(x + i, y + j, colour); else if (rim && (on(i - 1, j) || on(i + 1, j) || on(i, j - 1) || on(i, j + 1))) spot(x + i, y + j, rim); };
@@ -4648,9 +4770,9 @@ function drawPeople() {
     if (does === "shine") for (const [i, j, at] of [[-9, 2, 0], [5, -3, 0.4], [0, 6, 0.7]]) if ((n + at) % 1 < 0.35) sign("shine", x + i, y + j, "#ffffff");
     if (does === "tend") for (let i = 0; i < 4; i++) { const f = (job.t * 1.6 + i / 4) % 1; spot(sx + way * (8 + i % 2 * 2 + Math.round(f * 2)), sy - 5 + Math.round(f * 6), i & 1 ? "#7fd0f5" : "#2f9ae0"); }
     if (does === "feed") for (let i = 0; i < 3; i++) { const f = (job.t + i / 3) % 1; spot(sx + way * (7 + Math.round(f * 7)), sy - 7 - Math.round(4 * f * (1 - f) * 5) + Math.round(f * 7), "#f0d08a"); }
-    if (does === "chat") {
+    if (does === "chat" || does === "ask") {
       for (let j = 0; j < 9; j++) for (let i = 0; i < 11; i++) { const edge = !i || !j || i === 10 || j === 8; if ((i === 0 || i === 10) && (j === 0 || j === 8)) continue; spot(x - 5 + i, y - 9 + j, edge ? "#1b1819" : "#ffffff"); }
-      spot(x, y, "#1b1819"); const what = ["dots", "box", "heart", "note"][Math.floor(job.t / 3.2 + job.len * 7) % 4], wide = SIGNS[what].split("/")[0].length; sign(what, x + 1 - (wide + 1 >> 1), y - 9 + (what === "dots" ? 3 : 2), what === "heart" ? "#e8433a" : what === "box" ? "#a87443" : "#1b1819");
+      spot(x, y, "#1b1819"); const what = does === "ask" ? does : ["dots", "box", "heart", "note"][Math.floor(job.t / 3.2 + job.len * 7) % 4], wide = SIGNS[what].split("/")[0].length; sign(what, x + 1 - (wide + 1 >> 1), y - 9 + (what === "dots" ? 3 : 2), what === "heart" || what === "ask" ? "#e8433a" : what === "box" ? "#a87443" : "#1b1819");
     }
   }
 }
@@ -4667,7 +4789,7 @@ const someoneAt = (x, y) => people.filter(p => !hidden(p)).sort((a, b) => b.at[0
 function greet(x, y) {
   const p = someoneAt(x, y);
   if (p) { p.named = Date.now() + 2500; p.waves = Date.now() + 1800; drawPeople(); stage.c.finish(); }
-  return !!p;
+  return p;
 }
 // The badge's photo: head and shoulders, with the face in the middle whatever the hat. A tall one runs off the top.
 function drawPhoto(el, n) {
@@ -4782,9 +4904,9 @@ function sheetFor(name, title, text, list, how) {
 const aboutThing = id => { const [kind, n] = thingOf(id), room = kind === "house" ? `Room for ${BEDS[n] === 1 ? "one" : ["two", "three", "four"][BEDS[n] - 2]}.` : ""; return room; };
 // Tapping a lot: something stands there, or it is empty, or it is still forest.
 function openLot(at) {
-  if (isSite(at)) return playMode(at);
+  if (isSite(save, at)) return playMode(save.town.sites[at]);
   const id = save.town.put[at];
-  if (id) { goTo(at); return void sheetFor("card", nameOfThing(id), aboutThing(id) || "It can move to any lot for free.", [["Done", () => endPick(), "main"], ["Move", () => chooseLot(id, at)], ["Put Away", () => { delete save.town.put[at]; settled(`${nameOfThing(id)} is put away. It is in Build when you want it.`); }]], { marks: () => [at] }); }
+  if (id) { goTo(at); return void sheetFor("card", nameOfThing(id), `${aboutThing(id)} Hold it on the map to drag it somewhere else.`.trim(), [["Done", () => endPick(), "main"], ["Move", () => chooseLot(id, at)], ["Put Away", () => { delete save.town.put[at]; settled(`${nameOfThing(id)} is put away. It is in Build when you want it.`); }]], { marks: () => [at] }); }
   if (save.town.land.includes(at)) { goTo(at); return void showShop(at); }
   if (!canClear(save, at)) return;
   goTo(at);
@@ -4793,14 +4915,21 @@ function openLot(at) {
     [["Back", () => endPick()], short > 0 ? ["Clear It", () => {}, "off"] : [`Clear It, ${price ? money(price) : "Free"}`, () => { if (!clearLand(save, at)) return; changedTown(); changed(); sfx("cut"); showShop(at); }, "main"]], { marks: () => [at] });
 }
 // After anything is built, moved or put away.
-function settled(news = "") { changedTown(); const came = moveIn(save); gather(); changed(); sfx(came.length ? "cry" : "mend"); endPick([news, arrivalNews(came)].filter(Boolean).join(" ")); }
+function settled(news = "") { changedTown(); const did = payFavors(save), came = moveIn(save); askFavors(save); gather(); changed(); sfx(came.length ? "cry" : "mend"); endPick([news, favorNews(did), arrivalNews(came)].filter(Boolean).join(" ")); }
 // Choosing where something goes: any lot will do, and what is there already changes places with it.
 function chooseLot(id, from = null) {
   const empty = save.town.land.filter(at => !save.town.put[at]);
   if (!empty.length && !from) { const land = nextLand(); return void sheetFor("card", nameOfThing(id), `There is no empty lot. Tap the trees beside town to clear one${land ? "" : " when you can pay for it"}.`, [["Back", () => showShop(null, thingOf(id)[0])], ...(land ? [["Show Me", () => openLot(land), "main"]] : [])]); }
-  const go = at => { if (at === from) return openLot(at); if (!save.town.land.includes(at)) return canClear(save, at) ? openLot(at) : undefined; if (!from && save.town.put[at]) return; if (!finish(id, at)) return; };
-  fitView(from ? save.town.land : empty);
-  sheetFor("card", nameOfThing(id), from ? "Tap where it should go. Things can change places." : "Tap an empty lot.", [["Back", () => from ? openLot(from) : showShop(null, thingOf(id)[0])], ...(empty.length ? [["Any Lot", () => go(any(empty)), "main"]] : [])], { marks: () => from ? [from, ...empty] : empty, tap: go });
+  const back = () => !from ? showShop(null, thingOf(id)[0]) : isSite(save, from) ? endPick() : openLot(from);
+  const go = at => { if (at === from) return back(); if (!cleared(at)) return canClear(save, at) ? openLot(at) : undefined; if (from) return moveLot(from, at); if (!isSite(save, at) && !save.town.put[at]) finish(id, at); };
+  fitView(from ? [from, ...save.town.land] : empty);
+  sheetFor("card", from ? nameAt(from) : nameOfThing(id), from ? "Tap where it should go. Things can change places." : "Tap an empty lot.", [["Back", back], ...(empty.length ? [["Any Lot", () => go(any(empty)), "main"]] : [])], { marks: () => from ? [from, ...empty] : empty, tap: go, all: !!from });
+}
+const cleared = at => save.town.land.includes(at) || isSite(save, at);
+const nameAt = at => isSite(save, at) ? MODES[save.town.sites[at]][2] : nameOfThing(save.town.put[at]);
+function moveLot(from, to) {
+  const other = isSite(save, to) || save.town.put[to] ? nameAt(to) : "", name = nameAt(from);
+  if (swapLots(save, from, to)) settled(other ? `${name} and ${other} changed places.` : `${name} moved.`);
 }
 const nextLand = () => { const [x, y] = [camera.x, camera.y], far = at => { const [a, b] = midOf(at); return Math.hypot(a - x, b - y); }; return landPrice(save) > funds(save) ? null : save.town.land.flatMap(beside).filter(at => canClear(save, at)).sort((a, b) => far(a) - far(b))[0]; };
 function fitView(list) {
@@ -4808,14 +4937,58 @@ function fitView(list) {
   while (zoom > 0 && (wide * ZOOMS[zoom] > el.clientWidth || high * ZOOMS[zoom] > el.clientHeight)) zoom--;
   const across = (a[0] + a[1]) / 2, down = (b[0] + b[1]) / 2 - 4; lookAt((down + across) / 2, (down - across) / 2, zoom);
 }
+// All the ways to change what stands where.
+function showArrange() {
+  const { put, streets } = save.town, few = Object.keys(put).length < 3, say = text => { $("#pick > p").textContent = text; };
+  sheetFor("card", "Arrange", "You can also hold any building and drag it.", [["Tidy Town", few ? () => say("Tidy Town needs at least 3 things in town.") : showTidy, few ? "off" : "main"], ["Move Things", pickOut, "main"], ["Roadside", streets.length ? showRoadside : () => say("Town meetings vote on what goes there. Do favors for your neighbors to call one."), streets.length ? "main" : "off"], ["Back", () => endPick()]]);
+}
+// Tap a thing, then tap where it goes.
+function pickOut() { sheetFor("card", "Move Things", "Tap what you want to move.", [["Back", showArrange]], { all: true, tap: at => { if (isSite(save, at) || save.town.put[at]) chooseLot(save.town.put[at] || null, at); } }); }
 // Tidy Town shows the best arrangement there is on the map itself, to keep or not. Nothing is saved until it is kept.
 const heightOf = id => Math.max(...makeOf(id)().flat().map(b => b[2] + b[5]));
 function showTidy() {
   const was = save.town.put, view = { ...camera }, { put, score, was: now } = tidyTown(save, heightOf), stand = q => { save.town.put = q; changedTown(); gather(); };
-  if (score - now < 0.01) return void sheetFor("card", "Tidy Town", "Your town looks its best already.", [["Back", () => endPick(), "main"]]);
+  if (score - now < 0.01) return void sheetFor("card", "Tidy Town", "Your town looks its best already.", [["Back", showArrange, "main"]]);
   const undo = () => { stand(was); camera = view; endPick("Everything is back where it was."); };
   stand(put); fitView(save.town.land); sfx("mend");
   sheetFor("card", "Tidy Town", "How does this look? It is free, and nothing is lost.", [["Undo", undo], ["Keep It", () => { changed(); sfx("bonus"); camera = view; endPick("Your town is tidy."); }, "main"]], { tap: () => {}, undo });
+}
+// The neighbors' favors, and the town meeting.
+const callThem = who => { const p = CAST.find(q => q.name === who); return p.family ? who === "Gran" ? who : `your ${who}` : `the ${who}`; }, upper = text => text[0].toUpperCase() + text.slice(1);
+const listOf = names => names.length > 1 ? `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}` : names[0];
+const favorNews = done => done.length ? `Favor done for ${listOf(done.map(f => callThem(f.who)))}: ${money(done.reduce((n, f) => n + f.pay, 0))} earned.` : "";
+const drawFaceOf = (box, names) => box.querySelectorAll("canvas[data-who]").forEach(el => drawPhoto(el, el.dataset.who === "You" ? outfitWorn(save) : CAST.find(p => p.name === el.dataset.who)));
+const faceOf = who => `<canvas data-who="${who}" aria-hidden="true"></canvas>`;
+function showNeighbors() {
+  const { town } = save, ready = meetingDue(save), left = MEET - town.due;
+  const list = [["Back", () => endPick()], ...(ready ? [["Hold a Meeting", showMeeting, "main"]] : [])];
+  const box = openPanel(`<div class="till"><h2 tabindex="-1">Neighbors</h2><b>${town.done} ${town.done === 1 ? "favor" : "favors"} done</b></div>${town.favors.map(f => { const [what, need] = askOf(f); return `<div class="favor">${faceOf(f.who)}<div><h3>${f.who}</h3><p>${FAVORS[f.who][f.line][1]}</p><p><b>${what}</b></p><p>${need > 1 ? `${favorDone(save, f)} of ${need}. ` : ""}Pays ${money(f.pay)}.</p></div><div><button class="main" aria-label="Go and do it for ${callThem(f.who)}">Go</button><button aria-label="Skip the favor for ${callThem(f.who)}">Skip</button></div></div>`; }).join("")}<p role="status">${ready ? "The town is ready to meet, and vote on something new for the roads." : `${left} more ${left === 1 ? "favor" : "favors"} and the town holds a meeting.`}</p>${buttonsOf(list)}`, { name: "folk" });
+  wire(box, list); drawFaceOf(box); for (const f of town.favors) f.seen = 1; keep();
+  box.querySelectorAll(".favor").forEach((el, i) => { const f = town.favors[i], [go, skip] = el.querySelectorAll("button"), where = askOf(f)[3]; go.addEventListener("click", () => { if (where === "shop") return showShop(); endPick(); playMode(where); }); skip.addEventListener("click", () => { town.favors.splice(i, 1); askFavors(save, Math.random, f.who); changed(); sfx("tick"); showNeighbors(); }); });
+  drawHome(); box.querySelector("h2").focus({ preventScroll: true });
+}
+const drawRoadside = (el, n) => { const q = ROADSIDE[n][1](0); drawScene(el, [-0.9, 1.2, 0, 1.7, Math.max(1.4, ...q.map(b => b[2] + b[5])) + 0.1], (c, v) => drawThings(c, v, [q])); };
+function showMeeting() {
+  const two = motion(save), { helped } = save.town; let mine = null;
+  const box = openPanel(`<h2 tabindex="-1">Town Meeting</h2><p>What should go up along the roads?</p><div class="items two">${two.map(n => `<button aria-pressed="false"><canvas aria-hidden="true"></canvas><span>${ROADSIDE[n][0]}</span></button>`).join("")}</div><p role="status">${upper(listOf(helped.map(callThem)))} will vote with you.</p>${buttonsOf([["Later"], ["Vote"]])}`, { name: "folk" });
+  const cards = [...box.querySelectorAll(".items button")], [later, vote] = box.querySelectorAll(":scope > .row button"), off = on => { vote.className = on ? "main" : "off"; vote.setAttribute("aria-disabled", !on); };
+  cards.forEach((b, i) => { drawRoadside(b.querySelector("canvas"), two[i]); b.addEventListener("click", () => { mine = two[i]; cards.forEach(q => { q.classList.toggle("on", q === b); q.setAttribute("aria-pressed", q === b); }); sfx("tick"); off(true); }); });
+  off(false); later.addEventListener("click", () => endPick()); vote.addEventListener("click", () => { if (mine !== null) showResult(holdVote(save, mine), mine); });
+  drawHome(); box.querySelector("h2").focus({ preventScroll: true });
+}
+function showResult({ won, sides }, mine) {
+  changedTown(); gather(); changed(); sfx(won === mine ? "win" : "mend");
+  const order = [won, [...sides.keys()].find(n => n !== won)], [a, b] = order.map(n => sides.get(n).length), list = [["Done", () => endPick(), "main"]];
+  const box = openPanel(`<h2 tabindex="-1">${ROADSIDE[won][0]} Win!</h2><p role="status">${a === b ? `${a} votes each, so yours settled it.` : `${a} to ${b}.`} They are up along the roads now.</p><div class="sides">${order.map(n => `<div><h3>${ROADSIDE[n][0]}</h3><div>${sides.get(n).map(faceOf).join("")}</div></div>`).join("")}</div>${buttonsOf(list)}`, { name: "folk" });
+  wire(box, list); drawFaceOf(box); drawHome(); box.querySelector("h2").focus({ preventScroll: true });
+}
+// Anything voted in before can go up again, or nothing at all.
+function showRoadside() {
+  const all = [-1, ...save.town.streets], list = [["Back", showArrange]], label = n => n < 0 ? "Nothing" : ROADSIDE[n][0];
+  const box = openPanel(`<h2 tabindex="-1">Along the Roads</h2><div class="items">${all.map(n => `<button aria-label="${label(n)}">${n < 0 ? "<span>None</span>" : `<canvas aria-hidden="true"></canvas>`}</button>`).join("")}</div><p role="status"></p>${buttonsOf(list)}`, { name: "folk" });
+  const cards = [...box.querySelectorAll(".items button")], tell = () => { cards.forEach((b, i) => { b.classList.toggle("on", all[i] === save.town.street); b.setAttribute("aria-pressed", all[i] === save.town.street); }); box.querySelector("p").textContent = `${label(save.town.street)}.`; };
+  cards.forEach((b, i) => { if (all[i] >= 0) drawRoadside(b.querySelector("canvas"), all[i]); b.addEventListener("click", () => { save.town.street = all[i]; changedTown(); gather(); changed(); sfx("tick"); tell(); drawHome(); }); });
+  wire(box, list); tell(); drawHome(); box.querySelector("h2").focus({ preventScroll: true });
 }
 // Buy it if need be, and stand it there.
 function finish(id, at) {
@@ -4904,6 +5077,7 @@ function titleKey(e) {
   const go = { ArrowLeft: [-1, 1], ArrowUp: [-1, -1], ArrowRight: [1, -1], ArrowDown: [1, 1] }[e.code], step = 60 / ZOOMS[camera.zoom];
   if (go) { e.preventDefault(); lookAt(camera.x + go[0] * step, camera.y + go[1] * step); moveMap(); }
   if (e.key === "+" || e.key === "=") zoomBy(1); if (e.key === "-") zoomBy(-1); if (e.key === "0") resetView();
+  if (e.code === "Escape" && lift) return letGo(false);
   if (e.code === "Escape" && picking) (picking.undo || endPick)();
 }
 // Zoom a step, keeping the spot at [x, y] of the map where it is.
@@ -4917,23 +5091,69 @@ function zoomBy(n, x, y) {
 function resetView() { camera = firstView($("#home")); moveMap(); }
 const showZoom = () => { const [first, near, far] = document.querySelectorAll("#zoom button"); if (near) { const v = firstView($("#home")); first.className = ["x", "y", "zoom"].every(k => Math.abs(v[k] - camera[k]) < 0.5) ? "away" : ""; near.disabled = camera.zoom === ZOOMS.length - 1; far.disabled = !camera.zoom; } };
 // What is under a spot on the map: the building drawn there, or else the lot on the ground. While choosing a lot, one behind a mode's building can be tapped through it. Null for the river and the far forest.
-function lotAt(x, y) {
+function lotAt(x, y, any = false) {
   const { c } = stage, px = Math.floor(x * c.k), py = Math.floor(y * c.k);
-  for (const [at, tile, left, top] of [...seen].reverse()) { if (picking && isSite(at)) continue; const i = px - left, j = py - top; if (i >= 0 && j >= 0 && i < tile.W && j < tile.H && tile.solid[j * tile.W + i]) return at; }
-  const at = homeView.toGrid(x, y).map(n => Math.floor(n / PITCH)).join(); return isSite(at) || isLot(at) ? at : null;
+  const on = homeView.toGrid(x, y).map(n => Math.floor(n / PITCH)).join();
+  if (!any && picking && picking.all && save.town.land.includes(on) && !save.town.put[on]) return on;      // an empty lot on offer, even behind something tall
+  for (const [at, tile, left, top] of [...seen].reverse()) { if (picking && !picking.all && !any && isSite(save, at)) continue; const i = px - left, j = py - top; if (i >= 0 && j >= 0 && i < tile.W && j < tile.H && tile.solid[j * tile.W + i]) return at; }
+  return isLot(on) ? on : null;
 }
+// Holding a building picks it up. `lift` has the lot it came `from`, the one it is over (`to`), where the finger took hold of it on the ground, and
+// `town`, how things would stand if it were let go now. The save changes only when it is.
+const HOLD = 500;
+let lift = null;
+function pickUp(at, spot) {
+  lift = { from: at, to: null, id: save.town.sites[at] || save.town.put[at], held: homeView.toGrid(...spot), spot, slid: false }; pointing = null; sfx("tick", 1); if (navigator.vibrate) navigator.vibrate(12);
+  carry(spot); requestAnimationFrame(drift);
+}
+// Where the corner of what is carried would come down, and so which lot it is over.
+function carry(spot = lift.spot) {
+  lift.spot = spot; const now = homeView.toGrid(...spot), corner = lift.from.split(",").map((n, i) => n * PITCH + now[i] - lift.held[i]), over = corner.map(n => Math.floor((n + 5) / PITCH)).join(), was = lift.to;
+  lift.corner = corner; lift.to = over !== lift.from && cleared(over) ? over : null;
+  if (!lift.town || was !== lift.to) {
+    const { land, sites, put } = save.town, town = lift.town = { land: [...land], sites: { ...sites }, put: { ...put }, street: save.town.street }, there = lift.to && (isSite(save, lift.to) || put[lift.to]);
+    if (lift.to) swapLots({ town }, lift.from, lift.to);
+    const hole = lift.to || lift.from; if (town.sites[hole]) { delete town.sites[hole]; town.land.push(hole); } delete town.put[hole];
+    townNews(there ? `Swap ${nameAt(lift.from)} with ${nameAt(lift.to)}?` : `Moving ${nameAt(lift.from)}.`);
+  }
+  moveMap();
+}
+function drawLift(c, v, lit) {
+  const { id, corner: [x, y] } = lift, tile = tileOf(id, SITES[id] || makeOf(id), v.w, c.k, SEASONS[seasonOf(save)][1].night);
+  stick(c, v, { ...tile, solid: tile.solid.map(p => p && lit(p)) }, x + INNER - 0.9, y + INNER - 0.9, 999);
+}
+// Near the edge, the map slides along under what is being carried.
+function drift() {
+  if (!lift || !$("#home")) return;
+  const { clientWidth: w, clientHeight: h } = $("#home"), [x, y] = lift.spot, near = 34, push = (n, size) => n < near ? near - n : n > size - near ? size - near - n : 0, dx = push(x, w) / 5, dy = push(y, h) / 5;
+  if (lift.slid && (dx || dy)) { const { x: a, y: b } = camera; slideMap(Math.max(-7, Math.min(7, dx)), Math.max(-7, Math.min(7, dy))); if (camera.x !== a || camera.y !== b) { drawHome(); carry(); } }
+  requestAnimationFrame(drift);
+}
+function letGo(keep) {
+  const { from, to, slid } = lift; lift = null; townNews();
+  if (keep && to) return moveLot(from, to);
+  if (keep && !slid) return chooseLot(save.town.put[from] || null, from);      // held but not dragged: choose the place by tapping
+  drawHome();
+}
+const slideMap = (dx, dy) => { const { w, h } = homeView; lookAt(camera.x - dx / w - dy / h, camera.y + dx / w - dy / h); };
 // Fingers and the mouse on the map. One drags it and two pinch. A tap that hasn't moved is for whoever or whatever is there.
 const hold = new Map();
 function handMap(el) {
-  let moved = 0, gap = 0, rolled = 0, late = 0;
-  hold.clear();
-  const spot = e => { const r = el.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; }, slide = (dx, dy) => { const { w, h } = homeView; lookAt(camera.x - dx / w - dy / h, camera.y + dx / w - dy / h); moveMap(); };
-  el.addEventListener("pointerdown", e => { try { el.setPointerCapture(e.pointerId); } catch { /* already gone */ } if (!hold.size) moved = 0; hold.set(e.pointerId, spot(e)); gap = 0; if (hold.size > 1) moved = 99; pointing = null; });
+  let moved = 0, gap = 0, rolled = 0, late = 0, wait = 0;
+  hold.clear(); lift = null;
+  const spot = e => { const r = el.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; }, slide = (dx, dy) => { slideMap(dx, dy); moveMap(); };
+  el.addEventListener("pointerdown", e => { try { el.setPointerCapture(e.pointerId); } catch { /* already gone */ } if (!hold.size) moved = 0; hold.set(e.pointerId, spot(e)); gap = 0; pointing = null; clearTimeout(wait);
+    if (hold.size > 1) { moved = 99; if (lift) letGo(false); return; }
+    if (e.button > 0 || picking && picking.undo) return;
+    const from = spot(e), at = lotAt(...from, true);
+    if (at && (isSite(save, at) || save.town.put[at])) wait = setTimeout(() => { if (hold.size === 1 && !moved && el.isConnected) { moved = 99; pickUp(at, from); } }, HOLD);
+  });
   el.addEventListener("pointermove", e => {
     const at = spot(e), was = hold.get(e.pointerId);
     if (!was) { if (e.pointerType === "mouse") point(at); return; }
     const dx = at[0] - was[0], dy = at[1] - was[1];
-    if (hold.size === 1) { if (moved < 8 && Math.hypot(dx, dy) < 8) return; moved = 99; hold.set(e.pointerId, at); return slide(dx, dy); }      // small shakes of a finger don't count
+    if (lift) { if (!lift.slid && Math.hypot(dx, dy) < 8) return; lift.slid = true; return carry(at); }
+    if (hold.size === 1) { if (moved < 8 && Math.hypot(dx, dy) < 8) return; moved = 99; clearTimeout(wait); hold.set(e.pointerId, at); return slide(dx, dy); }      // small shakes of a finger don't count
     hold.set(e.pointerId, at);
     const [a, b] = [...hold.values()], wide = Math.hypot(a[0] - b[0], a[1] - b[1]);
     slide(dx / 2, dy / 2);
@@ -4941,11 +5161,12 @@ function handMap(el) {
   });
   const end = e => {
     if (!hold.delete(e.pointerId)) return;
-    gap = 0;
+    gap = 0; clearTimeout(wait);
+    if (lift) return letGo(e.type === "pointerup");
     if (e.type !== "pointerup" || moved || hold.size || e.button > 0) return;
-    const [x, y] = spot(e), sign = signs.find(q => x >= q.left && x < q.left + q.w && y >= q.top && y < q.top + q.h);
-    if (sign) return playMode(sign.at);
-    if (picking && picking.name === "card" ? false : greet(x, y)) return;
+    const [x, y] = spot(e);
+    const met = picking && picking.name === "card" ? null : greet(x, y);
+    if (met) return void (!picking && asking(met) && showNeighbors());
     const at = lotAt(x, y); if (at) picking ? picking.tap(at) : openLot(at);
   };
   for (const kind of ["pointerup", "pointercancel"]) el.addEventListener(kind, end);
@@ -4961,10 +5182,12 @@ function handMap(el) {
   el.addEventListener("pointerleave", () => point(null));
 }
 const showFunds = () => { const el = $("#funds"); if (el) el.textContent = `${money(funds(save))} to spend`; };
+// The Neighbors button, with a number on it for favors not seen yet and a meeting that is due.
+function showFolk() { const b = $("#folk"), n = save.town.favors.filter(f => !f.seen).length + (meetingDue(save) ? 1 : 0); b.hidden = !!picking || !save.town.folk.length; b.lastChild.textContent = n || ""; b.setAttribute("aria-label", `Neighbors${n ? `, ${n} new` : ""}`); }
 // The line under the map: what has just happened, or what is waiting to be done.
 function townNews(text = "") {
-  const el = $("#news"), n = stored(save).length;
-  if (el) el.textContent = text || (!save.town.told && n && save.income ? "Your home is a town now! Everything you had is waiting in Build." : n ? `${n === 1 ? `${nameOfThing(stored(save)[0])} is` : `${n} things are`} ready to place. Tap Build.` : itemsOwned(save).length ? "" : "Play any mode to earn your first house.");
+  const el = $("#news"), n = stored(save).length, asks = save.town.favors.find(f => !f.seen);
+  if (el) el.textContent = text || (!save.town.told && n && save.income ? "Your home is a town now! Everything you had is waiting in Build." : n ? `${n === 1 ? `${nameOfThing(stored(save)[0])} is` : `${n} things are`} ready to place. Tap Build.` : meetingDue(save) ? "The town is ready to hold a meeting." : asks ? `${upper(callThem(asks.who))} has a favor to ask.` : itemsOwned(save).length ? "" : "Play any mode to earn your first house.");
 }
 // The ways to play, each with a building in town: its colour, picture, name, how far the player has got, and where a tap leads.
 const MODES = {
@@ -4974,35 +5197,21 @@ const MODES = {
   plans: ["navy", "plan", "Blueprints", save => nextSheet(save), () => showBlueprints()],
   party: ["violet", "dice", "Shift Change", () => "", () => showShift()]
 };
-const playMode = at => MODES[TOWN.sites[at]][4]();
-// A sign stands at the foot of each building, leaving the roofs to be seen: names from near by, only pictures from further off. Any that would cover one nearer the eye moves up.
-let signs = [];
-function drawSigns() {
-  const el = $("#signs"), v = homeView; signs = [];
-  if (!el) return;
-  el.hidden = !!picking; if (picking) return;
-  const far = v.w < 16; el.className = far ? "far" : "";
-  for (const at of Object.keys(TOWN.sites).sort((a, b) => { const [i, j] = midOf(a), [x, y] = midOf(b); return x + y - i - j || x - i; })) {
-    const tag = el.querySelector(`[data-at="${at}"]`), [x, y] = midOf(at), w = tag.offsetWidth, h = tag.offsetHeight, [mx, my] = v.toScreen([x + 3, y + 3]), left = Math.round(mx - w / 2);
-    let top = Math.round(my - h);
-    for (let hit; hit = signs.find(q => left < q.left + q.w + 3 && q.left < left + w + 3 && top < q.top + q.h + 3 && q.top < top + h + 3);) top = hit.top - h - 3;
-    signs.push({ at, left, top, w, h }); tag.style.transform = `translate(${left}px, ${top}px)`;
-  }
-}
+const playMode = id => MODES[id][4]();
 function showTitle() {
-  const fresh = blank(save), modes = Object.entries(TOWN.sites).sort((a, b) => Object.keys(MODES).indexOf(a[1]) - Object.keys(MODES).indexOf(b[1])).map(([at, id]) => [at, ...MODES[id]]);
+  const fresh = blank(save), modes = Object.entries(MODES).map(([id, q]) => [id, ...q]);
   picking = null;
   show("title", `<header><h1 class="logo" aria-label="Box Shift"></h1></header>
-    <div id="map"><canvas id="home" role="img" aria-label="Your town. Drag to look around, and tap a lot to build on it."></canvas><div id="signs" aria-hidden="true">${modes.map(([at, colour, art, name, rank]) => `<span class="${colour}" data-at="${at}">${icon(art)}<b>${name}</b>${rank(save) ? `<small>${rank(save)}</small>` : ""}</span>`).join("")}</div><p id="news" role="status"></p><div id="plot"><button id="build">Build</button><button id="tidy" hidden>Tidy Town</button></div><div id="zoom"><button aria-label="Reset View">${icon("centre")}</button><button aria-label="Zoom In">+</button><button aria-label="Zoom Out">-</button></div></div>
+    <div id="map"><canvas id="home" role="img" aria-label="Your town. Drag to look around, tap a lot to build on it, and hold a building to move it."></canvas><p id="news" role="status"></p><div id="plot"><button id="build">Build</button><button id="arrange" hidden>Arrange</button><button id="folk" title="Neighbors" hidden>${icon("folk")}<i></i></button></div><div id="zoom"><button aria-label="Reset View">${icon("centre")}</button><button aria-label="Zoom In">+</button><button aria-label="Zoom Out">-</button></div></div>
     <div class="menu"><button id="wear" title="Change Outfit"><i><canvas id="photo" aria-hidden="true"></canvas></i><em><canvas id="paper" aria-hidden="true"></canvas></em><span>${myTitle()}<span id="funds"></span></span></button>
-    <div class="modes">${modes.map(([at, colour, art, name, rank]) => `<button class="${colour}" data-at="${at}" title="${name}" aria-label="${name}${rank(save) ? `, number ${rank(save)}` : ", a board game"}">${icon(art)}</button>`).join("")}</div>
+    <div class="modes">${modes.map(([id, colour, art, name, rank]) => `<button class="${colour}" data-mode="${id}" title="${name}" aria-label="${name}${rank(save) ? `, number ${rank(save)}` : ", a board game"}">${icon(art)}</button>`).join("")}</div>
     <div class="tail"><button id="file"></button><button id="guide"${fresh ? ` class="hello"` : ""}>How to Play</button><button class="icon" data-mute>${$("#icons [data-mute]").innerHTML}</button><button class="icon" id="sound" title="Settings" aria-label="Settings">${icon("sliders")}</button></div></div>`);
   for (const [id, go] of Object.entries({ wear: showWardrobe, guide: showHelp, file: showSaves, sound: showSettings })) if ($("#" + id)) $("#" + id).addEventListener("click", go);
-  document.querySelectorAll(".modes button").forEach(b => b.addEventListener("click", () => playMode(b.dataset.at)));
-  $("#tidy").addEventListener("click", showTidy);
+  document.querySelectorAll(".modes button").forEach(b => b.addEventListener("click", () => playMode(b.dataset.mode)));
+  $("#arrange").addEventListener("click", showArrange); $("#folk").addEventListener("click", showNeighbors);
   showMute(); sizeLogo(); changedTown();
-  const came = moveIn(save); if (came.length) keep();
-  gather(); showFunds(); townNews(arrivalNews(came)); pointing = null;
+  const did = payFavors(save), came = moveIn(save); askFavors(save); if (did.length) changed(); else keep();
+  gather(); showFunds(); townNews([favorNews(did), arrivalNews(came)].filter(Boolean).join(" ")); pointing = null;
   handMap($("#home")); $("#build").addEventListener("click", () => picking && picking.name === "shop" ? endPick() : showShop());
   document.querySelectorAll("#zoom button").forEach((b, i) => b.addEventListener("click", [resetView, () => zoomBy(1), () => zoomBy(-1)][i]));
   drawHome(); showFile();
@@ -5016,7 +5225,7 @@ function newsOf(list) {
     outfits.length && `New ${outfits.length > 1 ? "outfits" : "outfit"}: ${outfits.join(", ")}. Tap your badge on the home screen to change.`].filter(Boolean).join(" ");
 }
 // What a shift did to the total on the home screen.
-const paidNews = pay => `<p class="news">${pay ? `${money(pay)} earned. You now have ${money(funds(save))} to spend.` : `No pay this time. You still have ${money(funds(save))} to spend.`}</p>`;
+const paidNews = pay => { const done = payFavors(save); if (done.length) changed(); return `<p class="news">${pay ? `${money(pay)} earned. You now have ${money(funds(save))} to spend.` : `No pay this time. You still have ${money(funds(save))} to spend.`}</p>${done.length ? `<p class="news">${favorNews(done)}</p>` : ""}`; };
 // What a shift brought to the town, or what the money would buy.
 function homeNews(list) {
   if (list.length) return `<p class="news">${newsOf(list)}</p>`;
@@ -5640,8 +5849,9 @@ function showHelp() {
     ${spaceTable()}
     <p>Only banked boxes count, and boxes you are still carrying settle a tie. Every fifth turn there is a job for everybody. A longer game pays more. The better you finish and the tougher the rivals, the more it pays. You can leave a game and carry on later.</p>
     <p>To play with other people, tap a rival on the start screen to give that seat to a real person. Pass the phone round, and everybody rolls for themselves and does their own jobs. The pay is Player 1's, and a real person counts the same as an Easy rival.</p>
-    <h2>Your Town</h2><p>Boxes pay for everything. Tap Build to see what there is, or tap an empty lot to build on it. Tap the trees beside town to clear more land, in any direction you like, over the river too. Tap a building to move it or put it away, which is always free. Nothing in town breaks, runs out or costs money to keep.</p>
+    <h2>Your Town</h2><p>Boxes pay for everything. Tap Build to see what there is, or tap an empty lot to build on it. Tap the trees beside town to clear more land, in any direction you like, over the river too. Hold a building until it lifts, then drag it to an empty lot, or onto another building to swap them. The buildings for the ways to play move too. Tap one of your own to put it away. All of it is free. Nothing in town breaks, runs out or costs money to keep.</p>
     <p>Drag to look around, and pinch or use the buttons to zoom. Once you have moved, a button above them goes back to the view you started with. With a mouse, scroll to move and hold Control to zoom. People move in when there is a home with room and something in town they like: a garden brings a Gardener, and so on. Tap someone, or point at them with a mouse, to see who they are.</p>
+    <p>Neighbors ask for favors now and then: tap the two people beside Arrange, or someone with an exclamation mark. You do them just by playing, there is no hurry, and you can skip any you don’t like. After every ${MEET} favors the town holds a meeting to vote on something new along the roads. Whoever you helped votes with you.</p>
     <p>Things marked To Earn can’t be bought. They come from playing: mostly pets from Inspection, houses from the Workshop, fields from Overtime, vehicles from the Factory, and one of each from Blueprints. Tap one to see how. A season changes the whole town.</p>
     <h2>Your Character</h2><p>Your badge on the home screen changes your outfit. Most outfits come with Workshop promotions, and the rest are earned in other ways: tap a question mark to see how. Anything you haven’t seen yet is marked New where you choose it.</p>
     <h2>Keeping Your Progress</h2><p>If the game closes during a round, the round is waiting when you open it again. The game remembers your progress in this browser. Save File on the home screen keeps it in a file too. In Chrome or Edge on a computer, choose a file once and the game saves to it after every round and loads it when you open the game. Phones and other browsers don’t allow that, so there you save and load copies yourself. The button turns red when you have something new to copy.</p>
@@ -5802,7 +6012,7 @@ function showSaves() {
     try { await work(); await sync(); if (file.state === "on") menu(said); else menu(); }
     catch (e) { if (e.name !== "AbortError") menu("That didn’t work. Nothing has changed."); }      // AbortError: the player closed the picker
   };
-  const make = () => settle(async () => writeFile(await showSaveFilePicker({ id: "box-shift", suggestedName: "box-shift.json", types: [{ description: "Box Shift save", accept: { "application/json": [".json"] } }] })), "Your progress is in the file.");
+  const make = () => settle(async () => writeFile(await showSaveFilePicker({ id: "box-shift", suggestedName: saveName(), types: [{ description: "Box Shift save", accept: { "application/json": [".json"] } }] })), "Your progress is in the file.");
   const reconnect = () => settle(() => file.link.handle.requestPermission({ mode: "readwrite" }), "Connected again.");
   const open = async () => {
     try {
@@ -5819,7 +6029,7 @@ function showSaves() {
     ["Keep the File", () => take(handle, found), "main"], ["Keep the Game", () => settle(() => writeFile(handle), "Your progress is in the file.")], ...(file.state === "both" ? [] : [["Cancel", () => menu()]]))[0].focus();
   async function copyOut() {
     if (!save.stamp) { save.stamp = Date.now(); keep(); }
-    const day = new Date(), name = `box-shift-${day.getFullYear()}-${String(day.getMonth() + 1).padStart(2, "0")}-${String(day.getDate()).padStart(2, "0")}.json`;
+    const name = saveName();
     const out = new File([packSave(save)], name, { type: "application/json" });
     // On a phone, offer the share sheet: it can save to files, or send to another device.
     if (matchMedia("(pointer: coarse)").matches && navigator.canShare && navigator.canShare({ files: [out] })) {
