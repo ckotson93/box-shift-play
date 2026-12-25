@@ -175,7 +175,7 @@ kbd { font: inherit; display: inline-block; min-width: 26px; padding: 2px 7px 0;
 }
 @media (max-height: 460px) and (orientation: landscape) {
   body { grid-template-columns: minmax(0, 1fr) clamp(250px, 34vw, 290px); }
-  #info, .factory #info { gap: 6px 8px; } #watch canvas { height: 104px; } .factory #watch canvas { height: 100px; } #tools button { height: 54px; gap: 1px; } #foot button { height: 46px; margin-top: 4px; }
+  #info, .factory #info { gap: 6px 8px; } #watch canvas { height: 104px; } .factory #watch canvas { height: 100px; } #tools button { height: 54px; gap: 1px; padding-bottom: 6px; } #foot button { height: 46px; margin-top: 4px; }
   #cover { gap: 8px; } .count, .factory #order, .factory #tip { font-size: 15px; }
   .ranks #page { display: grid; grid-template: "top list" auto "chart list" auto "about list" 1fr / 1fr 1fr; gap: 8px 16px; } .ranks #page > * { max-width: none; } .ranks #page > ol { grid-area: list; min-height: 0; } .top { grid-area: top; } .ranks .chart { grid-area: chart; } .about { grid-area: about; align-self: start; }
   .wardrobe #page { flex-direction: row; } .wardrobe #page > .top { flex: 0 0 38%; align-items: flex-start; flex-wrap: wrap; align-content: flex-start; } .wardrobe #page > .rack { max-width: none; min-height: 0; }
@@ -1526,7 +1526,7 @@ const ART = {
   sliders: "..####......../..#oo#......../###oo#########/..#oo#......../..####......../........####../........#oo#../#########oo###/........#oo#../........####../....####....../....#oo#....../#####oo#######/....#oo#....../....####......",
   disk: "############./#x#ooooo#xx##/#x#oo#oo#xxx#/#x#oo#oo#xxx#/#x#######xxx#/#xxxxxxxxxxx#/#x#########x#/#x#ooooooo#x#/#x#o#####o#x#/#x#ooooooo#x#/#x#o#####o#x#/#x#ooooooo#x#/#############",
   cut: ".####...####./##..##.##..##/#....#.#....#/##..##.##..##/.####...####./....#####..../.....###...../....#ooo#..../...#oo#oo#.../..#oo#.#oo#../.#oo#...#oo#./#oo#.....#oo#/#o#.......#o#/##.........##",
-  fold: ".....#...##......../.....##..#x##....../..######.#xxx##..../.##..##..#xxxxx##../.#...#...#xxxxxxx##/.#.......#xxxxxxxx#/.#......###xxxxxxx#/......##ooo##xxxxx#/....##ooooooo##xxx#/..##ooooooooooo##x#/##ooooooooooooooo##/..##ooooooooooo##../....##ooooooo##..../......##ooo##....../........###........",
+  fold: ".....#...##......../.....##..#x##....../..######.#xxx##..../.##..##..#xxxxx##../.#...#...#xxxxxxx##/.#......###xxxxxxx#/......##ooo##xxxxx#/....##ooooooo##xxx#/..##ooooooooooo##x#/##ooooooooooooooo##/..##ooooooooooo##../....##ooooooo##..../......##ooo##....../........###........",
   mend: ".....########..########/.....#oooooo#..#oooooo#/....#oooooo#..#oooooo#./....#oooooo#..#oooooo#./...#o#oooo#..#ooo#oo#../...#o##ooo#..#oo##oo#../..#o####o#..#oo#####.../..#oo##oo#..#ooo##o#.../.#ooo#oo#..#ooooo##..../.#oooooo#..#oooooo#..../#oooooo#..#oooooo#...../########..########.....",
   plant: ".###........../.#x#....#....#/.#x#...##...##/.#x#..#x#..#x#/.#x#.#xx#.#xx#/.#x##xxx##xxx#/##############/#oooooooooooo#/#o##oo##oo##o#/#o##oo##oo##o#/#oooooooooooo#/##############",
   look: "...#####...../..#ooooo#..../.#ooooooo#.../#ooooooo#o#../#oooooo##o#../#o#ooo##oo#../#o##o##ooo#../#oo###oooo#../.#oo#oooo#.../..#ooooo##.../...########../........####./.........####/..........##.",
