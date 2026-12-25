@@ -3807,8 +3807,8 @@ function pick(kind) {
 }
 const drawItems = () => { if (picking) document.querySelectorAll("#pick .items canvas").forEach(el => drawItem(el, picking, +el.dataset.n)); };
 function endPick() { picking = null; $("#pick").remove(); $(".menu").hidden = false; drawHome(); }
-// The logo's letters, each cut from thick paper: o is its white face, x its blue edge two squares deep, and # the ink round it. tools/make-icon.js uses this line too.
-const raise = logo => { const rows = logo.split("/"), out = []; for (let x = 0, from = -1; x <= rows[0].length; x++) { const ink = rows.some(r => r[x] === "#"); if (ink && from < 0) from = x; if (ink || from < 0) continue; const face = (i, j) => (rows[j] || "")[from + i] === "#" && i >= 0 && from + i < end, end = x, body = (i, j) => face(i, j) || face(i - 1, j - 1) || face(i - 2, j - 2); out.push(Array.from({ length: rows.length + 4 }, (_, j) => Array.from({ length: x - from + 4 }, (_, i) => face(i - 1, j - 1) ? "o" : body(i - 1, j - 1) ? "x" : [-2, -1, 0].some(a => [-2, -1, 0].some(b => body(i + a, j + b))) ? "#" : ".").join(""))); from = -1; } return out; };
+// The logo's letters, each cut from thick paper: o is its white face, x its blue edge one square deep, and # the ink round it. tools/make-icon.js uses this line too.
+const raise = logo => { const rows = logo.split("/"), out = []; for (let x = 0, from = -1; x <= rows[0].length; x++) { const ink = rows.some(r => r[x] === "#"); if (ink && from < 0) from = x; if (ink || from < 0) continue; const face = (i, j) => (rows[j] || "")[from + i] === "#" && i >= 0 && from + i < end, end = x, body = (i, j) => face(i, j) || face(i - 1, j - 1); out.push(Array.from({ length: rows.length + 3 }, (_, j) => Array.from({ length: x - from + 3 }, (_, i) => face(i - 1, j - 1) ? "o" : body(i - 1, j - 1) ? "x" : [-2, -1, 0].some(a => [-2, -1, 0].some(b => body(i + a, j + b))) ? "#" : ".").join(""))); from = -1; } return out; };
 const LOGO = raise(ART.logo);
 // The logo is as wide as the plot and the buttons. Its pixels stay whole, so any width left over goes between the letters.
 function sizeLogo() {
