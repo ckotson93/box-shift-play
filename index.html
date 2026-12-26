@@ -784,6 +784,17 @@ function tintPieces(sheet, old, tints) {
   return { tint: out, scrap };
 }
 
+// `past` is every such Map there has been, oldest first: a piece joined up again gets the color it had when it was last in one piece.
+function tintBack(sheet, past) {
+  const out = new Map(), seen = new Set();
+  for (const c of sheet.cells) if (!seen.has(c)) {
+    const p = [...sheet.piece(c)]; p.forEach(k => seen.add(k));
+    const one = [...past].reverse().map(m => new Set(p.filter(k => m.has(k)).map(k => m.get(k)))).find(s => s.size === 1);
+    for (const k of p) out.set(k, one ? [...one][0] : 0);
+  }
+  return out;
+}
+
 // ---------- training ----------
 // The ten puzzles of a rank, always the same, with no two alike. `day` makes a daily version in the style of that rank.
 // A puzzle for ranks 1 to 14, with the rank's twist laid over it. The boxes it was made from always keep to the twist, so it can be solved.
@@ -2616,6 +2627,9 @@ let young = new Map();                                      // squares that are 
 let fresh = new Map(), scrap = null, fx = [];               // glowing cuts, squares in pieces too small to use, effects
 let sheet = new Sheet([]), extent, view, folds = [], flying = [], stroke, hover, base = "cut", held = [], dirty = false, last = 0;
 const tool = () => (held.length ? held[held.length - 1].tool : base);
+// The color of every square as it is now, worked out again if the paper has changed; and putting back colors from before.
+const paperNow = () => { if (!scrap) ({ tint, scrap } = tintPieces(sheet, tint, PAPERS.length)); return { tint, scrap }; };
+const repaint = look => { ({ tint, scrap } = look || { tint: new Map(), scrap: null }); };
 const touched = () => { if (game && game.touched) game.touched(); };
 
 // Lay a sheet on the table. `outline` overrides the part of the grid to fit on screen.
@@ -2974,7 +2988,7 @@ const pitch = n => 220 * 2 ** (n / 12);
 const SOUNDS = {
   cut: (o, t) => { hiss(o, t, 0.05, 0.5, 5200, "highpass"); hiss(o, t + 0.045, 0.04, 0.35, 3200); },
   mend: (o, t) => { note(o, 520, t, 0.07, "triangle", 0.3, 780); hiss(o, t, 0.06, 0.12, 1800); },
-  fold: (o, t, n) => { note(o, pitch(5 + n * 4), t, 0.11, "triangle", 0.4, pitch(7 + n * 4)); hiss(o, t, 0.06, 0.18, 1200); },
+  fold: (o, t, n = 0) => { note(o, pitch(5 + n * 4), t, 0.11, "triangle", 0.4, pitch(7 + n * 4)); hiss(o, t, 0.06, 0.18, 1200); },
   no: (o, t) => { note(o, 170, t, 0.09, "square", 0.12, 140); note(o, 140, t + 0.1, 0.12, "square", 0.12, 110); },
   box: (o, t, n = 0) => { hiss(o, t, 0.05, 0.4, 700, "lowpass"); [0, 4, 7, 12].forEach((k, i) => note(o, pitch(12 + k + n * 3), t + 0.03 + i * 0.045, 0.16, "square", 0.12)); if (n) note(o, pitch(27 + n * 3), t + 0.22, 0.3, "triangle", 0.25); },
   bonus: (o, t) => [0, 5, 9, 12, 17, 21].forEach((k, i) => note(o, pitch(19 + k), t + 0.2 + i * 0.06, 0.2, "triangle", 0.25)),
@@ -3008,7 +3022,7 @@ const SOUNDS = {
 };
 function sfx(name, n) {
   if (!audio || audio.c.state !== "running" || !save.effects || save.muted) return;
-  SOUNDS[name](audio.effects, audio.c.currentTime + 0.005, name === "cry" ? Math.floor(Math.random() * 8) : n);
+  try { SOUNDS[name](audio.effects, audio.c.currentTime + 0.005, name === "cry" ? Math.floor(Math.random() * 8) : n); } catch (e) { console.error(e); }      // a sound going wrong must never stop the game
 }
 
 // Music. Song 0 is the title theme, sung in "la"s. Training has a sparse, plodding loop for each rank, some brisk
@@ -3237,7 +3251,7 @@ function strokeStart(e) {
   hover = null; say();
   if (kind === "mend" && game.puzzle && game.puzzle.nomend) { say("No mending on this sheet. Reset gives you a fresh one."); sfx("no"); return; }
   if (game.unseen && game.unseen(p)) return;                 // paper still under the rail
-  stroke = { kind, id: e.pointerId, p, touch: pressed || e.pointerType === "touch", was: game.undoes && new Set(sheet.cuts), on: sheet };
+  stroke = { kind, id: e.pointerId, p, touch: pressed || e.pointerType === "touch", was: game.undoes && { cuts: new Set(sheet.cuts), look: paperNow() }, on: sheet };
   if (kind !== "fold") folds = folds.filter(f => f.state === "held");     // other tools flatten the paper first
   if (kind === "cut") {
     stroke.cut = new CutStroke(sheet, ...p, stroke.touch ? CONFIG.touchKeep : 0);
@@ -3313,7 +3327,7 @@ function strokeEnd(e) {
   if (lifted) strokeTo(gridAt(e));
   stroke = null;
   if (s.cut && lifted) cutting(() => s.cut.release());
-  if (s.was && s.kind !== "fold" && s.on === sheet && (s.was.size !== sheet.cuts.size || [...s.was].some(q => !sheet.cuts.has(q)))) game.drew(s.was);
+  if (s.was && s.kind !== "fold" && s.on === sheet && (s.was.cuts.size !== sheet.cuts.size || [...s.was.cuts].some(q => !sheet.cuts.has(q)))) game.drew(s.was);
   const f = s.fold;
   if (f && f.state === "held") {
     f.clearHint();
@@ -3398,7 +3412,7 @@ function draw() {
       up.add(c); raised.push([c, sway ? q.map(p => [p[0] + sway, p[1] - sway, p[2]]) : q]);
     }
   }
-  if (!scrap) ({ tint, scrap } = tintPieces(sheet, tint, PAPERS.length));
+  paperNow();
   const ground = [...sheet.cells].filter(c => !up.has(c)), there = new Set(ground), rail = view.rail;
   ctx.save();
   if (rail) ctx.keepBelow(rail);     // paper comes out from under the rail
@@ -3877,7 +3891,7 @@ class SheetGame extends TrainingGame {
     const { back, run } = this;
     this.between = false; this.puzzle = run.now; base = "cut"; this.back = null; this.before = null;
     this.reset(); showTool();
-    if (back && back.sheet) { setSheet(back.sheet, extent); sheet.tape = new Set(this.puzzle.tape); this.made = back.made; this.folded = back.folded; this.marks = []; this.settle(); }
+    if (back && back.sheet) { setSheet(back.sheet, extent); sheet.tape = new Set(this.puzzle.tape); this.made = back.made; this.folded = back.folded; this.marks = []; this.looks = []; this.past = []; this.settle(); }
     const fresh = this.laws.filter(q => !this.met.has(q.name)); for (const z of run.puzzles.slice(0, run.at + 1)) for (const q of this.lawsOf(z)) this.met.add(q.name);
     if (!back && fresh.length) brief(run.at ? fresh.length > 1 ? "New Rules" : "New Rule" : this.title.split("<")[0], run.at ? fresh : this.laws, run.at ? [] : this.facts, run.at ? [["Go", resume]] : [["Start", resume], ["Back", () => this.quit()]]);
     else if (!back && run.at) this.arrive();
@@ -3886,11 +3900,11 @@ class SheetGame extends TrainingGame {
   lawsOf(z) { return rulesOf(z).map(k => lawOf(k, z)); }
   get laws() { return this.lawsOf(this.puzzle); }
   get size() { return this.puzzle.solution.length; }
-  reset() { this.folded = []; this.goal = null; this.marks = []; this.steps = []; super.reset(); this.settle(); }
+  reset() { this.folded = []; this.goal = null; this.marks = []; this.looks = []; this.past = []; this.steps = []; super.reset(); this.settle(); }
   // The Reset button. Undo brings back what it cleared away.
   startOver() {
     if (!this.folded.length && !sheet.cuts.size) return say("This is a fresh sheet already.");
-    const was = { sheet, folded: this.folded, made: this.made, marks: this.marks, steps: this.steps }; this.reset(); this.before = was; sfx("mend"); this.settle();
+    const was = { sheet, folded: this.folded, made: this.made, marks: this.marks, looks: this.looks, past: this.past, steps: this.steps, look: paperNow() }; this.reset(); this.before = was; sfx("mend"); this.settle();
   }
   // After any change to what is on the sheet.
   settle() {
@@ -3900,21 +3914,21 @@ class SheetGame extends TrainingGame {
     this.undoable(); say(); this.hud(); redraw();
   }
   undoable() { if (this.undo) this.undo.disabled = !this.folded.length && !sheet.cuts.size && !this.before; }
-  // A cut or a mend has been made. `was` is the cuts there were before it.
-  drew(was) { this.steps.push(was); this.before = null; this.undoable(); }
+  // A cut or a mend has been made. `was` is the cuts and the colors there were before it. `past` holds the colors at every step so far, and `looks` how many of them there were after each box.
+  drew(was) { this.steps.push(was); this.past.push(was.look.tint); this.before = null; this.undoable(); }
   // Undo the last thing done: a cut or a mend, or a box together with the cuts that freed it.
   takeBack() {
-    if (this.steps.length) { sheet.cuts = this.steps.pop(); folds = []; scrap = null; sfx("mend"); return this.settle(); }
+    if (this.steps.length) { const was = this.steps.pop(); this.past.pop(); sheet.cuts = was.cuts; repaint(was.look); folds = []; sfx("mend"); return this.settle(); }
     if (this.folded.length) return this.putBack();
-    if (this.before) { const { sheet: was, ...rest } = this.before; Object.assign(this, rest, { before: null }); sheet = was; folds = []; scrap = null; sfx("mend"); return this.settle(); }
-    if (sheet.cuts.size) { sheet.cuts = new Set(); scrap = null; sfx("mend"); this.settle(); }
+    if (this.before) { const { sheet: was, look, ...rest } = this.before; Object.assign(this, rest, { before: null }); sheet = was; repaint(look); folds = []; sfx("mend"); return this.settle(); }
+    if (sheet.cuts.size) { sheet.cuts = new Set(); repaint(); sfx("mend"); this.settle(); }
   }
   // Lay the last box back in the sheet it came from, whole: the cuts round it go too, and any made since the box before it.
   putBack(quiet) {
     const cells = this.folded.pop(), n = this.folded.length, was = this.sheetAfter(this.folded), old = this.marks[n] || sheet.cuts, free = e => !e.split("|").some(k => cells.includes(k));
     this.made.pop(); this.marks.length = Math.min(this.marks.length, n + 1); this.steps = []; this.before = null; folds = []; young.clear();
     for (const e of old) { const [a, b] = e.split("|"); if (free(e) && was.joined(a, b)) was.cuts.add(e); }
-    sheet = was; scrap = null;
+    sheet = was; this.past.length = Math.min(this.past.length, this.looks[n] || 0); this.looks.length = Math.min(this.looks.length, n + 1); repaint({ tint: tintBack(sheet, this.past), scrap: null });
     if (!quiet) { sfx("mend"); this.settle(); }
   }
   // What is on the table after these boxes, with nothing cut.
@@ -3947,8 +3961,9 @@ class SheetGame extends TrainingGame {
     el.querySelectorAll("button").forEach((b, i) => { b.onclick = () => { if (!paused && !this.between) { stroke = null; brief("", [this.laws[i]], [], [["Got It", resume]]); } }; });
   }
   box(cells, bottom, net) {
-    if (!this.marks.length && !this.folded.length) this.marks = [new Set(this.steps[0])];
+    if (!this.marks.length && !this.folded.length) this.marks = [new Set(this.steps[0] && this.steps[0].cuts)];
     this.folded.push([...cells]); this.steps = []; this.before = null; sheet.remove(cells); this.made.push(net); sfx("box"); this.grow(); if (this.marks.length) this.marks[this.folded.length] = new Set(sheet.cuts);
+    scrap = null; this.past.push(paperNow().tint); this.looks[this.folded.length] = this.past.length;
     if (this.made.length === this.size && ruleMet(this.puzzle.rule, this.made)) {
       this.run.clear(); this.between = true;
       const { run } = this; words(!run.over ? `${run.at} of ${run.puzzles.length} Done!` : run.hints ? "Solved!" : "Perfect!", xy(bottom).map(v => v + 0.5)); fx.push({ t: 0, life: 1200, ring: true }); sfx("cry", (this.run.stage ?? (this.run.sheet || this.run.day)) * 7);
@@ -4064,7 +4079,7 @@ class TrailGame extends SheetGame {
   get facts() { const n = this.run.puzzles.length; return [n > 1 ? `${n} sheets, one after another, and no clock.` : `Use every square to make ${this.run.boxes} boxes. There is no clock.`]; }
   reset() {
     if (this.laid !== this.puzzle) this.layBed(this.puzzle); this.wash = null;
-    this.folded = []; this.marks = []; this.steps = []; this.goal = null; this.made = []; this.plan = this.puzzle.solution.map(s => s.net);
+    this.folded = []; this.marks = []; this.looks = []; this.past = []; this.steps = []; this.goal = null; this.made = []; this.plan = this.puzzle.solution.map(s => s.net);
     setSheet(bedAfter(this.puzzle, []), this.outline); this.settle();
   }
   // The next sheet of the stage comes up square by square.
@@ -6433,7 +6448,7 @@ function wayTo(w, from, to) {
   ring(to, u, BESIDE); return pts;
 }
 function standHere() {
-  const w = worldNow(save), at = WORLDS[w].nodes[hereAt()], map = worldOf(LANDS[w]), [x, y] = onPad(at, BESIDE); people[0].at = [x, y]; people[0].high = map.solid(at[0], at[1]) + 0.14; people[0].path = []; people[0].step = 0; people[0].look = [0, 1];
+  const w = worldNow(save), at = WORLDS[w].nodes[hereAt()], map = worldOf(LANDS[w]), [x, y] = onPad(at, BESIDE); people[0].at = [x, y]; people[0].high = map.solid(at[0], at[1]) + 0.14; people[0].path = []; people[0].job = null; people[0].step = 0; people[0].look = [0, 1];      // done with whatever it was in town
 }
 // Walk to a stage, with the map following. Long ways are walked faster.
 function walkTo(n) {
@@ -6456,19 +6471,18 @@ function tread(now) {
 }
 // The stages, drawn over the land so that they can fold. `t` runs from 0 to 1 as a flat shape gets up and becomes a box.
 const BOXED = { "": ["#ff8fb8", "#ffd3e4"], bonus: ["#ffc93c", "#fff0b0"], big: ["#e8405a", "#ffcb38"] };
-function stageMake(kind, look, stars, t) {
+function stageMake(kind, look, stars) {
   const [c, band] = BOXED[kind], pad = [0.1, 0.1, 0, 3, 3, 0.14, look === "shut" ? "#b9b5a6" : kind === "big" ? "#ffe9a8" : "#fffaf0"], cube = (s, z) => [1.6 - s / 2, 1.6 - s / 2, 0.14 + z, s, s, s * 0.9];
-  if (look !== "done" || t < 0.2) return [[pad], netTile2(look === "shut" ? "#8f8b7e" : c)];
-  if (t < 0.45) { const [x, y, z, s] = cube(1.3, 0); return [[pad], [[x, y, z, s, s, 0.08, band], [x, y, z, 0.08, s, 1.1, c], [x, y, z, s, 0.08, 1.1, c], [x, y + s, z, s, 0.08, 0.7, c], [x + s, y, z, 0.08, s, 0.7, c]]]; }
-  const s = t < 0.7 ? 1.6 : 2, z = t < 0.7 ? 0.9 : t < 0.85 ? 0.4 : 0, [x, y, h, , , high] = cube(s, z), w = s * 0.24, studs = t < 1 ? [] : [0, 1].map(i => [0.62 + i * 1.12, 2.7, 0.14, 0.8, 0.34, 0.18, i < stars ? "#2fc0a4" : "#b9b5a6"]);
+  if (look !== "done") return [[pad], netTile2(look === "shut" ? "#8f8b7e" : c)];
+  const s = 2, [x, y, h, , , high] = cube(s, 0), w = s * 0.24, studs = [0, 1].map(i => [0.62 + i * 1.12, 2.7, 0.14, 0.8, 0.34, 0.18, i < stars ? "#2fc0a4" : "#b9b5a6"]);
   return [[pad, ...studs], [[x, y, h, s, s, high, c], [x + (s - w) / 2, y, h + high, w, s, 0.05, band], [x, y + (s - w) / 2, h + high, s, w, 0.05, band], [x + (s - w) / 2, y + s, h, w, 0.05, high, band], [x + s, y + (s - w) / 2, h, 0.05, w, high, band]]];
 }
 function drawStages(c, v, { o }) {
   const w = worldNow(save), q = WORLDS[w], map = worldOf(LANDS[w]), { W, H, k, depth } = c, now = landed && landed.first && landed.w === w ? landed : null, late = now && now.t < REVEAL[1] ? now.fresh : [];
   q.nodes.map((p, n) => [p, n]).sort((a, b) => a[0][0] + a[0][1] - b[0][0] - b[0][1]).forEach(([[a, b, kind = ""], n]) => {
-    const fold = now && now.n === n, look = o.done.includes(n) ? "done" : o.open.includes(n) && !late.includes(n) ? "open" : "shut", stars = stageStars(save, w, n), t = fold ? now.t || 0 : 1, part = t < 0.2 ? 0 : t < 0.45 ? 0.3 : t < 0.7 ? 0.6 : t < 0.85 ? 0.8 : t < 1 ? 0.9 : 1;
+    const look = o.done.includes(n) ? "done" : o.open.includes(n) && !late.includes(n) ? "open" : "shut", stars = stageStars(save, w, n);
     const x = a - 1.6, y = b - 1.6, [X, Y] = v.toScreen([x, y, map.solid(a, b)]).map(q => Math.round(q * k)); if (X < -9 * v.w * k || Y < -9 * v.w * k || X > W + 9 * v.w * k || Y > H + 9 * v.w * k) return;
-    const tile = tileOf(`stage ${kind} ${look} ${stars} ${part}`, () => stageMake(kind, look, stars, part), v.w, k, false), left = X - tile.ox, top = Y - tile.oy, far = x + y;
+    const tile = tileOf(`stage ${kind} ${look} ${stars}`, () => stageMake(kind, look, stars), v.w, k, false), left = X - tile.ox, top = Y - tile.oy, far = x + y;
     for (let j = Math.max(0, -top); j < tile.H && top + j < H; j++) for (let i = Math.max(0, -left); i < tile.W && left + i < W; i++) {
       const e = j * tile.W + i, m = (top + j) * W + left + i, near = tile.depth[e] + far;
       if (tile.solid[e]) { if (near + 0.9 < depth[m]) continue; c.data[m] = tile.solid[e]; depth[m] = Math.max(near, depth[m]); } else if (tile.shade[e] && far + 14 >= depth[m]) c.data[m] = shadow(c.data[m], 0.66, 0.68, 0.72);
@@ -6488,11 +6502,11 @@ function markStages(c, v, { o }) {
   // The path to whatever has just opened draws itself, from the stage that opened it.
   const run = Math.min(1, Math.max(0, (now.t - REVEAL[0]) / (REVEAL[1] - REVEAL[0]))); if (run > 0) for (const pts of now.ways) for (let i = 0; i < pts.length * run; i += 7) { const [X, Y] = v.toScreen(pts[i]).map(p => Math.round(p * k)), head = i + 14 > pts.length * run && run < 1; spot(head ? BLOB : DASH, X, Y - 2, head ? "#ffffff" : (i / 7 - Math.floor(now.t * 9)) % 4 ? "#ffc62e" : "#fff6c8", 1); }
   const burst = (n, up, from) => { const f = (now.t - from) / 0.9; if (f < 0 || f > 1) return; const [X, Y] = place(n, up); for (let i = 0; i < 8; i++) { const a = i / 8 * 2 * Math.PI, r = (8 + 34 * f) * v.w / 14; if (f < 0.75 || i & 1) spot(SPARK, X + Math.round(Math.cos(a) * r), Y - 3 + Math.round(Math.sin(a) * r * 0.7), i & 1 ? "#ffe27a" : "#ffffff", 1); } };
-  burst(now.n, 1.5, 0.85); for (const n of now.fresh) burst(n, 0.5, REVEAL[1]);
+  burst(now.n, 1.5, 0); for (const n of now.fresh) burst(n, 0.5, REVEAL[1]);
 }
 const BIT = [".yyyyy.", "yyyyyyy", ".yyyyy.", "..yyy..", "...y..."], DASH = [".yyy.", "yyyyy", ".yyy."], BLOB = ["..yyy..", ".yyyyy.", "yyyyyyy", ".yyyyy.", "..yyy.."];
-// Back from a stage cleared for the first time: it folds up at once, the path from it draws itself to each stage it has opened, and the map moves to show them. `t` counts in units of a second or so.
-const REVEAL = [1, 2.1, 3.2];
+// Back from a stage cleared for the first time: its box is there from the first moment, the path from it draws itself to each stage it has opened, and the map moves to show them. `t` counts in units of a second or so.
+const REVEAL = [0.3, 1.1, 2.2];
 function whatOpened(w, n) {
   const q = WORLDS[w], had = { ...save, trail: { ...save.trail, stars: { ...save.trail.stars, [q.id]: (save.trail.stars[q.id] || []).map((v, i) => i === n ? 0 : v) } } }, map = worldOf(LANDS[w]);
   const fresh = q.stages.map((_, i) => i).filter(i => i !== n && !stageStars(save, w, i) && stageOpen(save, w, i) && !stageOpen(had, w, i)), shut = stageNear(save, w, q.big) && !stageNear(had, w, q.big) && gemsShort(save, w, q.big) > 0;
@@ -6506,13 +6520,13 @@ function openedNews({ w, n, fresh, shut }) {
 }
 function landing(now) {
   if (!landed || !landed.first) return; if (!$("#home") || tab !== 1) { landed = null; return; }
-  if (!landed.from) landed.from = now + 120; const was = landed.t || 0, { w, n, fresh } = landed, q = WORLDS[w]; landed.t = Math.max(0, now - landed.from) / 1000; const { t } = landed;
-  const passed = at => was < at && t >= at; if (passed(0.2)) sfx("fold"); if (passed(0.85)) sfx("box");
+  if (!landed.from) landed.from = now - 1; const was = landed.t || 0, { w, n, fresh } = landed, q = WORLDS[w]; landed.t = Math.max(0, now - landed.from) / 1000; const { t } = landed;
+  const passed = at => was < at && t >= at; if (!was) sfx("box");
   if (passed(REVEAL[0])) { put("#news", openedNews(landed)); if (landed.ways.length) sfx("sprout", 6); }
   if (landed.ways.length && t > REVEAL[0] && t < REVEAL[1] + 0.1 && !hold.size) { const f = Math.min(1, (t - REVEAL[0]) / (REVEAL[1] - REVEAL[0])), ends = fresh.length ? fresh : [q.big], to = ends.map(e => q.nodes[e]).concat([q.nodes[n]]), mid = i => to.reduce((sum, p) => sum + p[i], 0) / to.length, e = f * f * (3 - 2 * f), at = q.nodes[n]; lookAt(at[0] + (mid(0) - at[0]) * e, at[1] + (mid(1) - at[1]) * e); }
   if (passed(REVEAL[1])) sfx("bonus");
-  if (t < REVEAL[2]) { drawHome(); return requestAnimationFrame(landing); }
-  landed = null; drawHome();
+  if (t >= REVEAL[2]) landed = null;
+  drawHome(); if (landed) requestAnimationFrame(landing);
 }
 // Which stage is at a point of the picture. It is easier to hit than it looks.
 function stopAt(x, y) {
