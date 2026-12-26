@@ -1,6 +1,6 @@
 // Keeps the whole game on the device, so it opens with no internet. The version is a fingerprint of index.html,
 // written by `node tools/stamp.js`; a new one makes installed copies fetch the new game.
-const VERSION = "0ecead389cbe530c";
+const VERSION = "7dc3f446e28f5607";
 const CACHE = `box-shift-${VERSION}`, FILES = ["./", "manifest.webmanifest", "icon-180.png", "icon-270.png", "icon-540.png"];
 
 async function install() {
