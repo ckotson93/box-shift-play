@@ -1748,14 +1748,14 @@ function readPuzzle(raw, puzzle, paper, must) {
 // ---------- progress ----------
 // `stamp` changes whenever progress does, so two copies can be compared. `opened` counts Training ranks passed on the easier rules that version 1 of the save also had.
 const RANKS = 32;                                           // in the Workshop
-const newSave = () => ({ v: 5, training: {}, factory: {}, inspection: {}, sheets: {}, overtime: { best: 0, time: null, runs: [] }, opened: 0, stamp: 0, show: {},
+const newSave = () => ({ v: 6, training: {}, factory: {}, inspection: {}, sheets: {}, overtime: { best: 0, time: null, runs: [] }, opened: 0, stamp: 0, show: {},
   daily: { last: 0, streak: 0, best: 0, solved: 0, clean: 0, top: 0, runs: [] }, tally: { boxes: 0, orders: 0, bombs: 0, chain: 0, neat: 0, puzzles: 0, right: 0, gold: 0, pins: 0, clean: 0, pairs: 0, fixes: 0, ring: 0, yard: 0, cart: 0 }, music: 0.5, effects: 0.7, muted: false, tune: 0, auto: true, seen: [], kept: [], party: { games: 0, wins: 0, told: 0 }, town: newTown(), trail: newTrail() });
 // Read a saved game, falling back to a new one for anything missing or damaged.
 function readSave(text) {
   const out = newSave();
   let raw;
   try { raw = JSON.parse(text); } catch { return out; }
-  if (!raw || ![1, 2, 3, 4, 5].includes(raw.v)) return out;
+  if (!raw || ![1, 2, 3, 4, 5, 6].includes(raw.v)) return out;
   const num = (v, lo, hi) => typeof v === "number" && v >= lo && v <= hi;
   for (const k of ["music", "effects"]) if (num(raw[k], 0, 1)) out[k] = raw[k];
   out.muted = raw.muted === true; out.auto = raw.auto !== false;
@@ -1778,9 +1778,7 @@ function readSave(text) {
   if (num(raw.stamp, 0, 1e15)) out.stamp = raw.stamp;
   if (num(raw.opened, 0, 14)) out.opened = Math.floor(raw.opened);
   out.trail = readTrail(raw.trail, raw.v);
-  out.kept = Array.isArray(raw.kept) ? [...LADDER.map(q => q[1]), 18, 21].filter(n => raw.kept.includes(n)) : keptOutfits(out);
-  if (!raw.trail && out.daily.best >= 5 && !out.kept.includes(18)) out.kept.push(18);       // the Gardener used to come from Daily Sheets
-  if (!(raw.trail && raw.trail.known > 1) && out.tally.bombs >= 75 && !out.kept.includes(21)) out.kept.push(21);      // and the Pirate from bombs
+  out.kept = Array.isArray(raw.kept) ? [...LADDER.map(q => q[1]), ...(raw.v > 5 ? [18, 21] : [])].filter(n => raw.kept.includes(n)) : keptOutfits(out);      // the Gardener and the Pirate have to be earned in their worlds
   out.town = readTown(raw, out); if (raw.v === 4) carryOver(raw, out);
   const all = choices(out);
   out.seen = Array.isArray(raw.seen) ? all.filter(q => raw.seen.includes(q)) : all;         // a save from before the badges: nothing in it is news
@@ -1818,7 +1816,7 @@ function syncPlan(file, here, both) { return file === here ? "same" : file === b
 // Progress as a file to keep, or to carry to another device. Reading gives null unless it is one of ours.
 const packSave = save => JSON.stringify({ game: "box-shift", ...save });
 function unpackSave(text) {
-  try { const raw = JSON.parse(text); return raw && raw.game === "box-shift" && [1, 2, 3, 4, 5].includes(raw.v) ? readSave(text) : null; } catch { return null; }
+  try { const raw = JSON.parse(text); return raw && raw.game === "box-shift" && [1, 2, 3, 4, 5, 6].includes(raw.v) ? readSave(text) : null; } catch { return null; }
 }
 // Start over: everything, or only the work or the exploring. Starting Explorer again keeps the town and the clothes. The other way round, the worlds stay as they are.
 function startAgain(save, what) {
@@ -1938,7 +1936,7 @@ const LANDMARKS = [
 const SKIES = 11, starry3 = n => [`Earn ${n} stars and gems in all`, allHeld, n];
 const SKY_GOALS = [null, starry3(10), starry3(25), ["Solve 2 Daily Sheets", s => s.daily.solved, 2], starry3(45), starry3(70), late(35), starry3(100), starry3(140), starry(10), ["Clear Inspection rank 16", s => +checked(s, 16), 1]];
 const goalOf = id => id.startsWith("sky") ? SKY_GOALS[+id.slice(4)] : (LANDMARKS.find(q => q[0] === id) || [])[3] || null;
-// What an older save had bought stays its own: `own` in the town has those.
+// Seasons an older save had stay its own: `own` in the town has those.
 const itemOpen = (save, id) => { const goal = goalOf(id); return id === "sky 0" || save.town.own.includes(id) || !!goal && goal[1](save) >= goal[2]; };
 const seasonOf = save => save.show.sky !== undefined && itemOpen(save, `sky ${save.show.sky}`) ? save.show.sky : 0;
 const itemsOwned = save => [...LANDMARKS.map(q => q[0]), ...Array.from({ length: SKIES - 1 }, (_, n) => `sky ${n + 1}`)].filter(id => itemOpen(save, id));
@@ -2041,6 +2039,7 @@ function readTown(from, save) {
   const raw = from.town && typeof from.town === "object" ? from.town : {}, town = save.town = newTown(), list = (q, ok) => Array.isArray(q) ? [...new Set(q.filter(ok))] : [], num = (v, hi) => typeof v === "number" && v >= 0 && v <= hi;
   if (from.v < 3) { town.own = Object.keys(COST).filter(id => from.income >= COST[id]); town.folk = Object.keys(CAME).filter(n => CAME[n] <= promotions(save)); }
   else { town.own = list(raw.own, id => typeof id === "string" && !!goalOf(id)); town.folk = list(raw.folk, n => FOLK.some(q => q[0] === n)); }
+  if (!(from.v > 5)) town.own = town.own.filter(id => id.startsWith("sky"));      // landmarks bought when there was money have to be earned now
   if (num(raw.done, 1e9)) town.done = Math.floor(raw.done);
   town.helped = list(raw.helped, n => town.folk.includes(n)).slice(-3);
   if (Array.isArray(raw.favors)) for (const f of raw.favors) if (f && town.folk.includes(f.who) && Number.isInteger(f.line) && FAVORS[f.who][f.line] && num(f.from, 1e12) && town.favors.length < 2 && !town.favors.some(q => q.who === f.who)) {
@@ -6615,7 +6614,7 @@ function showTown(open = lastTab) {
       const id = `${b.dataset.kind} ${b.dataset.n}`, name = nameOfThing(id), goal = goalOf(id), n = +b.dataset.n; cards.forEach(q => { q.classList.toggle("on", q === b); q.setAttribute("aria-pressed", q === b); });
       if (!itemOpen(save, id)) return say(`${name}. ${toEarn(goal)}`);
       if (t === 2) { save.show.sky = n; if (!n) delete save.show.sky; changed(); sfx("mend"); cards.forEach(q => { const on = +q.dataset.n === n; if (!q.classList.contains("far")) { q.className = on ? "stands on" : "yours"; q.querySelector("b").textContent = on ? "Now" : "Yours"; } }); drawHome(); return say(`${name}.`); }
-      const q = LANDMARKS.find(q => q[0] === id); lookAt(q[1] - 1, q[2] - 1, Math.max(3, camera.zoom)); drawHome(); say(`${name}. ${town.own.includes(id) && goal[1](save) < goal[2] ? "Yours from before." : `${didIt(goal[0])}.`}`);
+      const q = LANDMARKS.find(q => q[0] === id); lookAt(q[1] - 1, q[2] - 1, Math.max(3, camera.zoom)); drawHome(); say(`${name}. ${didIt(goal[0])}.`);
     }));
     badge(null, cards); drawCards(cards); say(t === 1 ? "Each of these comes to town for something you do." : "A season is for the whole town. Change it whenever you like.");
   };
@@ -6809,7 +6808,7 @@ function showWardrobe() {
   const update = () => {
     const now = outfitWorn(save);
     buttons.forEach(b => { const n = +b.dataset.n; b.classList.toggle("on", n === now); b.setAttribute("aria-pressed", n === now); });
-    say(outfitName(now), outfitRank(now) > promotions(save) ? "Yours from an earlier promotion" : outfitRank(now) ? `Cleared Workshop rank ${outfitRank(now)}` : now ? outfitGoal(now)[1](save) < outfitGoal(now)[2] ? "Yours from before" : didIt(outfitGoal(now)[0]) : "Yours from the start"); drawPortrait($("#portrait"), now);
+    say(outfitName(now), outfitRank(now) > promotions(save) ? "Yours from an earlier promotion" : outfitRank(now) ? `Cleared Workshop rank ${outfitRank(now)}` : now ? didIt(outfitGoal(now)[0]) : "Yours from the start"); drawPortrait($("#portrait"), now);
   };
   buttons.forEach(b => b.addEventListener("click", () => {
     const n = +b.dataset.n;
