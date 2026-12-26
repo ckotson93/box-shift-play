@@ -5630,14 +5630,14 @@ const TAB_SLOT = "box-shift-tab";
 let tab = Math.min(2, Math.max(0, +stashedText(TAB_SLOT) || 0));
 // Where each map is looking: the spot in the middle, and which of the sizes. Kept while the game is open.
 const ZOOMS = [5, 7, 10, 14, 20], cameras = [null, null];
-let camera = null, homeView = null;
+let camera = null, homeView = null, homing = false;      // `homing`: centre the town on the player as soon as they have a place to stand
 // How far the map can go. In a world it stops where its first stage is still in view, so how far that is depends on the size of the picture.
 const edges = (zoom = 3) => tab ? [16, Math.max(70, Math.min(98, (193 - (($("#home") ? $("#home").clientHeight : 0) / 2 - 110) / ZOOMS[zoom] * 4) / 2))] : [-8, 112];
 function lookAt(x, y, zoom = camera.zoom) {
   const [lo, hi] = edges(zoom), keep = n => Math.max(lo, Math.min(hi, n));
   camera = cameras[tab] = { x: keep(x), y: keep(y), zoom: Math.max(0, Math.min(ZOOMS.length - 1, zoom)) };
 }
-const firstView = () => tab ? { ...Object.fromEntries(WORLDS[worldNow(save)].nodes[hereAt()].slice(0, 2).map((n, i) => ["xy"[i], Math.max(edges()[0], Math.min(edges()[1], n))])), zoom: 3 } : { x: 45, y: 43, zoom: 3 };
+const firstView = () => tab ? { ...Object.fromEntries(WORLDS[worldNow(save)].nodes[hereAt()].slice(0, 2).map((n, i) => ["xy"[i], Math.max(edges()[0], Math.min(edges()[1], n))])), zoom: 3 } : { ...(people[0] && people[0].at ? { x: people[0].at[0], y: people[0].at[1] } : { x: 45, y: 43 }), zoom: 3 };
 const homeScene = () => tab ? trailScene() : townScene(stepOf(save), LANDMARKS.filter(q => itemOpen(save, q[0])).map(q => q[0]), seasonOf(save), clockNow());
 function drawHome() {
   const el = $("#home");
@@ -5653,7 +5653,8 @@ function drawHome() {
   const scene = homeScene(); copyScene(c, v, scene); if (tab) drawStages(c, v, scene);
   if (ground && ground.key !== scene.key) ground = null;
   stage = { c, v, depth: c.depth, scene, still: c.data.slice() }; c.depth = null;
-  settle(); drawPeople(); c.finish();
+  settle(); if (homing) { homing = false; if (!tab) { lookAt(...people[0].at, 3); return drawHome(); } }
+  drawPeople(); c.finish();
   if ($("#photo")) { drawPhoto($("#photo"), outfitWorn(save)); drawPaper($("#paper"), outfitWorn(save)); }
   showZoom(); showFolk(); stroll();
 }
@@ -5843,6 +5844,7 @@ function walk(p, s) {
   if (far > go) { p.at = p.at.map((v, i) => v + d[i] / far * go); p.step++; return; }
   p.at = [...p.path.shift()];
   if (p.path.length) return;
+  if (!p.who) showZoom();                                   // the player may have left the middle of the map
   p.step = 0; p.look = p.job ? p.job.look : any([[1, 0], [0, 1]]);
   if (p.job && p.job.other) { const o = p.job.other; if (o.job && o.job.wait) { o.job.wait = false; o.job.len = p.job.len; o.look = o.job.look; } }
 }
@@ -6281,7 +6283,7 @@ function zoomBy(n, x, y) {
   lookAt(at[0] + (camera.x - at[0]) * k, at[1] + (camera.y - at[1]) * k, to); moveMap();
 }
 function resetView() { camera = cameras[tab] = firstView(); moveMap(); }
-const showZoom = () => { const [first, near, far] = document.querySelectorAll("#zoom button"); if (near) { const v = firstView(); first.className = ["x", "y", "zoom"].every(k => Math.abs(v[k] - camera[k]) < (tab ? 2 : 0.5)) ? "away" : ""; near.disabled = camera.zoom === ZOOMS.length - 1; far.disabled = !camera.zoom; } };
+const showZoom = () => { const [first, near, far] = document.querySelectorAll("#zoom button"); if (near) { const v = firstView(); first.className = ["x", "y", "zoom"].every(k => Math.abs(v[k] - camera[k]) < (k === "zoom" ? 1 : tab ? 2 : 4)) ? "away" : ""; near.disabled = camera.zoom === ZOOMS.length - 1; far.disabled = !camera.zoom; } };
 const slideMap = (dx, dy) => { const { w, h } = homeView; lookAt(camera.x - dx / w - dy / h, camera.y + dx / w - dy / h); };
 // Fingers and the mouse on the map. One drags it and two pinch. A tap that hasn't moved is for whoever or whatever is there.
 const hold = new Map();
@@ -6337,6 +6339,8 @@ const playMode = id => id === "party" ? showTitle(2) : MODES[id][4]();
 const TAB_NAMES = ["Worker", "Explorer", "Shift Change"];
 function showTitle(open = tab) {
   if (typeof open !== "number") open = tab;                  // from a button, which passes its click along
+  const moved = open !== tab || !cameras[open];              // coming back to a page always starts at the player
+  if (moved) { cameras[open] = null; homing = !open; if (people[0]) people[0].at = null; }
   tab = open; stash(TAB_SLOT, String(tab)); camera = cameras[tab]; picking = null; stage = null; named = null; pointing = null; trek = null; picked = null;
   const fresh = blank(save), wear = `<button id="wear" title="Change Outfit"><i><canvas id="photo" aria-hidden="true"></canvas></i><em><canvas id="paper" aria-hidden="true"></canvas></em><span${myTitle().length > 20 ? ` class="long"` : ""}>${myTitle()}<span>${starTotal(save)} ${starTotal(save) === 1 ? "star" : "stars"}</span></span></button>`;
   show(`title t${tab}`, `<div id="map"><canvas id="home" role="img" aria-label="${["Your town. Drag to look around.", `${WORLDS[worldNow(save)].name}. Drag to look around, and tap a stage to walk there.`, "The board."][tab]}"></canvas><div class="over"><h1 class="logo" aria-label="Box Shift"></h1><p id="news" role="status"></p>
@@ -6348,18 +6352,19 @@ function showTitle(open = tab) {
   document.querySelectorAll(".modes button").forEach(b => b.addEventListener("click", () => playMode(b.dataset.mode)));
   page.querySelectorAll(".trio button").forEach((b, i) => b.addEventListener("click", () => { if (i === tab && !picking) return; sfx("tick"); showTitle(i); page.querySelectorAll(".trio button")[i].focus({ preventScroll: true }); }));
   showMute(); sizeLogo();
-  if (!tab) growTown();
+  if (!tab) growTown(!moved);
   if (tab < 2) { gather(); handMap($("#home")); document.querySelectorAll("#zoom button").forEach((b, i) => b.addEventListener("click", [resetView, () => zoomBy(1), () => zoomBy(-1)][i])); if (tab) wireTrail(); } else wireParty();
   drawHome(); showFile();
 }
 // See what has come to town since the last look, say so, and look that way.
-function growTown() {
+const shownNew = new Set();
+function growTown(look) {
   const { town } = save, did = finishFavors(save), was = town.step, now = stepOf(save), came = moveIn(save), built = Object.keys(SITES).filter(at => { const q = standing(at, now), old = standing(at, was); return now > was && q && !q.soon && (!old || old.soon || old.id !== q.id); });
   askFavors(save); town.step = now; if (did.length || came.length || now !== was) changed(); else keep();
   const things = built.map(at => nameOfThing(standing(at, now).id)), stage = stageAt(now) > stageAt(was) ? `Your town is a ${STAGES[stageAt(now)][0]} now!` : "";
   townNews([stage, favorNews(did), things.length && `New in town: ${things.length > 3 ? `${things.slice(0, 2).join(", ")} and ${things.length - 2} more` : listOf(things)}.`, arrivalNews(came)].filter(Boolean).slice(0, 2).join(" "));
   const mark = LANDMARKS.find(q => itemOpen(save, q[0]) && !save.seen.includes(q[0])), at = built.length ? SITES[built[0]] : mark && !town.own.includes(mark[0]) ? mark.slice(1) : null;
-  town.told = 1; if (at) lookAt(at[0] - 2, at[1] - 2, 3);
+  town.told = 1; if (at && look && !shownNew.has(String(at))) { shownNew.add(String(at)); lookAt(at[0] - 2, at[1] - 2, 3); }
 }
 // Everything earned so far, and what is new since an earlier list. Outfits are numbers, things for the town are like "pet 5", and what stands there by itself like "town hotel".
 const prizes = save => [...GOALS.map((_, i) => goalOutfit(i) - 15).filter(i => outfitOpen(save, i + 15)), ...itemsOwned(save), ...builtBy(stepOf(save)).map(id => "town " + id)];
