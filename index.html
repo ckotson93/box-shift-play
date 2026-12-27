@@ -92,6 +92,8 @@ body:not(.factory) #order, body:not(.training) #bar, .lesson #watch, .lesson #ne
 #tools [data-tool="cut"] { --on: #ffb79a; --dim: #d8612f; } #tools [data-tool="fold"] { --on: #a5dcfa; --dim: #1b78ad; } #tools [data-tool="mend"] { --on: #fde68f; --dim: #b98a0c; }
 @media (max-width: 399px) { #tools button { width: 56px; } }
 #tools button[aria-pressed="true"] { background: var(--on); box-shadow: inset 0 5px var(--dim); }
+#turns { position: absolute; left: var(--l); top: 10px; display: grid; grid-template-columns: 44px 44px; gap: 5px; } #turns[hidden] { display: none; } #turns button { width: 44px; height: 44px; padding: 0 0 4px; display: grid; place-items: center; touch-action: manipulation; } #turns svg { width: 22px; height: 22px; shape-rendering: crispEdges; }
+#turns .blue { background: #bfeaff; box-shadow: inset 0 -6px #2f9ccc; } #turns .orange { background: #ffe0b4; box-shadow: inset 0 -6px #d8822a; }
 #foot { position: absolute; left: calc(6px + env(safe-area-inset-left)); right: calc(6px + env(safe-area-inset-right)); bottom: var(--b); display: flex; justify-content: space-between; pointer-events: none; }
 #foot button { pointer-events: auto; width: 88px; height: 48px; margin-top: 10px; padding-bottom: 3px; touch-action: none; } #foot .main { background: var(--blue); color: #fff; box-shadow: inset 0 5px #5b78f0, inset 0 -7px #0a1a78; }
 #chain { position: absolute; left: var(--l); top: 8px; font-size: 30px; line-height: 1; pointer-events: none; display: flex; align-items: center; gap: 10px; }
@@ -302,6 +304,7 @@ body.job.order #order { display: none; } .quiz #foot button { display: grid; pla
   <div id="chain"></div>
   <button id="self" hidden></button>
   <button id="again" hidden>Reset</button>
+  <div id="turns" role="group" aria-label="Slide the paper" hidden></div>
   <div id="foot"></div>
   <div id="tools" role="group" aria-label="Tools">
     <button data-tool="cut" aria-pressed="true">Cut</button>
@@ -489,7 +492,7 @@ function netId(keys) {
 
 // ---------- sheet ----------
 class Sheet {
-  constructor(keys) { this.cells = new Set(keys); this.cuts = new Set(); this.bombs = new Set(); this.gold = new Set(); this.pins = new Set(); this.tape = new Set(); this.bulbs = new Set(); }
+  constructor(keys) { this.cells = new Set(keys); this.cuts = new Set(); this.bombs = new Set(); this.gold = new Set(); this.pins = new Set(); this.tape = new Set(); this.bulbs = new Set(); this.ring = null; }
   // True if a and b are neighbours, both present, with no cut between them.
   joined(a, b) {
     return nbrs(a).includes(b) && this.cells.has(a) && this.cells.has(b) && !this.cuts.has(edgeKey(a, b));
@@ -504,6 +507,13 @@ class Sheet {
     }
     return seen;
   }
+  // The same where edges of the paper join (`ring` is the puzzle): everything still in one piece round the back.
+  whole(k) {
+    if (!this.ring) return this.piece(k); const seen = new Set([k]), todo = [k];
+    while (todo.length) { const a = todo.pop(); for (const b of ringNbrs(this.ring, a)) if (!seen.has(b) && this.cells.has(b) && !this.cuts.has(edgeKey(a, b))) { seen.add(b); todo.push(b); } }
+    return seen;
+  }
+  meets(a, b) { return !!this.ring && this.cells.has(a) && this.cells.has(b) && ringNbrs(this.ring, a).includes(b); }
   // The two cells on either side of the lattice edge from vertex v to adjacent vertex w.
   sides([x1, y1], [x2, y2]) {
     return y1 === y2
@@ -785,7 +795,7 @@ class View {
 // `old` is the previous Map of cell -> tint. Also returns cells in pieces too small to make a box.
 function tintPieces(sheet, old, tints) {
   const pieces = [], seen = new Set(), out = new Map(), scrap = new Set(), used = new Set();
-  for (const c of sheet.cells) if (!seen.has(c)) { const p = sheet.piece(c); p.forEach(k => seen.add(k)); pieces.push(p); }
+  for (const c of sheet.cells) if (!seen.has(c)) { const p = sheet.whole(c); p.forEach(k => seen.add(k)); pieces.push(p); }
   pieces.sort((a, b) => b.size - a.size);
   const was = pieces.map(p => {
     const n = new Map();
@@ -813,7 +823,7 @@ function tintPieces(sheet, old, tints) {
 function tintBack(sheet, past) {
   const out = new Map(), seen = new Set();
   for (const c of sheet.cells) if (!seen.has(c)) {
-    const p = [...sheet.piece(c)]; p.forEach(k => seen.add(k));
+    const p = [...sheet.whole(c)]; p.forEach(k => seen.add(k));
     const one = [...past].reverse().map(m => new Set(p.filter(k => m.has(k)).map(k => m.get(k)))).find(s => s.size === 1);
     for (const k of p) out.set(k, one ? [...one][0] : 0);
   }
@@ -956,6 +966,7 @@ function solveNets(cells, weights = new Set(), rule = null, made = [], z = null,
   if (darkIn(z)) return solveDark(cells, weights, rule, made, z, folded);
   if (z && z.fire) return solveFire(cells, weights, rule, made, z);
   if (z && z.keys) return solveLocks(cells, weights, rule, made, z);
+  if (z && z.ring) return solveRing(cells, weights, rule, made, z);
   const soon = z && z.wave ? Object.keys(z.wave).filter(k => z.wave[k] > made.length) : [], all = [...cells, ...soon], at = new Map(all.map((k, i) => [k, i])), heavy = all.map(k => weights.has(k)), nets = [...made], room = Uint8Array.from(all, k => bulbs.has(k) ? 2 : 1);
   const gone = z && z.gone, extra = gone ? all.length - 6 * (z.boxes - made.length) : z && z.spare || 0, total = all.length + bulbs.size - extra, wait = all.map((k, i) => i < all.length - soon.length ? 0 : z.wave[k] - made.length), late = new Uint8Array(100); if (total % 6 || extra < 0) return null;
   const due = all.map(k => gone && gone[k] !== undefined ? gone[k] - ticks : 99);
@@ -1154,6 +1165,35 @@ function solveLocks(cells, weights, rule, made, z) {
   };
   const answer = go(all.length); return answer && answer.map(({ net, cells }) => ({ net, cells }));
 }
+// In Cube Station edges of the paper join: left and right (`ring` is "x"), or top and bottom as well ("xy"). `size` is how many squares it is each way. The player
+// slides the paper along, and what goes off one edge comes on at the other. `turned` is how far it has gone, and `first` the puzzle as it began.
+const ringKey = (z, x, y) => { const [w, h] = z.size; return key((x % w + w) % w, z.ring === "xy" ? (y % h + h) % h : y); };
+const ringNbrs = (z, k) => { const [x, y] = xy(k); return DIRS.map(([a, b]) => ringKey(z, x + a, y + b)); };
+const slidTo = (z, [i, j]) => k => { const [x, y] = xy(k); return ringKey(z, x + i, y + j); };
+function slid(z, by) {
+  z = z.first || z; if (!z.ring) return z; const to = slidTo(z, by), list = l => l && l.map(to), book = o => o && Object.fromEntries(Object.entries(o).map(([k, v]) => [to(k), v]));
+  return { ...z, first: z, turned: by, cells: z.cells.map(to), weights: list(z.weights), seals: list(z.seals), tags: book(z.tags), hue: book(z.hue), tape: z.tape && z.tape.map(e => edgeKey(...e.split("|").map(to))), solution: z.solution.map(q => ({ ...q, cells: q.cells.map(to) })) };
+}
+// The least the paper has to slide for these squares to lie together as a box that can be folded, or null if they never do.
+function bringTogether(z, cells) {
+  const [w, h] = z.size, ways = []; for (let i = -(w >> 1); i <= w >> 1; i++) for (let j = z.ring === "xy" ? -(h >> 1) : 0; j <= (z.ring === "xy" ? h >> 1 : 0); j++) ways.push([i, j]);
+  return ways.sort((a, b) => Math.abs(a[0]) + Math.abs(a[1]) - Math.abs(b[0]) - Math.abs(b[1])).find(by => netId(new Set(cells.map(slidTo(z, by)))) >= 0) || null;
+}
+const netOf = (z, cells) => { const by = z.ring ? bringTogether(z, cells) : [0, 0]; return by ? netId(new Set(z.ring ? cells.map(slidTo(z, by)) : cells)) : -1; };
+function solveRing(cells, weights, rule, made, z) {
+  const all = [...cells], at = new Map(all.map((k, i) => [k, i])), spots = all.map(() => []), free = all.map(() => true), nets = [...made], got = [], seen = new Set(); if (all.length % 6) return null;
+  FORMS.forEach((forms, net) => { if (ruleAllows(rule, made, net)) for (const form of forms) for (const k of all) {
+    const [x, y] = xy(k), on = form.map(([a, b]) => at.get(ringKey(z, x + a - form[0][0], y + b - form[0][1]))); if (on.some(i => i === undefined) || new Set(on).size < 6) continue; const ks = on.map(i => all[i]), id = [...on].sort((a, b) => a - b).join();
+    if (seen.has(id) || ks.filter(q => weights.has(q)).length > 1 || boxFault(z, ks)) continue; seen.add(id); const spot = { net, on, cells: ks }; for (const i of on) spots[i].push(spot);
+  } });
+  const go = left => {
+    if (!left) return ruleMet(rule, nets);
+    let best = null; for (let i = 0; i < all.length; i++) if (free[i]) { const ways = spots[i].filter(s => s.on.every(j => free[j]) && ruleAllows(rule, nets, s.net)); if (!best || ways.length < best.length) best = ways; if (!best.length) return false; }
+    for (const s of best) { got.push(s); s.on.forEach(j => { free[j] = false; }); nets.push(s.net); if (go(left - 6)) return true; nets.pop(); s.on.forEach(j => { free[j] = true; }); got.pop(); }
+    return false;
+  };
+  return go(all.length) ? got.map(({ net, cells }) => ({ net, cells })) : null;
+}
 // In the manor a box can only be folded where there is light. The lantern lights every square within three steps of it. It starts on one square, and after each box
 // it stands where that box was. A candle lights as far, for as long as it is on the paper.
 const darkIn = z => !!z && !!(z.lantern || z.candles), LIGHT = 3, stepsTo = (a, b) => { const [x, y] = xy(a), [u, v] = xy(b); return Math.abs(x - u) + Math.abs(y - v); };
@@ -1188,7 +1228,7 @@ function solveDark(cells, weights, rule, made, z, folded) {
 function anyFits(cells, weights = new Set(), rule = null, made = [], z = null, lit = () => true, cuts = null) {
   const has = new Set(cells);
   return FORMS.some((forms, net) => ruleAllows(rule, made, net) && forms.some(form => [...has].some(k => {
-    const [x, y] = xy(k), at = form.map(([a, b]) => key(x + a - form[0][0], y + b - form[0][1]));
+    const [x, y] = xy(k), at = form.map(([a, b]) => z && z.ring ? ringKey(z, x + a - form[0][0], y + b - form[0][1]) : key(x + a - form[0][0], y + b - form[0][1]));
     return at.every(q => has.has(q) && lit(q)) && !(cuts && at.some(q => nbrs(q).some(b => at.includes(b) && cuts.has(edgeKey(q, b))))) && at.filter(q => weights.has(q)).length < 2 && !(z && z.twist && boxFault(z, at));
   })));
 }
@@ -1330,6 +1370,7 @@ function readSheet(text) {
     if (what === "turn") { z.turn = how.split(";").map(q => q.split(",").map(Number)); continue; }
     if (what === "lantern") { z.lantern = how; continue; }
     if (what === "blade") { z.blade = z.nomend = true; continue; }
+    if (what === "ring") { z.ring = how; z.size = [0, 1].map(i => 1 + Math.max(...cells.map(k => xy(k)[i]))); if (how === "xy") z.twist.push("ringtwo"); continue; }
     if (what === "skin") { z.skin = how; z.twist.pop(); continue; }
     how.split("/").forEach((row, y) => [...row].forEach((c, x) => { if (c !== ".") marks.push([key(x, y), c]); }));
     if (what === "tide" || what === "lava") { z.sea = what; z.gone = Object.fromEntries(marks.map(([k, c]) => [k, +c])); }
@@ -1492,6 +1533,21 @@ const KEEP = [
   ["The Dungeon", ["...aaa/.aaaaa/...aaaa/.a.aaaa/aaaa.aa/.a.aaa/.aaa keys:/.RPPB/....B/.....br/.P//..R", "..aaa/aaaaaaa/aaaa.a/aaaaaa/.a.a.aa/.a.aaa/.....a keys:..PP/.P..r/b/.RR/.....BB", "..aaaa/aaaaaaa/..aaaa/.aaaaa/aa.aaa/.aaaa/.a keys:/...rRRB/...B/..YBb/....YY/..yR", "..aa..a/aaa.aaaa/aa..a.a/.aaaaaaa/.a.a.aaa/aaaaaaa/...a.aa keys:..R...B/.....YYY/......r//.b.R/.RBBy"]],
   ["The Black Knight", ["....a/.aaaaa/.a.a.a/aaaaaaa/.aa.a.a/aaaaaaa/..aaa keys://.....R/......R/.br/.R.BBB seals:/.x.x//.....x//......x/..x skin:crown", ".aAa/.a.aaa/aaAa.a/a.aaaAa/.aA.A.a/..aaaaa/..aaa keys:...r/...bBR/.....B/......B//....R/...R skin:statue", "..aa.a/aaaaaa/aaaa.aa/aa.aaa/.aaa.a/.a.aaa/.....aa keys://.R.B.RB/...BR/.r//.....b tape:5,5|5,6;3,2|3,3;1,4|1,5;5,1|5,2;0,1|0,2 skin:chain", ".....a/..a.aa/.aa.aaa/..aaaaa/.aaaaaa/aaaaaaa/..aaa keys:/..R//...R/.R...r//...R tags:.....4/....51/..4..5/....41/..6/.22.3.4/..6.3 skin:shield", ".a..aa/.aaaaa/..a.aaa/a.aaaaa/aaaa.a/.a.aaa/.aaa keys:....b/...BR/....P/..RPP/...B.r"]]
 ];
+// In Cube Station the edges of each sheet join. However the paper is turned, no one view shows all the boxes of any answer in one piece.
+const ORBIT = [
+  ["Launch Pad", ["aa...a/aaaaaa/a.aaa/a...aa/...aa ring:x"]],
+  ["Docking Bay", ["..aaa/aaa.aa/a.aaa/aaa..a/.aaaaa/aa...a ring:x", "...a/aaaaaa/a..a.aa/a...aa/aaaaaaa/...aaa ring:x"]],
+  ["Solar Panels", ["....a/.aaaaaa/aa.a..a/.aa...a/aaaaaaa/.aa.a ring:x", ".aa..a/a.a.aaa/a.aa.a/aaa..aa/aa.aaa/aaaa.aa/...aa ring:x"]],
+  ["Big Dishes", ["..aa.a/aa.aaaA/.A.A..a/aaaa..a/a.aaa/aaA.aaA/..aa..a ring:x skin:dish", ".a/aaaAa/a.a.aAa/aa..a.a/.aa.Aaa/aa.aa.A/aA..aaa ring:x skin:dish"]],
+  ["Cable Run", ["..a..a/aaaa.aa/a.a.aa/aaa..aa/.a...aa/aaaaaaa/.aa..a ring:x tape:0,2|0,3;5,1|6,1;5,5|5,6;2,2|2,3 skin:cable", ".a.aaa/aaaaaaa/...a..a/.a.aaaa/aaaa..a/.a..aaa/aa....a ring:x tape:5,3|6,3;3,1|4,1;1,4|1,5;5,5|6,5 skin:cable"]],
+  ["Little Green Crew", ["..aaa/aaa.aaa/a..aa/..aa..a/aaa.aaa/aaaaa.a/....aaa ring:x seals:/.x/....x//.x/....x/......x skin:alien", "....aaa/aaaaa/aa...aa/aaa...a/aa..aaa/aaaaa.a/....aaa ring:x seals:.....x//xx//.....x//.....x skin:alien", ".....a/..a..aa/a.aaaaa/aaa.a.a/aa..aaa/.aaaa.a/aa..aaa ring:x seals:.....x//..x///......x/.x..x skin:alien"]],
+  ["Fuel Tanks", ["..a/..aaaaa/aa.a..a/.aaa..a/aaaaa.a/aaaaaaa/aa...a ring:x tags:..3/...7.34//.4....3/6...4/.....6/19 skin:fuel", ".a/aaa..aa/aa.aaa/aaaaa/aaaaaaa/aaa..aa/aa ring:x tags:/..4/6..7.3/.5.2/143.35/.6/.1 skin:fuel", "a..aa/a..aaaa/aaaaa/a.aaaaa/aaaa.a/a..aaaa/....a ring:x tags:...1/5/5.632/...53.3/.2/5....13/....6 skin:fuel"]],
+  ["The Long Corridor", ["...aaa/aaaa.aaa/...aaa.a/a...a.aa/aaaaa.a/a..a..aa/.....aa ring:x", "....a/.aaaaaaa/aa..aa.a/..aaaa.a/aaaa.a.a/a..aaaa/.....a ring:x", "..aa.a/aaa.aaaa/aa..a..a/aaa.aa/a.aaa.aa/aaa.aaa/a.aa..aa ring:x"]],
+  ["Moon Walk", ["a..a/aaaaaaa/..a.aaa/a.aaa.a/aaa..a/a.aaaa/aa...a unlike ring:x", "a....aa/aaaaaa/....a.a/aaa.a.a/.aa.a.a/aaaaaaa/a..aa unlike ring:x", ".a/aaa..aa/a.aa.a/aaa.aaa/aaaa.aa/aa.aaa/.aa..a unlike ring:x"]],
+  ["Two Crews", [".aa..a/aaaaaaa/.aa.a/.aaaaa/aa.a.aa/..aaa.a/aaa ring:x hues:.xx..x/xxxxxxx/.xx.x/..oxxo/...o/...o", "..a...a/a.aaaaa/aa.aa/aaaaaaa/a.a..a/aaa.aaa/..a..a ring:x hues:..x...x/x.xxxxx/o..ox/o..oo", "..a.aa/aaa..aa/a.aa.a/..aaaa/aaa..aa/a.aaaaa/aaa ring:x hues:///..o/oxx...o/x.xxxox/xxx"]],
+  ["Zero Gravity", [".aaaaa/..a.a/a..aaa/a.a.a/aaaaaa/aa.a.a ring:xy", "a.a..a/aaaaaa/..a.aa/aaa.aa/.a.aa/aa..aa ring:xy", "..a...a/aaa..aa/a.aaaa/aa..aaa/.aaa..a/aa.a..a/..aaaaa ring:xy", "aa.a..a/.aaaaaa/aa.a..a/.a.a/..aaaa/aa..a.a/.aaaaaa ring:xy"]],
+  ["The Mothership", [".....a/aa..aaa/.aaaa.a/aaa.aa/aaaa.aa/aa.aaa/.aaa ring:x seals:/x//x.x.x//....x skin:alien", "...aaA/a..a.aa/aaaaa/aa..AaA/aaA..a/a.aaaaA/aa..a ring:x skin:dish", "a....aa/aaaaaaa/a.a.a.a/a..aa.a/a..aaaa/a.aaa/aaa ring:x tape:3,3|3,4;0,1|1,1;2,5|2,6;6,1|6,2 skin:cable", "......a/..aaaaa/.aaaaaa/aa.aaaa/aa.a.aa/aaaa.aa/.a ring:x tags:/....19/.....7/.6.6.3/.4/...4.55 skin:fuel", "a..a/aa.a.aa/a..aa.a/aaaa.aa/.a.aaaa/aaa.a.a/a.aa ring:xy"]]
+];
 const WORLDS = [
   { id: "garden", name: "Paper Garden", outfit: 18, big: 11, bonus: 5, need: 18,
     nodes: [[95, 98], [80, 94], [95, 76], [80, 76], [64, 66], [58, 94, "bonus"], [42, 66], [64, 46], [63, 28], [51, 46], [51, 28], [30, 28, "big"]],
@@ -1533,10 +1589,14 @@ const WORLDS = [
   { id: "castle", name: "Castle of Keys", outfit: 29, big: 11, bonus: 8, need: 18,
     nodes: [[100, 104], [100, 88], [82, 104], [82, 88], [100, 70], [64, 88], [82, 70], [64, 70], [46, 88, "bonus"], [82, 48], [52, 48], [30, 36, "big"]],
     links: [[0, 1], [0, 2], [1, 3], [2, 3], [1, 4], [3, 5], [3, 6], [4, 6], [5, 7], [6, 7], [5, 8], [6, 9, "plank"], [7, 10, "plank", [[64, 48]]], [9, 10], [10, 11, "plank", [[52, 36]]]],
-    stages: KEEP }
+    stages: KEEP },
+  { id: "station", name: "Cube Station", outfit: 23, big: 11, bonus: 8, need: 18,
+    nodes: [[102, 102], [80, 102], [102, 82], [80, 82], [60, 102], [80, 62], [60, 82], [60, 62], [104, 62, "bonus"], [41, 82], [60, 45], [35, 31, "big"]],
+    links: [[0, 1, "walk"], [0, 2, "walk"], [1, 3, "walk"], [2, 3, "walk"], [1, 4, "walk"], [3, 5, "walk"], [3, 6, "walk"], [4, 6, "walk"], [5, 7, "walk"], [6, 7, "walk"], [5, 8, "walk"], [6, 9, "walk"], [7, 10, "walk"], [9, 10, "walk", [[41, 45]]], [10, 11, "walk", [[60, 31]]]],
+    stages: ORBIT }
 ];
 // The worlds still to come: a name, and the outfit of whoever lives there.
-const WORLDS_AHEAD = [["Cube Station", 23]];
+const WORLDS_AHEAD = [];
 const stagesMade = new Map();
 function stagePuzzle(w, n, i = 0) {
   const id = `${w} ${n} ${i}`; if (stagesMade.has(id)) return stagesMade.get(id);
@@ -1549,7 +1609,7 @@ function bedAfter(z, folded) {
   const used = new Map(), { wave = {}, bulbs = [], gone = {} } = z, sea = seaAfter(z, folded); for (const k of folded.flat()) used.set(k, (used.get(k) || 0) + 1);
   const s = new Sheet([...z.cells, ...Object.keys(wave).filter(k => wave[k] <= folded.length)].filter(k => (used.get(k) || 0) < (bulbs.includes(k) ? 2 : 1) && !(gone[k] <= sea)));
   s.bulbs = new Set(bulbs.filter(k => !used.has(k))); for (const k of z.weights || []) if (s.cells.has(k)) s.bombs.add(k);
-  s.tape = new Set(z.tape); return s;
+  s.ring = z.ring ? z : null; s.tape = new Set(z.tape); return s;
 }
 // How many squares have been taken without going into a box.
 const lostTo = (z, folded) => { const used = new Set(folded.flat()), sea = seaAfter(z, folded); return Object.keys(z.gone || {}).filter(k => z.gone[k] <= sea && !used.has(k)).length; };
@@ -2031,9 +2091,10 @@ function readRound(text) {
       const z = run.now;
       // Fold the same boxes again, to be sure that each could be made from what was up by then.
       const now = () => z.keys ? lockedNow(z, folded) : z.fire ? { ...z, hot: hotAfter(z, folded) } : carried(z, trainOf(z) ? movesAfter(z, folded) : 0);
-      for (const q of raw.folded) { const { cells } = bedAfter(z, folded), net = netId(new Set(q)); must(q.length === 6 && new Set(q).size === 6 && q.every(k => cells.has(k)) && net >= 0 && q.every(lightOn(z, folded)) && !boxFault(now(), q) && ruleAllows(z.rule, folded.map(b => netId(new Set(b))), net)); folded.push(q); }
-      const s = bedAfter(z, folded); for (const e of raw.sheet ? raw.sheet.cuts : []) { const [a, b] = e.split("|"); if (s.joined(a, b) && edgeKey(a, b) === e && !s.pinned(a, b)) s.cuts.add(e); }
-      return { mode: "trail", left: raw.left === true, run, folded, made: folded.map(q => netId(new Set(q))), sheet: colored(raw.sheet, s) };
+      for (const q of raw.folded) { const { cells } = bedAfter(z, folded), net = netOf(z, q); must(q.length === 6 && new Set(q).size === 6 && q.every(k => cells.has(k)) && net >= 0 && q.every(lightOn(z, folded)) && !boxFault(now(), q) && ruleAllows(z.rule, folded.map(b => netOf(z, b)), net)); folded.push(q); }
+      const s = bedAfter(z, folded); for (const e of raw.sheet ? raw.sheet.cuts : []) { const [a, b] = e.split("|"); if ((s.joined(a, b) || s.meets(a, b)) && edgeKey(a, b) === e && !s.pinned(a, b)) s.cuts.add(e); }
+      const turned = z.ring && Array.isArray(raw.turned) && raw.turned.length === 2 && raw.turned.every(Number.isInteger) ? raw.turned.map((n, i) => n % z.size[i]) : null;
+      return { mode: "trail", left: raw.left === true, run, folded, turned, made: folded.map(q => netOf(z, q)), sheet: colored(raw.sheet, s) };
     }
     must(raw.mode === "training" && Number.isInteger(num(raw.rank, 0, RANKS)));
     const run = new RankRun(raw.rank, raw.rank ? 0 : num(raw.date, 1, 1e5));
@@ -2209,7 +2270,7 @@ const GOALS = [
   ["Finish the Paper Garden", s => +worldDone(s, 0), 1],                                             // Gardener
   ["Solve 5 Daily Sheets with no hints", s => s.daily.top === 100 ? 5 : s.daily.clean, 5],            // Wizard: at puzzles. When the sheet had a clock, it took a perfect score
   ["Finish Ember Mountain", s => +worldDone(s, 5), 1], ["Finish Pirate Cove", s => +worldDone(s, 1), 1],        // Firefighter, Pirate
-  ["Reach an 8 times chain", s => +(s.tally.chain >= 3), 1], ["Reach a 16 times chain", s => +(s.tally.chain >= 4), 1],      // Racing Driver, Astronaut
+  ["Reach an 8 times chain", s => +(s.tally.chain >= 3), 1], ["Finish Cube Station", s => +worldDone(s, 7), 1],      // Racing Driver, Astronaut
   ["Finish Midnight Manor", s => +worldDone(s, 3), 1],                                               // Detective
   ["Finish the Ninja Temple", s => +worldDone(s, 4), 1],                                             // Ninja: earned in their world
   ["Fold 25 boxes in Overtime", s => s.overtime.best, 25],                                 // Pyjamas: a late night
@@ -2903,6 +2964,7 @@ const WALLS = {
   // Sand raked in straight lines, and a floor of stone tiles set cornerwise. Both lie flat, at the same slope as the sheet.
   raked: [96, 72, (x, y) => { const v = (3 * x + 4 * y) % 48, n = (x * 7 + y * 13 + (x >> 2) * 5) % 53; return v < 5 ? -17 : v < 11 ? 10 : v > 43 ? -6 : n < 2 ? -8 : 0; }],
   marble: [128, 96, (x, y) => { const a = 3 * x + 4 * y, b = 3 * x - 4 * y + 384, i = Math.floor(a / 96), j = Math.floor(b / 96), u = a % 96, v = b % 96; if (u < 4 || v < 4) return -20; if (u < 9 || v > 90) return 11; const vein = Math.abs((u * 2 + v * 3 + i * 40) % 160 - 60 - 10 * Math.sin(v / 13)) < 3 ? 6 : 0; return ((i + j) % 2 ? -11 : 4) + vein; }],
+  stars: [128, 128, (x, y) => { const i = x >> 5, j = y >> 5, u = (x & 31) - 6 - (i * 7 + j * 5) % 16, v = (y & 31) - 6 - (i * 5 + j * 11) % 16, big = (i + j * 3) % 4 === 0; return big && (Math.abs(u) < 2 && Math.abs(v) < 6 || Math.abs(v) < 2 && Math.abs(u) < 6) ? 34 : !big && Math.abs(u) < 2 && Math.abs(v) < 2 ? 26 : (x * 7 + y * 13 + (x >> 4) * 5) % 211 < 2 ? 14 : 0; }],
   flags: [128, 96, (x, y) => { const a = 3 * x + 4 * y, b = 3 * x - 4 * y + 384, row = Math.floor(a / 48), v = a % 48, u = (b + row * 48) % 96, d = (x * 11 + y * 17 + (x >> 3) * 3) % 197; return v < 4 || u < 4 ? -20 : v < 8 || u < 8 ? 9 : d < 2 ? -9 : ((row * 5 + Math.floor((b + row * 48) / 96) * 3) % 4 - 1) * 4; }],
   basalt: [128, 96, (x, y) => { const a = 3 * x + 4 * y + 6 * Math.sin((3 * x - 4 * y) * Math.PI / 96), b = 3 * x - 4 * y + 384, row = Math.floor(a / 48), v = ((a % 48) + 48) % 48, u = (b + row * 36) % 96, d = (x * 11 + y * 17 + (x >> 3) * 3) % 211; if (v < 4 || u < 4) return (x >> 4) * 5 % 7 + (y >> 3) % 5 === 3 ? "#ff9a52" : -26; if (v < 8) return 9; return d === 7 ? "#ffb060" : ((row * 5 + Math.floor((b + row * 36) / 96) * 3) % 4 - 1) * 5; }],
   yard: [96, 96, (x, y) => { const d = (x * 5 + y * 11 + (x >> 3) * 7 + (y >> 2) * 3) % 89; if (y % 48 === 20 && x % 96 < 60 && x % 6 < 4) return -11; return d < 2 ? -20 : d < 4 ? 14 : (Math.sin((x + 2 * y) / 96 * 2 * Math.PI) + Math.sin(y / 48 * 2 * Math.PI)) * 3 | 0; }],
@@ -2945,6 +3007,7 @@ let fresh = new Map(), scrap = null, fx = [];               // glowing cuts, squ
 let sheet = new Sheet([]), extent, view, folds = [], flying = [], stroke, hover, base = "cut", held = [], dirty = false, last = 0;
 const tool = () => (held.length ? held[held.length - 1].tool : base);
 // The color of every square as it is now, worked out again if the paper has changed; and putting back colors from before.
+const lies = (e, there) => { const [a, b] = e.split("|"); return there.has(a) && there.has(b) && nbrs(a).includes(b); };
 const paperNow = () => { if (!scrap) ({ tint, scrap } = tintPieces(sheet, tint, PAPERS.length)); return { tint, scrap }; };
 const repaint = look => { ({ tint, scrap } = look || { tint: new Map(), scrap: null }); };
 const touched = () => { if (game && game.touched) game.touched(); };
@@ -2980,7 +3043,7 @@ function play(g) {
   document.body.className = "playing " + (g.look || (g instanceof LessonGame ? "lesson" : g instanceof InspectGame ? "factory inspect" : g instanceof FactoryGame ? "factory" : g instanceof SheetGame ? "plan" : "training")); page.hidden = true; page.innerHTML = ""; cover();
   $("#foot").innerHTML = "";
   for (const id of ["#chain", "#rule", "#needs", "#bar", "#count", "#order", "#clock"]) put(id, "");
-  $("#again").hidden = !g.undoes; setTune(g.tune);
+  $("#again").hidden = !g.undoes; if (!(g.base && g.base.ring)) $("#turns").hidden = true; setTune(g.tune);
   view = g.fit ? null : view; dial.seen = null;
   g.start(); showSelf(); showTool(); layout(); redraw();
 }
@@ -3125,6 +3188,16 @@ const ART = {
   job_crown: ".....#...../#....#....#/##..###..##/##..###..##/###########/###########/###########/.........../###########/###########/...........",
   job_shield: "###########/#....#....#/#....#....#/#....#....#/###########/#....#....#/#....#....#/.#...#...#./..#..#..#../...#.#.#.../....###....",
   job_statue: ".....##..../....####.../...######../...#.##.#../...######../....####.../..########./.##########/.##.####.##/....####.../..########.",
+  job_ring2: "..#######../..#.....#../..#.....#../.##.....##./###.....###/###.....###/###.....###/.##.....##./..#.....#../..#.....#../..#######..",
+  job_ring4: "....###..../...#####.../..#######../.##.....##./###.....###/###.....###/###.....###/.##.....##./..#######../...#####.../....###....",
+  "slide-10": "########.../########.../####......./#####....../##.###...../##..###..../##...###.../##....###../.......###./........###/.........##",
+  slide10: "##........./###......../.###......./..###....##/...###...##/....###..##/.....###.##/......#####/.......####/...########/...########",
+  "slide0-1": "...########/...########/.......####/......#####/.....###.##/....###..##/...###...##/..###....##/.###......./###......../##.........",
+  slide01: ".........##/........###/.......###./##....###../##...###.../##..###..../##.###...../#####....../####......./########.../########...",
+  job_dish: "#.......##./##.....##../.##...##.../.###.####../..#######../...#####.../....###..../.....#...../....###..../...#####.../..#######..",
+  job_cable: ".##......../.##..####../#####....#./#####....#./#####....#./.###.....#./..#.....##./..#....##../..#...##.../..#####..../...........",
+  job_alien: ".#.......#./..#.....#../..#######../.#########./.#..###..#./.#..###..#./.#########./..###.###../...#####.../....###..../...........",
+  job_fuel: "..####...../..#..#.###./#########.#/#########.#/##.....##.#/##.###.##.#/##.....##.#/#########../#########../#########../#########..",
   job_fire: ".....#...../....##...../...###..#../...###.##../..########./.##########/.####.#####/.###...####/.###...###./..###.###../...#####...",
   job_wet: ".....#...../....###..../....###..../...#####.../..#######../..#.#####../.##.######./.##.######./..#..####../..#######../....###....",
   job_hydrant: "....###..../...#####.../..#######../...#####.../..#######../####.#.####/####...####/..##.#.##../...#####.../...#####.../..#######..",
@@ -3335,6 +3408,7 @@ const pitch = n => 220 * 2 ** (n / 12);
 const SOUNDS = {
   cut: (o, t) => { hiss(o, t, 0.05, 0.5, 5200, "highpass"); hiss(o, t + 0.045, 0.04, 0.35, 3200); },
   flare: (o, t) => { hiss(o, t + 0.12, 0.42, 0.26, 420, "bandpass", 2600); hiss(o, t + 0.3, 0.05, 0.12, 5200, "highpass"); hiss(o, t + 0.44, 0.04, 0.1, 5600, "highpass"); note(o, 110, t + 0.12, 0.3, "sine", 0.16, 220); },
+  slide: (o, t) => { hiss(o, t, 0.2, 0.2, 900, "bandpass"); note(o, 220, t, 0.16, "triangle", 0.16, 330); note(o, 660, t + 0.17, 0.06, "square", 0.05); note(o, 110, t + 0.18, 0.09, "triangle", 0.26, 82); },
   unlock: (o, t) => { hiss(o, t + 0.14, 0.03, 0.3, 3600, "highpass"); note(o, 1320, t + 0.14, 0.05, "square", 0.07); hiss(o, t + 0.24, 0.05, 0.26, 1500); note(o, 392, t + 0.24, 0.1, "triangle", 0.26, 330); note(o, 784, t + 0.36, 0.14, "triangle", 0.18); note(o, 1175, t + 0.45, 0.28, "triangle", 0.18); },
   douse: (o, t) => hiss(o, t, 0.5, 0.2, 6500, "bandpass", 2200),
   slice: (o, t) => { hiss(o, t, 0.13, 0.34, 7000, "bandpass", 2200); note(o, 2600, t + 0.05, 0.16, "triangle", 0.07, 3100); },
@@ -3492,7 +3566,13 @@ const WORLD_SONGS = [
     lead: ["7..89.b...e...b.d..cb.8...b.....c..b9.c...e...c.a..9a.c...e.....", "a..9a.c...e.c.a.b..9b.e...b.9...8..9a.c...f.e.c.b.d.f.d.b.......", "e.e.b...9.b.e...d.d.b...8.b.d...c.c.9...7.9.c...a.c.e.d.c......."] },
   // The Black Knight: hooves on the drawbridge
   { bpm: 154, root: -5, scale: MINOR, chords: [0, 5, 3, 4], alt: [5, 6, 0, 4], order: [0, 0, 1, 2, 1, null], kick: "x..xx..xx..xx.x.", snare: "....x.......x..x", hat: "x.xxx.xxx.xxx.xx", bass: "0.000.000.007.4.", arp: "7.9.b.9.7.9.b.9.", pick: "pluck", voice: "reed", rest: ["horn", "x..x..x.x.......x..x..x.x.x.x..."],
-    lead: ["7.7.9.7.b...9...c.c.e.c.9...7...a.a.c.a.e...c...b.d.f.d.b.......", "c.9.c.e...c.9...d.a.d.f...d.a...e.b.9.b.7...9...b.d.f.d.b.8.b...", "e...b.9.e...b.9.e...c.9.e...c.9.e...c.a.e...c.a.f...d.b.8.b.d..."] }
+    lead: ["7.7.9.7.b...9...c.c.e.c.9...7...a.a.c.a.e...c...b.d.f.d.b.......", "c.9.c.e...c.9...d.a.d.f...d.a...e.b.9.b.7...9...b.d.f.d.b.8.b...", "e...b.9.e...b.9.e...c.9.e...c.9.e...c.a.e...c.a.f...d.b.8.b.d..."] },
+  // Cube Station: slow bells over a long low note, with the panels beeping in the gap
+  { bpm: 92, root: 2, scale: MAJOR, chords: [0, 5, 3, 4], alt: [3, 1, 5, 4], order: [0, 1, 0, 2, 1, null], kick: "x.........x.....", soft: true, hat: "....x.......x...", bass: "0.......4.......", arp: "7.b.e.b.9.b.e.b.", pick: "bell", voice: "bell", rest: ["beep", "x.....x.x.......x.....x.x...x..."],
+    lead: ["b.......9...b...d...c...b.......c.......a...c...e...d...c.......", "e...d...b...9...c...b...a.......c...b...a...9...b...d...f.......", "9.b.e...d.b.....a.c.f...e.c.....9.c.e...c.a.....b.d.f...d.b....."] },
+  // The Mothership: it is here, and it brought a band
+  { bpm: 146, root: -3, scale: MINOR, chords: [0, 5, 6, 4], alt: [3, 5, 0, 4], order: [0, 0, 1, 2, 1, null], kick: "x...x...x...x.x.", snare: "....x.......x.x.", hat: "..x...x...x...x.", bass: "0.0.7.0.0.7.0.7.", arp: "7.9.b.e.b.9.7.9.", pick: "pluck", voice: "chip", rest: ["beep", "x.x.x...x.x.x...x.x.x...x.x.x.x."],
+    lead: ["7..7..a.9.7.....b..b..c.b.a.....c..c..e.d.c.....b.a.9.8.b.......", "e...e.d.c...b...d...d.c.b...a...c...c.b.a...9...b...8...b.......", "7.b.e.b.7.b.e...8.c.e.c.8.c.e...9.c.e.c.9.c.e...b.d.f.d.b.d.f..."] }
 ];
 // Sounds of the rooms, kept in time with the music.
 const ROOM = {
@@ -3502,6 +3582,7 @@ const ROOM = {
   tick: (o, t) => { note(o, 2100, t, 0.025, "triangle", 0.07); hiss(o, t, 0.015, 0.05, 6000, "highpass"); },
   beep: (o, t) => note(o, 990, t, 0.24, "square", 0.028),
   hoot: (o, t) => note(o, 392, t, 0.32, "sine", 0.13, 349),
+  beep: (o, t) => { note(o, 1175, t, 0.07, "sine", 0.06); note(o, 1568, t + 0.09, 0.1, "sine", 0.045); },
   horn: (o, t) => { for (const [f, v] of [[294, 0.05], [440, 0.035]]) note(o, f, t, 0.24, "sawtooth", v, f); },
   toot: (o, t) => { for (const f of [622, 740, 932]) note(o, f, t, 0.2, "triangle", 0.045, f * 0.97); hiss(o, t, 0.16, 0.03, 3000, "bandpass"); },
   chirp: (o, t) => { note(o, 2350, t, 0.05, "sine", 0.05, 3300); note(o, 2900, t + 0.07, 0.06, "sine", 0.045, 2300); },
@@ -3611,7 +3692,7 @@ class FoldView {
     return busy;
   }
 }
-const pinned = () => `The ${game.shift ? "bomb" : game.puzzle && { pot: "flowerpot", anchor: "anchor", coal: "coal sack", owl: "stone owl", bell: "temple bell", hydrant: "hydrant", statue: "stone knight" }[game.puzzle.skin] || "paperweight"} is on that shape. Finish the box on its square.`;
+const pinned = () => `The ${game.shift ? "bomb" : game.puzzle && { pot: "flowerpot", anchor: "anchor", coal: "coal sack", owl: "stone owl", bell: "temple bell", hydrant: "hydrant", statue: "stone knight", dish: "radio dish" }[game.puzzle.skin] || "paperweight"} is on that shape. Finish the box on its square.`;
 const foldOf = c => folds.find(f => f.fold.all.has(c));
 function complete(f) {
   const no = game.refuse && game.refuse(netId(f.fold.all), [...f.fold.all]);
@@ -3807,7 +3888,7 @@ function draw() {
   // Cuts are real gaps: a dark floor, with the squares on both sides trimmed back from it.
   const half = Math.max(CONFIG.cutGap, CONFIG.cutGapPx / view.w) / 2;
   for (const e of sheet.cuts) {
-    if (!e.split("|").every(c => there.has(c))) continue;
+    if (!lies(e, there)) continue;
     path(strip(...edgeEnds(e), half)); ctx.fillStyle = GAP; ctx.fill();
   }
   for (const c of ground) {
@@ -3833,7 +3914,7 @@ function draw() {
 
   // Stitches show what can be rejoined.
   if (kind === "mend") for (const e of sheet.cuts) {
-    if (!e.split("|").every(c => there.has(c))) continue;
+    if (!lies(e, there)) continue;
     const [[x, y], [x2]] = edgeEnds(e), side = x === x2, r = 0.2;
     ctx.strokeStyle = TINT.mend; ctx.lineWidth = Math.max(3, view.w * 0.06);
     for (const k of [0.3, 0.7]) { path(side ? [[x - r, y + k], [x + r, y + k]] : [[x + k, y - r], [x + k, y + r]], false); ctx.stroke(); }
@@ -3978,6 +4059,14 @@ const CARRIERS = {
       [0.22, -0.2, 0.8, 0.34, 0.4, 0.62, "#ffffff"], [0.12, -0.12, 0.9, 0.14, 0.24, 0.72, "#ffcb38"], [0.26, -0.24, 1.3, 0.44, 0.48, 0.42, "#ffffff"], [0.68, -0.2, 1.28, 0.28, 0.4, 0.28, "#f6d9cc"], [0.28, -0.2, 1.72, 0.12, 0.12, 0.18, "#ffffff"], [0.28, 0.08, 1.72, 0.12, 0.12, 0.18, "#ffffff"], [0.7, -0.18, 1.56, 0.02, 0.1, 0.12, INK], [0.7, 0.08, 1.56, 0.02, 0.1, 0.12, INK], [0.46, 0.24, 1.5, 0.1, 0.02, 0.14, INK], [0.97, -0.12, 1.38, 0.02, 0.06, 0.06, INK], [0.97, 0.06, 1.38, 0.02, 0.06, 0.06, INK]]);
     wing(0.28, 1, ["#ffffff", INK], flap, 0.98, 1.6);
   } },
+  // A little rocket, and a flying saucer with its pilot.
+  rocket: { ms: 1250, beat: 30, draw(at, flap) {
+    const f = 0.35 + 0.22 * Math.abs(flap); limbs(at, [[-0.9 - f, -0.16, 0.34, f, 0.32, 0.32, "#ff7a2e"], [-0.9 - f * 0.55, -0.09, 0.41, f * 0.55, 0.18, 0.18, "#ffe27a"], [-0.92, -0.24, 0.26, 0.2, 0.48, 0.48, "#5a647c"], [-0.72, -0.62, 0.42, 0.5, 1.24, 0.16, "#e8402e"], [-0.72, -0.08, 0.82, 0.46, 0.16, 0.4, "#e8402e"], [-0.72, -0.32, 0.18, 1.1, 0.64, 0.64, "#ffffff"], [0.38, -0.28, 0.22, 0.26, 0.56, 0.56, "#e8402e"], [0.64, -0.18, 0.32, 0.22, 0.36, 0.36, "#e8402e"], [0.86, -0.08, 0.42, 0.14, 0.16, 0.16, "#ff8a7a"], [-0.12, 0.32, 0.36, 0.3, 0.03, 0.3, "#5a647c"], [-0.06, 0.35, 0.42, 0.18, 0.02, 0.18, "#7fe0ff"], [-0.02, -0.14, 0.82, 0.28, 0.28, 0.02, "#7fe0ff"]]);
+  } },
+  saucer: { ms: 1450, beat: 90, draw(at, flap) {
+    const lit = flap > 0, a = lit ? "#ffe15a" : "#ff6ab0", b = lit ? "#ff6ab0" : "#ffe15a"; limbs(at, [[-0.5, -0.5, 0.05, 1, 1, 0.16, "#8a72d4"], [-0.72, -0.72, 0.2, 1.44, 1.44, 0.26, "#a98ff0"], [-1, -0.46, 0.21, 0.28, 0.92, 0.24, "#a98ff0"], [-0.46, -1, 0.21, 0.92, 0.28, 0.24, "#a98ff0"], [0.72, -0.46, 0.21, 0.28, 0.92, 0.24, "#a98ff0"], [-0.46, 0.72, 0.21, 0.92, 0.28, 0.24, "#a98ff0"], [-0.3, 1, 0.27, 0.18, 0.02, 0.12, a], [0.12, 1, 0.27, 0.18, 0.02, 0.12, b], [1, -0.3, 0.27, 0.02, 0.18, 0.12, b], [1, 0.12, 0.27, 0.02, 0.18, 0.12, a],
+      [-0.5, -0.5, 0.46, 1, 1, 0.12, "#e4d8ff"], [-0.26, -0.3, 0.58, 0.52, 0.6, 0.62, "#7ddc4a"], [0.26, -0.22, 0.84, 0.02, 0.16, 0.2, INK], [0.26, 0.08, 0.84, 0.02, 0.16, 0.2, INK], [-0.05, -0.2, 1.2, 0.08, 0.08, 0.22, "#7ddc4a"], [-0.05, 0.12, 1.2, 0.08, 0.08, 0.22, "#7ddc4a"], [-0.09, -0.24, 1.4, 0.16, 0.16, 0.14, "#ffe15a"], [-0.09, 0.08, 1.4, 0.16, 0.16, 0.14, "#ffe15a"]]);
+  } },
   // An arm out of the sea behind the sandbank. It takes the box back under with it.
   kraken: { ms: 1300, arm: true }
 };
@@ -4066,6 +4155,8 @@ const TWISTS = {
   keys: ["job_key", "Locks and Keys", "You can't fold a locked square. After you fold a box with a key, all locks of its color open.", "That box has a locked square. Fold a box with its key first."],
   double: ["job_double", "Double Locks", "A lock in two colors needs both of its keys."],
   wet: ["job_wet", "Wet Squares", "Wet squares never burn, and they stop fire."],
+  ring: ["job_ring2", "Joined Edges", "Tap an arrow to slide squares off one blue edge and onto the other, where they join."],
+  ringtwo: ["job_ring4", "Both Ways", "The orange edges join too."],
   candles: ["job_candle", "Candles", `A candle lights ${LIGHT} steps until you fold it into a box.`],
   signals: ["job_signal", "Red Lights", "After you fold a box with a red light, nothing moves."],
   bulbs: ["job_bulb", "Bulbs", "Squares with a flower grow back once after you use them."],
@@ -4088,18 +4179,19 @@ const ruleWords = rule => !rule ? "" : rule.kind === "unlike" ? "Every box must 
 // Every rule is explained before it counts: its icon and name, pictures of what is right and what isn't, and a sentence.
 // `sample` draws a few squares. A letter is a square's color, and `marks` puts things on squares: { "x,y": "heart" }, or a price.
 const FILLS = { o: "#fbf6e8", p: "#f088bd", c: "#58b4e8", r: "#e0322b", b: "#2f6df0", y: "#f7d22e", g: "#2fa35a", s: "#b9b4c4", k: "#c79a63", G: "#ffc81e", e: "#c08a58", w: "#58cfe0", l: "#ff7a2e", x: "#e8506a", n: "#7a78a8" };
-function sample(text, { marks = {}, tape = [], cut = [], pencil = false, rope = false, link = false, web = false, bamboo = false, hose = false } = {}) {
+function sample(text, { marks = {}, tape = [], cut = [], pencil = false, rope = false, link = false, web = false, bamboo = false, hose = false, cable = false, edges = "" } = {}) {
   const rows = text.split("/"), S = 14, W = Math.max(...rows.map(r => r.length)) * S + 2, H = rows.length * S + 2, line = "#1b1819", out = [];
   rows.forEach((r, y) => [...r].forEach((q, x) => { if (q === "h") return out.push(`<rect x="${x * S + 1}" y="${y * S + 1}" width="${S}" height="${S}" fill="${FILLS.p}" stroke="${line}" stroke-width="2"/><path fill="${FILLS.c}" d="M${x * S + 2} ${y * S + 2}h${S - 2}v${S - 2}z"/>`); if (q !== ".") out.push(`<rect x="${x * S + 1}" y="${y * S + 1}" width="${S}" height="${S}" fill="${q === "d" ? "#fff" : FILLS[q]}" stroke="${line}" stroke-width="2"${q === "d" ? ' stroke-dasharray="3 3"' : ""}/>`); }));
   for (const at in marks) {
     const [x, y] = xy(at), what = marks[at], put = (rows, colour, w = 9) => `<path transform="translate(${x * S + 8 - Math.floor(w / 2)} ${y * S + 8 - Math.floor(rows.length / 2)})" fill="${colour}" d="${squares(rows, "#")}"/>`;
-    const toon = { bulb: "tulip", lily: "lily", bee: "bee", pot: "pot", ring: "ring", chest: "chest", anchor: "anchor", lamp: "lamp", case: "case", coal: "coal", lantern: "lantern", candle: "candle", print: "print", owl: "owl", star: "star", bell: "bell", fire: "fire", wet: "wet", hydrant: "hydrant", helmet: "helmet", crown: "crown", statue: "statue" }[what]; if (/^(key|lock) /.test(what)) { const [rows, dyes] = what[0] === "k" ? keyArt(what[4]) : lockArt(what.slice(5)), l = x * S + 8 - (rows[0].length >> 1), m = y * S + 8 - (rows.length >> 1); out.push(...Object.keys(dyes).map(c => `<path transform="translate(${l} ${m})" fill="${dyes[c]}" d="${squares(rows, c)}"/>`)); continue; } if (toon) { const [, rows, dyes] = STICKERS[toon]; out.push(...Object.keys(dyes).map(c => `<path transform="translate(${x * S + 4} ${y * S + 4})" fill="${dyes[c]}" d="${squares(rows, c)}"/>`)); continue; }
+    const toon = { bulb: "tulip", lily: "lily", bee: "bee", pot: "pot", ring: "ring", chest: "chest", anchor: "anchor", lamp: "lamp", case: "case", coal: "coal", lantern: "lantern", candle: "candle", print: "print", owl: "owl", star: "star", bell: "bell", fire: "fire", wet: "wet", hydrant: "hydrant", helmet: "helmet", crown: "crown", statue: "statue", alien: "alien", dish: "dish" }[what]; if (/^(key|lock) /.test(what)) { const [rows, dyes] = what[0] === "k" ? keyArt(what[4]) : lockArt(what.slice(5)), l = x * S + 8 - (rows[0].length >> 1), m = y * S + 8 - (rows.length >> 1); out.push(...Object.keys(dyes).map(c => `<path transform="translate(${l} ${m})" fill="${dyes[c]}" d="${squares(rows, c)}"/>`)); continue; } if (toon) { const [, rows, dyes] = STICKERS[toon]; out.push(...Object.keys(dyes).map(c => `<path transform="translate(${x * S + 4} ${y * S + 4})" fill="${dyes[c]}" d="${squares(rows, c)}"/>`)); continue; }
     out.push(what === "heart" ? put(STICKERS.seals[1], STICKERS.seals[0]) : what === "dot" ? put(STICKERS.dots[1], STICKERS.dots[0]) : what === "weight" ? put(["...###...", "...#.#...", "...###...", "..#####..", ".#######.", ".#######.", "#########", "#########"], "#37414b") : `<text x="${x * S + 8}" y="${y * S + 12}" text-anchor="middle">${what}</text>`);
   }
   const edge = ([a, b], thick, long, colour) => { const [x, y] = xy(a), [X, Y] = xy(b), mx = (x + X + 1) * S / 2 + 1, my = (y + Y + 1) * S / 2 + 1, w = x !== X ? thick : long, h = x !== X ? long : thick; return `<rect x="${mx - w / 2}" y="${my - h / 2}" width="${w}" height="${h}" fill="${colour}"/>`; };
   if (pencil) for (const [a, b] of tape) { const [x, y] = xy(a), [X] = xy(b), side = X !== x; out.push(`<g transform="translate(${(x + X + 1) * S / 2 + 1} ${(y + xy(b)[1] + 1) * S / 2 + 1})${side ? "" : " rotate(90)"}"><path fill="${line}" d="M-8-3h13v1h2v1h1v2h-1v1h-2v1h-13z"/><path fill="#ff8fa8" d="M-7-2h2v4h-2z"/><path fill="#ffc62e" d="M-5-2h9v4h-9z"/><path fill="#f6dcae" d="M4-2h1v1h1v2h-1v1h-1z"/></g>`); }
-  else for (const e of tape) out.push(edge(e, 12, 8, line), edge(e, 10, 6, rope ? "#b9803e" : web ? "#e8e4f6" : bamboo ? "#7fb84a" : hose ? "#f2e6c8" : "#d9b56a"), ...(rope ? [edge(e, 6, 6, "#e6c88f"), edge(e, 2, 6, "#b9803e")] : link ? [edge(e, 12, 4, "#4a5563"), edge(e, 4, 8, "#e0a820")] : web ? [edge(e, 2, 8, "#6a6488"), edge(e, 12, 2, "#6a6488")] : bamboo ? [edge(e, 2, 6, "#4f8a2c")] : hose ? [edge(e, 8, 2, "#d8322a")] : []));
+  else for (const e of tape) out.push(edge(e, 12, 8, line), edge(e, 10, 6, rope ? "#b9803e" : web ? "#e8e4f6" : bamboo ? "#7fb84a" : hose ? "#f2e6c8" : cable ? "#ff8a3c" : "#d9b56a"), ...(rope ? [edge(e, 6, 6, "#e6c88f"), edge(e, 2, 6, "#b9803e")] : link ? [edge(e, 12, 4, "#4a5563"), edge(e, 4, 8, "#e0a820")] : web ? [edge(e, 2, 8, "#6a6488"), edge(e, 12, 2, "#6a6488")] : bamboo ? [edge(e, 2, 6, "#4f8a2c")] : hose ? [edge(e, 8, 2, "#d8322a")] : cable ? [edge(e, 12, 2, "#a8481c"), edge(e, 2, 6, "#5a647c")] : []));
   for (const e of cut) out.push(edge(e, 4, S + 2, "#ff5a2c"));
+  if (edges) { for (const x of [-4, W + 1]) out.push(`<rect x="${x}" y="0" width="3" height="${H}" fill="#2fb4ec"/>`); if (edges === "xy") for (const y of [-4, H + 1]) out.push(`<rect x="0" y="${y}" width="${W}" height="3" fill="#f0902a"/>`); return `<svg class="eg" viewBox="-4 -4 ${W + 8} ${H + 8}" width="${W + 8}" height="${H + 8}" aria-hidden="true">${out.join("")}</svg>`; }
   return `<svg class="eg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" aria-hidden="true">${out.join("")}</svg>`;
 }
 const CROSS = ".o../oooo/.o..", STAIR = "oo../.oo./..oo", TEE = "ooo./.o../.ooo", BLOCK = "ooo/ooo";
@@ -4130,6 +4222,8 @@ const EGS = {
   fire: () => [["", sample("oo.o/oooo", { marks: { "1,0": "fire" }, cut: [["0,0", "1,0"], ["0,1", "1,1"]] }), "At the Start"], ["", sample("oo.o/oooo", { marks: { "0,0": "fire", "1,0": "fire", "1,1": "fire" }, cut: [["0,0", "1,0"], ["0,1", "1,1"]] }), "1 Box Later"], ["no", sample(CROSS, { marks: { "1,0": "fire", "0,1": "fire", "1,1": "fire", "2,1": "fire" } }), "Too Many"]],
   keys: () => [["no", sample("ooo./.sso", { marks: { "0,0": "key r", "1,1": "lock r", "2,1": "lock r" } }), "Locked"], ["yes", sample("ooo./.ooo", { marks: { "0,0": "key r" } }), "Fold the Key First"]],
   double: () => [["", sample("s", { marks: { "0,0": "lock rb" } }), "Red and Blue"], ["yes", sample("o.o", { marks: { "0,0": "key r", "2,0": "key b" } }), "Fold Both First"]],
+  ring: () => [["", sample("oo..oo/o....o", { edges: "x" }), "In Two Parts"], ["yes", sample(".oooo./.o..o.", { edges: "x" }), "Slide Together"]],
+  ringtwo: () => [["", sample("o..o/..../o..o", { edges: "xy" }), "Four Arrows"]],
   wet: () => [["", sample("oooo", { marks: { "0,0": "fire", "2,0": "wet" } }), "At the Start"], ["yes", sample("oooo", { marks: { "0,0": "fire", "1,0": "fire", "2,0": "wet" } }), "It Stops Here"]],
   candles: () => [["yes", sample("nooooon/ooooooo/nooooon", { marks: { "3,1": "candle" } }), "Lit"], ["no", sample("nnn.nnn/nn....n/nnn.nnn"), "Gone With Its Box"]],
   signals: () => [["", sample(CROSS, { marks: { "1,1": "lamp" } }), "Fold This"], ["yes", sample("ooo./ooo./ooo.", { marks: { "0,1": ">", "1,1": ">", "2,1": ">" } }), "Nothing Moves"]],
@@ -4159,7 +4253,7 @@ const lawOf = (k, z) => ({ ...(z && z.rule && ["ban", "need", "same"].includes(k
 const checkLaw = kind => ({ icon: INSPECT_KINDS[kind][0], name: INSPECT_KINDS[kind][1], words: INSPECT_KINDS[kind][2], egs: EGS[kind] ? EGS[kind]() : [] });
 // The reminder while playing: the rules in full, or just their names when there are many.
 const tellAll = laws => laws.map(q => laws.length > 2 ? `${q.name}.` : q.words).filter(Boolean).join(" ");
-const lawHead = q => `<b class="law">${icon(q.icon)}${q.name}</b>`, lawCard = (q, many) => many > 2 ? `<div class="rule line">${icon(q.icon)}<p>${q.words}</p></div>` : `<div class="rule">${lawHead(q)}${q.egs.length ? `<div class="egs">${(many < 2 ? q.egs : q.icon === lawOf("spare").icon ? q.egs.slice(-1) : ["job_rails", "job_shuttle", "job_table", "job_lantern", "job_fire", "job_wet", "job_key"].includes(q.icon) ? q.egs.slice(1, 2) : q.egs.slice(0, 1)).map(([look, pic, text]) => `<figure class="${look}"><span>${pic}</span><figcaption>${text}</figcaption></figure>`).join("")}</div>` : ""}<p>${q.words}</p></div>`;
+const lawHead = q => `<b class="law">${icon(q.icon)}${q.name}</b>`, lawCard = (q, many) => many > 2 ? `<div class="rule line">${icon(q.icon)}<p>${q.words}</p></div>` : `<div class="rule">${lawHead(q)}${q.egs.length ? `<div class="egs">${(many < 2 ? q.egs : q.icon === lawOf("spare").icon ? q.egs.slice(-1) : ["job_rails", "job_shuttle", "job_table", "job_lantern", "job_fire", "job_wet", "job_key", "job_ring2"].includes(q.icon) ? q.egs.slice(1, 2) : q.egs.slice(0, 1)).map(([look, pic, text]) => `<figure class="${look}"><span>${pic}</span><figcaption>${text}</figcaption></figure>`).join("")}</div>` : ""}<p>${q.words}</p></div>`;
 // All of the rules for what comes next, over the play field, with the clock stopped until it has been read. `facts` are the smaller things below.
 function brief(title, laws, facts, buttons) {
   title = title || "The Rule";
@@ -4384,7 +4478,7 @@ class SheetGame extends TrainingGame {
   putBack(quiet) {
     const cells = this.folded.pop(), n = this.folded.length, was = this.sheetAfter(this.folded), old = this.marks[n] || sheet.cuts, free = e => !e.split("|").some(k => cells.includes(k));
     this.made.pop(); this.marks.length = Math.min(this.marks.length, n + 1); this.steps = []; this.before = null; folds = []; young.clear();
-    for (const e of old) { const [a, b] = e.split("|"); if (free(e) && was.joined(a, b)) was.cuts.add(e); }
+    for (const e of old) { const [a, b] = e.split("|"); if (free(e) && (was.joined(a, b) || was.meets(a, b))) was.cuts.add(e); }
     sheet = was; this.past.length = Math.min(this.past.length, this.looks[n] || 0); this.looks.length = Math.min(this.looks.length, n + 1); repaint({ tint: tintBack(sheet, this.colorsPast()), scrap: null });
     if (!quiet) { sfx("mend"); this.settle(); }
   }
@@ -4522,6 +4616,10 @@ const SKINS = {
   statue: { weights: ["job_statue", "Stone Knights", "Finish one box on each stone knight.", "", () => [["yes", sample(CROSS, { marks: { "1,1": "statue" } }), "One Each"]]] },
   chain: { tape: ["job_link", "Iron Chains", "You can't cut a chain.", "Squares joined by a chain must go in the same box.", () => [["yes", sample(CROSS, { tape: [["1,1", "2,1"]], link: true }), "Kept Whole"], ["no", sample("ooo/.oo", { tape: [["1,0", "2,0"]], cut: [["1,0", "2,0"]], link: true }), "Cut Chain"]]] },
   crown: { seals: ["job_crown", "One Crown Each", "Every box needs exactly one crown.", "Every box needs exactly one crown.", () => [["yes", sample(CROSS, { marks: { "2,1": "crown" } }), "One Crown"], ["no", sample(CROSS, { marks: { "1,0": "crown", "2,1": "crown" } }), "Two"]]] },
+  dish: { weights: ["job_dish", "Radio Dishes", "Finish one box on each radio dish.", "", () => [["yes", sample(CROSS, { marks: { "1,1": "dish" } }), "One Each"]]] },
+  cable: { tape: ["job_cable", "Power Cables", "You can't cut a cable.", "Squares joined by a cable must go in the same box.", () => [["yes", sample(CROSS, { tape: [["1,1", "2,1"]], cable: true }), "Kept Whole"], ["no", sample("ooo/.oo", { tape: [["1,0", "2,0"]], cut: [["1,0", "2,0"]], cable: true }), "Cut Cable"]]] },
+  alien: { seals: ["job_alien", "One Alien Each", "Every box needs exactly one alien.", "Every box needs exactly one alien.", () => [["yes", sample(CROSS, { marks: { "2,1": "alien" } }), "One Alien"], ["no", sample(CROSS, { marks: { "1,0": "alien", "2,1": "alien" } }), "Two"]]] },
+  fuel: { tags: ["job_fuel", "Count the Fuel", `The fuel on every box must add up to ${CONFIG.tagTotal}.`, `The fuel on that box doesn't add up to ${CONFIG.tagTotal}.`, () => [["yes", sample(CROSS, { marks: { "0,1": 4, "2,1": 6 } }), "4 + 6 = 10"], ["no", sample(CROSS, { marks: { "0,1": 4, "1,0": 3 } }), "Only 7"]]] },
   shield: { tags: ["job_shield", "Count the Shields", `The shields on every box must add up to ${CONFIG.tagTotal}.`, `The shields on that box don't add up to ${CONFIG.tagTotal}.`, () => [["yes", sample(CROSS, { marks: { "0,1": 4, "2,1": 6 } }), "4 + 6 = 10"], ["no", sample(CROSS, { marks: { "0,1": 4, "1,0": 3 } }), "Only 7"]]] },
   gauge: { tags: ["job_gauge", "Count the Gauges", `The gauges on every box must add up to ${CONFIG.tagTotal}.`, `The gauges on that box don't add up to ${CONFIG.tagTotal}.`, () => [["yes", sample(CROSS, { marks: { "0,1": 4, "2,1": 6 } }), "4 + 6 = 10"], ["no", sample(CROSS, { marks: { "0,1": 4, "1,0": 3 } }), "Only 7"]]] },
   pot: { weights: ["job_pot", "Flowerpots", "Finish one box on each flowerpot.", "", () => [["yes", sample(CROSS, { marks: { "1,1": "pot" } }), "One Each"]]] }
@@ -4557,6 +4655,10 @@ const BEDS = [{ carriers: ["bee", "robin"], more: ["berry", "daisy", "lady", "ca
   carriers: ["pigeon", "pegasus"], more: ["hay", "barrel", "hedge", "torch"], papers: ["#fbfaf6", "#dfeefb", "#fbfaf6", "#fff0c8", "#e4f0d8", "#fbeaf0", "#fbfaf6", "#e6e0fa", "#ffe4d0", "#fbfaf6", "#d8efe8", "#fbfaf6"], wall: ["#a9bcd4", "flags"], duo: [["#8f66cc", "#e2d4f8"], ["#4fb07c", "#cbecd6"]].map(q => q.map(dye)),
   decor: () => [["tower", "torch", "hedge"], ["stall", "barrel", "goose"], ["anvil", "big key", "barrel"], ["statue", "hedge", "statue b"], ["gate", "torch", "barrel"], ["jewels", "crown", "torch"], ["shields", "dummy", "barrel"], ["tower", "banner", "torch"], ["horse", "lances", "hay"], ["banner", "table", "torch"], ["cell", "big key", "barrel"], ["black knight", "sword", "torch"]],
   things: () => KEEPTHINGS
+}, {
+  carriers: ["rocket", "saucer"], more: ["crate", "lamp", "rock", "plant"], papers: ["#fbfaf6", "#d8ecff", "#fff0c0", "#fbfaf6", "#e2dcfb", "#fbfaf6", "#ffe0cc", "#fbfaf6", "#e8e8f2", "#fbfaf6", "#d4f4ee", "#fbfaf6"], wall: ["#7f8ae0", "stars"], duo: [["#e8604a", "#fbd6cc"], ["#3f7bff", "#cfdffc"]].map(q => q.map(dye)),
+  decor: () => [["rocket", "rover", "flag"], ["shuttle", "airlock", "satellite"], ["panel", "panel b", "satellite"], ["dish", "dish b", "spacer b"], ["reel", "reel b", "plug"], ["saucer", "martian b", "martian"], ["tank", "tank b", "pump"], ["corridor", "spacer b", "lamp"], ["lander", "spacer b", "flag"], ["pod a", "spacer b", "spacer"], ["room", "cat", "earth"], ["mothership", "martian b", "ringed"]],
+  things: () => STATIONTHINGS
 }];
 const CINDER = [[".o.", "oyo", ".o."], { o: "#ff5a1e", y: "#ffd23c" }];
 const SPARKLET = [["..o..", ".oo..", ".oyo.", "ooyoo", "oyyyo", ".oyo."], { o: "#ff5a1e", y: "#ffe05a" }];
@@ -4565,7 +4667,7 @@ class TrailGame extends SheetGame {
   constructor(run) { super(run); this.slot = TRAIL; this.look = "plan trail"; this.pictures = this.gems = true; this.duo = BEDS[run.world].duo; }
   // On the railway the squares move, so the puzzle is always as it is after the boxes so far.
   // On Ember Mountain what burns follows from the boxes folded so far.
-  get puzzle() { const z = this.base; if (z.fire) { const f = this.folded || [], n = f.length, b = this.blaze; return b && b.first === z && b.n === n && b.last === f[n - 1] ? b : this.blaze = { ...z, first: z, n, last: f[n - 1], hot: hotAfter(z, f) }; } if (z.keys) { const f = this.folded || [], n = f.length, b = this.barred; return b && b.first === z && b.n === n && b.last === f[n - 1] ? b : this.barred = { ...lockedNow(z, f), first: z, n, last: f[n - 1] }; } if (!trainOf(z)) return z; const t = movesAfter(z, this.folded); if (!this.nowAt || this.nowAt.first !== z || this.nowAt.moved !== t) this.nowAt = carried(z, t); return this.nowAt; }
+  get puzzle() { const z = this.base; if (z.fire) { const f = this.folded || [], n = f.length, b = this.blaze; return b && b.first === z && b.n === n && b.last === f[n - 1] ? b : this.blaze = { ...z, first: z, n, last: f[n - 1], hot: hotAfter(z, f) }; } if (z.keys) { const f = this.folded || [], n = f.length, b = this.barred; return b && b.first === z && b.n === n && b.last === f[n - 1] ? b : this.barred = { ...lockedNow(z, f), first: z, n, last: f[n - 1] }; } if (z.ring) { const by = this.turned || [0, 0], b = this.round; return b && b.first === z && b.turned.join() === by.join() ? b : this.round = slid(z, by); } if (!trainOf(z)) return z; const t = movesAfter(z, this.folded); if (!this.nowAt || this.nowAt.first !== z || this.nowAt.moved !== t) this.nowAt = carried(z, t); return this.nowAt; }
   set puzzle(z) { this.base = z.first || z; }
   // In the temple a slice can spoil the last box that could be made, so that is looked at after each one.
   drew(was) { super.drew(was); if (!this.base.blade) return; const { rule } = this.puzzle; this.dead = !anyFits(sheet.cells, sheet.bombs, rule, this.made, this.puzzle, () => true, sheet.cuts); this.aim = null; say(); }
@@ -4587,7 +4689,7 @@ class TrailGame extends SheetGame {
   }
   // Room for this sheet and everything that will come up on it. A big one gets a thinner rim.
   layBed(z) {
-    const n = z.solution.length - (z.signals || []).length, at = (this.bed = trainOf(z) ? [...new Set(z.cells.flatMap(k => Array.from({ length: Math.max(1, n) }, (_, t) => spotAt(z, k, t))))] : [...z.cells, ...Object.keys(z.wave || {})]).map(xy), across = at.map(([x, y]) => x - y), down = at.map(([x, y]) => x + y), span = Math.max(...across) - Math.min(...across), slim = this.slim = span > 14, side = slim ? 1.65 : 2.3;
+    const n = z.solution.length - (z.signals || []).length, at = (this.bed = z.ring ? Array.from({ length: z.size[0] * z.size[1] }, (_, i) => key(i % z.size[0], Math.floor(i / z.size[0]))) : trainOf(z) ? [...new Set(z.cells.flatMap(k => Array.from({ length: Math.max(1, n) }, (_, t) => spotAt(z, k, t))))] : [...z.cells, ...Object.keys(z.wave || {})]).map(xy), across = at.map(([x, y]) => x - y), down = at.map(([x, y]) => x + y), span = Math.max(...across) - Math.min(...across), slim = this.slim = span > 14, side = slim ? 1.65 : 2.3;
     this.laid = z; this.outline = { left: Math.min(...across) - side, right: Math.max(...across) + side, top: Math.min(...down) - side + 0.9, bottom: Math.max(...down) + side + 1.2 };
     const has = new Set(this.bed), gaps = new Set(this.bed.flatMap(nbrs).filter(k => { const [x, y] = xy(k); return !has.has(k) && (has.has(key(x - 1, y)) && has.has(key(x + 1, y)) || has.has(key(x, y - 1)) && has.has(key(x, y + 1))); })); this.ground = [...this.bed, ...gaps];      // no slits in the soil, nor holes
     if (!z.sea && !(z.skin === "lily")) { const on = new Set(this.ground), xs = this.ground.map(c => xy(c)[0]), ys = this.ground.map(c => xy(c)[1]), hit = (x, y, i, j) => { for (let n = 1; n < 12; n++) if (on.has(key(x + i * n, y + j * n))) return true; return false; }; for (let x = Math.min(...xs); x <= Math.max(...xs); x++) for (let y = Math.min(...ys); y <= Math.max(...ys); y++) if (!on.has(key(x, y)) && DIRS.every(([i, j]) => hit(x, y, i, j))) this.ground.push(key(x, y)); const all = new Set(this.ground), has = (x, y) => all.has(key(x, y)); for (let x = Math.min(...xs); x <= Math.max(...xs); x++) for (let y = Math.min(...ys); y <= Math.max(...ys); y++) if (!has(x, y) && DIRS.some(([i, j]) => has(x + i, y + j) && [-1, 0, 1].some(q => has(x - i + q * j, y - j + q * i)))) this.ground.push(key(x, y)); }
@@ -4604,15 +4706,43 @@ class TrailGame extends SheetGame {
   get facts() { const n = this.run.puzzles.length; return [n > 1 ? `${n} sheets, no time limit.` : `Use every square to make ${this.run.boxes} boxes. No time limit.`]; }
   reset() {
     if (this.laid !== this.base) { this.layBed(this.base); this.tracks = null; } this.wash = this.shunt = this.stroll = null;
-    this.folded = []; this.flare = this.sprung = null; this.marks = []; this.looks = []; this.past = []; this.steps = []; this.goal = null; this.made = []; this.plan = this.puzzle.solution.map(s => s.net);
+    this.turned = [0, 0]; if (this.base.ring) this.shunt = null; this.turns(); this.folded = []; this.flare = this.sprung = null; this.marks = []; this.looks = []; this.past = []; this.steps = []; this.goal = null; this.made = []; this.plan = this.puzzle.solution.map(s => s.net);
     setSheet(bedAfter(this.base, []), this.outline); this.settle();
   }
+  startOver() { const { turned } = this; super.startOver(); if (this.before && this.base.ring) this.before.turned = turned; }      // Undo puts the paper back where it was
+  // Where edges join: the arrows that slide the paper, two of them or four. They point the way it goes on the screen.
+  turns() {
+    const { ring } = this.base, el = $("#turns"); el.hidden = !ring; if (!ring) return;
+    put(el, [["Up and left", -1, 0], ...(ring === "xy" ? [["Up and right", 0, -1], ["Down and left", 0, 1]] : []), ["Down and right", 1, 0]].map(([name, i, j]) => `<button class="${i ? "blue" : "orange"}" aria-label="Slide the paper ${name.toLowerCase()}">${icon(`slide${i}${j}`)}</button>`).join(""));
+    el.querySelectorAll("button").forEach((b, n) => { b.onclick = () => { b.blur(); this.slide(...(ring === "xy" ? [[-1, 0], [0, -1], [0, 1], [1, 0]] : [[-1, 0], [1, 0]])[n]); }; });
+  }
+  // Slide the paper along. Everything that is known about it goes with it: the cuts, the colors, the boxes so far and all that Undo needs.
+  slide(i, j, quiet) {
+    const z = this.base; if (!z.ring || this.between || paused && !quiet || stroke || !sheet.cells.size || z.ring === "x" && j) return;
+    const go = slidTo(z, [i, j]), edges = s => new Set([...s].map(e => edgeKey(...e.split("|").map(go)))), colors = m => { const n = new Map([...m].map(([k, c]) => [go(k), c])); return n; }, look = q => ({ tint: colors(q.tint), scrap: q.scrap && new Set([...q.scrap].map(go)) }), now = look(paperNow()), { cuts } = sheet;
+    this.turned = this.turned.map((n, a) => (n + [i, j][a] + z.size[a]) % z.size[a]); this.folded = this.folded.map(q => q.map(go)); this.steps = this.steps.map(q => ({ cuts: edges(q.cuts), look: look(q.look) })); this.past = this.past.map(colors); this.marks = this.marks.map(m => m && edges(m));
+    if (this.guide) this.guide = this.guide.map(go); const next = bedAfter(this.puzzle, this.folded); next.cuts = edges(cuts); sheet = next; repaint(now); folds = []; fresh.clear(); young.clear(); hover = null;
+    this.shunt = quiet || calm.matches ? null : { t: 0, by: [i, j], on: new Set(sheet.cells) }; if (!quiet) sfx("slide"); say(); redraw();
+  }
+  load() { const { back } = this; super.load(); if (back && back.sheet && back.turned && this.base.ring) this.slide(...back.turned, true); }
+  // A round is kept as the paper lay at the start, and how far it has gone since.
+  pack() {
+    const z = this.base; if (!z.ring || this.between) return super.pack(); const go = slidTo(z, this.turned.map(n => -n)), s = new Sheet([...sheet.cells].map(go)); for (const e of sheet.cuts) s.cuts.add(edgeKey(...e.split("|").map(go)));
+    s.tints = [...paperNow().tint].map(([k, n]) => [go(k), n]); return JSON.stringify({ ...JSON.parse(packRun(this.run, s, this.made, !!this.left, this.folded.map(q => q.map(go)))), turned: this.turned });
+  }
+  showBox() {
+    super.showBox(); if (!this.base.ring || !this.guide) return; const by = bringTogether(this.puzzle, this.guide); if (by && (by[0] || by[1])) this.slide(...by);
+    for (const k of this.guide) for (const b of nbrs(k)) if (this.guide.includes(b)) sheet.mend(k, b); scrap = null; say(); redraw();
+  }
+  // A box that has been cut free but lies partly at one edge and partly at the other.
+  get split() { const seen = new Set(); for (const c of sheet.cells) if (!seen.has(c)) { const all = sheet.whole(c); all.forEach(k => seen.add(k)); if (all.size === 6 && sheet.piece(c).size < 6 && bringTogether(this.puzzle, [...all])) return true; } return false; }
   // The next sheet of the stage comes up square by square.
   arrive() { if (calm.matches) return; let n = 0; for (const k of sheet.cells) young.set(k, GROW_MS + 14 * n++); sfx("sprout", 6); redraw(); }
   sheetAfter(folded) { return bedAfter(this.puzzle, folded); }
   refuse(net, cells) { if (!cells.every(lightOn(this.puzzle, this.folded))) return `It's too dark there. ${this.puzzle.lantern ? "The lantern" : "A candle"} only lights ${LIGHT} steps.`; const fault = boxFault(this.puzzle, cells), own = fault === "keys" && cells.filter(k => this.puzzle.shut.includes(k)).every(k => [...this.puzzle.locks[k]].every(c => this.puzzle.open.includes(c) || cells.some(q => this.puzzle.keys[q] === c))); if (own) return "A key can't open a lock in its own box."; const skin = SKINS[this.puzzle.skin]; return fault && skin && skin[fault] ? skin[fault][3] : super.refuse(net, cells); }
   // New squares come up where their boxes to wait are done, and bulbs grow back.
   grow() {
+    if (this.base.ring) { for (const e of [...sheet.cuts]) if (!e.split("|").every(k => sheet.cells.has(k))) sheet.cuts.delete(e); return; }
     if (trainOf(this.base)) return this.roll(movesAfter(this.base, this.folded.slice(0, -1)));
     if (this.base.fire) {
       const n = this.folded.length, was = hotAfter(this.base, this.folded.slice(0, -1)), on = this.puzzle.hot.filter(k => !was.includes(k)); this.flare = calm.matches || !on.length ? null : { t: 0, on };
@@ -4633,13 +4763,14 @@ class TrailGame extends SheetGame {
   glide(dt) {
     if (this.sprung) { if ((this.sprung.t += dt) > 800) this.sprung = null; return true; }
     if (this.flare) { if ((this.flare.t += dt) > 620) this.flare = null; return true; }
-    if (this.shunt) { if ((this.shunt.t += dt) > 760) this.shunt = null; return true; }
+    if (this.shunt) { if ((this.shunt.t += dt) > (this.shunt.by ? 220 : 760)) this.shunt = null; return true; }
     if (this.stroll) { if ((this.stroll.t += dt) > 700) this.stroll = null; return true; }
     const w = this.wash; if (!w) return false;
     w.t += dt; if (w.t > (w.lava ? 520 + 90 * w.lost.length : 1250)) this.wash = null; return true;
   }
   putBack(quiet) { this.sprung = this.flare = this.wash = this.shunt = this.stroll = null; super.putBack(quiet); }
   tip() { if (this.base.fire && !this.between) { if (this.dead && anyFits(sheet.cells, sheet.bombs, this.puzzle.rule, this.made, { ...this.puzzle, hot: null })) return "The fire has spread too far. Undo takes the last box back."; }
+    if (this.base.ring && !this.between && !this.guide && !this.dead && this.split) return "That box is split between two edges. Slide it together.";
     if (this.base.keys && !this.between && this.dead && anyFits(sheet.cells, sheet.bombs, this.puzzle.rule, this.made, { ...this.puzzle, shut: null })) return "Every box left has a locked square. Undo takes the last box back.";
     if (this.base.blade && !this.between) { if (this.guide) return this.slice.lost ? "That slice went through a box you needed. Undo takes it back." : this.slice.next ? "Slice along the arrow to free the dashed box." : "Now fold the dashed box."; if (this.dead) return "No more boxes fit. Undo takes the last thing back."; } if (this.dead && darkIn(this.puzzle) && anyFits(sheet.cells, sheet.bombs, this.puzzle.rule, this.made, this.puzzle)) return "No box fits in the light. Undo takes the last one back."; return this.dead && lostTo(this.puzzle, this.folded) ? `The ${this.puzzle.sea === "lava" ? "lava" : "sea"} took a square you needed. Undo brings it back.` : super.tip(); }
   place() { this.decor = null; }
@@ -4651,6 +4782,7 @@ class TrailGame extends SheetGame {
     if (this.base.blade) return this.dojo();
     if (this.base.fire) return this.hearth();
     if (this.base.keys) return this.hall();
+    if (this.base.ring) return this.deck();
     const { wave = {}, hue, skin } = this.puzzle, pond = skin === "lily", spread = (m, z, how) => { ctx.fillStyle = how; for (const c of this.ground) { path(square(c, z, -m)); ctx.fill(); } };
     const soil = [["#8a5a38", "#835434", "#94623e"], ["#58c8dc", "#58c8dc", "#66d0e2"]][+pond].map(ink), low = ink(pond ? "#48b4cc" : "#74482a"), lit = ink("#c4f6f4");
     const bank = pond ? ["#a8763f", "#ecca8c"] : ["#4f3018", "#6f4526"], ground = (x, y) => pond ? (x + (y >> 1) * 5) % 23 < 5 && y % 6 === 0 ? lit : soil[rnd(x >> 3, y >> 2) > 0.8 ? 2 : 0] : (x + 2 * y) % 18 < 3 ? low : soil[Math.floor(rnd(x >> 1, y) * 3)];
@@ -4717,6 +4849,15 @@ class TrailGame extends SheetGame {
     if (keys[c]) return emblem(...keyArt(keys[c]), a, b, n); if (going && s.t > 640) return;
     emblem(...lockArt(locks[c], going && s.t > 200), a, b - (going && s.t > 200 ? Math.sin(Math.min(1, (s.t - 200) / 440) * Math.PI * 0.6) * view.w * 0.3 : 0), n);
   }
+  // The station's deck: dark plates with rivets, on a white hull. The edges that join are lit, and brightest where there is paper at both ends to join.
+  deck() {
+    const m = this.slim ? 0.32 : 0, z = this.puzzle, [w, h] = z.size, spread = (k, up, how) => { ctx.fillStyle = how; for (const c of this.ground) { path(square(c, up, -k)); ctx.fill(); } }, plate = ["#46506e", "#424c69", "#4b5575"].map(ink), rivet = ink("#6d7899");
+    if (!this.decor) { ctx.mark = new Uint8Array(ctx.W * ctx.H); spread(0.72, 0, "#000000"); spread(0.72, -0.2, "#000000"); this.arrange(ctx.mark); ctx.mark = null; ctx.data.fill(0); }
+    spread(0.62 - m, -0.2, INK); spread(0.56 - m, -0.16, "#8893aa"); spread(0.6 - m, 0, INK); spread(0.55 - m, 0, "#eef2f8"); spread(0.3 - m * 0.6, 0, INK); spread(0.25 - m * 0.55, 0, (x, y) => { const u = (x + 2 * y) % 32, v = (x - 2 * y + 9600) % 32; return u < 2 && v < 2 ? rivet : plate[Math.floor(rnd((x + 2 * y) >> 5, (x - 2 * y + 9600) >> 5) * 3)]; });
+    const r = this.slim ? 0.13 : 0.2, edge = (a, b, on, [lit, dim]) => { const [x, y] = xy(a), [u, v] = xy(b), side = x !== u, quads = side ? [[[0, y], [0, y + 1], [-r, y + 1], [-r, y]], [[w, y], [w, y + 1], [w + r, y + 1], [w + r, y]]] : [[[x, 0], [x + 1, 0], [x + 1, -r], [x, -r]], [[x, h], [x + 1, h], [x + 1, h + r], [x, h + r]]]; for (const q of quads) { path(q); ctx.fillStyle = on ? lit : dim; ctx.fill(); } };
+    const tie = (a, b) => sheet.meets(a, b) && !sheet.cuts.has(edgeKey(a, b)); for (let y = 0; y < h; y++) { const a = key(0, y), b = key(w - 1, y); edge(a, b, tie(a, b), ["#3fd0ff", "#23608a"]); } if (z.ring === "xy") for (let x = 0; x < w; x++) { const a = key(x, 0), b = key(x, h - 1); edge(a, b, tie(a, b), ["#ffa23a", "#8a5528"]); }
+    for (const { tile, x, y } of this.decor) stamp(tile, x, y);
+  }
   // How far a fire has caught on a square, from 0 to 1.
   burning(c) { const { hot } = this.puzzle; if (!hot || !hot.includes(c)) return 0; const f = this.flare; return f && f.on.includes(c) ? Math.max(0, Math.min(1, (f.t - 180) / 380)) : 1; }
   // A station yard: gravel, with a track under each row that slides, a stop at both ends of it, and a round table under each block that turns.
@@ -4738,7 +4879,7 @@ class TrailGame extends SheetGame {
     }
     for (const { tile, x, y } of this.decor) stamp(tile, x, y);
   }
-  eased(s) { const f = Math.max(0, Math.min(1, (s.t - 300) / 420)); return f * f * (3 - 2 * f); }
+  eased(s) { const f = Math.max(0, Math.min(1, s.by ? s.t / 220 : (s.t - 300) / 420)); return f * f * (3 - 2 * f); }
   // The arrows on a square that will move, showing which way it goes next. They make way for whatever else is on it.
   arrows(c) {
     const z = this.base, t = this.puzzle.moved, [x, y] = xy(c), step = rowMove(z, y, t + 1) - rowMove(z, y, t), on = tableAt(z, x, y), { tags = {}, seals = [], weights = [], signals = [] } = this.puzzle, full = tags[c] || seals.includes(c) || weights.includes(c) || signals.includes(c); if (!step && !on || this.made.length >= this.size - 1) return;
@@ -4748,13 +4889,13 @@ class TrailGame extends SheetGame {
   }
   // Everything on the move, drawn part of the way there.
   rolling() {
-    const s = this.shunt, z = this.base, left = 1 - this.eased(s), groups = new Map(); for (const c of s.on) { const [x, y] = xy(c), on = tableAt(z, x, y), id = on ? on.join() : `row ${y}`; if (!groups.has(id)) groups.set(id, { on, y, cells: new Set() }); groups.get(id).cells.add(c); }
+    const s = this.shunt, z = this.base, left = 1 - this.eased(s), groups = new Map(); for (const c of s.on) { if (!sheet.cells.has(c)) continue; const [x, y] = xy(c), on = tableAt(z, x, y), id = s.by ? "all" : on ? on.join() : `row ${y}`; if (!groups.has(id)) groups.set(id, { on, y, cells: new Set() }); groups.get(id).cells.add(c); }
     for (const { on, y, cells } of groups.values()) {
       const back = on ? -left * Math.PI / 2 : (rowMove(z, y, s.was) - rowMove(z, y, s.now)) * left, cos = Math.cos(back), sin = Math.sin(back);
-      view.nudge = on ? ([a, b, h = 0]) => { const u = a - on[0] - 1, v = b - on[1] - 1; return [on[0] + 1 + u * cos - v * sin, on[1] + 1 + u * sin + v * cos, h]; } : ([a, b, h = 0]) => [a + back, b, h];
+      view.nudge = s.by ? ([a, b, h = 0]) => [a - s.by[0] * left, b - s.by[1] * left, h] : on ? ([a, b, h = 0]) => { const u = a - on[0] - 1, v = b - on[1] - 1; return [on[0] + 1 + u * cos - v * sin, on[1] + 1 + u * sin + v * cos, h]; } : ([a, b, h = 0]) => [a + back, b, h];
       const half = Math.max(CONFIG.cutGap, CONFIG.cutGapPx / view.w) / 2;
-      for (const c of cells) { quad(square(c), paperOf(c)); markSquare(c); this.arrows(c); printed(c, null, true); }
-      for (const e of sheet.cuts) if (e.split("|").every(c => cells.has(c))) { path(strip(...edgeEnds(e), half)); ctx.fillStyle = GAP; ctx.fill(); }
+      for (const c of cells) { quad(square(c), paperOf(c)); markSquare(c); if (!s.by) this.arrows(c); printed(c, null, true); }
+      for (const e of sheet.cuts) if (lies(e, cells)) { path(strip(...edgeEnds(e), half)); ctx.fillStyle = GAP; ctx.fill(); }
       if (sheet.tape.size) drawTape(cells); if (this.puzzle.tags) drawTags(cells); for (const k of sheet.bombs) if (cells.has(k)) drawWeight(...xy(k));
       view.nudge = null;
     }
@@ -4822,6 +4963,7 @@ class TrailGame extends SheetGame {
   // Find room beside the bed for a few things, each as near as it can be to a corner of its own. \`taken\` marks the pixels that are not free.
   arrange(taken) {
     const { W, H, k } = ctx, { decor } = BEDS[this.run.world], things = BEDS[this.run.world].things(), again = $("#again"), floor = Math.floor((tools.offsetTop - 4) * k), s = Math.max(9, Math.min(19, Math.min(W, H) / k / 24)), { more } = BEDS[this.run.world], own = decor()[this.run.stage], left = more.filter(q => !own.includes(q)); this.decor = [];
+    const turns = $("#turns"); if (this.base.ring) for (let y = 0; y < (turns.offsetTop + turns.offsetHeight + 6) * k && y < H; y++) for (let x = 0; x < (turns.offsetLeft + turns.offsetWidth + 6) * k; x++) taken[y * W + x] = 1;
     for (let y = 0; y < (again.offsetTop + again.offsetHeight + 6) * k && y < H; y++) for (let x = Math.max(0, Math.floor((again.offsetLeft - 6) * k)); x < W; x++) taken[y * W + x] = 1;
     [...own, left[this.run.stage % left.length]].forEach((name, i) => {
       const tile = tileOf(`bed ${name}`, things[name], s, k, false), dots = []; for (let y = 0; y < tile.H; y += 3) for (let x = 0; x < tile.W; x += 3) if (tile.solid[y * tile.W + x]) dots.push([x, y]); if (!dots.length) return;
@@ -5056,6 +5198,7 @@ function plainPaper(c) {
 function hueAt(c) { const z = game && game.puzzle; return game && game.shift && game.shift.rule === "colors" ? hueOf(c) : z && z.hue ? z.hue[c] : null; }
 // What a Workshop sheet has printed on it. Lying flat, it is a small picture drawn pixel by pixel, so it comes out even.
 // Part way through a fold it is a plain patch between the square's corners.
+const LIMEGREEN = "#5fc83a";
 const STICKERS = {
   lamp: ["#e8302a", ["..kkkkk..", ".kkrrrkk.", ".krrrrrk.", ".krwrrrk.", ".krrrrrk.", ".kkrrrkk.", "..kkkkk..", "....k....", "...kkk..."], { r: "#f0342c", k: "#2b3038", w: "#ffd8d0" }],
   case: ["#a8562c", ["...kkk...", "..k...k..", "bbbbbbbbb", "byybbbyyb", "bbbbbbbbb", "bbbbbbbbb", "bbbbbbbbb", "byybbbyyb", "bbbbbbbbb"], { b: "#b5622f", y: "#ffd86a", k: "#4a2c18" }],
@@ -5074,6 +5217,9 @@ const STICKERS = {
   hydrant: ["#e0322b", ["...yyy...", "..rrrrr..", ".rrrrrrr.", "..rrrrr..", "yyrwrrryy", "yyrwrrryy", "..rwrrr..", "..rrrrr..", ".rrrrrrr."], { r: "#e0322b", y: "#ffc93c", w: "#ff9a8c" }],
   helmet: ["#e0322b", ["...rrr...", "..rrrrr..", ".rrryrrr.", ".rryyyrr.", ".rryyyrr.", ".rrryrrr.", "rrrrrrrrr", "ddddddddd", "........."], { r: "#e0322b", y: "#ffd23c", d: "#a81c1c" }],
   crown: ["#ffc93c", ["....y....", "y...y...y", "yy.yyy.yy", "yyyyyyyyy", "yyyyyyyyy", "yryyryyry", "yyyyyyyyy", "ooooooooo", "........."], { y: "#ffcb38", r: "#e0322b", o: "#c98f1a" }],
+  alien: [LIMEGREEN, ["g.......g", ".g.....g.", "..ggggg..", ".ggggggg.", ".gkgggkg.", ".gkgggkg.", ".ggggggg.", "..gdddg..", "...ggg..."], { g: LIMEGREEN, d: "#2f7a2a", k: INK }],
+  dish: ["#dfe6f2", ["....r....", "....g....", "wwwwgwwww", "wsssgsssw", ".wsssssw.", ".wwwwwww.", "..wwwww..", "....g....", "...ggg...", "..ggggg..", ".ggggggg."], { w: "#ffffff", s: "#b8c4d8", g: "#5a647c", r: "#ff4a3a" }],
+  fuel: ["#ff9a3c", [".....kkk.....", "ooooooooooooo", "ooooooooooooo", "ooooooooooooo", "ooooooooooooo", "ooooooooooooo", "ooooooooooooo", "ooooooooooooo", "ooooooooooooo", "ooooooooooooo", "ooooooooooooo", ".rrrrrrrrrrr."], { o: "#ffa04a", k: "#5a647c", r: "#c85a14" }],
   statue: ["#a9b2bd", ["...rr....", "..sssss..", "..sssss..", "..skkks..", "..sssss..", ".sssssss.", "sssssssss", "ss.sss.ss", "...sss...", "..sssss..", ".sssssss."], { s: "#8b98a9", r: "#5d6878", k: "#20242c" }],
   shield: ["#e4ebf4", ["wwwwwwwwwwwww", "wwwwwwwwwwwww", "wwwwwwwwwwwww", "wwwwwwwwwwwww", "wwwwwwwwwwwww", "wwwwwwwwwwwww", "wwwwwwwwwwwww", "wwwwwwwwwwwww", ".wwwwwwwwwww.", "..wwwwwwwww..", "...wwwwwww...", ".....www....."], { w: "#dbe6f6" }],
   gauge: ["#e8f4fc", ["...ddddddd...", ".ddwwwwwwwdd.", ".dwwwwwwwwwd.", "dwwwwwwwwwwwd", "dwwwwwwwwwwwd", "dwwwwwwwwwwwd", "dwwwwwwwwwwwd", "dwwwwwwwwwwwd", "dwwwwwwwwwwwd", "dwwwwwwwwwwwd", ".dwwwwwwwwwd.", ".ddwwwwwwwdd.", "...ddddddd..."], { d: "#2f7fc0", w: "#eef8ff" }],
@@ -5127,6 +5273,10 @@ function drawBamboo([[x, y], [x2]]) {
   for (const v of [-0.2, 0.02]) { bar(-0.42, 0.42, v, 0.18, "#8cc653", 1); for (const u of [-0.26, 0.2]) bar(u, u + 0.06, v, 0.18, "#4f8a2c"); } bar(-0.06, 0.06, -0.24, 0.48, "#c8372c", 1);
 }
 // A length of fire hose, with a brass coupling at each end.
+function drawCable([[x, y], [x2]]) {
+  const side = x === x2, at = (u, v) => side ? [x + u, y + 0.5 + v] : [x + 0.5 + v, y + u], bar = (a, b, w, look, edge) => { path([at(a, -w), at(b, -w), at(b, w), at(a, w)]); ctx.fillStyle = look; ctx.fill(); if (edge) { ctx.strokeStyle = INK; ctx.lineWidth = PIXEL; ctx.stroke(); } };
+  bar(-0.42, 0.42, 0.12, "#ff8a3c", 1); bar(-0.4, 0.4, 0.03, "#ffc48a"); bar(-0.14, 0.14, 0.2, "#5a647c", 1); bar(-0.03, 0.03, 0.2, "#6ff0ff");
+}
 function drawHose([[x, y], [x2]]) {
   const side = x === x2, at = (u, v) => side ? [x + u, y + 0.5 + v] : [x + 0.5 + v, y + u], bar = (a, b, w, look, edge) => { path([at(a, -w), at(b, -w), at(b, w), at(a, w)]); ctx.fillStyle = look; ctx.fill(); if (edge) { ctx.strokeStyle = INK; ctx.lineWidth = PIXEL; ctx.stroke(); } };
   bar(-0.4, 0.4, 0.15, "#f2e6c8", 1); bar(-0.28, 0.28, 0.04, "#d8322a"); bar(-0.46, -0.26, 0.2, "#ffc93c", 1); bar(0.26, 0.46, 0.2, "#ffc93c", 1);
@@ -5141,6 +5291,8 @@ function drawLink([[x, y], [x2]]) {
   bar(-0.42, -0.2, 0.2, "#5b6878"); bar(0.2, 0.42, 0.2, "#5b6878"); bar(-0.26, 0.26, 0.1, "#ffc93c");
 }
 function drawTape(there) {
+  // A cable round the back shows its two ends, one at each edge it joins.
+  if (game.puzzle && game.puzzle.skin === "cable") { for (const e of sheet.tape) { const [a, b] = e.split("|"); if (!there.has(a) || !there.has(b)) continue; if (nbrs(a).includes(b)) { drawCable(edgeEnds(e)); continue; } for (const [p, q] of [[a, b], [b, a]]) { const [x, y] = xy(p), i = DIRS.findIndex(([u, v]) => ringKey(game.puzzle, x + u, y + v) === q && !sheet.cells.has(key(x + u, y + v)) ); if (i >= 0) drawCable(edgeEnds(edgeKey(p, key(x + DIRS[i][0], y + DIRS[i][1])))); } } return; }
   if (game.puzzle && game.puzzle.skin === "rope") { for (const e of sheet.tape) if (e.split("|").every(c => there.has(c))) drawRope(edgeEnds(e)); return; }
   if (game.puzzle && /^(link|chain)$/.test(game.puzzle.skin)) { for (const e of sheet.tape) if (e.split("|").every(c => there.has(c))) drawLink(edgeEnds(e)); return; }
   if (game.puzzle && game.puzzle.skin === "bamboo") { for (const e of sheet.tape) if (e.split("|").every(c => there.has(c))) drawBamboo(edgeEnds(e)); return; }
@@ -5154,7 +5306,7 @@ function drawTape(there) {
 }
 function drawTags(there) {
   const { tags } = game.puzzle, size = view.w > 66 ? 2 : 1.5;
-  for (const c in tags) if (there.has(c)) { const [x, y] = xy(c), [a, b] = view.toScreen([x + 0.5, y + 0.5, 0]); if (game.puzzle.skin === "berry") { emblem(...STICKERS.berry.slice(1), a, b, 1); ctx.label(tags[c], a, b + 7, 1.5, "#ffffff", "#8f1028"); } else if (game.puzzle.skin === "shield") { emblem(...STICKERS.shield.slice(1), a, b, 1); ctx.label(tags[c], a, b + 5, 1.5, "#1f4fa8", "#ffffff"); } else if (game.puzzle.skin === "ticket") { emblem(...STICKERS.ticket.slice(1), a, b, 1); ctx.label(tags[c], a, b + 7, 1.5, INK, "#ffe08a"); } else if (game.puzzle.skin === "scroll") { emblem(...STICKERS.scroll.slice(1), a, b, 1); ctx.label(tags[c], a, b + 7, 1.5, INK, "#fff3d0"); } else if (game.puzzle.skin === "clue") { emblem(...STICKERS.clue.slice(1), a, b, 1); ctx.label(tags[c], a, b + 8, 1.5, INK, "#fff3b8"); } else if (game.puzzle.skin === "gauge") { emblem(...STICKERS.gauge.slice(1), a, b, 1); ctx.label(tags[c], a, b + 7, 1.5, "#12588e", "#eef8ff"); } else if (game.puzzle.skin === "coin") { emblem(...STICKERS.coin.slice(1), a, b, 1); ctx.label(tags[c], a, b + 7, 1.5, INK, "#fff0b0"); } else ctx.label("$" + tags[c], a, b + 5 * size, size, INK, "#ffffff"); }
+  for (const c in tags) if (there.has(c)) { const [x, y] = xy(c), [a, b] = view.toScreen([x + 0.5, y + 0.5, 0]); if (game.puzzle.skin === "berry") { emblem(...STICKERS.berry.slice(1), a, b, 1); ctx.label(tags[c], a, b + 7, 1.5, "#ffffff", "#8f1028"); } else if (game.puzzle.skin === "fuel") { emblem(...STICKERS.fuel.slice(1), a, b, 1); ctx.label(tags[c], a, b + 5, 1.5, INK, "#ffd9ae"); } else if (game.puzzle.skin === "shield") { emblem(...STICKERS.shield.slice(1), a, b, 1); ctx.label(tags[c], a, b + 5, 1.5, "#1f4fa8", "#ffffff"); } else if (game.puzzle.skin === "ticket") { emblem(...STICKERS.ticket.slice(1), a, b, 1); ctx.label(tags[c], a, b + 7, 1.5, INK, "#ffe08a"); } else if (game.puzzle.skin === "scroll") { emblem(...STICKERS.scroll.slice(1), a, b, 1); ctx.label(tags[c], a, b + 7, 1.5, INK, "#fff3d0"); } else if (game.puzzle.skin === "clue") { emblem(...STICKERS.clue.slice(1), a, b, 1); ctx.label(tags[c], a, b + 8, 1.5, INK, "#fff3b8"); } else if (game.puzzle.skin === "gauge") { emblem(...STICKERS.gauge.slice(1), a, b, 1); ctx.label(tags[c], a, b + 7, 1.5, "#12588e", "#eef8ff"); } else if (game.puzzle.skin === "coin") { emblem(...STICKERS.coin.slice(1), a, b, 1); ctx.label(tags[c], a, b + 7, 1.5, INK, "#fff0b0"); } else ctx.label("$" + tags[c], a, b + 5 * size, size, INK, "#ffffff"); }
 }
 // Marks on special squares lying flat.
 function markSquare(c) {
@@ -5383,6 +5535,7 @@ function drawWeight(x, y) {
   ctx.strokeStyle = INK; ctx.lineWidth = 1.5;
   if (game.puzzle && game.puzzle.skin === "bell") { const [a, b] = view.toScreen([x + 0.5, y + 0.5, 0]); return emblem(...STICKERS.bell.slice(1), a, b - 2, view.w > 110 ? 2 : 1); }
   if (game.puzzle && game.puzzle.skin === "hydrant") { const [a, b] = view.toScreen([x + 0.5, y + 0.5, 0]); return emblem(...STICKERS.hydrant.slice(1), a, b - 2, view.w > 110 ? 2 : 1); }
+  if (game.puzzle && game.puzzle.skin === "dish") { const [a, b] = view.toScreen([x + 0.5, y + 0.5, 0]); return emblem(...STICKERS.dish.slice(1), a, b - 3, view.w > 110 ? 2 : 1); }
   if (game.puzzle && game.puzzle.skin === "statue") { const [a, b] = view.toScreen([x + 0.5, y + 0.5, 0]); return emblem(...STICKERS.statue.slice(1), a, b - 3, view.w > 110 ? 2 : 1); }
   if (game.puzzle && game.puzzle.skin === "owl") { const [a, b] = view.toScreen([x + 0.5, y + 0.5, 0]); return emblem(...STICKERS.owl.slice(1), a, b - 2, view.w > 110 ? 2 : 1); }
   if (game.puzzle && game.puzzle.skin === "coal") { const [a, b] = view.toScreen([x + 0.5, y + 0.5, 0]); return emblem(...STICKERS.coal.slice(1), a, b - 2, view.w > 110 ? 2 : 1); }
@@ -7435,7 +7588,82 @@ const KEYLAND = { name: "Castle of Keys", seed: 27, top: 9, floor: -1.6, lo: -40
     ["oak a", 88, 41, OAK(1.1)], ["oak b", 69.6, 34, OAK(1)], ["oak c", 104, 48, OAK(1.2, "#4f9e4a")], ["oak d", 60, 95.4, OAK(1)], ["oak e", 46, 96, OAK(1.2, "#4f9e4a")], ["oak f", 34, 50, OAK(1.1)], ["oak g", 115, 110, OAK(1.1)], ["oak h", 20, 100, OAK(1.2)], ["oak i", 72, 121, OAK(1)], ["oak j", 84, 12, OAK(1.2)], ["oak k", 118, 80, OAK(1, "#4f9e4a")], ["oak l", 46, 117, OAK(1.1)], ["oak m", 126, 126, OAK(1.2)], ["oak n", 22, 66, OAK(1)],
     ["poplar a", 12, 18, POPLAR(1)], ["poplar b", 9, 12, POPLAR(1.1)], ["poplar c", 36, 13, POPLAR(1)], ["poplar d", 38, 19, POPLAR(1.1)], ["poplar e", 112, 41, POPLAR(1)], ["poplar f", 72, 14, POPLAR(1)], ["poplar g", 97, 38, POPLAR(1.1)], ["poplar h", 26, 109, POPLAR(1.1)], ["poplar i", 54, 30, POPLAR(1)], ["poplar j", 57, 26, POPLAR(1.1)], ["poplar k", 86, 125, POPLAR(1)], ["poplar l", 122, 98, POPLAR(1)], ["poplar m", 40, 130, POPLAR(1.1)], ["poplar n", -10, 56, POPLAR(1.1)], ["poplar o", 22, -25, POPLAR(1.2)],
     ["hedge a", 86.4, 100, FLOWERBOX], ["hedge b", 105.6, 73.4, FLOWERBOX], ["hedge c", 90, 34, FLOWERBOX], ["hedge d", 78, 92.4, FLOWERBOX], ["torch a", 33, 31, TORCH], ["torch b", 48, 44, TORCH], ["cask", 98, 79, CASK], ["cask b", 65, 38.6, CASK]] };
-const LANDS = [GARDEN, PIRATE, CANYON, MIDNIGHT, TEMPLE, EMBERLAND, KEYLAND];
+// ---- Cube Station ----
+// A space station of separate decks over a sea of stars, with a moon at each end of the walkways. Out here even the planets are cubes.
+const HULL = "#e9edf4/slab", HULL2 = "#aeb8cc", GUNMETAL = "#5a647c", GLOW = "#6ff0ff", PORTHOLE = "#7fe0ff/pane/#8f9ab0", LIMEY = "#7ddc4a", WARNTAPE = "#ffc93c/stripe/#22202c";
+// Something round, as near as blocks get: three slabs crossed over each other.
+const disc = (x, y, z, r, h, look) => [[x - r, y - r * 0.45, z, 2 * r, r * 0.9, h, look], [x - r * 0.45, y - r, z, r * 0.9, 2 * r, h, look], [x - r * 0.78, y - r * 0.78, z, r * 1.56, r * 1.56, h, look]];
+const MOONROCKET = () => [[[0, 0, 0, 7, 7, 0.5, "#7d879c"], [0, 7, 0, 7, 0.05, 0.5, WARNTAPE], [7, 0, 0, 0.05, 7, 0.5, WARNTAPE]], [[0.4, 0.6, 0.5, 1.3, 1.3, 11.6, "#ff8a3c/crate"], [1.7, 1, 7.4, 1.4, 0.5, 0.4, GUNMETAL], [1.7, 1, 4, 1.4, 0.5, 0.4, GUNMETAL], [0.8, 1, 12.1, 0.5, 0.5, 0.6, "#ff4a4a"]],
+  [[3.2, 3.2, 0.8, 1.8, 1.8, 0.8, "#4b545d"], [2.7, 2.7, 1.6, 2.8, 2.8, 6.8, "#ffffff"], [2.66, 2.66, 2.6, 2.88, 2.88, 0.7, "#e8402e"], [2.66, 2.66, 7.4, 2.88, 2.88, 0.4, "#e8402e"], taper(2.7, 2.7, 8.4, 2.8, 2.8, 2.6, "#e8402e", 1.15), [1.7, 3.8, 0.5, 1, 0.6, 2.8, "#e8402e"], [5.5, 3.8, 0.5, 1, 0.6, 2.8, "#e8402e"], [3.8, 5.5, 0.5, 0.6, 1, 2.8, "#e8402e"], [3.4, 5.5, 5, 1.4, 0.07, 1.4, PORTHOLE], [5.5, 3.4, 5, 0.07, 1.4, 1.4, PORTHOLE]]];
+const SHUTTLE = () => [[[0.2, 0.6, 0, 0.4, 0.4, 0.8, GUNMETAL], [3.6, 0.6, 0, 0.4, 0.4, 0.8, GUNMETAL], [1.9, 5.2, 0, 0.4, 0.4, 0.8, GUNMETAL], [-0.8, 0.6, 0.9, 6, 2.6, 0.4, "#3a4358"], [0.9, 0, 0.8, 2.6, 5.6, 2.3, "#ffffff"], [0.9, 5.6, 0.8, 2.6, 1, 1.6, "#ffffff", [0.5, 0.5, 0, 0.7]], [1.2, 5.62, 2.2, 2, 0.06, 0.7, "#2a3a6a"], [3.5, 3.6, 1.9, 0.06, 1.2, 0.6, "#2a3a6a"], [3.5, 0.6, 1.4, 0.05, 2.4, 0.4, "#2f7bff"], [2, 0, 3.1, 0.4, 1.8, 1.9, "#e8402e", [0, 0, 0, 0.9]], [1.1, -0.5, 1, 0.9, 0.5, 0.9, GUNMETAL], [2.4, -0.5, 1, 0.9, 0.5, 0.9, GUNMETAL]]];
+const AIRLOCK = () => [[[0, 0, 0, 1, 1.8, 4.6, HULL], [4, 0, 0, 1, 1.8, 4.6, HULL], [0, 0, 4.6, 5, 1.8, 1, HULL], [1, 0.3, 0, 3, 0.2, 4.6, "#1b2140"], ...row(3, i => [0.35, 1.8, 0.7 + i * 1.3, 0.35, 0.06, 0.7, GLOW]), ...row(3, i => [4.35, 1.8, 0.7 + i * 1.3, 0.35, 0.06, 0.7, GLOW]), [1.4, 1.8, 4.85, 2.2, 0.06, 0.5, WARNTAPE]]];
+const SOLARWING = () => [[[1.9, 0.9, 0, 0.6, 0.6, 1.8, GUNMETAL], [0, 0.6, 1.4, 4.4, 1.5, 3.6, "#2b56c8/pane/#dfe6f2", [0, 0, 0, 1.3]], [-0.1, 2.02, 1.3, 4.6, 0.12, 0.22, "#dfe6f2"]]];
+const BIGDISH = (c = "#ffffff") => () => [[[0.9, 0.9, 0, 2.2, 2.2, 0.8, HULL2], [1.5, 1.5, 0.8, 1, 1, 1.9, GUNMETAL], [1, 1, 2.6, 2, 2, 0.8, c, [-0.9, -0.9, -0.9, -0.9]], [0.1, 0.1, 3.4, 3.8, 3.8, 0.7, c, [-0.4, -0.4, -0.4, -0.4]], [0.1, 0.1, 4.1, 3.8, 3.8, 0.05, "#c4cddd"], [1, 1, 4.15, 2, 2, 0.04, "#9ba7bd"]], [[1.8, 1.8, 4.1, 0.4, 0.4, 1.7, GUNMETAL], [1.55, 1.55, 5.7, 0.9, 0.9, 0.7, "#ff5a4a"]]];
+const CABLEREEL = (c = "#ff8a3c") => () => [[[0, 0.1, 0, 0.35, 2.2, 2.2, HULL2 + "/wheel/#5a647c"], [0.35, 0.35, 0.25, 1.5, 1.7, 1.7, c + "/band/#a8481c"], [1.85, 0.1, 0, 0.35, 2.2, 2.2, HULL2 + "/wheel/#5a647c"]]];
+const POWERPLANT = () => [[[0, 0, 0, 5, 3.6, 3, HULL], [0.3, 0.3, 3, 1.6, 1.6, 2.2, GUNMETAL], [0.5, 0.5, 5.2, 1.2, 1.2, 0.5, GLOW], [3, 0.3, 3, 1.6, 1.6, 2.2, GUNMETAL], [3.2, 0.5, 5.2, 1.2, 1.2, 0.5, GLOW], [0.5, 3.6, 0.6, 1.8, 0.07, 1.6, "#1b2140"], ...picL(0.75, 3.68, 0.75, "..y./.yy./yyy./.yyy/.yy./.y..", { y: "#ffd23c" }, 0.23), ...row(3, i => [2.9 + i * 0.6, 3.6, 1.6, 0.4, 0.06, 0.4, ["#ff5a4a", "#ffd23c", LIMEY][i]]), [2.8, 3.6, 0.5, 1.8, 0.06, 0.7, "#8d99b0/band/#5a647c"], [5, 0.7, 0.8, 0.07, 2, 1.4, PORTHOLE]]];
+const PLUGPOST = (c = "#ff8a3c") => () => [[[0, 0, 0, 1.4, 1.2, 1.8, HULL2], [0.25, 1.2, 0.8, 0.9, 0.08, 0.7, "#1b2140"], [0.45, 1.28, 0.9, 0.5, 0.3, 0.45, c], [0.55, 0.4, 1.8, 0.3, 0.3, 0.5, GLOW]]];
+// People are straight columns here too, with a face only on the front.
+const SPACER = (c = "#2f7bff") => () => [[[0.15, -0.45, 0.9, 1, 0.45, 1.2, HULL2], [0, 0, 0, 1.3, 1.1, 2.8, "#ffffff"], [-0.02, -0.02, 1.2, 1.34, 1.14, 0.3, c], [0.12, 1.1, 1.85, 1.06, 0.06, 0.7, "#28376e"], [0.25, 1.16, 2.25, 0.35, 0.03, 0.2, "#ffffff"], [0.35, 1.1, 0.75, 0.6, 0.04, 0.3, c]]];
+const MARTIAN = (c = LIMEY, wave = false) => () => [[[0, 0, 0, 1.2, 1, 2, c], [0.08, 1, 1.05, 0.42, 0.05, 0.55, INK], [0.7, 1, 1.05, 0.42, 0.05, 0.55, INK], [0.14, 1.05, 1.34, 0.16, 0.03, 0.18, "#ffffff"], [0.76, 1.05, 1.34, 0.16, 0.03, 0.18, "#ffffff"], [0.42, 1, 0.62, 0.36, 0.05, 0.16, "#2f7a2a"], [0.2, 0.4, 2, 0.14, 0.14, 0.6, c], [0.86, 0.4, 2, 0.14, 0.14, 0.6, c], [0.12, 0.32, 2.6, 0.3, 0.3, 0.3, "#ffe15a"], [0.78, 0.32, 2.6, 0.3, 0.3, 0.3, "#ffe15a"], ...(wave ? [[1.2, 0.35, 0.8, 0.5, 0.28, 0.28, c], [1.45, 0.35, 0.8, 0.28, 0.28, 1, c]] : [])]];
+const saucer = (k = 1, c = "#c9b4f4") => () => sized(0, 0, k, [...[[1.3, 1.5], [4.3, 1.5], [2.9, 4.4]].map(([x, y]) => [x, y, 0, 0.35, 0.35, 1.5, GUNMETAL]), ...disc(3, 3, 1, 1.8, 0.5, "#8a78c4"), ...disc(3, 3, 1.5, 3, 0.7, c), ...disc(3, 3, 2.2, 2.2, 0.4, "#e4d8ff"), ...disc(3, 3, 2.6, 1.3, 1.2, "#9ff0ff"), ...disc(3, 3, 3.8, 0.8, 0.3, "#d8fbff"), ...row(2, i => [2.1 + i * 1.3, 6, 1.7, 0.45, 0.06, 0.3, i ? "#ffe15a" : "#ff6ab0"]), ...row(2, i => [6, 2.1 + i * 1.3, 1.7, 0.06, 0.45, 0.3, i ? "#ff6ab0" : "#ffe15a"])]);
+const parked = (k, c) => () => [saucer(k, c)()];
+const FUELTANK = (c = "#ff8a3c") => () => [[...[[0.3, 0.3], [2.3, 0.3], [0.3, 2.3], [2.3, 2.3]].map(([x, y]) => [x, y, 0, 0.35, 0.35, 1.1, GUNMETAL]), ...soft(0, 0, 0.9, 3, 3, 4.4, "#ffffff", 0.5), [-0.03, -0.03, 1.8, 3.06, 3.06, 0.7, c], [-0.03, -0.03, 4, 3.06, 3.06, 0.3, c], [1.1, 3.03, 2.8, 0.8, 0.05, 0.9, c], [1.1, 1.1, 5.3, 0.8, 0.8, 0.4, GUNMETAL]]];
+const PUMP = () => [[[0, 0, 0, 1.8, 1.3, 2.6, "#ff8a3c"], [0.25, 1.3, 1.4, 1.3, 0.06, 0.8, "#dff8ff"], [0.4, 1.36, 1.6, 0.9, 0.04, 0.35, INK], [1.8, 0.4, 0.6, 0.3, 0.4, 1.3, GUNMETAL], [2.1, 0.45, 0.4, 0.25, 0.25, 1.9, INK], [0, 0, 2.6, 1.8, 1.3, 0.3, "#ffffff"]]];
+const CORRIDOR = () => [[...row(4, i => [0.4, 0.5 + i * 3.1, 0, 3.2, 0.5, 0.7, GUNMETAL]), [0, 0, 0.6, 4, 12, 3, HULL], [0, 0, 3.6, 4, 12, 0.7, "#cfd7e6", [0.9, 0.9, 0, 0]], ...row(5, i => [-0.06, 0.05 + i * 2.85, 0.6, 4.12, 0.5, 3, HULL2]), ...row(4, i => [4, 0.95 + i * 2.85, 1.7, 0.07, 1.6, 1.2, PORTHOLE]), [1, 12, 0.6, 2, 0.08, 2.5, "#3f7bff"], [1.8, 12.08, 1, 0.4, 0.04, 1.3, GLOW]]];
+const MOONLANDER = () => [[...[[0, 0.2], [4.2, 0.2], [0, 4], [4.2, 4]].map(([x, y]) => [x, y, 0, 0.9, 0.9, 0.2, GUNMETAL]), ...[[0.3, 0.5], [4.4, 0.5], [0.3, 4.2], [4.4, 4.2]].map(([x, y]) => [x, y, 0.2, 0.3, 0.3, 1.7, HULL2]), [0.6, 0.8, 1.2, 3.9, 3.6, 1.4, "#ffc93c/scale"], [1, 1.1, 2.6, 3.1, 2.9, 2, "#f2f5fa"], [1.4, 4, 3.4, 0.8, 0.07, 0.7, "#28376e"], [2.9, 4, 3.4, 0.8, 0.07, 0.7, "#28376e"], [4.1, 1.9, 3.3, 0.07, 1.2, 0.9, "#28376e"], [2.1, 4.4, 0.1, 1, 0.12, 2.5, "#8d99b0/band/#e9edf4"], [2.3, 2.2, 4.6, 0.4, 0.4, 0.8, GUNMETAL], [1.9, 1.8, 5.4, 1.2, 1.2, 0.3, "#ffffff", [-0.25, -0.25, -0.25, -0.25]]]];
+const MOONFLAG = (c = "#2f7bff") => () => [[[0, 0, 0, 0.9, 0.9, 0.2, "#c9c9d4"], [0.35, 0.35, 0.2, 0.2, 0.2, 3.4, "#ffffff"], [0.55, 0.4, 2.3, 2, 0.1, 1.3, c], ...picL(1.05, 0.5, 2.45, "wwww/w..w/w..w/wwww", { w: "#ffffff" }, 0.24)]];
+const ROVER = () => [[...[0.1, 1.9, 3.7].map(x => [x, 2.2, 0, 1.1, 0.35, 1.1, "#3a4358/wheel/#c9d3e4"]), ...[0.1, 1.9, 3.7].map(x => [x, 0, 0, 1.1, 0.35, 1.1, "#3a4358"]), [0, 0.35, 0.7, 4.9, 1.85, 0.6, "#ffffff"], [0, 2.2, 1.1, 4.9, 0.06, 0.2, "#ff8a3c"], [2.9, 0.6, 1.3, 0.3, 1.4, 1, "#ff8a3c"], [2.2, 0.6, 1.3, 1, 1.4, 0.3, "#ff8a3c"], [0.2, 0.6, 1.3, 1.3, 1.3, 0.8, "#ffc93c/box"], [4.3, 1.1, 1.3, 0.2, 0.2, 1.8, GUNMETAL], [3.9, 0.7, 3.1, 1, 1, 0.3, "#ffffff", [-0.25, -0.25, -0.25, -0.25]]]];
+const CREWPOD = c => () => [[[0.2, 0.2, 0, 5.2, 4.2, 0.6, GUNMETAL], ...soft(0, 0, 0.6, 5.6, 4.6, 3.2, "#ffffff", 0.6), [-0.03, -0.03, 1, 5.66, 4.66, 0.5, c], [1, 4.6, 0.6, 1.4, 0.1, 2.2, c], [1.25, 4.7, 1.9, 0.9, 0.05, 0.6, "#28376e"], [3.2, 4.6, 1.8, 1.5, 0.08, 1.1, PORTHOLE], [5.6, 1.4, 1.8, 0.08, 1.8, 1.1, PORTHOLE], [2.2, 1.8, 3.8, 0.3, 0.3, 1.5, GUNMETAL], [2.05, 1.65, 5.3, 0.6, 0.6, 0.5, c]]];
+const cubelet = (x, y, z, s, c) => [[x, y, z, s, s, s, c + "/box"]];
+const FLOATROOM = () => [[[0, 0, 0, 4.4, 4.4, 0.8, HULL2], [0.4, 0.4, 0.8, 3.6, 3.6, 0.2, GLOW], [0, 4.4, 0, 4.4, 0.05, 0.8, WARNTAPE], [4.4, 0, 0, 0.05, 4.4, 0.8, WARNTAPE]], cubelet(0.5, 0.9, 2, 1.2, "#ff8fb4"), cubelet(2.5, 1.5, 3, 1.1, "#ffd24a"), cubelet(1.1, 2.4, 4.2, 1, "#6cc8f8"), cubelet(2.6, 2.6, 1.7, 0.9, "#8fdc62")];
+const FLOATCAT = () => [[[0, 0, 1.3, 2, 1, 0.9, "#ff9a3c"], [0.5, -0.02, 1.3, 0.25, 1.04, 0.92, "#d8701c"], [1.1, -0.02, 1.3, 0.25, 1.04, 0.92, "#d8701c"], [-0.9, 0.35, 1.8, 1, 0.25, 0.25, "#ff9a3c"], [-0.9, 0.35, 1.8, 0.25, 0.25, 0.9, "#ff9a3c"], [0.2, 0.7, 0.8, 0.3, 0.3, 0.5, "#ffffff"], [1.5, 0.7, 0.9, 0.3, 0.3, 0.4, "#ffffff"], [1.8, -0.15, 1.6, 1.3, 1.3, 1.2, "#ff9a3c"], [1.85, -0.1, 2.8, 0.35, 0.35, 0.35, "#d8701c"], [2.7, -0.1, 2.8, 0.35, 0.35, 0.35, "#d8701c"], [2, 1.15, 2.2, 0.25, 0.05, 0.3, INK], [2.6, 1.15, 2.2, 0.25, 0.05, 0.3, INK], [2.3, 1.15, 1.95, 0.25, 0.06, 0.15, "#ff8fb4"], [1.7, -0.25, 1.4, 1.5, 1.5, 0.25, HULL2]]];
+// The Mothership: big enough to need legs, with somebody at every window.
+const MOTHERSHIP = () => [[...[[3, 4], [14, 4], [4, 14], [13.4, 14.4]].flatMap(([x, y]) => [[x - 0.4, y - 0.4, 0, 1.8, 1.8, 0.4, GUNMETAL], [x, y, 0.4, 1, 1, 3.4, HULL2]]), ...disc(9, 9, 2.6, 5, 1.2, "#5a4a94"), ...disc(9, 9, 3.8, 9, 1.8, "#a98ff0"), ...disc(9, 9, 5.6, 7.4, 0.9, "#c9b4f8"), ...disc(9, 9, 6.5, 5, 0.8, "#8a72d4"), ...disc(9, 9, 7.3, 3.8, 2.8, "#8ff0e0"), ...disc(9, 9, 10.1, 2.6, 0.9, "#c4fbf0"), ...disc(9, 9, 11, 0.7, 0.8, "#ffe15a"),
+  ...row(4, i => [5.5 + i * 2, 18, 4.3, 1, 0.08, 0.8, ["#ffe15a", "#ff6ab0", "#ffe15a", "#ff6ab0"][i]]), ...row(4, i => [18, 5.5 + i * 2, 4.3, 0.08, 1, 0.8, ["#ff6ab0", "#ffe15a", "#ff6ab0", "#ffe15a"][i]]),
+  ...row(2, i => [[7.6 + i * 1.8, 12.8, 7.7, 1, 0.08, 1.5, LIMEY], [7.7 + i * 1.8, 12.88, 8.5, 0.3, 0.05, 0.4, INK], [8.2 + i * 1.8, 12.88, 8.5, 0.3, 0.05, 0.4, INK]]).flat(), [12.8, 8.4, 7.7, 0.08, 1.2, 1.6, LIMEY], [12.88, 8.5, 8.5, 0.05, 0.35, 0.45, INK], [12.88, 9.1, 8.5, 0.05, 0.35, 0.45, INK]]];
+const SATELLITE = () => [[[2.7, 0.5, 1, 1.4, 1.4, 1.8, "#ffc93c/scale"], [0, 0.9, 1.6, 2.5, 0.5, 0.9, "#2b56c8/pane/#dfe6f2"], [4.3, 0.9, 1.6, 2.5, 0.5, 0.9, "#2b56c8/pane/#dfe6f2"], [2.5, 1.1, 1.9, 1.9, 0.2, 0.2, "#ffffff"], [3, 0.8, 2.8, 0.8, 0.8, 0.4, "#ffffff", [-0.3, -0.3, -0.3, -0.3]], [3.25, 1.05, 0.3, 0.3, 0.3, 0.7, "#ff5a4a"]]];
+const CUBEARTH = () => [[[0, 0, 0, 8, 8, 8, "#3f8fe8"], [0, 0, 7.4, 8.02, 8.02, 0.62, "#ffffff"], ...picL(0.4, 8, 1, "..gg......../.ggggg...gg./ggggggg.gggg/.ggggg..gggg/..ggg....gg./...gg......./...ggg...g../....g..../........", { g: "#5cc25a" }, 0.6), ...picR(8, 0.4, 0.8, ".ggg......../ggggg..ggg../gggg..ggggg./.gg....ggg../............/...ggg....../..ggggg...../...gg.......", { g: "#54b852" }, 0.6), [1, 8.02, 5.9, 2.6, 0.05, 0.4, "#ffffff"], [4.4, 8.02, 3, 2.4, 0.05, 0.4, "#ffffff"], [8.02, 3, 4.7, 0.05, 2.8, 0.4, "#ffffff"]]];
+const RINGPLANET = () => [[[0, 0, 0, 6, 6, 3.6, "#e8784a"], [-0.01, -0.01, 1.6, 6.02, 6.02, 0.7, "#ffb07a"], [-2, -2, 3.6, 10, 10, 0.25, "#ffe0a0"], [-1.3, -1.3, 3.86, 8.6, 8.6, 0.02, "#d89a5c"], [0, 0, 3.9, 6, 6, 2.6, "#f08a58"], [-0.01, -0.01, 4.8, 6.02, 6.02, 0.6, "#ffc08a"]]];
+// A red one with craters, a striped one, and one that is all ice.
+const REDPLANET = () => [[[0, 0, 0, 5, 5, 5, "#d8583a"], ...[[0.6, 3, 1.3], [2.8, 1, 1.5], [3.2, 3.6, 0.8]].map(([x, z, s]) => [x, 5, z, s, 0.04, s, "#a83c28"]), ...[[0.8, 1.2, 1.1], [2.6, 2.8, 1.5]].map(([y, z, s]) => [5, y, z, 0.04, s, s, "#b8442e"]), [1, 1.4, 5, 1.6, 1.4, 0.04, "#b8442e"], [3.2, 2.8, 5, 1, 1, 0.04, "#b8442e"]]];
+const STRIPEPLANET = () => [row(6, i => [0, 0, i * 1.1, 6.6, 6.6, 1.1, ["#8a5ac8", "#ff8fc4", "#b888f0", "#ffd0e4", "#8a5ac8", "#ff8fc4"][i]])];
+const ICEPLANET = () => [[[0, 0, 0, 4.4, 4.4, 4.4, "#8fdcf4"], ...picL(0.2, 4.4, 0.4, "..a...a./.a..a.../a....aa./..aa...a/.a....a.", { a: "#e4fbff" }, 0.5), ...picR(4.4, 0.2, 0.4, ".a...a../...a..a./.aa....a/a...aa../..a...a.", { a: "#d4f4fc" }, 0.5), [0.8, 0.8, 4.4, 2, 1.2, 0.04, "#ffffff"]]];
+const ROCKLET = (s = 1, c = "#8d88a4") => () => [[taper(0, 0, 0.6 * s, 2.6 * s, 2.2 * s, 1.3 * s, c + "/grit", 0.5 * s), [0.3 * s, 0.3 * s, 0, 2 * s, 1.6 * s, 0.6 * s, "#6a6584/grit"], [1.2 * s, 2.02 * s, 0.9 * s, 0.6 * s, 0.05, 0.4 * s, "#5a5674"]]];
+const CRATER = (s = 1) => () => [[...disc(1.6 * s, 1.6 * s, 0, 1.6 * s, 0.35, "#d4d4e0"), ...disc(1.6 * s, 1.6 * s, 0.35, 1.15 * s, 0.03, "#8f8fa4")]];
+const MOONROCK = () => [[taper(0, 0, 0, 1.8, 1.5, 1.1, "#a9a9bc/grit", 0.35), taper(1.2, 0.8, 0, 1, 0.9, 0.7, "#bcbccc/grit", 0.2)]];
+const FISHER = () => [...MARTIAN("#5ac8b0")(), [[1.2, 0.5, 1, 1.8, 0.14, 0.14, WOOD], [2.9, 0.5, -1.4, 0.06, 0.06, 2.5, "#ffffff"], [2.65, 0.4, -2, 0.55, 0.2, 0.6, "#ffe15a"]]];
+const DECKLAMP = () => [[[0.1, 0.1, 0, 0.9, 0.9, 0.3, GUNMETAL], [0.4, 0.4, 0.3, 0.3, 0.3, 2.1, HULL2], [0.15, 0.15, 2.4, 0.8, 0.8, 0.8, GLOW]]];
+const CARGOBOX = (c = "#ff8a3c") => () => [[[0, 0, 0, 2, 2, 1.7, c + "/box"], [0.9, 0.3, 1.7, 1.2, 1.2, 1, "#6cc8f8/box"]]];
+const SPACEPLANT = () => [[[0, 0, 0, 2.4, 1.6, 0.8, "#ffffff"], [0.2, 0.2, 0.8, 2, 1.2, 0.1, "#7a5232"], ...soft(0.2, 0.4, 0.9, 0.8, 0.8, 1.1, LIMEY + "/leaf", 0.2), ...soft(1.3, 0.4, 0.9, 0.8, 0.8, 0.7, "#ff8fb4/leaf", 0.2)]];
+const STATIONTHINGS = { crate: CARGOBOX(), lamp: DECKLAMP, rock: ROCKLET(0.9), plant: SPACEPLANT, rocket: smaller(MOONROCKET, 0.42), flag: MOONFLAG(), rover: smaller(ROVER, 0.8), shuttle: smaller(SHUTTLE, 0.62), airlock: smaller(facing(AIRLOCK), 0.6), satellite: smaller(SATELLITE, 0.75), panel: smaller(SOLARWING, 0.75), "panel b": smaller(facing(SOLARWING), 0.7), dish: smaller(BIGDISH(), 0.75), "dish b": smaller(BIGDISH("#ffd9a8"), 0.6), reel: CABLEREEL(), "reel b": facing(CABLEREEL("#5a8cff")), plug: PLUGPOST(), martian: MARTIAN(), "martian b": facing(MARTIAN("#a4e85a", true)), saucer: parked(0.55), tank: smaller(FUELTANK(), 0.75), "tank b": smaller(FUELTANK("#2f7bff"), 0.65), pump: PUMP, corridor: smaller(CORRIDOR, 0.36), lander: smaller(MOONLANDER, 0.68), spacer: SPACER(), "spacer b": facing(SPACER("#e8402e")), "pod a": smaller(CREWPOD("#e8402e"), 0.62), cat: FLOATCAT, room: smaller(FLOATROOM, 0.72), earth: smaller(CUBEARTH, 0.4), ringed: smaller(RINGPLANET, 0.36), mothership: smaller(MOTHERSHIP, 0.26) };
+const onMoon = (x, y) => x > 88 && y > 88 || x > 93 && y < 72, STARRY = ["#141a44", "#171d4c", "#121739"];
+const STATIONLAND = { name: "Cube Station", seed: 31, top: 11, floor: -3, lo: -40, size: 300, out: -3, wide: 1.1, reach: 12,
+  land: [[105, 103, 15, 12.5, 1.4], [113, 95, 8, 8, 1.4], [79, 101, 6.5, 6.5, 1, "box"], [102, 80, 7, 6.5, 1, "box"], [79, 81, 7, 6, 1, "box"], [59, 101, 6.5, 6.5, 1, "box"], [79, 61, 7, 6.5, 1, "box"], [59, 81, 6.5, 6.5, 1, "box"], [59, 61, 6.5, 6.5, 1, "box"], [107, 60, 11, 10, 1.4], [39, 81, 7, 6.5, 1, "box"], [60, 44, 7, 6.5, 1, "box"], [41, 45, 3, 3, 1, "box"], [60, 30, 3, 3, 1, "box"], [34, 26, 13, 12, 1, "box"]],
+  nodes: WORLDS[7].nodes, links: WORLDS[7].links, active: (n, o) => o.paths[n],
+  // Walkways of white plates with a line of light down both sides. Nothing holds them up, and nothing has to.
+  bridge: (kind, along, n) => { const t = (x, y, z, w, d, h, c) => along ? [x, y, z, w, d, h, c] : [y, x, z, d, w, h, c]; return [[t(0.6, 0.1, -0.15, 0.78, 1.8, 0.24, n % 2 ? "#e9edf4" : "#cbd3e2"), t(0.6, 0, -0.15, 0.78, 0.16, 0.34, GLOW), t(0.6, 1.84, -0.15, 0.78, 0.16, 0.34, GLOW)]]; },
+  sea: (x, y, s, a, b) => { const q = rnd(a >> 1, b >> 1); return q > 0.994 ? "#ffffff" : q > 0.988 ? "#9fb4ff" : q > 0.985 ? "#ffd8a0" : clump(x, y, 8, 3) ? rnd(a >> 2, b >> 2) > 0.5 ? "#2c2362" : "#31276c" : clump(x, y, 11, 7) ? "#1b2a62" : STARRY[Math.floor(rnd(a >> 3, b >> 2) * 3)]; },
+  ground: (x, y, h, p, a, b, way, o, step) => {
+    const walk = p < (step ? 1.2 : 0.95) && (step || o.paths[way]), won = o.blooms.some(([i, j]) => Math.hypot(x - i, y - j) < 7);
+    if (onMoon(x, y)) return walk ? part(x + y * 0.5, 1.4) < 0.45 && part(x - y, 0.9) < 0.4 ? "#a4a4b8" : "#e6e6f0" : won && dab(x, y, 2.1, 0.24, 4) ? "#ffe15a" : dab(x, y, 3.4, 0.62, 5) ? dab(x, y, 3.4, 0.42, 5) ? "#8f8fa6" : "#dcdce8" : clump(x, y, 6, 3) ? grain(a, b, ["#a9a9bc", "#a2a2b6", "#b3b3c4"]) : grain(a, b, ["#bebece", "#b7b7c8", "#c8c8d6"]);
+    if (walk) return p > (step ? 0.98 : 0.74) ? "#6ff0ff" : part(x + y, 1.8) < 0.16 ? "#dbe3f0" : "#f6f9fd";
+    if (won && dab(x, y, 2, 0.2, 4)) return "#7dff9a"; const u = part(x, 2), v = part(y, 2); return u < 0.13 || v < 0.13 ? "#7f8aa6" : u < 0.4 && v < 0.4 ? "#c9d1e2" : (Math.floor(x / 2) * 3 + Math.floor(y / 2) * 5) % 7 < 2 ? "#a3aec6" : "#b2bcd2"; },
+  cliff: (t, z, h, right) => h > 1.2 ? z > h - 0.3 ? "#d4d4e2" : dab(t, z, 1.9, 0.42, 3) ? "#66668a" : z < -1.6 ? "#55557a" : part(z + Math.sin(t), 1.1) < 0.14 ? "#7a7a98" : "#8c8ca8" : z > h - 0.3 ? "#ffffff" : z > h - 0.5 ? "#6ff0ff" : z > -1.1 && z < -0.3 && part(t, 1.6) < 0.8 ? "#ffe27a" : z < -2.2 ? "#454e6a" : part(t, 3.2) < 0.12 || part(z, 1.6) < 0.1 ? "#6a7590" : "#929db6",
+  props: [["rocket", 109, 95.4, MOONROCKET], ["flag", 97, 94.6, MOONFLAG()], ["rover", 96, 108.6, facing(ROVER)], ["crater a", 107.4, 108.8, CRATER(1)], ["crater b", 114.6, 104, CRATER(0.8)], ["moon rock a", 116.4, 98.6, MOONROCK], ["moon rock b", 101, 112, MOONROCK], ["spacer a", 106.4, 101.4, facing(SPACER("#ff8a3c"))], ["sign", 98.6, 99, WAYSIGN],
+    ["shuttle", 75.4, 98, SHUTTLE], ["airlock", 83.4, 97, smaller(AIRLOCK, 0.62)], ["cargo a", 75, 105.4, facing(CARGOBOX())], ["cargo b", 83.6, 105.6, CARGOBOX("#ffc93c")],
+    ["solar a", 97.6, 77, SOLARWING], ["solar b", 102.4, 77, SOLARWING], ["solar c", 107, 77, SOLARWING], ["lamp a", 107, 84.4, DECKLAMP],
+    ["dish a", 75.4, 77.8, BIGDISH()], ["dish b", 83.6, 77.6, smaller(BIGDISH("#ffd9a8"), 0.82)], ["dish c", 75, 85, smaller(BIGDISH(), 0.55)], ["plant a", 84, 85.2, SPACEPLANT],
+    ["power", 55.6, 97.2, POWERPLANT], ["reel a", 55, 104.8, facing(CABLEREEL())], ["reel b", 63.4, 98, CABLEREEL("#5a8cff")], ["plug", 63.6, 105.4, PLUGPOST()],
+    ["saucer", 79, 57, parked(0.84)], ["martian a", 74.6, 59, MARTIAN(LIMEY, true)], ["martian b", 83.6, 58.4, MARTIAN("#a4e85a")], ["martian c", 75, 65.4, facing(MARTIAN("#5ac8b0"))],
+    ["tank a", 54.8, 77, FUELTANK()], ["tank b", 63.4, 77, smaller(FUELTANK("#2f7bff"), 0.9)], ["tank c", 55, 85.2, smaller(FUELTANK("#ffc93c"), 0.7)], ["pump", 63.6, 85.4, PUMP],
+    ["corridor", 55.2, 61, CORRIDOR], ["lamp b", 64, 57.4, DECKLAMP], ["cargo c", 63.6, 65.4, CARGOBOX("#8fdc62")],
+    ["lander", 106.6, 55, MOONLANDER], ["flag b", 100.4, 55.6, MOONFLAG("#e8402e")], ["spacer b", 111.4, 62, facing(SPACER())], ["crater c", 113, 57.4, CRATER(0.8)], ["crater d", 103, 67, CRATER(0.8)], ["moon rock c", 98.4, 65.6, MOONROCK],
+    ["pod a", 35.6, 77.4, CREWPOD("#e8402e")], ["pod b", 35.4, 85, smaller(facing(CREWPOD("#2f7bff")), 0.68)], ["spacer c", 44, 77.6, SPACER("#e8402e")], ["spacer d", 44, 86, SPACER("#2f7bff")],
+    ["float room", 64.4, 40.4, FLOATROOM], ["cat", 56, 41, FLOATCAT], ["spacer e", 56, 48.6, facing(SPACER("#ffc93c"))], ["lamp c", 65.4, 48.6, DECKLAMP],
+    ["mothership", 31, 22, smaller(MOTHERSHIP, 0.8)], ["martian d", 27.4, 34.4, facing(MARTIAN())], ["martian e", 41.6, 24.6, MARTIAN("#a4e85a", true)], ["martian f", 44.6, 26, MARTIAN("#5ac8b0")], ["fisher", 44.4, 35.6, FISHER], ["lamp d", 24, 36, DECKLAMP],
+    ...[["earth", 124, 76, CUBEARTH, -2], ["striped", 44, 112, STRIPEPLANET, -2], ["satellite a", 69, 91, SATELLITE, 0], ["satellite b", 91, 70, facing(SATELLITE), 1], ["satellite c", 48, 56, SATELLITE, 0], ["comet", 88, 46, ROCKLET(1.3, "#a99ad0"), 0], ["ringed", 84, 34, RINGPLANET, -2], ["red planet", 14, 60, REDPLANET, -2], ["ufo a", 70, 71.4, parked(0.5, "#ffb4d8"), 1], ["ufo b", 46, 66, parked(0.44, "#a8f0c8"), 2],
+      ["rock a", 90, 90.6, ROCKLET(0.8), -1], ["rock b", 69, 110, ROCKLET(1.2), -1], ["rock c", 118, 84, ROCKLET(1), 0], ["rock d", 49, 92, ROCKLET(1.1), -1], ["rock e", 91, 52, ROCKLET(0.9), -1], ["rock f", 71, 50, ROCKLET(1.2), -1], ["rock g", 50, 36, ROCKLET(0.9), 0], ["rock h", 27, 62, ROCKLET(1.4), -1], ["rock i", 24, 94, ROCKLET(1.1), -1], ["rock j", 90, 122, ROCKLET(1.3), -1], ["rock k", 126, 116, ROCKLET(1.1), -1], ["rock l", 70, 16, ROCKLET(1.2), -1], ["rock m", 12, 38, ROCKLET(1.2), -1], ["rock n", 122, 48, ROCKLET(1), -1], ["satellite d", 60, 118, facing(SATELLITE), 0], ["satellite e", 104, 40, SATELLITE, 0], ["ufo c", 20, 76, parked(0.6, "#ffd98a"), 1], ["ice planet", 112, 128, ICEPLANET, -2]].map(([n, x, y, make, z]) => [n, x, y, make, { afloat: 1, z }])] };
+const LANDS = [GARDEN, PIRATE, CANYON, MIDNIGHT, TEMPLE, EMBERLAND, KEYLAND, STATIONLAND];
 let landed = null, trek = null, picked = null;                // a stage just cleared, a walk under way, and the stage whose card is showing
 const hereAt = () => placeIn(save, worldNow(save));
 function trailNow(w = worldNow(save)) {
@@ -8592,7 +8820,7 @@ function showHelp() {
     <h2>Inspection</h2><p>${CONFIG.inspect.count} shapes come down a belt. Pass the ones that fold into a box and reject the rest before they reach the shredder. Only the number you get right counts. ${CONFIG.inspect.pass} right clears the rank, opens the next and earns a star. ${CONFIG.inspect.stars[0]} earns two, and all ${CONFIG.inspect.stars[1]} earns three.</p>
     <p>Every rank has a check of its own:</p><div class="floors">${CONFIG.inspectRanks.map((q, i) => `<p>${icon(INSPECT_KINDS[q.kind][0])}<span><b>${i + 1}. ${INSPECT_KINDS[q.kind][1]}.</b> ${inspectWords(i + 1)}</span></p>`).join("")}</div>
     <p>Where a customer's box is shown, a good shape has to match it with the print on the outside. The clock keeps running during a second try.</p>
-    <h2>Explorer</h2><p>Seven worlds, all open from the start, with no time limits. Tap a stage to walk to it, then Play. Clearing it opens the paths from it. Each stage has its world’s own rule and at most one other. A stage earns 2 gems with no hints, or 1 with any. The big job at the end mixes all of the world’s rules and earns its outfit. It opens at ${WORLDS[0].need} of that world’s gems, so the stages off to the side are worth a visit.</p>
+    <h2>Explorer</h2><p>Eight worlds, all open from the start, with no time limits. Tap a stage to walk to it, then Play. Clearing it opens the paths from it. Each stage has its world’s own rule and at most one other. A stage earns 2 gems with no hints, or 1 with any. The big job at the end mixes all of the world’s rules and earns its outfit. It opens at ${WORLDS[0].need} of that world’s gems, so the stages off to the side are worth a visit.</p>
     <p><b>Paper Garden.</b> New squares come up as you fold. The number on the soil is how many boxes to fold before a square is there. Squares with a flower grow back once after you use them.</p>
     <p><b>Pirate Cove.</b> The number on a square is how many boxes you can fold before a wave takes it. Fold a box with a life ring and the sea waits one turn. Some squares start flooded and dry out later. One island has falling lava instead.</p>
     <p><b>Clockwork Railway.</b> After every box you fold, rows on rails slide one square along their arrows. Rows with double arrows come back after the next box, and turntables make a quarter turn. A cut or join between a moving row and a still one only lasts until the next box. After you fold a box with a red light, nothing moves.</p>
@@ -8600,6 +8828,7 @@ function showHelp() {
     <p><b>Ninja Temple.</b> A slice starts at an edge or another cut and runs straight until it meets a gap, an edge or a cut. It can’t stop early or be mended, though Undo takes it back. To stop a slice early, make the cut it should stop at first. Every box you fold leaves a gap.</p>
     <p><b>Ember Mountain.</b> After every box you fold, each fire spreads one square up, down, left and right. Cuts don’t stop it, but gaps and wet squares do. Sparks show where it goes next. A box puts out the fires folded into it, up to ${SMOTHER} at once. Put a fire out while it’s small, or fold the paper beside it first so it has nowhere to go.</p>
     <p><b>Castle of Keys.</b> A square with a lock can’t be folded. After you fold a box with a key, all locks of its color open, and they stay open. A key can’t open a lock in its own box, and a lock in two colors needs both of its keys. Cutting doesn’t open anything. Leave each key a box with no locked squares in it.</p>
+    <p><b>Cube Station.</b> The blue edges of the paper join. Tap an arrow to slide the paper along: squares that go off one blue edge come on at the other, and join what is there. Slide as often as you like, before or after cutting. A box can be folded once all its squares are together. In Zero Gravity the orange edges join too. No sheet can be finished without sliding.</p>
     <p>The arrows beside a world’s name, or the list next to them, take you to another world.</p>
     <h2>Shift Change</h2><p>A board game for four. Roll the die to move, do jobs to earn boxes, and pass a truck to bank them. With Shift Change open on the home screen, How to Play goes through it step by step.</p>
     ${spaceTable()}
@@ -8837,6 +9066,7 @@ addEventListener("keydown", e => {
   if (!game) return document.body.className === "wardrobe" && e.code === "Escape" ? showTitle() : document.body.className === "records" && e.code === "Escape" ? showWardrobe() : titleKey(e);
   if (e.code === "Escape" || e.code === "KeyP") return paused ? resume() : pause();
   if (paused) return;
+  if (game.base && game.base.ring && /^Arrow/.test(e.code)) { e.preventDefault(); const xy2 = game.base.ring === "xy"; return game.slide(...({ ArrowLeft: xy2 ? [0, 1] : [-1, 0], ArrowRight: xy2 ? [0, -1] : [1, 0], ArrowUp: [-1, 0], ArrowDown: [1, 0] })[e.code]); }
   if (game.choose && game.picks !== 0 && !paused && !e.repeat) { const i = "ABCD".indexOf(e.code.replace("Key", "")), n = "1234".indexOf(e.code.replace("Digit", "")); if (i >= 0 || n >= 0) return game.choose(Math.max(i, n)); }
   if (e.code === "Space" && game.shift && !e.target.closest("button:not(.send)")) { e.preventDefault(); if (!e.repeat) startSend(); return; }
   const t = KEYS[e.code];
