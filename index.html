@@ -1098,29 +1098,31 @@ function solveBlade(cells, weights, rule, made, z, cuts) {
   };
   return go(all.length) ? answer : null;
 }
-// On Ember Mountain some squares are on fire. After each box, every fire spreads to all the squares it is joined to, so a cut stops it, and a wet square never burns.
+// On Ember Mountain some squares are on fire. After each box, every fire takes all the squares beside it, cut off or not, so only a gap or a wet square stops it.
+// (Until December 2026 a cut stopped it too, and it was enough to fence a fire off before every box and mend the cuts after.)
 // Folding a box puts out what burns in it, but no more than three squares. `fire` is what burns at the start, and `hot` what does now.
 const SMOTHER = 3;
-const spreads = (z, hot, s) => { const on = hot.filter(k => s.cells.has(k)), out = new Set(on); for (const k of on) for (const b of nbrs(k)) if (s.cells.has(b) && s.joined(k, b) && !(z.wet || []).includes(b)) out.add(b); return [...out]; };
-// How many boxes can go before this one, if it is cut off from everything else. The boxes with the least time go first.
-function burnTime(z, cells) {
-  const wet = z.wet || []; let on = cells.filter(k => z.hot.includes(k));
-  for (let n = 0; ; n++) { if (on.length > SMOTHER) return n - 1; const next = cells.filter(k => on.includes(k) || !wet.includes(k) && nbrs(k).some(b => on.includes(b))); if (next.length === on.length) return Infinity; on = next; }
-}
+const spreads = (z, hot, cells) => { const on = hot.filter(k => cells.has(k)), out = new Set(on); for (const k of on) for (const b of nbrs(k)) if (cells.has(b) && !(z.wet || []).includes(b)) out.add(b); return [...out]; };
+function hotAfter(z, folded) { const left = new Set(z.cells); let hot = z.fire; for (const b of folded) { for (const k of b) left.delete(k); hot = spreads(z, hot, left); } return hot; }
+// Every way to share out the paper is tried, until one has an order in which no box holds too much fire. What burns stays burning, so a box with too much is lost.
 function solveFire(cells, weights, rule, made, z) {
-  const all = [...cells], at = new Map(all.map((k, i) => [k, i])), spots = all.map(() => []), free = all.map(() => true), nets = [...made], got = []; if (all.length % 6) return null;
+  const all = [...cells], at = new Map(all.map((k, i) => [k, i])), spots = all.map(() => []), free = all.map(() => true), nets = [...made], got = [], cool = { ...z, hot: null }; if (all.length % 6) return null;
   FORMS.forEach((forms, net) => { if (ruleAllows(rule, made, net)) for (const form of forms) for (const k of all) {
     const [x, y] = xy(k), on = form.map(([a, b]) => at.get(key(x + a - form[0][0], y + b - form[0][1]))); if (on.some(i => i === undefined)) continue; const ks = on.map(i => all[i]);
-    if (ks.filter(q => weights.has(q)).length > 1 || boxFault(z, ks)) continue; const spot = { net, on, cells: ks, by: burnTime(z, ks) }; for (const i of on) spots[i].push(spot);
+    if (ks.filter(q => weights.has(q)).length > 1 || boxFault(cool, ks)) continue; const spot = { net, on, cells: ks }; for (const i of on) spots[i].push(spot);
   } });
-  const timely = () => [0, 1, 2, 3, 4].every(n => got.filter(s => s.by <= n).length <= n + 1);
-  const go = left => {
-    if (!left) return ruleMet(rule, nets);
-    let best = null; for (let i = 0; i < all.length; i++) if (free[i]) { const ways = spots[i].filter(s => s.on.every(j => free[j]) && ruleAllows(rule, nets, s.net)); if (!best || ways.length < best.length) best = ways; if (!best.length) return false; }
-    for (const s of best) { got.push(s); s.on.forEach(j => { free[j] = false; }); nets.push(s.net); if (timely() && go(left - 6)) return true; nets.pop(); s.on.forEach(j => { free[j] = true; }); got.pop(); }
-    return false;
+  const order = (boxes, hot, left) => {
+    if (!boxes.length) return []; if (boxes.some(b => b.cells.filter(k => hot.includes(k)).length > SMOTHER)) return null;
+    for (const b of boxes) { const rest = new Set(left); for (const k of b.cells) rest.delete(k); const then = order(boxes.filter(q => q !== b), spreads(z, hot, rest), rest); if (then) return [b, ...then]; }
+    return null;
   };
-  return go(all.length) ? got.sort((a, b) => a.by === b.by ? 0 : a.by - b.by).map(({ net, cells }) => ({ net, cells })) : null;
+  const go = left => {
+    if (!left) return ruleMet(rule, nets) ? order(got, z.hot, new Set(all)) : null;
+    let best = null; for (let i = 0; i < all.length; i++) if (free[i]) { const ways = spots[i].filter(s => s.on.every(j => free[j]) && ruleAllows(rule, nets, s.net)); if (!best || ways.length < best.length) best = ways; if (!best.length) return null; }
+    for (const s of best) { got.push(s); s.on.forEach(j => { free[j] = false; }); nets.push(s.net); const done = go(left - 6); if (done) return done; nets.pop(); s.on.forEach(j => { free[j] = true; }); got.pop(); }
+    return null;
+  };
+  const answer = go(all.length); return answer && answer.map(({ net, cells }) => ({ net, cells }));
 }
 // In the manor a box can only be folded where there is light. The lantern lights every square within three steps of it. It starts on one square, and after each box
 // it stands where that box was. A candle lights as far, for as long as it is on the paper.
@@ -1428,18 +1430,18 @@ const DOJO = [
 ];
 // On Ember Mountain the squares that burn set light to their neighbors after every box.
 const EMBER = [
-  ["First Alarm", [".aaa/.a.aa/aaa.aa/a.aaa/aaa.aaa/..aaa fire:////..x.x"]],
-  ["Campfire", ["...aaa/.aaa.a/.a.aaaa/aa..a.a/.a.aaaa/.aa.a fire://.....x/.x", "...aaa/aaaa.aaa/a.a...a/.aaaa/aa.a...a/.aaaaaaa/..a....a fire:/......x//..x"]],
-  ["Hot Springs", ["..aa.a/aaa.aaaa/a.aaa..a/aaa.aaa/.a..a.a/.a..aaa/......aa fire:/..x..x//x wet:..x/.......x///.x", ".aa.a.aa/.a.aaaa/.a.a..a/aaaa..a/...aaa/.aaa.aaa/...aaa fire://......x/.x//...x wet:.x/.....x////..x"]],
-  ["Hydrant Row", [".aaa..aa/.a.AaaA/aaaa..a/A.A..aa/aaaa..a/.a.aAaa/.....a fire://.x//..x skin:hydrant", ".aAaaa/.aAaaaaa/aa.a.A/a..a..a/...a.aaA/Aaaaaa/.a fire:/.x///......x skin:hydrant"]],
-  ["Hose Bridge", ["..aaaa/aaaaa/aa..a.a/aaaaa.a/a.a...a/..aaaaaa/.aa fire:/..x////..x tape:4,1|4,2;1,3|2,3;1,6|2,6;6,3|6,4;0,1|1,1 skin:hose", ".aaa/.a.aaaa/.aaaaaaa/aa.a..a/..aaaa/...a.aaa/...aaa fire:/...x/......x tape:6,2|6,3;2,2|3,2;3,4|3,5;3,0|3,1 skin:hose"]],
-  ["Red Helmets", ["..aaa/.aa.aaa/..aaa.a/..a.aaa/..aaa.aa/aaa.aaa/..aaa fire:/..x.x seals:/.....x/......x/..x.x//..x skin:helmet", "......a/.a...aaa/aaaaa.a/a.a.aaa/aaaaa..a/.a.aaaaa/.a...a fire:////...x/.....x seals:/.....x/x/..x.x//....x skin:helmet", "..aaa/aaa.aaa/.aaaa/.a..aaa/.a.aa.a/aaa.aaaa/....a..a fire:/..x///....x seals:/x/....x/.x...x//.....x skin:helmet"]],
-  ["The Geysers", ["..a.aa/.aaaaaaa/.a.a...a/aaaa..a/a.a..aa/aaaaaa/.a...a fire:/..x////.....x tags:.....6/.7..3.13//.3.7/..8...4/...25/.....1 skin:gauge", "...aaa/aaaa.aaa/aaaaaa/.aaa.a/.aaaaaa/..a..a/....aa fire:/.....x///.....x tags:/.316..64/3/.552.2/..3/..2/....53 skin:gauge", "..a..a/aaaaaaaa/.aa..aa/.aaa.aaa/aa.aaaa/.aaa..a fire:..x///..x...x tags:.....3/.46.52/.3/...3.1.6/.7...1/...6..3 skin:gauge"]],
-  ["Smoke Jumpers", ["...a..a/.aaa..a/...aa.aa/.a.a.aa/aaaaaa/.a.a.aaa/.aaaaa fire:/...x//.x///...x", "a..aaa/aaaa.aaa/.a.aaa/.aaa..a/...a..aa/.aaaaaa/..a...a fire:.....x//.....x///......x", ".aaa..a/.a.aaaa/aaaa..a/.a.a.aaa/.aaaa/a...a.aa/aaa.aaa/..aaa fire:/......x/..x//..x"]],
-  ["Fire Drill", ["...a/..aaa.a/.aa.aaaa/.aaa.a.a/.a.a.aaa/.a.aa.a/aaa.a.a fire://.....x//......x unlike", ".aaaaa/.a.a.aaa/aa.aaaaa/a.a.a.a/aaaaaaa/..a...a fire:...x//.....x///......x unlike", ".aaa..a/aaaaaaaa/.a..aaa/.a.aa.a/.aaa...a/...aaaaa/....a fire:/....x.x unlike"]],
-  ["Lava Falls", [".a....a/aaaaaaaa/a.a.a..a/aaaaaaaa/a...a..a/..aaaa/....a fire:/.x//.......x hues:.x....x/xxxxxxxx/o.o.x..x/...ooxxx/....o..x", ".a.aaaa/aa..a.a/.aa.aaaa/.a.aaa.a/aaaa.aaa/...aaa fire://......x//.....x hues:.x.xxxx/xx..x.x/.xx.xxxx/.o..xo.o/.o", "..aaa/aaa.a/.aaaaaaa/aa.a..a/.aa.aaa/.a.aaaa/..aa fire://....x//......x hues://.xo/xx/.xx.xoo/.x.xoo/..xx"]],
-  ["The Lookout", ["..aaa/aaa.aaaa/..a...a/.aaa/.a.aaaa/.aaa.aaa/aa..aa fire:/..x....x////..x wet:...xx//////.x", ".a..aaa/.aaaa.a/aaa.aaaa/a.a.a..a/aaaaaaa/.a..a/.a fire://.....x//..x..x", "...aaa/.aaaaaaa/.a.a..a/.aaa.aaa/aa.aaa.a/..a.a.aa/.aaaa.a/...a..a fire:/......x///.x.x wet:....x/.x//..x", "a......a/aaaaaaaa/.a.a.a.a/.aaaaaaa/..a.a..a/..aaaaa/aaa..a/..aaa fire:/.......x//.x.....x"]],
-  ["The Sleeping Dragon", ["a...a/aaaaaaaa/a..a.a.a/.aaaaaaa/..a..a.a/..a.aaaa/......a fire:/.....x////......x tape:4,0|4,1;5,5|6,5;0,0|0,1 skin:hose", ".aa..a/..aaaaaa/.aaa.a.a/aaaaaa/.aaaaa/.aaa.aa fire:.....x//.....x//..x tags:..2/.....4/...9...6/.48..6/...1.3/.6....1 skin:gauge", ".a...a/aaaa.a/.a.aaaa/aaaa.a/a.a..aa/aaaaaa/..aaa fire://....x/x//..x seals:/x/...x.x//.....x//..x skin:helmet", "....a/..a.aaaa/..aaaa.a/.aaa.a/aa.aaa/.a.a.aaa/.aaaaa fire:////...x/.....x hues:....x/..x.xxxx/..oxxx.x/..o..o/.....o", ".a.aa/.aA.aaa/aa..A.a/aaaaaaaA/aa.a...a/.A.Aa/.aaa fire:/....x///.x skin:hydrant"]]
+  ["First Alarm", [".a...a/.aa..a/aa..aaa/a.aaa.a/aaa.aaa/..aaa fire://....x/...x"]],
+  ["Campfire", ["..aaa/.aa.aaa/aa..a.a/a.aaaaa/aaa..a/..a..a fire:///....xx", "aa..a/.aaaaaa/.a.a..aa/.aaaaa/a..a.a/aaaa.aa/..a.aa fire:///..x///....x"]],
+  ["Hot Springs", [".aaa..a/..a.aaaa/..a.a..a/..aaaaa/a...a.aa/aaaaaaa/..a...a fire:///....x/......x wet:///...x/.......x/.x", ".aaaaa/.a.a.aaa/aaaaaa/.a.a..a/...aaaa/.aaa..a/..a...aa fire://..x///..x wet:/......x/.x////..x"]],
+  ["Hydrant Row", [".......a/aa..aAaa/.aaAa..a/..a.aAaa/...aA.aa/.aaa.Aaa/.a..aa fire:///......x///....x skin:hydrant", ".a..aaa/.a.aa.aA/.aa.a.a/..a.Aaa/a.A..A/aaAaaaa/a.....aa fire:///.....x//...x skin:hydrant"]],
+  ["Hose Bridge", ["a.....a/aaaaaaaa/a...a.a/.aaaa/.a.a..a/aaaaaaa/.a....aa fire:......x///..x tape:3,3|3,4;5,1|6,1;0,1|0,2;4,5|5,5;1,5|1,6 skin:hose", ".a..a/.a..aaaa/aaa.a.a/a..aaaa/a...a.a/aaaaaaaa/..a....a fire:///x//.....x tape:4,4|4,5;4,1|5,1;0,4|0,5;1,1|1,2;5,3|6,3 skin:hose"]],
+  ["Red Helmets", ["..a....a/aaaaaaaa/.a..a.a/...aaaa/aa..a..a/.aaaaaaa/.a..a fire:/....x/////....x seals:.......x/x//....x/x/......x skin:helmet", "..a.aa/.aaa.aaa/aa.aa.a/.aaa..a/.a.aaaa/.aaa..aa/.....aa fire:..x.x seals:/..x..x//..x...x/.....x skin:helmet", ".a...aa/aaaa..a/.a.a.aaa/.aaaaa.a/.a.a.aa/aaaa..a/..a...a fire:///..x//x seals:.....x/x/.....x/...x///..x skin:helmet"]],
+  ["The Geysers", ["...a/..aaa/..a.aaa/.aaaa.a/a.a..aaa/aaaaaa.a/..aa.aaa fire://......x////.....x tags:...3/..1/.....6/....1.4/..9...2/2.23...4/..6...7 skin:gauge", "a....a/aaaaaaaa/.aa.a.a/.aa.aaa/aaaaa.a/a...aaaa fire:/.......x///..x tags:6....2/.4....5/....3/....3.6/45.2/1...5.22 skin:gauge", ".a...aa/.a..aa/aa.aa..a/a...aaaa/a.aaa..a/aaa.aaaa/.a....a fire:///x//......x tags:.....3/....3/.1.4...3/......25/9/9...2/.1....8 skin:gauge"]],
+  ["Smoke Jumpers", ["..a...a/aaaaaaaa/a...a.a/.aaaaaa/aa..a.a/.a..aaa/.a.aa fire:/.....x//...x/......x", "....aa.a/.a..a..a/.a.aa.aa/aaa.a.a/a.aaa.a/aaa.aaa/..aaa fire:/.x///......x/......x", ".aa..a/aa.aaaaa/.a.a.a/.aaaa/.aa.aaa/aa..a.a/.a.aaaa/.aaa..aa fire:////..x.x///.......x"]],
+  ["Fire Drill", [".aaa/.a.aaaa/aa....aa/.a..a..a/..aaa.aa/aaa.aaa/..aaa.a fire:////......x/.x unlike", "..a..aa/.aaaa.a/..a.a.a/..aaaaaa/a..a..a/aaaa.aaa/a...aa fire:////...x/.....x unlike", "..a.aa/.aaa.aaa/..a..a.a/..a.aaaa/..a.a.a/aaaaaaaa/a......a fire:/.......x////......x unlike"]],
+  ["Lava Falls", ["a..aaa/aaaaaaaa/.a..aa/.aaa.aa/.a.a..a/.aaaa/aa.a fire:...x/////.x hues:....o/....x/.o..xo/.xo..xx/.x....x/.xo/xx", "..aaaa/.aa..aaa/aa..aaaa/.aaaa.a/.a.a.aa/aaaa.a/..a fire:...x///..x hues://....xooo/.ooxx.x/.x.x.xx/xxxx.x/..x", "...aaa/...a.aaa/aaaa.a/a.a.aaaa/aaa...a/.a..aaa/.aaaa fire:/......x////.x hues:...o/...x/xxxx.o/x.x.xxxx/xxx...o/.x....o/.xo"]],
+  ["The Lookout", [".aaa/.a.aaaa/aaaa..a/a.a..aaa/aaaa.a.a/.a..aaaa/....a fire:///......x/.x wet:/...x///x..x", "..aaa/aaa.aaa/..aaa/a...aaa/aaaaa.aa/.a..aaa/.aa...a fire://///....xx/..x", ".aa..aa/..aaa.a/....aaaa/aa...a.a/.aaaaaa/..a.a.a/aaa.aaaa/..aaa..a fire:///.....x/.x///...x wet:///.x/....x//..x/.......x", "..a..aa/aaaa.a.a/a..a.a.a/aaaaaaaa/aa.a..a/aa.aa.a/.aa.aa/.a...a fire://...x//xx"]],
+  ["The Sleeping Dragon", ["......a/aa.aaaa/.aaa..a/aaaa..a/.aaaaaa/.aaa.a/.a.aaa fire:////...x//.....x tags:......5/5.....3/..5...2/......5/..2...3/.361.2/.1.7 skin:gauge", ".aa.aa/aa.a.aaa/.aaaaa.a/.a.a.aaa/.a.aaa/.aaa/...aa fire:////...x.x seals:..x/...x..x//.....x/.x skin:helmet", "..aaaaaa/aaa.a.a/..aaaaa/a...a.aa/aaaaaaaa/a.....a fire:/......x/....x hues:...ooxxx/....x.x/..oxxxx/....o.xo", "a....a/aaaaaaa/aa.aa.a/.aa.aaaa/..a..a.a/..aaaaaa/......a fire:/......x//.....x tape:4,5|5,5;2,4|2,5;3,2|4,2;0,0|0,1;6,2|6,3 skin:hose", ".a..aa/Aaaa.Aaa/a..a..a/aaAa.aA/a..aaa/aaaA.a/a....a fire://x//.....x skin:hydrant"]]
 ];
 const WORLDS = [
   { id: "garden", name: "Paper Garden", outfit: 18, big: 11, bonus: 5, need: 18,
@@ -1909,7 +1911,7 @@ const packShift = s => JSON.stringify({ v: 1, mode: "factory", rank: s.rank, she
   lastBox: s.lastBox === -Infinity ? null : s.lastBox, ...(s.overtime ? { overtime: true, jam: s.jam } : {}), ...Object.fromEntries(SHIFT_NUMBERS.map(k => [k, s[k]])) });
 // `sheet` is null between two puzzles, and `made` lists the shapes of the boxes folded from it so far.
 // `folded` lists their squares, for the modes that can put a box back.
-const packRun = (run, sheet, made, left, folded, fires) => JSON.stringify({ v: 1, ...(run.day ? { mode: "daily", day: run.day, left, hints: run.hints } : run.world !== undefined ? { mode: "trail", world: WORLDS[run.world].id, n: run.stage, left, hints: run.hints, asked: run.asked } : run.sheet ? { mode: "sheet", n: run.sheet, left, hints: run.hints } : { mode: "training", rank: run.rank, date: run.date, order: run.order, later: [...run.later], mends: run.mends }), t: run.t, began: run.began, results: run.results, sheet: sheet && packSheet(sheet), made, folded, fires });
+const packRun = (run, sheet, made, left, folded) => JSON.stringify({ v: 1, ...(run.day ? { mode: "daily", day: run.day, left, hints: run.hints } : run.world !== undefined ? { mode: "trail", world: WORLDS[run.world].id, n: run.stage, left, hints: run.hints, asked: run.asked } : run.sheet ? { mode: "sheet", n: run.sheet, left, hints: run.hints } : { mode: "training", rank: run.rank, date: run.date, order: run.order, later: [...run.later], mends: run.mends }), t: run.t, began: run.began, results: run.results, sheet: sheet && packSheet(sheet), made, folded });
 const packJob = j => JSON.stringify({ v: 1, mode: "inspection", rank: j.rank, seed: j.seed, pay: j.pay, t: j.t, began: j.began, results: j.results, tried: j.tried });
 function readRound(text) {
   const must = ok => { if (!ok) throw Error("damaged"); }, num = (v, lo, hi) => { must(typeof v === "number" && v >= lo && v <= hi); return v; };
@@ -1978,10 +1980,10 @@ function readRound(text) {
       if (run.over || !raw.sheet) return { mode: "trail", left: raw.left === true, run, folded, made: [], sheet: null };
       const z = run.now;
       // Fold the same boxes again, to be sure that each could be made from what was up by then.
-      const fires = z.fire ? [z.fire] : undefined, now = () => fires ? { ...z, hot: fires[folded.length] } : carried(z, trainOf(z) ? movesAfter(z, folded) : 0);
-      for (const q of raw.folded) { const { cells } = bedAfter(z, folded), net = netId(new Set(q)); must(q.length === 6 && new Set(q).size === 6 && q.every(k => cells.has(k)) && net >= 0 && q.every(lightOn(z, folded)) && !boxFault(now(), q) && ruleAllows(z.rule, folded.map(b => netId(new Set(b))), net)); folded.push(q); if (fires) fires.push(burnt(z, fires[folded.length - 1], (raw.fires || [])[folded.length], bedAfter(z, folded).cells, must)); }
+      const now = () => z.fire ? { ...z, hot: hotAfter(z, folded) } : carried(z, trainOf(z) ? movesAfter(z, folded) : 0);
+      for (const q of raw.folded) { const { cells } = bedAfter(z, folded), net = netId(new Set(q)); must(q.length === 6 && new Set(q).size === 6 && q.every(k => cells.has(k)) && net >= 0 && q.every(lightOn(z, folded)) && !boxFault(now(), q) && ruleAllows(z.rule, folded.map(b => netId(new Set(b))), net)); folded.push(q); }
       const s = bedAfter(z, folded); for (const e of raw.sheet ? raw.sheet.cuts : []) { const [a, b] = e.split("|"); if (s.joined(a, b) && edgeKey(a, b) === e && !s.pinned(a, b)) s.cuts.add(e); }
-      return { mode: "trail", left: raw.left === true, run, folded, fires, made: folded.map(q => netId(new Set(q))), sheet: colored(raw.sheet, s) };
+      return { mode: "trail", left: raw.left === true, run, folded, made: folded.map(q => netId(new Set(q))), sheet: colored(raw.sheet, s) };
     }
     must(raw.mode === "training" && Number.isInteger(num(raw.rank, 0, RANKS)));
     const run = new RankRun(raw.rank, raw.rank ? 0 : num(raw.date, 1, 1e5));
@@ -1995,10 +1997,6 @@ function readRound(text) {
     }
     return { mode: "training", run, ...readPuzzle(raw, run.puzzles[run.at], paper, must) };
   } catch { return null; }
-}
-// What burned after a box, from a saved round: all that burned before it and is still there, and at most the squares beside that.
-function burnt(z, was, hot, cells, must) {
-  must(Array.isArray(hot) && new Set(hot).size === hot.length && hot.every(k => cells.has(k) && (was.includes(k) || !(z.wet || []).includes(k) && nbrs(k).some(b => was.includes(b)))) && was.every(k => !cells.has(k) || hot.includes(k))); return hot;
 }
 // The paper left of a puzzle, which must be part of that puzzle's own sheet.
 function readPuzzle(raw, puzzle, paper, must) {
@@ -3992,7 +3990,7 @@ const TWISTS = {
   turn: ["job_table", "Turntables", "After every box, a turntable goes a quarter of the way round."],
   lantern: ["job_lantern", "By Lantern Light", `Fold boxes only where it is light. The lantern lights ${LIGHT} steps, then moves to where each box was.`],
   blade: ["job_blade", "One Clean Slice", "Every slice runs straight on until it meets a gap, an edge or an earlier cut. There's no mending."],
-  fire: ["job_fire", "Spreading Fire", `Fire spreads after every box. A cut stops it. No box can hold more than ${SMOTHER} burning squares.`, `That box has more than ${SMOTHER} burning squares. Cut the fire off sooner.`],
+  fire: ["job_fire", "Spreading Fire", `Fire spreads after every box, even over cuts. Only gaps stop it. A box can hold ${SMOTHER} fires at most.`, `That box has more than ${SMOTHER} burning squares. Get to it before the fire spreads so far.`],
   wet: ["job_wet", "Wet Squares", "A wet square never burns, and fire can't get past it."],
   candles: ["job_candle", "Candles", `A candle lights ${LIGHT} steps around it, until it goes into a box.`],
   signals: ["job_signal", "Red Lights", "Fold a box with a red light on it and nothing moves that time."],
@@ -4055,7 +4053,7 @@ const EGS = {
   turn: () => [["", sample("oooo/opco/oyyo/oooo"), "At the Start"], ["yes", sample("oooo/oypo/oyco/oooo"), "1 Box Later"]],
   lantern: () => [["", sample("ooonn/oooon/ooonn", { marks: { "0,1": "lantern" } }), "At the Start"], ["yes", sample("o.ooo/....o/o.ooo", { marks: { "1,1": "lantern" } }), "1 Box Later"]],
   blade: () => [["", sample("oooo/oooo/oooo", { cut: [["0,0", "0,1"], ["1,0", "1,1"], ["2,0", "2,1"], ["3,0", "3,1"]] }), "Runs Right On"], ["yes", sample("oooo/oooo/oooo", { cut: [["0,0", "0,1"], ["1,0", "1,1"], ["1,0", "2,0"], ["1,1", "2,1"], ["1,2", "2,2"]] }), "Stops at a Cut"]],
-  fire: () => [["", sample("ooo/ooo", { marks: { "0,0": "fire" }, cut: [["1,0", "2,0"], ["1,1", "2,1"]] }), "At the Start"], ["", sample("ooo/ooo", { marks: { "0,0": "fire", "1,0": "fire", "0,1": "fire" }, cut: [["1,0", "2,0"], ["1,1", "2,1"]] }), "1 Box Later"], ["no", sample(CROSS, { marks: { "1,0": "fire", "0,1": "fire", "1,1": "fire", "2,1": "fire" } }), "Too Many"]],
+  fire: () => [["", sample("oo.o/oooo", { marks: { "1,0": "fire" }, cut: [["0,0", "1,0"], ["0,1", "1,1"]] }), "At the Start"], ["", sample("oo.o/oooo", { marks: { "0,0": "fire", "1,0": "fire", "1,1": "fire" }, cut: [["0,0", "1,0"], ["0,1", "1,1"]] }), "1 Box Later"], ["no", sample(CROSS, { marks: { "1,0": "fire", "0,1": "fire", "1,1": "fire", "2,1": "fire" } }), "Too Many"]],
   wet: () => [["", sample("oooo", { marks: { "0,0": "fire", "2,0": "wet" } }), "At the Start"], ["yes", sample("oooo", { marks: { "0,0": "fire", "1,0": "fire", "2,0": "wet" } }), "It Stops Here"]],
   candles: () => [["yes", sample("nooooon/ooooooo/nooooon", { marks: { "3,1": "candle" } }), "Lit"], ["no", sample("nnn.nnn/nn....n/nnn.nnn"), "Gone With Its Box"]],
   signals: () => [["", sample(CROSS, { marks: { "1,1": "lamp" } }), "Fold This"], ["yes", sample("ooo./ooo./ooo.", { marks: { "0,1": ">", "1,1": ">", "2,1": ">" } }), "Nothing Moves"]],
@@ -4270,7 +4268,7 @@ class SheetGame extends TrainingGame {
     const { back, run } = this;
     this.between = false; this.puzzle = run.now; base = "cut"; this.back = null; this.before = null;
     this.reset(); showTool();
-    if (back && back.sheet) { this.folded = back.folded; if (back.fires) this.fires = back.fires; setSheet(back.sheet, extent); if (sheet.tints) tint = new Map(sheet.tints.map(([k, n]) => [k, n % PAPERS.length])); sheet.tape = new Set(this.puzzle.tape); this.made = back.made; this.marks = []; this.looks = []; this.past = []; this.settle(); }
+    if (back && back.sheet) { this.folded = back.folded; setSheet(back.sheet, extent); if (sheet.tints) tint = new Map(sheet.tints.map(([k, n]) => [k, n % PAPERS.length])); sheet.tape = new Set(this.puzzle.tape); this.made = back.made; this.marks = []; this.looks = []; this.past = []; this.settle(); }
     const fresh = this.laws.filter(q => !this.met.has(q.name)); for (const z of run.puzzles.slice(0, run.at + 1)) for (const q of this.lawsOf(z)) this.met.add(q.name);
     if (!back && fresh.length) brief(run.at ? fresh.length > 1 ? "New Rules" : "New Rule" : this.title.split("<")[0], run.at ? fresh : this.laws, run.at ? [] : this.facts, run.at ? [["Go", resume]] : [["Start", resume], ["Back", () => this.quit()]]);
     else if (!back && run.at) this.arrive();
@@ -4476,26 +4474,18 @@ const BEDS = [{ carriers: ["bee", "robin"], more: ["berry", "daisy", "lady", "ca
   decor: () => [["truck", "bell", "spray"], ["fire", "tent", "pine"], ["geyser", "rocks", "sprouts"], ["hydrant", "truck", "buckets"], ["reel", "spray", "bell"], ["helmet", "hydrant", "buckets"], ["geyser", "sprouts", "rocks"], ["heli", "tent", "bell"], ["drill", "buckets", "reel"], ["rocks", "pine", "heli"], ["tower", "pine", "bell"], ["dragon", "truck", "hydrant"]],
   things: () => EMBERTHINGS
 }];
+const CINDER = [[".o.", "oyo", ".o."], { o: "#ff5a1e", y: "#ffd23c" }];
 const SPARKLET = [["..o..", ".oo..", ".oyo.", "ooyoo", "oyyyo", ".oyo."], { o: "#ff5a1e", y: "#ffe05a" }];
 const BUD = [["...g.g...", "...ggg..."], ["ggg...ggg", "gggg.gggg", ".ggggggg."]];
 class TrailGame extends SheetGame {
   constructor(run) { super(run); this.slot = TRAIL; this.look = "plan trail"; this.pictures = this.gems = true; this.duo = BEDS[run.world].duo; }
   // On the railway the squares move, so the puzzle is always as it is after the boxes so far.
-  // On Ember Mountain `fires` lists what burns after each number of boxes, as that depends on the cuts there were at the time.
-  get puzzle() { const z = this.base; if (z.fire) { const hot = this.fires && this.fires[this.folded.length] || z.fire; return this.blaze && this.blaze.hot === hot && this.blaze.first === z ? this.blaze : this.blaze = { ...z, first: z, hot }; } if (!trainOf(z)) return z; const t = movesAfter(z, this.folded); if (!this.nowAt || this.nowAt.first !== z || this.nowAt.moved !== t) this.nowAt = carried(z, t); return this.nowAt; }
+  // On Ember Mountain what burns follows from the boxes folded so far.
+  get puzzle() { const z = this.base; if (z.fire) { const f = this.folded || [], n = f.length, b = this.blaze; return b && b.first === z && b.n === n && b.last === f[n - 1] ? b : this.blaze = { ...z, first: z, n, last: f[n - 1], hot: hotAfter(z, f) }; } if (!trainOf(z)) return z; const t = movesAfter(z, this.folded); if (!this.nowAt || this.nowAt.first !== z || this.nowAt.moved !== t) this.nowAt = carried(z, t); return this.nowAt; }
   set puzzle(z) { this.base = z.first || z; }
   // In the temple a slice can spoil the last box that could be made, so that is looked at after each one.
   drew(was) { super.drew(was); if (!this.base.blade) return; const { rule } = this.puzzle; this.dead = !anyFits(sheet.cells, sheet.bombs, rule, this.made, this.puzzle, () => true, sheet.cuts); this.aim = null; say(); }
-  settle() { this.aim = this.breaks = null; super.settle(); }
-  pack() { const text = super.pack(); return this.base.fire && !this.between ? JSON.stringify({ ...JSON.parse(text), fires: this.fires.slice(0, this.folded.length + 1) }) : text; }
-  startOver() { const { fires, before } = this; super.startOver(); if (this.before && this.before !== before) this.before.fires = fires; }
-  // With fires about, a hint also shows what else has to be cut off so that nothing spreads: the other boxes of its answer that hold a fire.
-  showBox() { super.showBox(); if (!this.base.fire) return; const { hot } = this.puzzle; this.breaks = this.answer.filter(b => !b.every(k => this.guide.includes(k)) && b.some(k => hot.includes(k))); say(); redraw(); }
-  firebreaks() {
-    if (!this.breaks || !this.guide || this.between) return; const seen = new Set(); ctx.strokeStyle = "#1f5eff"; ctx.lineWidth = 4; ctx.setLineDash([8, 6]);
-    for (const b of this.breaks) for (const k of b) for (const q of nbrs(k)) { if (b.includes(q) || !sheet.cells.has(q) || this.guide.includes(q)) continue; const e = edgeKey(k, q); if (seen.has(e)) continue; seen.add(e); path(edgeEnds(e), false); ctx.stroke(); } ctx.setLineDash([]); return seen.size;
-  }
-  // The next slice of a hint, or null when the box is free or can't be got any more.
+  settle() { this.aim = null; super.settle(); }
   get slice() { if (!this.aim) { const q = this.guide && this.answer && slicesFor([...sheet.cells], sheet.cuts, this.answer.filter(b => b.every(k => sheet.cells.has(k))), this.puzzle.tape || []); this.aim = { lost: !q, next: q && q.slices[0] || null }; } return this.aim; }
   arrow() {
     if (!this.base.blade || !this.guide || this.between || stroke && stroke.cut) return; const { next } = this.slice; if (!next) return;
@@ -4530,7 +4520,7 @@ class TrailGame extends SheetGame {
   get facts() { const n = this.run.puzzles.length; return [n > 1 ? `${n} sheets, one after another, and no clock.` : `Use every square to make ${this.run.boxes} boxes. There is no clock.`]; }
   reset() {
     if (this.laid !== this.base) { this.layBed(this.base); this.tracks = null; } this.wash = this.shunt = this.stroll = null;
-    this.folded = []; this.fires = this.base.fire ? [this.base.fire] : null; this.flare = null; this.marks = []; this.looks = []; this.past = []; this.steps = []; this.goal = null; this.made = []; this.plan = this.puzzle.solution.map(s => s.net);
+    this.folded = []; this.flare = null; this.marks = []; this.looks = []; this.past = []; this.steps = []; this.goal = null; this.made = []; this.plan = this.puzzle.solution.map(s => s.net);
     setSheet(bedAfter(this.base, []), this.outline); this.settle();
   }
   // The next sheet of the stage comes up square by square.
@@ -4541,7 +4531,7 @@ class TrailGame extends SheetGame {
   grow() {
     if (trainOf(this.base)) return this.roll(movesAfter(this.base, this.folded.slice(0, -1)));
     if (this.base.fire) {
-      const n = this.folded.length, was = this.fires[n - 1], hot = this.fires[n] = spreads(this.base, was, sheet), on = hot.filter(k => !was.includes(k)); this.fires.length = n + 1; this.flare = calm.matches || !on.length ? null : { t: 0, on };
+      const n = this.folded.length, was = hotAfter(this.base, this.folded.slice(0, -1)), on = this.puzzle.hot.filter(k => !was.includes(k)); this.flare = calm.matches || !on.length ? null : { t: 0, on };
       if (on.length) sfx("flare"); else if (this.folded[n - 1].some(k => was.includes(k))) sfx("douse"); return;
     }
     if (darkIn(this.base)) { this.stroll = calm.matches || !sheet.cells.size ? null : { t: 0 }; if (sheet.cells.size) sfx("lamp", !!this.base.lantern); return; }
@@ -4563,7 +4553,7 @@ class TrailGame extends SheetGame {
     w.t += dt; if (w.t > (w.lava ? 520 + 90 * w.lost.length : 1250)) this.wash = null; return true;
   }
   putBack(quiet) { this.flare = this.wash = this.shunt = this.stroll = null; super.putBack(quiet); }
-  tip() { if (this.base.fire && !this.between) { if (this.guide && this.breaks && this.breaks.length) return "Cut along the blue lines too, so no fire can spread. Then fold the other dashed box."; if (this.dead && anyFits(sheet.cells, sheet.bombs, this.puzzle.rule, this.made, { ...this.puzzle, hot: null })) return "The fire has spread too far for another box. Undo takes the last one back."; }
+  tip() { if (this.base.fire && !this.between) { if (this.dead && anyFits(sheet.cells, sheet.bombs, this.puzzle.rule, this.made, { ...this.puzzle, hot: null })) return "The fire has spread too far for another box. Undo takes the last one back."; }
     if (this.base.blade && !this.between) { if (this.guide) return this.slice.lost ? "That slice went through a box you needed. Undo takes it back." : this.slice.next ? "Slice along the arrow to free the dashed box." : "The dashed box is free now. Fold it."; if (this.dead) return "No more boxes fit between those slices. Undo takes the last thing back."; } if (this.dead && darkIn(this.puzzle) && anyFits(sheet.cells, sheet.bombs, this.puzzle.rule, this.made, this.puzzle)) return "There's no light where the next box could go. Undo takes the last one back."; return this.dead && lostTo(this.puzzle, this.folded) ? `The ${this.puzzle.sea === "lava" ? "lava" : "sea"} took a square you needed. Undo brings it back.` : super.tip(); }
   place() { this.decor = null; }
   // The bed that the paper grows in, with a rim round it, and what is still to come up.
@@ -4705,6 +4695,7 @@ class TrailGame extends SheetGame {
       if (wet) return emblem(...STICKERS.wet.slice(1), a, b, n); if (f < 0.35) return;
       const [rows, dyes] = small ? SPARKLET : STICKERS.fire.slice(1); return emblem(rows, dyes, small && full ? a + view.w * 0.3 : a, b - (small && full ? 1 : 2) * n / ctx.k, f < 0.75 && !small ? 1 : n);
     }
+    const { hot } = this.puzzle; if (hot && !this.flare) for (const k of nbrs(c)) if (hot.includes(k) && sheet.cells.has(k)) { const [x, y] = xy(c), [X, Y] = xy(k), [a, b] = view.toScreen([x + 0.5 + (X - x) * 0.27, y + 0.5 + (Y - y) * 0.27, 0]); emblem(...CINDER, a, b, 1); }
     const { gone, tags = {}, seals = [], weights = [], sea } = this.puzzle, left = gone && gone[c] - seaAfter(this.puzzle, this.folded); if (!(left > 0)) return;
     const [x, y] = xy(c), full = tags[c] || seals.includes(c) || weights.includes(c), at = full ? 0.8 : sea === "lava" ? 0.5 : 0.62, [a, b] = view.toScreen([x + at, y + at, 0]), size = view.w > 66 && !full ? 2 : view.w > 38 ? 1.5 : 1, dark = sea === "lava" ? "#a02808" : "#12588e";
     ctx.label(left, a, b + 5 * size, size, left === 1 ? "#ffffff" : dark, left === 1 ? dark : "#ffffff");
@@ -4712,7 +4703,7 @@ class TrailGame extends SheetGame {
   // The wave itself, over everything, or the lava coming down.
   over() {
     if (this.shunt) this.rolling();
-    const w = this.wash; this.firebreaks(); super.over(); this.arrow(); if (!w) return;
+    const w = this.wash; super.over(); this.arrow(); if (!w) return;
     for (const c of w.lost) if (!this.hit(c)) { quad(square(c), paperOf(c)); this.damp(c); }
     if (w.lava) return w.lost.forEach((c, i) => {
       const f = (w.t - w.rocks[i]) / 330, [x, y] = xy(c), [a, b] = view.toScreen([x + 0.5, y + 0.5, 0]); if (f < 0) return;
@@ -8417,7 +8408,7 @@ function showHelp() {
     <p>On the Clockwork Railway the paper moves. After every box, a row on rails slides one square the way its arrows point. With double arrows it comes back after the next box, and a turntable goes a quarter of the way round. A cut or a join between a row that moves and one that doesn’t is only good until the next box. Fold a box with a red light on it and nothing moves that time.</p>
     <p>In Midnight Manor it is dark. You can only fold a box where there is light, though you can cut anywhere. The lantern lights every square within 3 steps of it, counting along the grid lines and not across corners, and after each box it moves to where that box was. A candle lights just as far, but its light is gone once its square goes into a box. So the order you fold in matters: don’t leave the lantern with nothing in reach.</p>
     <p>In the Ninja Temple the scissors are a sword. A slice starts at an edge or an earlier cut and runs straight on until it meets a gap, an edge or another cut. It can’t stop early and can’t be mended, though Undo takes it back. So the order you slice in matters: make a cut first where you want a later one to stop, and remember that every box you fold leaves a gap.</p>
-    <p>On Ember Mountain some squares are burning. After every box, each fire spreads to all the squares it is joined to, up, down, left and right. A cut stops it, and a wet square never burns. A box puts out the fires folded into it, but no more than ${SMOTHER} at once. So cut around a fire before you fold anything else, and fold the boxes with the most fire in them first.</p>
+    <p>On Ember Mountain some squares are burning. After every box, each fire spreads one square up, down, left and right. A cut won’t stop it, but a gap will, and a wet square never burns. The sparks show where it goes next. A box puts out the fires folded into it, but no more than ${SMOTHER} at once. So the order you fold in matters: put a fire out while it is small, or fold the paper beside it first and leave it nowhere to go.</p>
     <p>The arrows beside a world’s name, or the list next to them, take you from one world to another.</p>
     <h2>Shift Change</h2><p>A board game against three of the locals. Roll the die to move, do jobs to earn boxes, and pass a truck to bank them. With Shift Change open on the home screen, How to Play goes through it step by step.</p>
     ${spaceTable()}
