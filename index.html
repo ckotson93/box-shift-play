@@ -167,7 +167,7 @@ kbd { font: inherit; display: inline-block; min-width: 26px; padding: 2px 7px 0;
 .modes button { background: var(--mode); box-shadow: inset 0 5px var(--lit), inset 0 -7px var(--low); }
 /* ---- shift change ---- */
 .hd { display: flex; align-items: center; justify-content: space-between; gap: 10px; } .hd h1 { margin: 0; } .hd .small { display: flex; flex: none; margin: 0; } .hd .icon { padding: 0; } #law { color: var(--red); line-height: 1.1; min-height: 1.1em; }
-tr.you td { background: #fff3a8; } .bar { display: grid; grid-template-columns: 48px minmax(0, 1fr) 48px 54px; gap: 6px; } .bar > * { min-width: 0; min-height: 0; height: 48px; padding: 0 0 5px; } .bar button { display: grid; place-items: center; } .bar div { display: grid; align-content: center; padding: 0 4px 2px; background: var(--card); box-shadow: inset 0 0 0 2px var(--ink); white-space: nowrap; } .bar b { line-height: 1; } .bar small { font-size: 15px; line-height: 1.1; color: var(--ink); margin: 0; }
+tr.you td { background: #fff3a8; } .bar { display: grid; grid-template-columns: 48px minmax(0, 1fr) 48px 54px; gap: 6px; } .bar > * { min-width: 0; min-height: 0; height: 48px; padding: 0 0 5px; } .bar button { display: grid; place-items: center; } .bar div { display: grid; align-content: center; padding: 0 4px 2px; background: var(--card); box-shadow: inset 0 0 0 2px var(--ink); white-space: nowrap; } .bar b { line-height: 1; } @media (max-width: 440px) { .bar b.long { font-size: 18px; } } @media (max-width: 390px) { .bar b.long { font-size: 16px; } } @media (max-width: 350px) { .bar b.long { font-size: 14px; } .bar:not(.lone) { grid-template-columns: 38px minmax(0, 1fr) 38px 42px; gap: 4px; } } @media (max-height: 500px) and (max-width: 760px) { .bar b.long { font-size: 14px !important; } } @media (max-width: 390px), (max-height: 500px) and (max-width: 760px) { .stop small:has(.many) { gap: 7px; } .stop .laws.many { gap: 4px; } } @media (max-width: 350px), (max-height: 500px) and (max-width: 760px) { .stop small:has(.many) { font-size: 13px; gap: 4px; } .stop .laws.many { gap: 1px; } } .bar small { font-size: 15px; line-height: 1.1; color: var(--ink); margin: 0; }
 .seats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; } .seats button { min-width: 0; min-height: 0; height: 102px; padding: 7px 4px 8px; display: grid; justify-items: center; align-content: space-between; background: color-mix(in srgb, var(--seat) 30%, #fff); box-shadow: inset 0 0 0 4px var(--seat); line-height: 1; } .seats canvas { width: 54px; height: 54px; } .seats b { font-size: 16px; white-space: nowrap; } .seats small { font-size: 14px; line-height: 1; color: var(--ink); white-space: nowrap; margin: 0; }
 .picks { display: grid; grid-template-columns: 62px repeat(3, minmax(0, 1fr)); gap: 6px; align-items: center; } .picks.four { grid-template-columns: 62px repeat(4, minmax(0, 1fr)); } .picks b { text-align: left; } .picks button { min-width: 0; min-height: 0; height: 40px; padding: 0 0 4px; } .picks [aria-pressed="true"], .faces [aria-pressed="true"], .seat .row [aria-pressed="true"] { background: #42b4f0; box-shadow: inset 0 5px #a5dcfa, inset 0 -7px #1b78ad; }
 .start { display: grid; gap: 6px; } .start.two { grid-template-columns: 1fr 1fr; } .start button { min-width: 0; min-height: 0; height: 52px; padding: 0 4px 6px; line-height: 1; } .start small { display: block; font-size: 15px; color: inherit; margin-top: 2px; } #onward, .start:not(.two) #begin { background: #1f7a45; color: #fff; box-shadow: inset 0 5px #4fae76, inset 0 -7px #0f4c29; }
@@ -745,7 +745,8 @@ class View {
     const c = Math.sqrt((1 - ratio * ratio) / 2);
     this.toEye = [c, c, ratio];
   }
-  toScreen([x, y, z = 0]) {
+  toScreen(p) {
+    const [x, y, z = 0] = this.nudge ? this.nudge(p) : p;
     return [this.ox + (x - y) * this.w / 2, this.oy + (x + y) * this.h / 2 - z * this.up];
   }
   toGrid(px, py) {
@@ -924,6 +925,7 @@ const FORMS = NETS.map(n => [...orientations(n).values()]);
 // come in an order they can be folded in: none may use a square before it is up. Where there is a tide, none may use one after the sea has taken it (`gone`),
 // and `ticks` is how far the sea has got so far.
 function solveNets(cells, weights = new Set(), rule = null, made = [], z = null, bulbs = new Set(), ticks = made.length) {
+  if (trainOf(z)) return solveTrain(cells, weights, rule, made, z, ticks);
   const soon = z && z.wave ? Object.keys(z.wave).filter(k => z.wave[k] > made.length) : [], all = [...cells, ...soon], at = new Map(all.map((k, i) => [k, i])), heavy = all.map(k => weights.has(k)), nets = [...made], room = Uint8Array.from(all, k => bulbs.has(k) ? 2 : 1);
   const gone = z && z.gone, extra = gone ? all.length - 6 * (z.boxes - made.length) : z && z.spare || 0, total = all.length + bulbs.size - extra, wait = all.map((k, i) => i < all.length - soon.length ? 0 : z.wave[k] - made.length), late = new Uint8Array(100); if (total % 6 || extra < 0) return null;
   const due = all.map(k => gone && gone[k] !== undefined ? gone[k] - ticks : 99);
@@ -972,7 +974,56 @@ function inTime(list) {
 }
 const stills = (z, box) => !!(z && z.float) && box.some(k => z.float.includes(k));
 // How far the sea has come after these boxes: one step for each, but for those that held it back.
-const seaAfter = (z, folded) => folded.length - (z.float ? folded.filter(q => stills(z, q)).length : 0);
+const seaAfter = (z, folded) => trainOf(z) ? movesAfter(z, folded) : folded.length - (z.float ? folded.filter(q => stills(z, q)).length : 0);
+// On the railway some squares move after each box. `rails` has a letter for each row: > and < slide one square a time that way, s and z go out and back.
+// `turn` lists turntables of two squares by two, by their top corner, which go a quarter of the way round. A square's home is where it starts, and marks are
+// kept by home. `spotAt` is where a square is after so many moves, and `homeOf` the other way about. A box with a red light on it (`signals`) holds everything still.
+const trainOf = z => !!z && !!(z.rails || z.turn), rowMove = (z, y, t) => { const c = z.rails && z.rails[y]; return c === ">" ? t : c === "<" ? -t : c === "s" ? t % 2 : c === "z" ? -(t % 2) : 0; };
+const tableAt = (z, x, y) => (z.turn || []).find(([a, b]) => x >= a && x < a + 2 && y >= b && y < b + 2);
+function spun(z, k, t) {
+  const [x, y] = xy(k), on = tableAt(z, x, y); if (!on) return key(x + rowMove(z, y, t), y);
+  let [a, b] = [x - on[0], y - on[1]]; for (let i = 0; i < (t % 4 + 4) % 4; i++) [a, b] = [1 - b, a]; return key(on[0] + a, on[1] + b);
+}
+const spotAt = (z, k, t) => spun(z, k, t), homeOf = (z, k, t) => { const [x, y] = xy(k); return tableAt(z, x, y) ? spun(z, k, -t) : key(x - rowMove(z, y, t), y); };
+const moves = (z, k) => { const [x, y] = xy(k); return !!rowMove(z, y, 1) || !!tableAt(z, x, y); };
+// How many times everything has moved once these boxes are folded.
+function movesAfter(z, folded) { z = z.first || z; let t = 0; for (const q of folded) if (!(z.signals && q.some(k => z.signals.includes(homeOf(z, k, t))))) t++; return t; }
+// The puzzle with its marks where they are after `t` moves. `first` is the puzzle as it began.
+function carried(z, t) {
+  if (!trainOf(z)) return z; z = z.first || z; const to = k => spotAt(z, k, t), list = l => l && l.map(to), book = o => o && Object.fromEntries(Object.entries(o).map(([k, v]) => [to(k), v]));
+  return { ...z, first: z, moved: t, cells: z.cells.map(to), weights: list(z.weights), seals: list(z.seals), signals: list(z.signals), tags: book(z.tags), hue: book(z.hue), tape: z.tape && z.tape.map(e => edgeKey(...e.split("|").map(to))) };
+}
+// The homes of all the squares in these boxes.
+function homesUsed(z, folded) { z = z.first || z; return folded.flatMap((q, i) => { const t = movesAfter(z, folded.slice(0, i)); return q.map(k => homeOf(z, k, t)); }); }
+// Every box that could be made from these homes in the next `n` moves, as { net, on, ticks, still }: `ticks` says after which of those moves.
+function trainSpots(z, homes, n, now, weights) {
+  const at = new Map(homes.map((k, i) => [k, i])), found = new Map();
+  for (let t = 0; t < n; t++) { const here = new Map(homes.map((k, i) => [spotAt(z, k, now + t), i])); FORMS.forEach((forms, net) => { for (const form of forms) for (const k of here.keys()) {
+    const [x, y] = xy(k), on = []; for (const [a, b] of form) { const i = here.get(key(x + a - form[0][0], y + b - form[0][1])); if (i === undefined) break; on.push(i); }
+    if (on.length < 6 || on.filter(i => weights.has(homes[i])).length > 1) continue; const id = net + " " + [...on].sort((a, b) => a - b).join(); if (found.has(id)) { found.get(id).ticks.push(t); continue; }
+    if (!boxFault(z, on.map(i => homes[i]))) found.set(id, { net, on, ticks: [t], still: !!z.signals && on.some(i => z.signals.includes(homes[i])) });
+  } }); }
+  return [...found.values()];
+}
+// Give each of these boxes a move to be made after, or null if they can't all be. Each move needs one box; those with a red light fit in between.
+function timetable(list, whole) {
+  const run = list.filter(s => !s.still), m = whole ? run.length : Infinity, taken = new Map();
+  const seat = (s, tried) => s.ticks.some(t => { if (t >= m || tried.has(t)) return false; tried.add(t); if (!taken.has(t) || seat(taken.get(t), tried)) { taken.set(t, s); return true; } return false; });
+  for (const s of run) if (!seat(s, new Set())) return null;
+  const halts = list.filter(s => s.still).map(s => [s.ticks.find(t => t <= m), s]); if (halts.some(h => h[0] === undefined)) return null;
+  return [...halts.map(([t, s]) => [t, 0, s]), ...[...taken].map(([t, s]) => [t, 1, s])].sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+}
+function solveTrain(cells, weights, rule, made, z, now) {
+  z = z.first || z; const homes = [...cells].map(k => homeOf(z, k, now)), n = homes.length / 6; if (n % 1) return null;
+  const spots = trainSpots(z, homes, n, now, new Set([...weights].map(k => homeOf(z, k, now)))), near = homes.map((_, i) => spots.filter(s => s.on.includes(i))), free = homes.map(() => true), nets = [...made], got = []; let answer = null;
+  const go = left => {
+    if (!left) return ruleMet(rule, nets) && !!(answer = timetable(got, true));
+    let best = null; for (let i = 0; i < homes.length; i++) if (free[i]) { const ways = near[i].filter(s => s.on.every(j => free[j]) && ruleAllows(rule, nets, s.net)); if (!best || ways.length < best.length) best = ways; if (!best.length) return false; }
+    for (const s of best) { got.push(s); if (timetable(got, false)) { s.on.forEach(j => { free[j] = false; }); nets.push(s.net); if (go(left - 1)) return true; nets.pop(); s.on.forEach(j => { free[j] = true; }); } got.pop(); }
+    return false;
+  };
+  return go(n) ? answer.map(([t, , s]) => ({ net: s.net, cells: s.on.map(i => spotAt(z, homes[i], now + t)) })) : null;
+}
 // Whether any box at all could still be made from these cells.
 function anyFits(cells, weights = new Set(), rule = null, made = [], z = null) {
   const has = new Set(cells);
@@ -1115,11 +1166,13 @@ function readSheet(text) {
     const [what, how] = q.split(":"), marks = []; z.twist = [...(z.twist || []), what];
     if (what === "tape") { z.tape = how.split(";"); continue; }
     if (what === "order") { nets = how.split(",").map(Number); continue; }
+    if (what === "rails") { z.rails = how; z.twist.pop(); if (/[<>]/.test(how)) z.twist.push("rails"); if (/[sz]/.test(how)) z.twist.push("shuttle"); continue; }
+    if (what === "turn") { z.turn = how.split(";").map(q => q.split(",").map(Number)); continue; }
     if (what === "skin") { z.skin = how; z.twist.pop(); continue; }
     how.split("/").forEach((row, y) => [...row].forEach((c, x) => { if (c !== ".") marks.push([key(x, y), c]); }));
     if (what === "tide" || what === "lava") { z.sea = what; z.gone = Object.fromEntries(marks.map(([k, c]) => [k, +c])); }
     else if (what === "tags") z.tags = Object.fromEntries(marks.map(([k, c]) => [k, +c]));
-    else if (what === "bulbs" || what === "float") z[what] = marks.map(m => m[0]);
+    else if (what === "bulbs" || what === "float" || what === "signals") z[what] = marks.map(m => m[0]);
     else if (what === "hues") { z.hue = Object.fromEntries([...cells, ...Object.keys(z.wave || {})].map(k => [k, 0])); for (const [k, c] of marks) z.hue[k] = c === "o" ? 2 : 1; if (!how.includes("o")) blend({ ...z, cells }); }
     else z[what === "seals" ? "seals" : "dots"] = marks.map(m => m[0]);
   }
@@ -1199,6 +1252,20 @@ const COVE = [
   ["Jolly Roger", [".a..aa/.a.a.a/aaaaaaa/a.a.aaa/aaa.a.a/.a.aaaa/.a....a tide:.....1//.....2//..4.4/......2/......4", ".a/.aaaa/aaa.aaaa/a.a.a..a/aaa.aaaa/..aaa.a/aaaaaaa/.a...a tide:/..12///4...5/....2/......3", "..aaaa.a/aaaaa.aa/a...aaa/.aaaaa/aa.aa.a/.a.aaaa/.aaa..aa tide:/......3/.....3/....1//...4/.44", "..aaaaa/aaaaaaaaa/aa..a..aa/aa.aaa.aa/.aaa.aaa/..aaaaa/..aaaaa tide:....2/.1......5/3.......5/.....6"]],
   ["Captain's Chest", [".aaaaaa/.aaaaa/aa.a.a/a.aa.a/aaaaa/a..aaa/aaaa.aa/.a...a tide:..33.5/.3//2/.5/...4/2..1 seals:.x//.....x/...x/...x/x/.....x skin:chest", "...aa.a/..aaaaa/.aaaaa/aaa.aa/a.aaaaa/aaa.a.a/.aaaaa/.aa tide:...1/...24/.....2//...5///..5 tags:......6/..5...1/.23.3/.23..8/6.5...2/4/..2.26 skin:coin", "..aaa/aaa.a.a/.aaaaaa/.a.aaa/.aaa.a/aa.aa/aaa.aaa/..aaaa tide:....1/2/....3///42//....5 tape:4,6|5,6;1,3|1,4;3,2|3,3;4,3|5,3;1,1|2,1;0,6|1,6 skin:rope", "a.....a/aaAaaaa/.a.a.A/.aaaAaa/..a.a.A/.aAaaaa/aaa.aa/..Aaaa tide:2/4/...3/..5..5///..5/...5.1 skin:anchor", "..aa..a/aaaaaaaa/a.aaa..a/.aa.aaaa/.aa...a/.aaaaa/...aaaaa/.......a tide:/1/3.22...3////.....3/.......3 float:/.x///.x"]]
 ];
+const RAILWAY = [
+  ["All Aboard", [".....a/..aaaa/.aa/aaaaaa/.a.a.a/.aaa.a/...aaaa rails:..>"]],
+  ["Two Tracks", [".a...a/.aaa.a/aa.aaaa/.aaaa.a/....aa/...aaa/..aa rails:....<<", "..a/..aaaa/a..a/aaaa/a.a...a/aaaaaaa/a..aa rails:..>>"]],
+  ["There and Back", ["....aa/..aaa/a..a/aaaaaa/aa...a/.aaa.a/..aa.aa rails:....sz", "aa...aa/.a.aaa/.aaa..aa/.a.aaaa/aa..a.a/.a.aaaa/.aa.a rails:...z.s"]],
+  ["Lost Luggage", [".aa.aa/.a..a/aa..a/.aaaa.a/aaaaaaa/..aaa rails:...z seals:.....x//x/......x/x skin:case", "aaa...a/..aaaaa/.a.aa/aaaaaa/a...aa/..aaaaa/aaa..a rails:..s..z seals:x/......x///x/..x..x skin:case"]],
+  ["Tickets, Please", ["aa..a/.aaaaa/.a..a/aa.aa/.a.aa/.a..a/aaa.aa rails:...s tags:5/..5.53//....2/....2/.8/..2.8 skin:ticket", ".aa..aa/.a....a/aa..a.aa/.aaaaaaa/.a...aaa/...aaaa/..aa.aa rails:...z.z tags:.5...4/.3....1/2......5/...6/.4....1/...45.3/...1..6 skin:ticket"]],
+  ["Red Lights", ["....aa/...aaa/.aaa.aa/aa.aa.a/.aaa.a/.a.aaa/...a rails:.s..z signals://///.x", "..aaaa/.aa..aa/..a..a/aaa.aa/.aa..a/.a..aaa/.a....a rails:...s signals://..x"]],
+  ["Coupled Up", ["..a..aa/.aa.aaa/aaaaa/a.aaa/..a.a/aaa.aa rails:.z...s tape:3,3|4,3;0,5|1,5;1,1|2,1 skin:link", "a..aa/aaaaa/.a.a.aa/.aaa.aa/aa.aaaa/.aaa.a/...aaa rails:..z..s tape:3,4|4,4;2,1|3,1;2,5|3,5;3,0|4,0;4,6|5,6 skin:link", "....aaa/aaaaa.aa/..a.a.a/.a..aaa/.a..a..a/.aaaa.aa/.aaa.aa/..aaaaa rails:..z...z tape:4,0|4,1;4,4|4,5;1,1|2,1;5,7|6,7;2,6|3,6 skin:link"]],
+  ["Coal Stop", ["..aaa/..a.aa/.Aa..Aa/aa..Aa/aa..aa/.aa..a/.A...aa rails:...s skin:coal", "..aAaa/aaa..aAa/.a.Aa..a/.aaa...a/.a.aAaaa/aaaAa/...a rails:..z..s skin:coal", "...aa..a/.aaA.aAa/aa.aaA/aAaa.a/a.Aa.a/.aa.aaa/aa rails:..ss skin:coal"]],
+  ["The Turntable", [".aaaa/.a..aaa/aaa/..aaaa/.aaa.a/aa...aa/......a turn:2,3", "......a/..aaaaa/.aaa...a/.a..aaaa/aaaaa..a/aaa.aaa/..aaa turn:2,4;1,1", ".a/.aaaaa/...a.aa/.aaa.aaa/.a.aaa.a/aaaa.aa/.a.aaa turn:4,4;2,3"]],
+  ["Two Liveries", [".a...aa/.aa...a/..aa..aa/aaa..aa/..aaaaaa/...aa.a rails:...s hues:.x...xx/.xx...x/..xx..xx/..o..xx/...ooxxx/....o.x", "..aaa.a/aaaa..aa/aaaa.aa/...aaa/.a.aaaa/aaaaa/...a rails:..s.z hues:..xox.x/xxx...xx/.o...xx/....ox/.....o", "a.....aa/aa..aaa/.aa.aa/aa...aa/.aaaaa/aaaa.aaa/aa...aa/.aa.aa rails:...sz.s hues:......xx/....xxx/....xx/oo...xx/..xxxx/..xx.xxx/.x...xx/.o..xx"]],
+  ["Express Line", ["a......a/aaaaaaaa/....a.a/....a.a/.a.aaaa/aaaaa.a/..a.aaaa rails:..<..s", "aa/aaa...a/.aaa.aa/...aaaaa/.a..aa.a/.aaaa.a/aa.aaaaa/.aaa..a rails:.s.zz", ".aa..aaa/.a...a.a/aa.aaaaa/.aaaaa.a/.aa...a rails:...z"]],
+  ["Midnight Express", ["..a..a/aaaa.aaa/.a.aaaa/.aaa..a/.aa.aaaa/aa.aa.a/.a...aaa/.aa...a rails:..z.z seals:/...x...x//.x....x/.......x/x skin:case", "...aaa/.aaaaaa/aa.aaa/.aaa.a/aaaaaaa/a...a.a/aa..aaa/.a.aa rails:.z..z tags:...5/...5/.5...2/..4..8/2.13.7/3/....7/.5.3 skin:ticket", "..a/aaa..a/a.aaaa/aa..a.aa/..aaaaaa/aa.aa..a/aaa..aaa/..aaaa rails:.ss.z tape:4,4|5,4;2,4|3,4;0,1|1,1;6,3|7,3;7,5|7,6 skin:link", "..aa..A/aaa.aaaa/..Aa.a.a/aaaA.aaa/.a.aa.a/..a.a.AA/..Aaaaaa/....a rails:.....zz skin:coal", "a.....a/aa.aaaaa/.a..a.a/.aaaaaa/.a.aaa/aa.a.aaa/a.aa..a/a..aa.a rails:...zs signals:/......x"]]
+];
 const WORLDS = [
   { id: "garden", name: "Paper Garden", outfit: 18, big: 11, bonus: 5, need: 18,
     nodes: [[95, 98], [80, 94], [95, 76], [80, 76], [64, 66], [58, 94, "bonus"], [42, 66], [64, 46], [63, 28], [51, 46], [51, 28], [30, 28, "big"]],
@@ -1220,10 +1287,14 @@ const WORLDS = [
   { id: "cove", name: "Pirate Cove", outfit: 21, big: 11, bonus: 8, need: 18,
     nodes: [[98, 96], [86, 96], [98, 68], [66, 96], [87, 39.5], [66, 68], [34, 101], [38, 64], [50, 13, "bonus"], [62, 39.5], [34, 38], [34, 27, "big"]],
     links: [[0, 1, ""], [0, 2, "rope"], [1, 3, "rope"], [2, 4, "plank", [[98, 57], [87, 57]]], [3, 5, "plank"], [2, 5, "rope"], [3, 6, "rope", [[66, 101]]], [5, 7, "rope", [[54, 68], [54, 64]]], [6, 7, "plank", [[34, 64]]], [5, 9, "plank", [[66, 57], [62, 57]]], [4, 9, "plank"], [9, 8, "rope", [[50, 39.5]]], [9, 10, "plank", [[50, 39.5], [50, 38]]], [7, 10, "plank", [[34, 64]]], [10, 11, "gang"]],
-    stages: COVE }
+    stages: COVE },
+  { id: "rail", name: "Clockwork Railway", outfit: 45, big: 11, bonus: 8, need: 18,
+    nodes: [[98, 98], [98, 82], [82, 98], [82, 82], [66, 98], [82, 66], [66, 82], [82, 38], [106, 66, "bonus"], [34, 82], [52, 38], [33, 31, "big"]],
+    links: [[0, 1], [0, 2], [1, 3], [2, 3], [2, 4], [3, 5], [3, 6], [4, 6], [5, 8], [5, 7, "plank"], [6, 9, "plank"], [7, 10], [9, 10, "", [[34, 56], [52, 56]]], [10, 11, "", [[52, 31]]]],
+    stages: RAILWAY }
 ];
 // The worlds still to come: a name, and the outfit of whoever lives there.
-const WORLDS_AHEAD = [["Clockwork Railway", 45], ["Midnight Manor", 24], ["Ninja Temple", 25], ["Ember Mountain", 20], ["Castle of Keys", 29], ["Cube Station", 23]];
+const WORLDS_AHEAD = [["Midnight Manor", 24], ["Ninja Temple", 25], ["Ember Mountain", 20], ["Castle of Keys", 29], ["Cube Station", 23]];
 const stagesMade = new Map();
 function stagePuzzle(w, n, i = 0) {
   const id = `${w} ${n} ${i}`; if (stagesMade.has(id)) return stagesMade.get(id);
@@ -1232,6 +1303,7 @@ function stagePuzzle(w, n, i = 0) {
 }
 // What is on the ground once these boxes have been folded, with no cuts in it.
 function bedAfter(z, folded) {
+  if (trainOf(z)) { const c = carried(z, movesAfter(z, folded)), gone = new Set(homesUsed(z, folded)), s = new Sheet(c.cells.filter((_, i) => !gone.has(c.first.cells[i]))); for (const k of c.weights || []) if (s.cells.has(k)) s.bombs.add(k); s.tape = new Set(c.tape); return s; }
   const used = new Map(), { wave = {}, bulbs = [], gone = {} } = z, sea = seaAfter(z, folded); for (const k of folded.flat()) used.set(k, (used.get(k) || 0) + 1);
   const s = new Sheet([...z.cells, ...Object.keys(wave).filter(k => wave[k] <= folded.length)].filter(k => (used.get(k) || 0) < (bulbs.includes(k) ? 2 : 1) && !(gone[k] <= sea)));
   s.bulbs = new Set(bulbs.filter(k => !used.has(k))); for (const k of z.weights || []) if (s.cells.has(k)) s.bombs.add(k);
@@ -1718,7 +1790,7 @@ function readRound(text) {
       if (run.over || !raw.sheet) return { mode: "trail", left: raw.left === true, run, folded, made: [], sheet: null };
       const z = run.now;
       // Fold the same boxes again, to be sure that each could be made from what was up by then.
-      for (const q of raw.folded) { const { cells } = bedAfter(z, folded), net = netId(new Set(q)); must(q.length === 6 && new Set(q).size === 6 && q.every(k => cells.has(k)) && net >= 0 && !boxFault(z, q) && ruleAllows(z.rule, folded.map(b => netId(new Set(b))), net)); folded.push(q); }
+      for (const q of raw.folded) { const { cells } = bedAfter(z, folded), net = netId(new Set(q)); must(q.length === 6 && new Set(q).size === 6 && q.every(k => cells.has(k)) && net >= 0 && !boxFault(carried(z, trainOf(z) ? movesAfter(z, folded) : 0), q) && ruleAllows(z.rule, folded.map(b => netId(new Set(b))), net)); folded.push(q); }
       const s = bedAfter(z, folded); for (const e of raw.sheet ? raw.sheet.cuts : []) { const [a, b] = e.split("|"); if (s.joined(a, b) && edgeKey(a, b) === e && !s.pinned(a, b)) s.cuts.add(e); }
       return { mode: "trail", left: raw.left === true, run, folded, made: folded.map(q => netId(new Set(q))), sheet: s };
     }
@@ -1778,7 +1850,7 @@ function readSave(text) {
   if (num(raw.stamp, 0, 1e15)) out.stamp = raw.stamp;
   if (num(raw.opened, 0, 14)) out.opened = Math.floor(raw.opened);
   out.trail = readTrail(raw.trail, raw.v);
-  out.kept = Array.isArray(raw.kept) ? [...LADDER.map(q => q[1]), ...(raw.v > 5 ? [18, 21] : [])].filter(n => raw.kept.includes(n)) : keptOutfits(out);      // the Gardener and the Pirate have to be earned in their worlds
+  out.kept = Array.isArray(raw.kept) ? [...LADDER.map(q => q[1]), ...(raw.v > 5 ? WORLDS.map(q => q.outfit) : [])].filter(n => raw.kept.includes(n)) : keptOutfits(out);      // the Gardener and the Pirate have to be earned in their worlds
   out.town = readTown(raw, out); if (raw.v === 4) carryOver(raw, out);
   const all = choices(out);
   out.seen = Array.isArray(raw.seen) ? all.filter(q => raw.seen.includes(q)) : all;         // a save from before the badges: nothing in it is news
@@ -1822,10 +1894,10 @@ function unpackSave(text) {
 function startAgain(save, what) {
   if (what === "explorer") {
     const out = readSave(JSON.stringify(save)); out.town.gems = gemsEver(save); out.trail = newTrail();
-    for (const n of [18, 21]) if (outfitOpen(save, n) && !out.kept.includes(n)) out.kept.push(n);
+    for (const { outfit: n } of WORLDS) if (outfitOpen(save, n) && !out.kept.includes(n)) out.kept.push(n);
     return out;
   }
-  const out = newSave(); if (what === "worker") { out.trail = readTrail(save.trail); out.party = { ...save.party }; out.kept = save.kept.filter(n => n === 18 || n === 21); out.seen = save.seen.filter(q => choices(out).includes(q)); }
+  const out = newSave(); if (what === "worker") { out.trail = readTrail(save.trail); out.party = { ...save.party }; out.kept = save.kept.filter(n => WORLDS.some(q => q.outfit === n)); out.seen = save.seen.filter(q => choices(out).includes(q)); }
   return out;
 }
 const passed = (save, r) => !!save.training[r] && save.training[r].best >= CONFIG.passScore;
@@ -1906,7 +1978,7 @@ const GOALS = [
   ["Earn a star on 8 Factory ranks", stars, 8],                                                           // Knight: honours
   [`Solve all of ${SETS[0][0]} in Blueprints`, solvedIn(0), 8], ["Clear Inspection rank 12", s => +checked(s, 12), 1],                       // Architect, Scientist
   [`Solve all of ${SETS[5][0]} in Blueprints`, solvedIn(5), 8], [`Solve all of ${SETS[6][0]} in Blueprints`, solvedIn(6), 8],                // Tailor: tape, and tags; Jester: hearts and colors
-  [`Solve all of ${SETS[7][0]} in Blueprints`, solvedIn(7), 8], [`Solve all of ${SETS[8][0]} in Blueprints`, solvedIn(8), 8]                 // Quilter: makes something of the scraps; Conductor: everything in its order
+  [`Solve all of ${SETS[7][0]} in Blueprints`, solvedIn(7), 8], ["Finish the Clockwork Railway", s => +worldDone(s, 2), 1]                 // Quilter: makes something of the scraps; Conductor: runs the Clockwork Railway
 ];
 // How far along a goal is, in words. Nothing for the ones that are simply done or not.
 const progress = ([what, far, all], save) => all < 2 || /^Clear/.test(what) ? "" : /Overtime|in a row/.test(what) ? `Your best ${/row/.test(what) ? "streak" : "shift"} is ${far(save).toLocaleString("en-US")}` : `${far(save).toLocaleString("en-US")} of ${all.toLocaleString("en-US")} so far`;
@@ -2588,6 +2660,7 @@ const WALLS = {
   panel: [96, 64, (x, y) => { if (!x || !y) return -22; if (x === 1 || y === 1) return 9; for (const a of [6, 89]) for (const b of [6, 57]) if (x >= a && x < a + 2 && y >= b && y < b + 2) return x === a && y === b ? -12 : -28; return y > 60 ? -9 : -4; }],
   tiles: [24, 24, (x, y) => !x || !y ? -20 : x === 1 || y === 1 ? 12 : x + y > 40 && x + y < 43 ? 9 : 0],
   lawn: [120, 120, (x, y) => { for (const [a, b, c] of [[14, 20, "#ffffff"], [71, 9, "#ffe15a"], [98, 52, "#ff9ac0"], [40, 66, "#ffe15a"], [22, 101, "#ff9ac0"], [83, 95, "#ffffff"], [109, 111, "#ffffff"]]) { const d = Math.abs(x - a) + Math.abs(y - b); if (!d) return c === "#ffe15a" ? "#f09a2e" : "#ffd23c"; if (d === 1) return c; if (x === a && y > b && y < b + 5) return -46; } const i = Math.floor(x / 10), j = Math.floor(y / 10), u = x % 10, v = y % 10, k = (i * 7 + j * 5 + i * j) % 9; return k < 3 && (u === 3 + k && v > 3 && v < 7 || u === 5 + k && v > 4 && v < 7) ? -22 : (x + y) % 60 < 30 ? 7 : 0; }],
+  yard: [96, 96, (x, y) => { const d = (x * 5 + y * 11 + (x >> 3) * 7 + (y >> 2) * 3) % 89; if (y % 48 === 20 && x % 96 < 60 && x % 6 < 4) return -11; return d < 2 ? -20 : d < 4 ? 14 : (Math.sin((x + 2 * y) / 96 * 2 * Math.PI) + Math.sin(y / 48 * 2 * Math.PI)) * 3 | 0; }],
   waves: [160, 96, (x, y) => { for (const [a, b, l] of [[12, 10, 15], [92, 22, 19], [48, 40, 13], [124, 54, 17], [16, 66, 19], [76, 80, 15]]) { const u = x - a, v = y - b; if (u >= 0 && u < l && v === [1, 0, 0, 1, 1][Math.floor(u / l * 5)]) return "#8fdcec"; if (u >= 3 && u < l + 2 && v === [3, 2, 2, 3, 3][Math.floor((u - 3) / l * 5)]) return -16; } return (x * 3 + y * 7 + (x >> 4) * 5) % 97 < 2 ? 12 : 0; }],
   plan: [60, 60, (x, y) => !x || !y ? -34 : x % 12 && y % 12 ? 0 : -14]
 };
@@ -2790,6 +2863,14 @@ const ART = {
   job_tide: ".........../.....###.../...######../..##...##../..#....##../......##.../##...###..#/###########/###########/#.###.###.#/...........",
   job_ebb: "....###..../....###..../....###..../..#######../...#####.../....###..../.....#...../.........../.##..##..##/###########/#..##..##..",
   job_surge: ".........../.##..##..##/###########/#..##..##../.........../.##..##..##/###########/#..##..##../.........../.........../...........",
+  job_rails: "#.#.#.#.#.#/###########/#.#.#.#.#.#/.........../......##.../########.../#########../########.../......##.../#.#.#.#.#.#/###########",
+  job_shuttle: "...##....../..###....../.##########/..###....../...##....../.........../......##.../......###../##########./......###../......##...",
+  job_table: "...#####..#/..##...####/.##.....###/##.....####/##........./##.......##/##.......##/.##.....##./..##...##../...#####.../...........",
+  job_signal: "..#######../..#.....#../..#.###.#../..#.###.#../..#.....#../..#######../..#.....#../..#######../.....#...../.....#...../...#####...",
+  job_case: ".........../...#####.../...#...#.../###########/###########/##.#####.##/##.#####.##/###########/###########/###########/...........",
+  job_ticket: "....#....../...###...../..#####..../.####.###../########.#./##.#######./.##.#######/..##.#####./...######../....####.../.....##....",
+  job_coal: ".........../....##...../..#####.##./.##########/###########/.........../###########/.#########./.#########./..#.....#../.###...###.",
+  job_link: ".........../.........../.####.####./##..###..##/#....#....#/#....#....#/##..###..##/.####.####./.........../.........../...........",
   job_ring: "...#####.../..##...##../.#..###..#./##.##.##.##/#..#...#..#/#.##...##.#/#..#...#..#/##.##.##.##/.#..###..#./..##...##../...#####...",
   job_chest: "..#######../.#########./###########/###########/.........../#####.#####/####...####/#####.#####/###########/###########/###########",
   job_coin: "...#####.../..#######../.###...###./###..#..###/###.###.###/###.###.###/###.###.###/###..#..###/.###...###./..#######../...#####...",
@@ -3000,6 +3081,8 @@ const SOUNDS = {
   stamp: (o, t, n) => { hiss(o, t, 0.06, 0.6, 500, "lowpass"); note(o, 110, t, 0.07, "square", 0.25, 70); n ? [0, 7].forEach((k, i) => note(o, pitch(18 + n + k), t + 0.05 + i * 0.05, 0.1, "square", 0.1)) : [0, 0.12].forEach(d => note(o, 150, t + 0.06 + d, 0.1, "sawtooth", 0.16, 110)); },
   tide: (o, t, up = true) => { hiss(o, t + 0.25, 0.9, 0.2, up ? 420 : 1500, "bandpass", up ? 1700 : 380); hiss(o, t + (up ? 0.85 : 0.3), 0.5, 0.09, 4200, "highpass", 6500); },
   lava: (o, t) => { note(o, 62, t + 0.3, 0.6, "sawtooth", 0.16, 44); hiss(o, t + 0.35, 0.6, 0.18, 300, "lowpass", 120); for (let i = 0; i < 4; i++) note(o, 180 + i * 40, t + 0.4 + i * 0.12, 0.06, "sine", 0.14, 320 + i * 60); },
+  shunt: (o, t) => { for (const [d, f] of [[0.3, 900], [0.38, 700], [0.62, 1100]]) { note(o, f, t + d, 0.05, "square", 0.05, f * 0.7); hiss(o, t + d, 0.05, 0.16, 2400); } hiss(o, t + 0.34, 0.4, 0.09, 700, "bandpass", 1500); },
+  halt: (o, t) => { for (let i = 0; i < 3; i++) { note(o, 1320, t + 0.3 + i * 0.14, 0.12, "sine", 0.16); note(o, 1980, t + 0.3 + i * 0.14, 0.08, "sine", 0.05); } },
   sprout: (o, t, n = 1) => { for (let i = 0; i < Math.min(5, n); i++) note(o, pitch(14 + [0, 4, 7, 12, 16][i]), t + 0.42 + i * 0.07, 0.12, "sine", 0.3, pitch(21 + [0, 4, 7, 12, 16][i])); },
   tick: (o, t, n = 0) => note(o, n ? 1250 : 850, t, 0.03, "square", 0.07),
   explode: (o, t) => { hiss(o, t, 0.7, 1, 1600, "lowpass", 70); note(o, 120, t, 0.5, "sawtooth", 0.35, 30); },
@@ -3107,7 +3190,13 @@ const WORLD_SONGS = [
     lead: ["b.b.b.9.7...4...8.8.8.6.4.......b.b.b.9.7...b...a.9.8.6.7.......", "e...e.d.b...9...d...d.b.a.......b.c.d.b.9...7...8.9.8.6.7.......", "7...b...7.9.b...8...a...8.9.a...7...b...e...d...b.a.9.8.7......."] },
   // The Jolly Roger: all hands, and a storm coming
   { bpm: 146, root: -3, scale: MINOR, chords: [0, 0, 5, 6], alt: [3, 4, 0, 4], order: [0, 0, 1, 2, 1, null], kick: "x...x...x...x.x.", snare: "....x..x....x.x.", hat: "x.xxx.xxx.xxx.xx", surf: "........x.......", bass: "0.00.0.00.00.4.2", arp: "047b047b047b0479", pick: "pluck", voice: "reed", rest: ["surf", "xx.xx.x.xx.xx.x."],
-    lead: ["7.7.b...b.a.9.7.7.7.b...e.......c.c.e...e.d.c...d...b.a.b.......", "e.e.d.c.b...7...a.a.b.c.d...b...e.e.d.c.b...e...d.c.b.a.b.......", "b..b..b.c.b.a...9..9..9.a.9.7...c..c..c.d.c.b...d...f...e......."] }
+    lead: ["7.7.b...b.a.9.7.7.7.b...e.......c.c.e...e.d.c...d...b.a.b.......", "e.e.d.c.b...7...a.a.b.c.d...b...e.e.d.c.b...e...d.c.b.a.b.......", "b..b..b.c.b.a...9..9..9.a.9.7...c..c..c.d.c.b...d...f...e......."] },
+  // Clockwork Railway: wheels over the joints, a ticking clock, and a whistle far off in the gap
+  { bpm: 116, swing: 0.16, root: 0, scale: MAJOR, chords: [0, 0, 3, 4], alt: [5, 3, 1, 4], order: [0, 1, 0, 2, 1, null], kick: "x..x..x.x..x..x.", soft: true, hat: "x.xxx.xxx.xxx.xx", tick: "x...x...x...x...", bass: "0...4...0...4.5.", comp: "....x.......x...", voice: "pluck", rest: ["toot", "x.x.x...........x.x.x..........."],
+    lead: ["7...7.9.b...b...a.9.7.9.b.......c...c.b.a...c...b.9.8.9.7.......", "e...e.d.c...b...a...a.b.c.......b...b.a.9...8...9.a.b.8.9.......", "7.9.b.7.9.b.7...8.a.c.8.a.......9.b.d.9.b.d.9...c.b.a.8.7......."] },
+  // The Midnight Express: at full steam
+  { bpm: 152, root: -4, scale: MINOR, chords: [0, 0, 3, 4], alt: [5, 6, 0, 4], order: [0, 0, 1, 2, 1, null], kick: "x...x...x...x...", snare: "..x...x...x...xx", hat: "xxxxxxxxxxxxxxxx", clank: "......x.......x.", bass: "0.07.0.70.07.4.2", arp: "0b7b0b7b0b7b0b9b", pick: "pluck", voice: "reed", rest: ["toot", "x...x...x.x.x..."],
+    lead: ["7.7.7.9.b...7...a.a.a.9.8...6...7.7.7.9.b...e...d.c.b.a.b.......", "e...d...c.b.c...d...c...b.a.b...c...b...a.9.a...b.b.9.9.8.......", "b.7.b.7.c.b.a...a.8.a.8.b.a.9...b.9.b.9.d.c.b...e...d...e......."] }
 ];
 // Sounds of the rooms, kept in time with the music.
 const ROOM = {
@@ -3117,6 +3206,7 @@ const ROOM = {
   tick: (o, t) => { note(o, 2100, t, 0.025, "triangle", 0.07); hiss(o, t, 0.015, 0.05, 6000, "highpass"); },
   beep: (o, t) => note(o, 990, t, 0.24, "square", 0.028),
   hoot: (o, t) => note(o, 392, t, 0.32, "sine", 0.13, 349),
+  toot: (o, t) => { for (const f of [622, 740, 932]) note(o, f, t, 0.2, "triangle", 0.045, f * 0.97); hiss(o, t, 0.16, 0.03, 3000, "bandpass"); },
   chirp: (o, t) => { note(o, 2350, t, 0.05, "sine", 0.05, 3300); note(o, 2900, t + 0.07, 0.06, "sine", 0.045, 2300); },
   drip: (o, t) => note(o, 720, t, 0.07, "sine", 0.09, 1500),
   surf: (o, t) => { hiss(o, t, 0.9, 0.05, 500, "bandpass", 1600); hiss(o, t + 0.7, 0.9, 0.035, 1600, "bandpass", 420); }
@@ -3224,7 +3314,7 @@ class FoldView {
     return busy;
   }
 }
-const pinned = () => `The ${game.shift ? "bomb" : game.puzzle && { pot: "flowerpot", anchor: "anchor" }[game.puzzle.skin] || "paperweight"} holds its square down. Finish the box on that square.`;
+const pinned = () => `The ${game.shift ? "bomb" : game.puzzle && { pot: "flowerpot", anchor: "anchor", coal: "coal sack" }[game.puzzle.skin] || "paperweight"} holds its square down. Finish the box on that square.`;
 const foldOf = c => folds.find(f => f.fold.all.has(c));
 function complete(f) {
   const no = game.refuse && game.refuse(netId(f.fold.all), [...f.fold.all]);
@@ -3243,7 +3333,7 @@ const cellAt = ([x, y]) => key(Math.floor(x), Math.floor(y));
 function strokeStart(e) {
   // On a touch-screen Mac, apps built for a mouse get "hold, then drag" as the right button.
   const pressed = e.pointerType === "mouse" && e.button === 2;
-  if (stroke || e.button > 0 && !pressed || !game || paused || game.between || game.job) return;
+  if (stroke || e.button > 0 && !pressed || !game || paused || game.between || game.job || game.shunt) return;
   e.preventDefault();
   try { canvas.setPointerCapture(e.pointerId); } catch { /* pointer already gone */ }
   const p = gridAt(e), c = cellAt(p), kind = tool();
@@ -3412,7 +3502,7 @@ function draw() {
     }
   }
   paperNow();
-  const ground = [...sheet.cells].filter(c => !up.has(c)), there = new Set(ground), rail = view.rail;
+  const shift = game.shunt, ground = [...sheet.cells].filter(c => !up.has(c) && !(shift && shift.on.has(c))), there = new Set(ground), rail = view.rail;
   ctx.save();
   if (rail) ctx.keepBelow(rail);     // paper comes out from under the rail
   if (game.under) game.under();
@@ -3546,6 +3636,12 @@ const CARRIERS = {
   } },
   robin: bird("#8a5f3c", "#6f4a2e", "#ff7434", "#f0b030", ["#a4734a", "#5a3a22"]),
   parrot: bird("#e0322b", "#2f6df0", "#e0322b", "#ffc82e", ["#ffc82e", "#2f6df0"]),
+  // A wind-up bird, with its key turning, and the company's little airship.
+  clockbird: (q => ({ ...q, beat: 40, draw(at, flap) { q.draw(at, flap); limbs(at, [[-0.5, -0.05, 0.76, 0.1, 0.1, 0.26, "#8d99a3"], [-0.5, -0.05 - 0.24 * Math.abs(flap), 1.02, 0.1, 0.1 + 0.48 * Math.abs(flap), 0.22, "#ffd86a"]]); } }))(bird("#d99a2e", "#8a5a1c", "#ffc93c", "#5b6878", ["#ffe08a", "#8a5a1c"])),
+  airship: { ms: 1500, beat: 200, draw(at, flap) {
+    limbs(at, [[-1.15, -0.06, 1.05, 0.4, 0.12, 0.75, "#2f6fb0"], [-1.15, -0.5, 1.36, 0.4, 1, 0.12, "#3f86cc"], [-0.4, -0.2, 0, 0.8, 0.4, 0.38, "#8a5a32"], [-0.28, 0.2, 0.14, 0.56, 0.03, 0.16, "#ffe27a"], [-0.32, -0.04, 0.38, 0.06, 0.08, 0.36, "#4a5563"], [0.26, -0.04, 0.38, 0.06, 0.08, 0.36, "#4a5563"],
+      [-0.95, -0.38, 0.86, 0.3, 0.76, 0.72, "#f4ead0"], [-0.65, -0.52, 0.72, 1.2, 1.04, 1, "#e8483a"], [0.55, -0.38, 0.86, 0.34, 0.76, 0.72, "#f4ead0"], [0.89, -0.2, 1.06, 0.14, 0.4, 0.34, "#ffc93c"], [-0.52, -0.05 - 0.3 * Math.abs(flap), 0.12, 0.08, 0.1 + 0.6 * Math.abs(flap), 0.1, "#c6d0da"]]);
+  } },
   // An arm out of the sea behind the sandbank. It takes the box back under with it.
   kraken: { ms: 1300, arm: true }
 };
@@ -3625,6 +3721,10 @@ const TWISTS = {
   ebb: ["job_ebb", "Rock Pools", "Some squares start under water. Their number says how many boxes until they dry."],
   float: ["job_ring", "Life Rings", "Fold a box with a life ring on it and the sea waits. No number goes down that time."],
   lava: ["job_lava", "Falling Lava", "A number says how many boxes until lava lands on that square. Use it before then."],
+  rails: ["job_rails", "Rows on Rails", "After every box, a row on rails slides one square the way its arrows point."],
+  shuttle: ["job_shuttle", "There and Back", "A row marked with double arrows slides one square after a box, and back after the next."],
+  turn: ["job_table", "Turntables", "After every box, a turntable goes a quarter of the way round."],
+  signals: ["job_signal", "Red Lights", "Fold a box with a red light on it and nothing moves that time."],
   bulbs: ["job_bulb", "Bulbs", "A square with a flower on it grows back once after you use it."],
   tags: ["job_tags", "Price Tags", `The prices on every box have to add up to $${CONFIG.tagTotal}.`, `The prices on that box don't come to $${CONFIG.tagTotal}.`]
 };
@@ -3645,17 +3745,17 @@ const ruleWords = rule => !rule ? "" : rule.kind === "unlike" ? "Every box has t
 // Every rule is explained before it counts: its icon and name, pictures of what is right and what isn't, and a sentence.
 // `sample` draws a few squares. A letter is a square's color, and `marks` puts things on squares: { "x,y": "heart" }, or a price.
 const FILLS = { o: "#fbf6e8", p: "#f088bd", c: "#58b4e8", r: "#e0322b", b: "#2f6df0", y: "#f7d22e", g: "#2fa35a", s: "#b9b4c4", k: "#c79a63", G: "#ffc81e", e: "#c08a58", w: "#58cfe0", l: "#ff7a2e", x: "#e8506a" };
-function sample(text, { marks = {}, tape = [], cut = [], pencil = false, rope = false } = {}) {
+function sample(text, { marks = {}, tape = [], cut = [], pencil = false, rope = false, link = false } = {}) {
   const rows = text.split("/"), S = 14, W = Math.max(...rows.map(r => r.length)) * S + 2, H = rows.length * S + 2, line = "#1b1819", out = [];
   rows.forEach((r, y) => [...r].forEach((q, x) => { if (q === "h") return out.push(`<rect x="${x * S + 1}" y="${y * S + 1}" width="${S}" height="${S}" fill="${FILLS.p}" stroke="${line}" stroke-width="2"/><path fill="${FILLS.c}" d="M${x * S + 2} ${y * S + 2}h${S - 2}v${S - 2}z"/>`); if (q !== ".") out.push(`<rect x="${x * S + 1}" y="${y * S + 1}" width="${S}" height="${S}" fill="${q === "d" ? "#fff" : FILLS[q]}" stroke="${line}" stroke-width="2"${q === "d" ? ' stroke-dasharray="3 3"' : ""}/>`); }));
   for (const at in marks) {
     const [x, y] = xy(at), what = marks[at], put = (rows, colour, w = 9) => `<path transform="translate(${x * S + 8 - Math.floor(w / 2)} ${y * S + 8 - Math.floor(rows.length / 2)})" fill="${colour}" d="${squares(rows, "#")}"/>`;
-    const toon = { bulb: "tulip", lily: "lily", bee: "bee", pot: "pot", ring: "ring", chest: "chest", anchor: "anchor" }[what]; if (toon) { const [, rows, dyes] = STICKERS[toon]; out.push(...Object.keys(dyes).map(c => `<path transform="translate(${x * S + 4} ${y * S + 4})" fill="${dyes[c]}" d="${squares(rows, c)}"/>`)); continue; }
+    const toon = { bulb: "tulip", lily: "lily", bee: "bee", pot: "pot", ring: "ring", chest: "chest", anchor: "anchor", lamp: "lamp", case: "case", coal: "coal" }[what]; if (toon) { const [, rows, dyes] = STICKERS[toon]; out.push(...Object.keys(dyes).map(c => `<path transform="translate(${x * S + 4} ${y * S + 4})" fill="${dyes[c]}" d="${squares(rows, c)}"/>`)); continue; }
     out.push(what === "heart" ? put(STICKERS.seals[1], STICKERS.seals[0]) : what === "dot" ? put(STICKERS.dots[1], STICKERS.dots[0]) : what === "weight" ? put(["...###...", "...#.#...", "...###...", "..#####..", ".#######.", ".#######.", "#########", "#########"], "#37414b") : `<text x="${x * S + 8}" y="${y * S + 12}" text-anchor="middle">${what}</text>`);
   }
   const edge = ([a, b], thick, long, colour) => { const [x, y] = xy(a), [X, Y] = xy(b), mx = (x + X + 1) * S / 2 + 1, my = (y + Y + 1) * S / 2 + 1, w = x !== X ? thick : long, h = x !== X ? long : thick; return `<rect x="${mx - w / 2}" y="${my - h / 2}" width="${w}" height="${h}" fill="${colour}"/>`; };
   if (pencil) for (const [a, b] of tape) { const [x, y] = xy(a), [X] = xy(b), side = X !== x; out.push(`<g transform="translate(${(x + X + 1) * S / 2 + 1} ${(y + xy(b)[1] + 1) * S / 2 + 1})${side ? "" : " rotate(90)"}"><path fill="${line}" d="M-8-3h13v1h2v1h1v2h-1v1h-2v1h-13z"/><path fill="#ff8fa8" d="M-7-2h2v4h-2z"/><path fill="#ffc62e" d="M-5-2h9v4h-9z"/><path fill="#f6dcae" d="M4-2h1v1h1v2h-1v1h-1z"/></g>`); }
-  else for (const e of tape) out.push(edge(e, 12, 8, line), edge(e, 10, 6, rope ? "#b9803e" : "#d9b56a"), ...(rope ? [edge(e, 6, 6, "#e6c88f"), edge(e, 2, 6, "#b9803e")] : []));
+  else for (const e of tape) out.push(edge(e, 12, 8, line), edge(e, 10, 6, rope ? "#b9803e" : "#d9b56a"), ...(rope ? [edge(e, 6, 6, "#e6c88f"), edge(e, 2, 6, "#b9803e")] : link ? [edge(e, 12, 4, "#4a5563"), edge(e, 4, 8, "#e0a820")] : []));
   for (const e of cut) out.push(edge(e, 4, S + 2, "#ff5a2c"));
   return `<svg class="eg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" aria-hidden="true">${out.join("")}</svg>`;
 }
@@ -3679,6 +3779,10 @@ const EGS = {
   need: z => z && z.rule ? [["yes", netPicture(z.rule.net), `Use ${z.rule.times} or More`]] : [["yes", sample(CROSS) + sample(CROSS), "Use the One Shown"]],
   sprouts: () => [["", sample("ooo/ooe/oe.", { marks: { "2,1": 1, "1,2": 2 } }), "At the Start"], ["", sample("ooo/ooo/oe.", { marks: { "1,2": 1 } }), "1 Box Later"], ["yes", sample("ooo/ooo/oo."), "2 Boxes Later"]],
   tide: () => [["", sample("oooo/oooo/.ooo", { marks: { "0,1": 1, "3,2": 1, "2,0": 2 } }), "At the Start"], ["no", sample("oooo/wooo/.oow", { marks: { "2,0": 1 } }), "1 Box Later"]],
+  rails: () => [["", sample("ooo./ooo./ooo.", { marks: { "0,1": ">", "1,1": ">", "2,1": ">" } }), "At the Start"], ["yes", sample("ooo./.ooo/ooo.", { marks: { "1,1": ">", "2,1": ">", "3,1": ">" } }), "1 Box Later"]],
+  shuttle: () => [["", sample("ooo./ooo./ooo.", { marks: { "0,1": "»", "1,1": "»", "2,1": "»" } }), "At the Start"], ["yes", sample("ooo./.ooo/ooo.", { marks: { "1,1": "«", "2,1": "«", "3,1": "«" } }), "1 Box Later"], ["yes", sample("ooo./ooo./ooo.", { marks: { "0,1": "»", "1,1": "»", "2,1": "»" } }), "2 Boxes Later"]],
+  turn: () => [["", sample("oooo/opco/oyyo/oooo"), "At the Start"], ["yes", sample("oooo/oypo/oyco/oooo"), "1 Box Later"]],
+  signals: () => [["", sample(CROSS, { marks: { "1,1": "lamp" } }), "Fold This"], ["yes", sample("ooo./ooo./ooo.", { marks: { "0,1": ">", "1,1": ">", "2,1": ">" } }), "Nothing Moves"]],
   ebb: () => [["", sample("ooow/ooww/ooo.", { marks: { "3,0": 1, "2,1": 1, "3,1": 2 } }), "At the Start"], ["yes", sample("oooo/ooow/ooo.", { marks: { "3,1": 1 } }), "1 Box Later"]],
   float: () => [["", sample(CROSS, { marks: { "1,1": "ring" } }), "Fold This"], ["yes", sample("ooo/ooo", { marks: { "1,0": 1, "2,1": 2 } }), "Numbers Stay"]],
   lava: () => [["", sample("oooo/oooo/.ooo", { marks: { "0,1": 1, "3,2": 1, "2,0": 2 } }), "At the Start"], ["no", sample("oooo/looo/.ool", { marks: { "2,0": 1 } }), "1 Box Later"]],
@@ -3705,7 +3809,7 @@ const lawOf = (k, z) => ({ ...(z && z.rule && ["ban", "need", "same"].includes(k
 const checkLaw = kind => ({ icon: INSPECT_KINDS[kind][0], name: INSPECT_KINDS[kind][1], words: INSPECT_KINDS[kind][2], egs: EGS[kind] ? EGS[kind]() : [] });
 // The reminder while playing: the rules in full, or just their names when there are many.
 const tellAll = laws => laws.map(q => laws.length > 2 ? `${q.name}.` : q.words).filter(Boolean).join(" ");
-const lawHead = q => `<b class="law">${icon(q.icon)}${q.name}</b>`, lawCard = (q, many) => many > 2 ? `<div class="rule line">${icon(q.icon)}<p>${q.words}</p></div>` : `<div class="rule">${lawHead(q)}${q.egs.length ? `<div class="egs">${(many < 2 ? q.egs : q.icon === lawOf("spare").icon ? q.egs.slice(-1) : q.egs.slice(0, 1)).map(([look, pic, text]) => `<figure class="${look}"><span>${pic}</span><figcaption>${text}</figcaption></figure>`).join("")}</div>` : ""}<p>${q.words}</p></div>`;
+const lawHead = q => `<b class="law">${icon(q.icon)}${q.name}</b>`, lawCard = (q, many) => many > 2 ? `<div class="rule line">${icon(q.icon)}<p>${q.words}</p></div>` : `<div class="rule">${lawHead(q)}${q.egs.length ? `<div class="egs">${(many < 2 ? q.egs : q.icon === lawOf("spare").icon ? q.egs.slice(-1) : ["job_rails", "job_shuttle", "job_table"].includes(q.icon) ? q.egs.slice(1, 2) : q.egs.slice(0, 1)).map(([look, pic, text]) => `<figure class="${look}"><span>${pic}</span><figcaption>${text}</figcaption></figure>`).join("")}</div>` : ""}<p>${q.words}</p></div>`;
 // All of the rules for what comes next, over the play field, with the clock stopped until it has been read. `facts` are the smaller things below.
 function brief(title, laws, facts, buttons) {
   title = title || "The Rule";
@@ -3784,7 +3888,7 @@ class TrainingGame {
   // Paperweights stand on the paper, as [depth, draw].
   stand() {
     const e = view.toEye;
-    return [...sheet.bombs].map(k => { const [x, y] = xy(k); return [(x + 0.5) * e[0] + (y + 0.5) * e[1] + 0.3 * e[2], () => drawWeight(x, y)]; });
+    return [...sheet.bombs].filter(k => !(this.shunt && this.shunt.on.has(k))).map(k => { const [x, y] = xy(k); return [(x + 0.5) * e[0] + (y + 0.5) * e[1] + 0.3 * e[2], () => drawWeight(x, y)]; });
   }
   get stuck() { return !this.plan; }
   get hinted() { return this.run.t - this.run.began >= CONFIG.hintMs * this.run.pace; }
@@ -3890,7 +3994,7 @@ class SheetGame extends TrainingGame {
     const { back, run } = this;
     this.between = false; this.puzzle = run.now; base = "cut"; this.back = null; this.before = null;
     this.reset(); showTool();
-    if (back && back.sheet) { setSheet(back.sheet, extent); sheet.tape = new Set(this.puzzle.tape); this.made = back.made; this.folded = back.folded; this.marks = []; this.looks = []; this.past = []; this.settle(); }
+    if (back && back.sheet) { this.folded = back.folded; setSheet(back.sheet, extent); sheet.tape = new Set(this.puzzle.tape); this.made = back.made; this.marks = []; this.looks = []; this.past = []; this.settle(); }
     const fresh = this.laws.filter(q => !this.met.has(q.name)); for (const z of run.puzzles.slice(0, run.at + 1)) for (const q of this.lawsOf(z)) this.met.add(q.name);
     if (!back && fresh.length) brief(run.at ? fresh.length > 1 ? "New Rules" : "New Rule" : this.title.split("<")[0], run.at ? fresh : this.laws, run.at ? [] : this.facts, run.at ? [["Go", resume]] : [["Start", resume], ["Back", () => this.quit()]]);
     else if (!back && run.at) this.arrive();
@@ -3905,6 +4009,8 @@ class SheetGame extends TrainingGame {
     if (!this.folded.length && !sheet.cuts.size) return say("This is a fresh sheet already.");
     const was = { sheet, folded: this.folded, made: this.made, marks: this.marks, looks: this.looks, past: this.past, steps: this.steps, look: paperNow() }; this.reset(); this.before = was; sfx("mend"); this.settle();
   }
+  dated(colors) { return colors; }
+  colorsPast() { return this.past; }
   // After any change to what is on the sheet.
   settle() {
     const { rule } = this.puzzle;
@@ -3914,7 +4020,7 @@ class SheetGame extends TrainingGame {
   }
   undoable() { if (this.undo) this.undo.disabled = !this.folded.length && !sheet.cuts.size && !this.before; }
   // A cut or a mend has been made. `was` is the cuts and the colors there were before it. `past` holds the colors at every step so far, and `looks` how many of them there were after each box.
-  drew(was) { this.steps.push(was); this.past.push(was.look.tint); this.before = null; this.undoable(); }
+  drew(was) { this.steps.push(was); this.past.push(this.dated(was.look.tint)); this.before = null; this.undoable(); }
   // Undo the last thing done: a cut or a mend, or a box together with the cuts that freed it.
   takeBack() {
     if (this.steps.length) { const was = this.steps.pop(); this.past.pop(); sheet.cuts = was.cuts; repaint(was.look); folds = []; sfx("mend"); return this.settle(); }
@@ -3927,7 +4033,7 @@ class SheetGame extends TrainingGame {
     const cells = this.folded.pop(), n = this.folded.length, was = this.sheetAfter(this.folded), old = this.marks[n] || sheet.cuts, free = e => !e.split("|").some(k => cells.includes(k));
     this.made.pop(); this.marks.length = Math.min(this.marks.length, n + 1); this.steps = []; this.before = null; folds = []; young.clear();
     for (const e of old) { const [a, b] = e.split("|"); if (free(e) && was.joined(a, b)) was.cuts.add(e); }
-    sheet = was; this.past.length = Math.min(this.past.length, this.looks[n] || 0); this.looks.length = Math.min(this.looks.length, n + 1); repaint({ tint: tintBack(sheet, this.past), scrap: null });
+    sheet = was; this.past.length = Math.min(this.past.length, this.looks[n] || 0); this.looks.length = Math.min(this.looks.length, n + 1); repaint({ tint: tintBack(sheet, this.colorsPast()), scrap: null });
     if (!quiet) { sfx("mend"); this.settle(); }
   }
   // What is on the table after these boxes, with nothing cut.
@@ -3962,7 +4068,7 @@ class SheetGame extends TrainingGame {
   box(cells, bottom, net) {
     if (!this.marks.length && !this.folded.length) this.marks = [new Set(this.steps[0] && this.steps[0].cuts)];
     this.folded.push([...cells]); this.steps = []; this.before = null; sheet.remove(cells); this.made.push(net); sfx("box"); this.grow(); if (this.marks.length) this.marks[this.folded.length] = new Set(sheet.cuts);
-    scrap = null; this.past.push(paperNow().tint); this.looks[this.folded.length] = this.past.length;
+    scrap = null; this.past.push(this.dated(paperNow().tint)); this.looks[this.folded.length] = this.past.length;
     if (this.made.length === this.size && ruleMet(this.puzzle.rule, this.made)) {
       this.run.clear(); this.between = true;
       const { run } = this; words(!run.over ? `${run.at} of ${run.puzzles.length} Done!` : run.hints ? "Solved!" : "Perfect!", xy(bottom).map(v => v + 0.5)); fx.push({ t: 0, life: 1200, ring: true }); sfx("cry", (this.run.stage ?? (this.run.sheet || this.run.day)) * 7);
@@ -3985,7 +4091,7 @@ class SheetGame extends TrainingGame {
     while (!(rest = this.made.length ? this.solve() : this.puzzle.solution)) { this.putBack(true); moved++; }
     this.settle();
     const open = q => q.cells.reduce((n, k) => n + nbrs(k).filter(b => !q.cells.includes(b) && sheet.cells.has(b)).length, 0);
-    const { rule } = this.puzzle, next = rule && rule.kind === "order" ? rest.filter(q => q.net === rule.nets[this.made.length]) : rest.filter(q => q.cells.every(k => sheet.cells.has(k)));
+    const { rule } = this.puzzle, next = trainOf(this.puzzle) ? rest.slice(0, 1) : rule && rule.kind === "order" ? rest.filter(q => q.net === rule.nets[this.made.length]) : rest.filter(q => q.cells.every(k => sheet.cells.has(k)));
     this.guide = [...next].sort((a, b) => open(a) - open(b))[0].cells; this.moved = moved;       // the easiest to cut free
     for (const k of this.guide) for (const b of nbrs(k)) if (this.guide.includes(b)) sheet.mend(k, b);
     this.steps = []; scrap = null; base = "cut"; showTool(); say(); redraw();
@@ -4044,6 +4150,10 @@ const SKINS = {
   coin: { tags: ["job_coin", "Count the Gold", `The gold on every box has to add up to ${CONFIG.tagTotal}.`, `The gold on that box doesn't come to ${CONFIG.tagTotal}.`, () => [["yes", sample(CROSS, { marks: { "0,1": 4, "2,1": 6 } }), "4 + 6 = 10"], ["no", sample(CROSS, { marks: { "0,1": 4, "1,0": 3 } }), "Only 7"]]] },
   rope: { tape: ["job_rope", "Tied Up", "Lines under a rope can't be cut.", "Squares tied by a rope have to go in the same box.", () => [["yes", sample(CROSS, { tape: [["1,1", "2,1"]], rope: true }), "Kept Whole"], ["no", sample("ooo/.oo", { tape: [["1,0", "2,0"]], cut: [["1,0", "2,0"]], rope: true }), "Cut Rope"]]] },
   anchor: { weights: ["job_anchor", "Anchors", "Finish a box on the square under each anchor, one to a box.", "", () => [["yes", sample(CROSS, { marks: { "1,1": "anchor" } }), "One Each"]]] },
+  case: { seals: ["job_case", "One Suitcase Each", "Every box needs one suitcase, no more and no less.", "Every box needs exactly one suitcase.", () => [["yes", sample(CROSS, { marks: { "2,1": "case" } }), "One Suitcase"], ["no", sample(CROSS, { marks: { "1,0": "case", "2,1": "case" } }), "Two"]]] },
+  ticket: { tags: ["job_ticket", "Count the Tickets", `The tickets on every box have to add up to ${CONFIG.tagTotal}.`, `The tickets on that box don't come to ${CONFIG.tagTotal}.`, () => [["yes", sample(CROSS, { marks: { "0,1": 4, "2,1": 6 } }), "4 + 6 = 10"], ["no", sample(CROSS, { marks: { "0,1": 4, "1,0": 3 } }), "Only 7"]]] },
+  link: { tape: ["job_link", "Coupled Up", "Lines under a coupling can't be cut.", "Squares coupled together have to go in the same box.", () => [["yes", sample(CROSS, { tape: [["1,1", "2,1"]], link: true }), "Kept Whole"], ["no", sample("ooo/.oo", { tape: [["1,0", "2,0"]], cut: [["1,0", "2,0"]], link: true }), "Cut Coupling"]]] },
+  coal: { weights: ["job_coal", "Coal Sacks", "Finish a box on the square under each coal sack, one to a box.", "", () => [["yes", sample(CROSS, { marks: { "1,1": "coal" } }), "One Each"]]] },
   pot: { weights: ["job_pot", "Flowerpots", "Finish a box on the square under each flowerpot, one to a box.", "", () => [["yes", sample(CROSS, { marks: { "1,1": "pot" } }), "One Each"]]] }
 };
 const stageLaw = (k, z) => { const s = SKINS[z.skin] && SKINS[z.skin][k]; return s ? { icon: s[0], name: s[1], words: s[2], egs: s[4]() } : lawOf(k, z); };
@@ -4057,13 +4167,29 @@ const BEDS = [{ carriers: ["bee", "robin"],
   sea: true, carriers: ["parrot", "kraken"], papers: ["#fbfaf6", "#d3f0e6", "#fbfaf6", "#ffc9b4", "#fbfaf6", "#ddd6fb", "#c6e4fb", "#fbfaf6", "#fbd6e2", "#f8d0e2", "#fbfaf6", "#ffe79a"], wall: ["#3aaad2", "waves"], duo: [["#f2684e", "#fbd0c4"], ["#5aa2ee", "#d3e6fb"]].map(q => q.map(dye)),
   decor: () => [["palm", "crab", "bottle"], ["raft", "barrel", "fin"], ["boat a", "whale", "buoy"], ["dig", "crab", "bottle"], ["gold", "parrot", "barrel"], ["turtle", "star", "buoy"], ["rowboat", "barrel", "fin"], ["boat b", "whale", "buoy"], ["smoke", "rocks", "fin"], ["flag a", "flag b", "gun"], ["arm", "gold", "fin"], ["gold", "parrot", "gun"]],
   things: () => SEAFLOAT
+}, {
+  carriers: ["clockbird", "airship"], papers: ["#fbfaf6", "#d6e8fb", "#fbfaf6", "#ffe0b8", "#fdf6e0", "#d8efe0", "#e4e0f8", "#fbfaf6", "#ffe79a", "#fbeaf0", "#fbfaf6", "#d6e8fb"], wall: ["#e3b184", "yard"], duo: [["#e8705a", "#fbd6cc"], ["#4f9fc8", "#d0e8f4"]].map(q => q.map(dye)),
+  decor: () => [["engine a", "signal", "cactus"], ["engine b", "signal", "barrels"], ["handcar", "gear", "cactus"], ["bags", "clock", "bench"], ["booth", "bags", "clock"], ["signal", "engine a", "lamp"], ["wagon", "engine b", "gear"], ["coal", "tower", "wagon"], ["gear", "engine a", "key"], ["wagon", "wagon b", "signal"], ["tower", "engine b", "gear"], ["key", "clock", "engine a"]],
+  things: () => RAILTHINGS
 }];
 const BUD = [["...g.g...", "...ggg..."], ["ggg...ggg", "gggg.gggg", ".ggggggg."]];
 class TrailGame extends SheetGame {
   constructor(run) { super(run); this.slot = TRAIL; this.look = "plan trail"; this.pictures = this.gems = true; this.duo = BEDS[run.world].duo; }
+  // On the railway the squares move, so the puzzle is always as it is after the boxes so far.
+  get puzzle() { const z = this.base; if (!trainOf(z)) return z; const t = movesAfter(z, this.folded); if (!this.nowAt || this.nowAt.first !== z || this.nowAt.moved !== t) this.nowAt = carried(z, t); return this.nowAt; }
+  set puzzle(z) { this.base = z.first || z; }
+  dated(colors) { if (trainOf(this.base)) colors.moved = this.puzzle.moved; return colors; }
+  colorsPast() { const z = this.base, now = this.puzzle.moved; return trainOf(z) ? this.past.map(m => new Map([...m].map(([k, c]) => [spotAt(z, homeOf(z, k, m.moved || 0), now), c]))) : this.past; }
+  // Move what is on rails or a turntable, with the cuts between squares that go together, and the colors.
+  roll(was) {
+    this.shunt = null; const z = this.base, now = this.puzzle.moved, go = k => spotAt(z, homeOf(z, k, was), now); if (now === was) return sfx("halt");
+    const next = bedAfter(z, this.folded); for (const e of sheet.cuts) { const [a, b] = e.split("|").map(go); if (next.joined(a, b)) next.cuts.add(edgeKey(a, b)); }
+    tint = new Map([...tint].map(([k, c]) => [go(k), c])); scrap = null; folds = []; sheet = next; if (!sheet.cells.size) return; sfx("shunt");
+    const on = new Set([...sheet.cells].filter(k => moves(z, homeOf(z, k, now)))); this.shunt = calm.matches || !on.size ? null : { t: 0, was, now, on };
+  }
   // Room for this sheet and everything that will come up on it. A big one gets a thinner rim.
   layBed(z) {
-    const at = (this.bed = [...z.cells, ...Object.keys(z.wave || {})]).map(xy), across = at.map(([x, y]) => x - y), down = at.map(([x, y]) => x + y), span = Math.max(...across) - Math.min(...across), slim = this.slim = span > 14, side = slim ? 1.65 : 2.3;
+    const n = z.solution.length - (z.signals || []).length, at = (this.bed = trainOf(z) ? [...new Set(z.cells.flatMap(k => Array.from({ length: Math.max(1, n) }, (_, t) => spotAt(z, k, t))))] : [...z.cells, ...Object.keys(z.wave || {})]).map(xy), across = at.map(([x, y]) => x - y), down = at.map(([x, y]) => x + y), span = Math.max(...across) - Math.min(...across), slim = this.slim = span > 14, side = slim ? 1.65 : 2.3;
     this.laid = z; this.outline = { left: Math.min(...across) - side, right: Math.max(...across) + side, top: Math.min(...down) - side + 0.9, bottom: Math.max(...down) + side + 1.2 };
     const has = new Set(this.bed), gaps = new Set(this.bed.flatMap(nbrs).filter(k => { const [x, y] = xy(k); return !has.has(k) && (has.has(key(x - 1, y)) && has.has(key(x + 1, y)) || has.has(key(x, y - 1)) && has.has(key(x, y + 1))); })); this.ground = [...this.bed, ...gaps];      // no slits in the soil
     if (z.sea) { const out = new Set(), todo = [key(-1, -1)], on = new Set(this.ground); for (const k of todo) for (const b of nbrs(k)) { const [x, y] = xy(b); if (x < -1 || y < -1 || x > 12 || y > 12 || out.has(b) || on.has(b)) continue; out.add(b); todo.push(b); } for (let y = 0; y < 12; y++) for (let x = 0; x < 12; x++) if (!out.has(key(x, y)) && !on.has(key(x, y))) this.ground.push(key(x, y)); }      // or ponds in the sand
@@ -4077,9 +4203,9 @@ class TrailGame extends SheetGame {
   lawsOf(z) { return rulesOf(z).map(k => stageLaw(k, z)); }
   get facts() { const n = this.run.puzzles.length; return [n > 1 ? `${n} sheets, one after another, and no clock.` : `Use every square to make ${this.run.boxes} boxes. There is no clock.`]; }
   reset() {
-    if (this.laid !== this.puzzle) this.layBed(this.puzzle); this.wash = null;
+    if (this.laid !== this.base) { this.layBed(this.base); this.tracks = null; } this.wash = this.shunt = null;
     this.folded = []; this.marks = []; this.looks = []; this.past = []; this.steps = []; this.goal = null; this.made = []; this.plan = this.puzzle.solution.map(s => s.net);
-    setSheet(bedAfter(this.puzzle, []), this.outline); this.settle();
+    setSheet(bedAfter(this.base, []), this.outline); this.settle();
   }
   // The next sheet of the stage comes up square by square.
   arrive() { if (calm.matches) return; let n = 0; for (const k of sheet.cells) young.set(k, GROW_MS + 14 * n++); sfx("sprout", 6); redraw(); }
@@ -4087,6 +4213,7 @@ class TrailGame extends SheetGame {
   refuse(net, cells) { const fault = boxFault(this.puzzle, cells), skin = SKINS[this.puzzle.skin]; return fault && skin && skin[fault] ? skin[fault][3] : super.refuse(net, cells); }
   // New squares come up where their boxes to wait are done, and bulbs grow back.
   grow() {
+    if (trainOf(this.base)) return this.roll(movesAfter(this.base, this.folded.slice(0, -1)));
     const next = bedAfter(this.puzzle, this.folded), up = [...next.cells].filter(k => !sheet.cells.has(k)), lost = [...sheet.cells].filter(k => !next.cells.has(k)), n = this.folded.length;
     if (lost.length) {
       sheet.remove(lost); scrap = null; const lava = this.puzzle.sea === "lava"; sfx(lava ? "lava" : "tide", true);
@@ -4098,15 +4225,17 @@ class TrailGame extends SheetGame {
   }
   // A wave or a fall of lava takes about a second.
   glide(dt) {
+    if (this.shunt) { if ((this.shunt.t += dt) > 760) this.shunt = null; return true; }
     const w = this.wash; if (!w) return false;
     w.t += dt; if (w.t > (w.lava ? 520 + 90 * w.lost.length : 1250)) this.wash = null; return true;
   }
-  putBack(quiet) { this.wash = null; super.putBack(quiet); }
+  putBack(quiet) { this.wash = this.shunt = null; super.putBack(quiet); }
   tip() { return this.dead && lostTo(this.puzzle, this.folded) ? `The ${this.puzzle.sea === "lava" ? "lava" : "sea"} took a square you needed. Undo brings it back.` : super.tip(); }
   place() { this.decor = null; }
   // The bed that the paper grows in, with a rim round it, and what is still to come up.
   under() {
     if (this.puzzle.sea) return this.shoal();
+    if (trainOf(this.base)) return this.yard();
     const { wave = {}, hue, skin } = this.puzzle, pond = skin === "lily", spread = (m, z, how) => { ctx.fillStyle = how; for (const c of this.ground) { path(square(c, z, -m)); ctx.fill(); } };
     const soil = [["#8a5a38", "#835434", "#94623e"], ["#58c8dc", "#58c8dc", "#66d0e2"]][+pond].map(ink), low = ink(pond ? "#48b4cc" : "#74482a"), lit = ink("#c4f6f4");
     const bank = pond ? ["#a8763f", "#ecca8c"] : ["#4f3018", "#6f4526"], ground = (x, y) => pond ? (x + (y >> 1) * 5) % 23 < 5 && y % 6 === 0 ? lit : soil[rnd(x >> 3, y >> 2) > 0.8 ? 2 : 0] : (x + 2 * y) % 18 < 3 ? low : soil[Math.floor(rnd(x >> 1, y) * 3)];
@@ -4119,6 +4248,46 @@ class TrailGame extends SheetGame {
       path(square(c, 0, 0.08)); ctx.fillStyle = hue ? tint(hue[c] & 1) : soon ? "#e0b47c" : "#a9764a"; ctx.fill(); if (hue && hue[c] === 2) { path(square(c, 0, 0.08).slice(0, 3)); ctx.fillStyle = tint(1); ctx.fill(); path(square(c, 0, 0.08)); } ctx.strokeStyle = soon ? "#ffe9a8" : "#5b3a20"; ctx.lineWidth = PIXEL; ctx.setLineDash(soon ? [] : [4, 4]); ctx.stroke(); ctx.setLineDash([]);
       if ((this.puzzle.bulbs || []).includes(c)) { emblem(...STICKERS.tulip.slice(1), a - view.w * 0.17, b, 1); ctx.label(left, a + view.w * 0.17, b + 5 * size, size, soon ? INK : "#ffffff", soon ? "#ffffff" : INK); continue; }      // it will have a flower on it
       if (view.w > 58) emblem(BUD[+soon], { g: tone }, a, b - 5.5 * size, 1); ctx.label(left, a, b + (view.w > 58 ? 8 : 5) * size, size, soon ? INK : "#ffffff", soon ? "#ffffff" : INK);
+    }
+  }
+  // A station yard: gravel, with a track under each row that slides, a stop at both ends of it, and a round table under each block that turns.
+  yard() {
+    const z = this.base, spread = (m, h, how) => { ctx.fillStyle = how; for (const c of this.ground) { path(square(c, h, -m)); ctx.fill(); } }, m = this.slim ? 0.3 : 0, stones = ["#d9c3a0", "#d0b992", "#e2cfb0"].map(ink), fleck = ink("#b89c74");
+    if (!this.tracks) { const at = new Map(); for (const c of this.bed) { const [x, y] = xy(c); if (!rowMove(z, y, 1)) continue; const q = at.get(y) || [x, x]; at.set(y, [Math.min(q[0], x), Math.max(q[1], x)]); } this.tracks = at; }
+    if (!this.decor) { ctx.mark = new Uint8Array(ctx.W * ctx.H); spread(0.72, 0, "#000000"); spread(0.72, -0.2, "#000000"); for (const [y, [a, b]] of this.tracks) for (let x = a - 1; x <= b + 1; x++) { path(square(key(x, y), 0, -0.1)); ctx.fillStyle = "#000000"; ctx.fill(); } this.arrange(ctx.mark); ctx.mark = null; ctx.data.fill(0); }
+    const bar = (x0, y0, x1, y1, how, h = 0) => { path([[x0, y0, h], [x1, y0, h], [x1, y1, h], [x0, y1, h]]); ctx.fillStyle = how; ctx.fill(); };
+    spread(0.62 - m, -0.2, INK); spread(0.56 - m, -0.16, "#8f4a30"); spread(0.6 - m, 0, INK); spread(0.55 - m, 0, "#c9704a"); spread(0.4 - m * 0.75, 0, (x, y) => (x * 7 + y * 13) % 41 < 2 ? fleck : stones[Math.floor(rnd(x >> 1, y) * 3)]);
+    for (const [y, [a, b]] of this.tracks) {
+      for (let x = a - 0.35; x < b + 1.4; x += 0.34) bar(x, y + 0.06, x + 0.16, y + 0.94, "#7a4e30");
+      for (const s of [0.22, 0.7]) { bar(a - 0.4, y + s, b + 1.4, y + s + 0.1, INK); bar(a - 0.4, y + s, b + 1.4, y + s + 0.06, "#c6d0da"); }
+      for (const x of [a - 0.52, b + 1.36]) block(ctx, view, [x, y + 0.08, 0, 0.16, 0.84, 0.22, "#d8322a"]);
+    }
+    for (const [a, b] of z.turn || []) {
+      const round = (r, h, how) => { path(Array.from({ length: 24 }, (_, i) => [a + 1 + r * Math.cos(i * Math.PI / 12), b + 1 + r * Math.sin(i * Math.PI / 12), h])); ctx.fillStyle = how; ctx.fill(); };
+      round(1.5, 0, INK); round(1.44, 0, "#e0a820"); round(1.3, 0, "#5b6878"); const s = this.shunt, f = s ? this.eased(s) - 1 : 0, w = f * Math.PI / 2, dot = (r, i) => [a + 1 + r * Math.cos(w + i * Math.PI / 2 + Math.PI / 4), b + 1 + r * Math.sin(w + i * Math.PI / 2 + Math.PI / 4)];
+      for (let i = 0; i < 4; i++) { path([dot(0.2, i), dot(1.2, i)], false); ctx.strokeStyle = "#8d9cae"; ctx.lineWidth = PIXEL * 2; ctx.stroke(); }
+    }
+    for (const { tile, x, y } of this.decor) stamp(tile, x, y);
+  }
+  eased(s) { const f = Math.max(0, Math.min(1, (s.t - 300) / 420)); return f * f * (3 - 2 * f); }
+  // The arrows on a square that will move, showing which way it goes next. They make way for whatever else is on it.
+  arrows(c) {
+    const z = this.base, t = this.puzzle.moved, [x, y] = xy(c), step = rowMove(z, y, t + 1) - rowMove(z, y, t), on = tableAt(z, x, y), { tags = {}, seals = [], weights = [], signals = [] } = this.puzzle, full = tags[c] || seals.includes(c) || weights.includes(c) || signals.includes(c); if (!step && !on || this.made.length >= this.size - 1) return;
+    const { hue } = this.puzzle, tone = hue ? "#3a4048" : apart(this.paper, "#2f6fb0") > 120 ? "#2f6fb0" : "#7a3020"; ctx.strokeStyle = tone; ctx.lineWidth = view.w > 50 ? 2 * PIXEL : PIXEL;
+    if (step) { const twice = /[sz]/.test(z.rails[y]), s = 0.13, tip = (u, v) => { path([[x + u - s * step, y + v - s], [x + u, y + v], [x + u - s * step, y + v + s]], false); ctx.stroke(); }, v = full ? 0.86 : 0.5; for (const u of twice ? [0.5 - 0.1 * step, 0.5 + 0.16 * step] : [0.5 + 0.06 * step]) tip(u, v); path([[x, y + 0.06], [x + 1, y + 0.06]], false); ctx.stroke(); path([[x, y + 0.94], [x + 1, y + 0.94]], false); ctx.stroke(); return; }
+    const [a, b] = on, w = Math.atan2(y + 0.5 - b - 1, x + 0.5 - a - 1), at = (r, v) => [a + 1 + r * Math.cos(v), b + 1 + r * Math.sin(v)], r = full ? 1.12 : 0.72, e = w + 0.42; path(Array.from({ length: 6 }, (_, i) => at(r, w - 0.45 + i * 0.174)), false); ctx.stroke(); path([at(r - 0.15, e - 0.22), at(r, e), at(r + 0.15, e - 0.22)], false); ctx.stroke();
+  }
+  // Everything on the move, drawn part of the way there.
+  rolling() {
+    const s = this.shunt, z = this.base, left = 1 - this.eased(s), groups = new Map(); for (const c of s.on) { const [x, y] = xy(c), on = tableAt(z, x, y), id = on ? on.join() : `row ${y}`; if (!groups.has(id)) groups.set(id, { on, y, cells: new Set() }); groups.get(id).cells.add(c); }
+    for (const { on, y, cells } of groups.values()) {
+      const back = on ? -left * Math.PI / 2 : (rowMove(z, y, s.was) - rowMove(z, y, s.now)) * left, cos = Math.cos(back), sin = Math.sin(back);
+      view.nudge = on ? ([a, b, h = 0]) => { const u = a - on[0] - 1, v = b - on[1] - 1; return [on[0] + 1 + u * cos - v * sin, on[1] + 1 + u * sin + v * cos, h]; } : ([a, b, h = 0]) => [a + back, b, h];
+      const half = Math.max(CONFIG.cutGap, CONFIG.cutGapPx / view.w) / 2;
+      for (const c of cells) { quad(square(c), paperOf(c)); markSquare(c); this.arrows(c); printed(c, null, true); }
+      for (const e of sheet.cuts) if (e.split("|").every(c => cells.has(c))) { path(strip(...edgeEnds(e), half)); ctx.fillStyle = GAP; ctx.fill(); }
+      if (sheet.tape.size) drawTape(cells); if (this.puzzle.tags) drawTags(cells); for (const k of sheet.bombs) if (cells.has(k)) drawWeight(...xy(k));
+      view.nudge = null;
     }
   }
   // A sandbank in the sea, with pools where squares are under water or have been taken. By the volcano it is black sand, and what was taken is crust.
@@ -4144,6 +4313,7 @@ class TrailGame extends SheetGame {
   hit(c) { const w = this.wash; if (!w) return true; if (w.lava) return w.t >= 330 + w.rocks[w.lost.indexOf(c)]; if (w.t >= 760) return true; const [x, y] = xy(c); return this.crest < view.toScreen([x + 0.5, y + 0.5, 0])[1]; }
   // On a square that will be taken: water coming in at the near corner, or a glow, and more of it as the time gets near.
   damp(c) {
+    if (trainOf(this.base)) return this.arrows(c);
     const { gone, sea } = this.puzzle, left = gone && gone[c] - seaAfter(this.puzzle, this.folded); if (!(left > 0)) return; const [x, y] = xy(c), m = 0.03;
     if (sea === "lava") { const r = [0.42, 0.32, 0.24][Math.min(left, 3) - 1], pts = q => Array.from({ length: 12 }, (_, i) => [x + 0.5 + q * Math.cos(i * Math.PI / 6), y + 0.5 + q * Math.sin(i * Math.PI / 6)]); path(pts(r)); ctx.fillStyle = left === 1 ? "#ff8a34" : "#f7b27a"; ctx.fill(); if (left < 3) { path(pts(r * 0.66)); ctx.fillStyle = left === 1 ? "#ffd24a" : "#ffcf9a"; ctx.fill(); } }
     else {
@@ -4159,6 +4329,7 @@ class TrailGame extends SheetGame {
   }
   // The wave itself, over everything, or the lava coming down.
   over() {
+    if (this.shunt) this.rolling();
     const w = this.wash; super.over(); if (!w) return;
     for (const c of w.lost) if (!this.hit(c)) { quad(square(c), paperOf(c)); this.damp(c); }
     if (w.lava) return w.lost.forEach((c, i) => {
@@ -4405,6 +4576,10 @@ function hueAt(c) { const z = game && game.puzzle; return game && game.shift && 
 // What a Workshop sheet has printed on it. Lying flat, it is a small picture drawn pixel by pixel, so it comes out even.
 // Part way through a fold it is a plain patch between the square's corners.
 const STICKERS = {
+  lamp: ["#e8302a", ["..kkkkk..", ".kkrrrkk.", ".krrrrrk.", ".krwrrrk.", ".krrrrrk.", ".kkrrrkk.", "..kkkkk..", "....k....", "...kkk..."], { r: "#f0342c", k: "#2b3038", w: "#ffd8d0" }],
+  case: ["#a8562c", ["...kkk...", "..k...k..", "bbbbbbbbb", "byybbbyyb", "bbbbbbbbb", "bbbbbbbbb", "bbbbbbbbb", "byybbbyyb", "bbbbbbbbb"], { b: "#b5622f", y: "#ffd86a", k: "#4a2c18" }],
+  coal: ["#4a4450", ["...yyy...", "...ttt...", "..ttttt..", ".ttttttt.", "ttkkkkktt", "ttkkkkktt", "ttkkkkktt", "ttttttttt", ".ttttttt."], { t: "#c9a26a", k: "#2b2830", y: "#8a5a32" }],
+  ticket: ["#ffe9a8", ["ppppppppppppppp", "ppppppppppppppp", ".ppppppppppppp.", ".ppppppppppppp.", ".ppppppppppppp.", ".ppppppppppppp.", ".ppppppppppppp.", "ppppppppppppppp", "ppppppppppppppp"], { p: "#ffe08a" }],
   bee: ["#ffc62e", [".w.....w.", "www...www", ".www.www.", "..yyyyy..", ".kkkkkkk.", ".yyyyyyy.", ".kkkkkkk.", "..yyyyy..", "....k...."], { y: "#ffc62e", k: "#3a3038", w: "#e4f4fc" }],
   tulip: ["#e8405a", ["..r.r.r..", "..rrrrr..", "..rrrrr..", "...rrr...", "g...g...g", "gg..g..gg", ".gg.g.gg.", "..ggggg..", "....g...."], { r: "#e8405a", g: "#3f9a3c" }],
   lily: ["#ff8fc0", ["...p.p...", "..ppppp..", "..ppypp..", "gggpppggg", "ggggggggg", "ggggggggg", ".ggggggg.", "..ggggg..", "........."], { p: "#ff8fc0", y: "#ffe27a", g: "#3fae62" }],
@@ -4416,7 +4591,7 @@ const STICKERS = {
   berry: ["#e02848", ["....gg.gg....", ".....ggg.....", "..rrrrrrrrr..", ".rrrrrrrrrrr.", "rrrrrrrrrrrrr", "rrrrrrrrrrrrr", "rrrrrrrrrrrrr", "rrrrrrrrrrrrr", ".rrrrrrrrrrr.", "..rrrrrrrrr..", "...rrrrrrr...", "....rrrrr....", "......r......"], { r: "#e02848", g: "#4fae45" }],
   seals: ["#e0322b", [".........", ".##...##.", "####.####", "#########", "#########", ".#######.", "..#####..", "...###...", "....#...."]], dots: ["#1f5eff", ["...###...", ".#######.", ".#######.", "#########", "#########", "#########", ".#######.", ".#######.", "...###..."]] };
 function printed(c, q, flat) {
-  const z = game.puzzle, kind = sheet.bulbs.has(c) ? z.skin === "lily" ? "lily" : "tulip" : z && z.float && z.float.includes(c) ? "ring" : z && z.twist && ["seals", "dots"].find(k => z[k] && z[k].includes(c)); if (!kind) return;
+  const z = game.puzzle, kind = sheet.bulbs.has(c) ? z.skin === "lily" ? "lily" : "tulip" : z && z.float && z.float.includes(c) ? "ring" : z && z.signals && z.signals.includes(c) ? "lamp" : z && z.twist && ["seals", "dots"].find(k => z[k] && z[k].includes(c)); if (!kind) return;
   const [colour, rows, dyes] = STICKERS[kind === "seals" && z.skin ? z.skin : kind];
   if (!flat) { const [a, b, , d] = q, at = (u, v) => a.map((n, i) => n + (b[i] - n) * u + (d[i] - n) * v); path([at(0.28, 0.28), at(0.72, 0.28), at(0.72, 0.72), at(0.28, 0.72)]); ctx.fillStyle = colour; ctx.fill(); ctx.strokeStyle = INK; ctx.lineWidth = PIXEL; ctx.stroke(); return; }
   const [x, y] = xy(c), [mx, my] = view.toScreen([x + 0.5, y + 0.5, 0]), n = view.w > 110 ? 2 : 1, step = n / ctx.k, l = Math.round(mx * ctx.k) / ctx.k - 4 * step, t = Math.round(my * ctx.k) / ctx.k - 4 * step;
@@ -4440,8 +4615,14 @@ function drawRope([[x, y], [x2]]) {
   const side = x === x2, at = (u, v) => side ? [x + u, y + 0.5 + v] : [x + 0.5 + v, y + u], bar = (a, b, w, look, edge) => { path([at(a, -w), at(b, -w), at(b, w), at(a, w)]); ctx.fillStyle = look; ctx.fill(); if (edge) { ctx.strokeStyle = INK; ctx.lineWidth = PIXEL; ctx.stroke(); } };
   bar(-0.4, 0.4, 0.15, "#d9a866", 1); for (const u of [-0.17, 0.03]) bar(u, u + 0.1, 0.13, "#a8743f"); bar(-0.46, -0.26, 0.24, "#c98f56", 1); bar(0.26, 0.46, 0.24, "#c98f56", 1);
 }
+// The coupling between two wagons: a bar each side of the line, and a brass hook across it.
+function drawLink([[x, y], [x2]]) {
+  const side = x === x2, at = (u, v) => side ? [x + u, y + 0.5 + v] : [x + 0.5 + v, y + u], bar = (a, b, w, look) => { path([at(a, -w), at(b, -w), at(b, w), at(a, w)]); ctx.fillStyle = look; ctx.fill(); ctx.strokeStyle = INK; ctx.lineWidth = PIXEL; ctx.stroke(); };
+  bar(-0.42, -0.2, 0.2, "#5b6878"); bar(0.2, 0.42, 0.2, "#5b6878"); bar(-0.26, 0.26, 0.1, "#ffc93c");
+}
 function drawTape(there) {
   if (game.puzzle && game.puzzle.skin === "rope") { for (const e of sheet.tape) if (e.split("|").every(c => there.has(c))) drawRope(edgeEnds(e)); return; }
+  if (game.puzzle && game.puzzle.skin === "link") { for (const e of sheet.tape) if (e.split("|").every(c => there.has(c))) drawLink(edgeEnds(e)); return; }
   if (game.puzzle && game.puzzle.skin === "pencil") { for (const e of sheet.tape) if (e.split("|").every(c => there.has(c))) drawPencil(edgeEnds(e)); return; }
   for (const e of sheet.tape) if (e.split("|").every(c => there.has(c))) {
     const [[x, y], [x2]] = edgeEnds(e), side = x === x2, a = 0.38, l = 0.26;
@@ -4450,7 +4631,7 @@ function drawTape(there) {
 }
 function drawTags(there) {
   const { tags } = game.puzzle, size = view.w > 66 ? 2 : 1.5;
-  for (const c in tags) if (there.has(c)) { const [x, y] = xy(c), [a, b] = view.toScreen([x + 0.5, y + 0.5, 0]); if (game.puzzle.skin === "berry") { emblem(...STICKERS.berry.slice(1), a, b, 1); ctx.label(tags[c], a, b + 7, 1.5, "#ffffff", "#8f1028"); } else if (game.puzzle.skin === "coin") { emblem(...STICKERS.coin.slice(1), a, b, 1); ctx.label(tags[c], a, b + 7, 1.5, INK, "#fff0b0"); } else ctx.label("$" + tags[c], a, b + 5 * size, size, INK, "#ffffff"); }
+  for (const c in tags) if (there.has(c)) { const [x, y] = xy(c), [a, b] = view.toScreen([x + 0.5, y + 0.5, 0]); if (game.puzzle.skin === "berry") { emblem(...STICKERS.berry.slice(1), a, b, 1); ctx.label(tags[c], a, b + 7, 1.5, "#ffffff", "#8f1028"); } else if (game.puzzle.skin === "ticket") { emblem(...STICKERS.ticket.slice(1), a, b, 1); ctx.label(tags[c], a, b + 7, 1.5, INK, "#ffe08a"); } else if (game.puzzle.skin === "coin") { emblem(...STICKERS.coin.slice(1), a, b, 1); ctx.label(tags[c], a, b + 7, 1.5, INK, "#fff0b0"); } else ctx.label("$" + tags[c], a, b + 5 * size, size, INK, "#ffffff"); }
 }
 // Marks on special squares lying flat.
 function markSquare(c) {
@@ -4677,6 +4858,7 @@ function drawWeight(x, y) {
   };
   ctx.lineWidth = 2; ctx.strokeStyle = TINT.fold; path(square(key(x, y), 0, 0.1)); ctx.setLineDash([4, 3]); ctx.stroke(); ctx.setLineDash([]);
   ctx.strokeStyle = INK; ctx.lineWidth = 1.5;
+  if (game.puzzle && game.puzzle.skin === "coal") { const [a, b] = view.toScreen([x + 0.5, y + 0.5, 0]); return emblem(...STICKERS.coal.slice(1), a, b - 2, view.w > 110 ? 2 : 1); }
   if (game.puzzle && game.puzzle.skin === "anchor") { const [a, b] = view.toScreen([x + 0.5, y + 0.5, 0]); return emblem(...STICKERS.anchor.slice(1), a, b - 2, 1); }
   if (pot) { lump(0.27, 0, 0.24, ["#e0824a", "#c0632f", "#9c4a20"]); lump(0.2, 0.24, 0.12, ["#f09a62", "#d0703c", "#a85528"]); lump(0.3, 0.36, 0.22, ["#6cc25a", "#4fa445", "#3a8234"]); lump(0.4, 0.58, 0.12, ["#ff9ac8", "#f0609a", "#c84478"]); return; }
   lump(0.24, 0, 0.26, ["#8d9aa8", "#667382", "#4a5563"]); lump(0.4, 0.26, 0.16, ["#ffe27a", "#e0ab2c", "#b47f17"]);
@@ -6400,7 +6582,64 @@ const PIRATE = { name: "Pirate Cove", seed: 4, top: 6, floor: 0, size: 134, wide
     ["skull", 54, 92, facing(SKULL)], ["hoard", 61.6, 97.9, facing(HOARD)], ["palm c", 52, 108.4, palm2(3.6, -0.4)], ["lookout", 25, 97, facing(LOOKOUT)], ["palm f", 28, 107, palm2(4.6, 0.6)], ["barrels", 38, 105, BARREL], ["palm d", 57.5, 74, palm2(4.8, 0.6)], ["ruin", 71.4, 61.4, RUIN],
     ["fort", 63, 30.2, FORT], ["cannon", 69.6, 21.4, CANNON], ["totem", 27.6, 61, facing(TOTEM)], ["gem", 27.4, 66, GEM], ["palm e", 27.4, 72, palm2(4.2, 0.5)], ["volcano", 41.6, 6.6, VOLCANO],
     ["ship", 34.9, 25.4, SHIP, { afloat: 1, z: 0, on: 1 }], ["kraken", 8, 44, facing(KRAKEN), { afloat: 1, z: 0 }], ["boat a", 77.5, 82, boat("#f4a3a0"), { afloat: 1 }], ["boat b", 18, 32, boat("#a5dcfa"), { afloat: 1 }], ["boat c", 112, 74, boat("#8fdc62"), { afloat: 1 }], ["whale", 45, 80, whale, { afloat: 1 }], ["fin a", 78, 47, fin, { afloat: 1 }], ["fin b", 82, 110, fin, { afloat: 1 }], ["bottle", 72.4, 86, bottle, { afloat: 1 }], ["rocks", 68, 10, ROCKS, { afloat: 1 }], ["buoy", 46, 48, BUOY, { afloat: 1 }]] };
-const LANDS = [GARDEN, PIRATE];
+// ---------- the Clockwork Railway ----------
+// A canyon with a river at the bottom of it. The tracks are part of the ground, and the footpath crosses them only on the level.
+const IRON = "#3a4450", BRASS = "#f0b42e";
+const loco = (c, trim = "#ffc93c") => () => [[[0.2, 0.3, 0.5, 6.6, 2.2, 0.35, IRON], ...[0.5, 2.1, 3.9].map(x => [x, 2.5, 0, 1.3, 0.14, 1.3, "#2b3038/spoke/" + trim]), [5.6, 2.5, 0, 0.9, 0.14, 0.9, "#2b3038/spoke/" + trim], [2.4, 0.5, 0.9, 4, 1.8, 1.7, c], [2.9, 0.42, 0.9, 0.25, 1.96, 1.78, trim], [4.7, 0.42, 0.9, 0.25, 1.96, 1.78, trim], [6.4, 0.75, 1.1, 0.12, 1.3, 1.3, IRON], [6.52, 1.1, 1.45, 0.05, 0.6, 0.6, "#ffe27a"], [0.2, 0.2, 0.9, 2.1, 2.4, 2.6, c], [0.5, 2.6, 2, 0.95, 0.05, 1, "#ffe27a/pane/#4a2c18"], [2.3, 0.7, 2.4, 0.05, 1.3, 0.7, "#ffe27a"], [-0.1, -0.1, 3.5, 2.7, 3, 0.3, IRON], [5.4, 0.95, 2.6, 0.8, 0.8, 1.2, IRON], [5.2, 0.75, 3.8, 1.2, 1.2, 0.35, trim], [3.7, 1, 2.6, 0.7, 0.7, 0.5, trim], [6.8, 0.4, 0.2, 0.5, 2, 0.4, "#d8322a", [0, 0.4, 0, 0]]],
+  bare([[5.2, 0.6, 4.8, 1.2, 1.1, 0.8, "#ffffff"], [4.2, 0.2, 5.9, 1.7, 1.4, 1, "#f1eee8"]])];
+const wagon = (c, load = "coal") => () => [[[0, 0.3, 0.5, 4.6, 2.2, 0.35, IRON], ...[0.5, 2.9].map(x => [x, 2.5, 0, 1, 0.14, 1, "#2b3038/spoke/#c6d0da"]), [0.1, 0.2, 0.85, 4.4, 2.4, 1.4, c + "/plank"], ...(load === "coal" ? [taper(0.4, 0.5, 2.25, 3.8, 1.8, 0.7, "#2b2830/stone", 0.5)] : [[0.4, 0.6, 2.25, 1.5, 1.5, 1.3, "#c98f56/crate"], [2.3, 0.7, 2.25, 1.6, 1.4, 0.9, "#5fb4a0"], [2.5, 0.9, 3.15, 1.1, 1, 0.7, "#e8705a"]])]];
+// Wheels with teeth: flat on the ground, or standing on edge.
+const cog = (x, y, z, s, h, c) => { const u = s / 6; return [[x + u, y + u, z, s - 2 * u, s - 2 * u, h, c], ...[0.12, 0.42, 0.72].flatMap(f => [[x + s * f, y, z, u, s, h - 0.04, c], [x, y + s * f, z, s, u, h - 0.04, c]]), [x + 2.2 * u, y + 2.2 * u, z + h, 1.6 * u, 1.6 * u, 0.12, "#8a5a1c"]]; };
+const cogUp = (x, y, z, s, d, c) => { const u = s / 6; return [[x + u, y, z + u, s - 2 * u, d, s - 2 * u, c], ...[0.12, 0.42, 0.72].flatMap(f => [[x + s * f, y + 0.02, z, u, d - 0.04, s, c], [x, y + 0.02, z + s * f, s, d - 0.04, u, c]]), [x + 2.2 * u, y + d, z + 2.2 * u, 1.6 * u, 0.1, 1.6 * u, "#8a5a1c"]]; };
+const GEARS = () => [cog(0, 0, 0, 5, 0.7, BRASS), cog(4.4, 2.2, 0, 3.4, 0.6, "#c9793a"), cog(1.2, 1.2, 0.8, 2.6, 0.6, "#c6d0da")];
+const face4 = (x, Y, z, s, hands = true) => [[x, Y, z, s, 0.08, s, BRASS], [x + s * 0.1, Y + 0.05, z + s * 0.1, s * 0.8, 0.08, s * 0.8, "#fffaf0"], ...(hands ? [[x + s * 0.46, Y + 0.12, z + s * 0.46, s * 0.08, 0.05, s * 0.34, INK], [x + s * 0.46, Y + 0.12, z + s * 0.46, s * 0.28, 0.05, s * 0.08, INK]] : [])];
+const faceR = (X, y, z, s) => [[X, y, z, 0.08, s, s, BRASS], [X + 0.05, y + s * 0.1, z + s * 0.1, 0.08, s * 0.8, s * 0.8, "#fffaf0"], [X + 0.12, y + s * 0.46, z + s * 0.46, 0.05, s * 0.08, s * 0.34, INK], [X + 0.12, y + s * 0.18, z + s * 0.46, 0.05, s * 0.3, s * 0.08, INK]];
+const RAILSTATION = () => [[[0, 0, 0, 13, 7.4, 0.6, "#d8cdb8/slab"], [0.8, 0.6, 0.6, 7.4, 4.2, 3.2, "#c9553a/brick"], [0.5, 0.3, 3.8, 8, 4.8, 0.3, "#f4ead0"], taper(0.4, 0.2, 4.1, 8.2, 5, 1.8, "#3f6f6a/tile", 1.6), ...row(3, i => [1.3 + i * 2.5, 4.8, 1.6, 1.3, 0.06, 1.5, "#ffe27a/pane/#f4ead0"]), [0.8, 4.8, 3.1, 11.4, 2, 0.22, "#f4ead0/stripe/#c9553a"], ...row(4, i => [1 + i * 3.6, 6.4, 0.6, 0.25, 0.25, 2.5, IRON])],
+  [[8.2, 0.8, 0.6, 3.6, 3.6, 8.6, "#c9553a/brick"], [8, 0.6, 5.4, 4, 4, 0.3, "#f4ead0"], ...face4(8.8, 4.4, 6.2, 2.4), ...faceR(11.8, 1.4, 6.2, 2.4), [7.9, 0.5, 9.2, 4.2, 4.2, 0.35, "#f4ead0"], taper(8, 0.6, 9.55, 4, 4, 2.6, "#3f6f6a/tile", 1.7), [9.9, 2.5, 12.1, 0.2, 0.2, 1.2, BRASS], [9.2, 4.4, 0.6, 1.6, 0.06, 2.2, "#5b3020/door/#ffe27a"]], [bench(3, 5.4, "#8a5a32").map(b => [b[0], b[1], b[2] + 0.6, ...b.slice(3)])].flat()];
+const TICKETS = () => [[[0, 0, 0, 3.6, 3, 0.3, "#d8cdb8/slab"], [0.3, 0.3, 0.3, 3, 2.3, 2.8, "#3f6f6a/plank"], [0.7, 2.6, 1.5, 2.2, 0.06, 1.1, "#ffe27a/pane/#f4ead0"], [0.5, 2.6, 1.2, 2.6, 0.45, 0.14, "#f4ead0"], [0, 0, 3.1, 3.7, 3.3, 0.3, "#f4ead0"], taper(0.1, 0.1, 3.4, 3.4, 3, 0.9, "#c9553a/tile", 0.8), [0.9, 2.65, 2.75, 1.8, 0.06, 0.5, "#ffd86a"]]];
+const BAGS = () => [[[0, 0, 0.5, 4.4, 2, 0.25, "#8a5a32/plank"], [0.3, 2, 0, 0.8, 0.12, 0.8, "#2b3038/spoke/#c6d0da"], [3.2, 2, 0, 0.8, 0.12, 0.8, "#2b3038/spoke/#c6d0da"], [-0.2, 0.2, 0.5, 0.16, 1.6, 2.4, IRON], [0.2, 0.2, 0.75, 1.9, 1.5, 1.4, "#b5622f"], [0.5, 1.7, 0.75, 0.2, 0.05, 1.4, "#ffd86a"], [1.6, 1.7, 0.75, 0.2, 0.05, 1.4, "#ffd86a"], [2.3, 0.3, 0.75, 1.7, 1.4, 1, "#3f86cc"], [0.4, 0.3, 2.15, 1.5, 1.2, 0.9, "#5fb4a0"], [2.5, 0.4, 1.75, 1.2, 1.1, 0.8, "#e8705a"]]];
+const WATERTANK = () => [[...[[0.5, 0.5], [3.7, 0.5], [0.5, 3.7], [3.7, 3.7]].map(([x, y]) => [x, y, 0, 0.45, 0.45, 4.6, "#6b3f22"]), [0.4, 4, 2.2, 3.8, 0.2, 0.25, "#8a5a32"], [4, 0.4, 2.2, 0.2, 3.8, 0.25, "#8a5a32"], [0, 0, 4.6, 4.7, 4.7, 0.3, "#8a5a32/plank"], [0.2, 0.2, 4.9, 4.3, 4.3, 3.4, "#a8683a/plank"], [0.15, 0.15, 5.5, 4.4, 4.4, 0.25, IRON], [0.15, 0.15, 7.3, 4.4, 4.4, 0.25, IRON], taper(-0.1, -0.1, 8.3, 4.9, 4.9, 1.8, "#c9553a/tile", 2), [2, 4.5, 5, 0.6, 2.2, 0.4, IRON], [2.05, 6.3, 4.1, 0.5, 0.45, 0.9, IRON]]];
+const COALING = () => [[taper(0, 0, 0, 5.2, 4.6, 2.4, "#2f2c36/stone", 1.5)], [taper(4.4, 2.4, 0, 2.6, 2.4, 1.1, "#3a3642/stone", 0.8)], [[1.6, 4.9, 0, 0.22, 0.22, 2.6, "#c98f56"], [1.35, 4.9, 0, 0.75, 0.16, 0.8, "#8d99a3"]]];
+const SIGNAL = red => () => [[[0, 0, 0, 0.9, 0.9, 0.3, "#b9b4a8/slab"], [0.3, 0.3, 0.3, 0.3, 0.3, 5, "#f4ead0/band/#d8322a"], [0, 0.1, 5, 0.95, 0.7, 2.1, "#2b3038"], [0.2, 0.8, 6.15, 0.55, 0.06, 0.6, red ? "#ff4a3a" : "#5a2420"], [0.2, 0.8, 5.3, 0.55, 0.06, 0.6, red ? "#1f4a30" : "#4ae07a"]]];
+const CROSSING = () => [[[0.3, 0.3, 0, 0.3, 0.3, 3.4, "#f4ead0"], [-0.7, 0.62, 2.5, 2.3, 0.08, 0.4, "#ffffff"], [0.25, 0.64, 1.6, 0.4, 0.08, 2.2, "#ffffff"], [-0.3, 0.7, 2.6, 0.45, 0.06, 0.2, "#d8322a"], [0.75, 0.7, 2.6, 0.45, 0.06, 0.2, "#d8322a"]]];
+const HANDCAR = () => [[[0, 0, 0.6, 4, 2.4, 0.3, "#c98f56/plank"], [0.3, 2.3, 0, 0.9, 0.12, 0.9, "#2b3038/spoke/#c6d0da"], [2.7, 2.3, 0, 0.9, 0.12, 0.9, "#2b3038/spoke/#c6d0da"], [1.8, 1, 0.9, 0.4, 0.4, 1.8, IRON], [0.3, 1.1, 2.7, 3.4, 0.25, 0.25, "#d8322a"], [0.2, 0.5, 2.7, 0.22, 1.4, 0.22, "#ffc93c"], [3.6, 0.5, 2.7, 0.22, 1.4, 0.22, "#ffc93c"]]];
+const cactus = (h = 3.4) => () => [[[0.9, 0.9, 0, 0.8, 0.8, h, "#4f9a5a"], [-0.2, 1, h * 0.35, 1.1, 0.55, 0.55, "#4f9a5a"], [-0.2, 1, h * 0.35, 0.55, 0.55, h * 0.4, "#5cae66"], [1.7, 1, h * 0.5, 1, 0.55, 0.55, "#4f9a5a"], [2.2, 1, h * 0.5, 0.55, 0.55, h * 0.35, "#5cae66"], [1.05, 1.05, h, 0.5, 0.5, 0.35, "#ff7ab0"]]];
+const WINDKEY = () => [[[1.6, 0.4, 0, 1.4, 1, 0.5, "#8a5a1c"], [2, 0.6, 0.5, 0.6, 0.6, 2.8, "#d9a02a"], [0, 0.5, 3.3, 1.9, 0.8, 2, BRASS], [2.7, 0.5, 3.3, 1.9, 0.8, 2, BRASS], [0.55, 1.28, 3.8, 0.8, 0.06, 1, "#8a5a1c"], [3.25, 1.28, 3.8, 0.8, 0.06, 1, "#8a5a1c"], [1.8, 0.45, 3.8, 1, 0.9, 1, "#d9a02a"]]];
+const CLOCKHOUSE = () => [[[0, 0, 0, 6, 5.4, 0.5, "#d8cdb8/slab"], [0.5, 0.5, 0.5, 5, 4.2, 5.4, "#7a4a30/plank"], [2, 4.7, 0.5, 1.8, 0.06, 2.4, "#3a2418/door/#ffe27a"], ...face4(1.5, 4.7, 3.2, 2.6), [5.5, 1.2, 1.6, 0.06, 1.2, 1.5, "#ffe27a/pane/#f4ead0"], [5.5, 2.9, 1.6, 0.06, 1.2, 1.5, "#ffe27a/pane/#f4ead0"], ...gable()], [[2.4, 4.8, 6.4, 1.1, 0.5, 0.9, "#4aa8d8"], [3.4, 5.1, 6.7, 0.4, 0.25, 0.25, "#ffc93c"]]];
+function gable() { return [taper(-0.1, 0, 5.9, 6.2, 5.2, 2.6, "#3f6f6a/tile", 2.2)]; }
+const MILL = () => [[[0, 0, 0, 5.4, 4.6, 0.5, "#b9a890/stone"], [0.4, 0.4, 0.5, 4.6, 3.8, 3.8, "#d8b48a/plank"], taper(0, 0, 4.3, 5.4, 4.6, 2.2, "#c9553a/tile", 1.9), [1.2, 4.2, 1.6, 1.1, 0.06, 1.2, "#ffe27a/pane/#5b3020"]], cogUp(2.6, 4.3, 0.7, 3.4, 0.6, BRASS), cogUp(5.5, 4.4, 0.3, 2.2, 0.5, "#c9793a")];
+// The Midnight Express: a wind-up engine as tall as a house, with a clock for a face.
+const EXPRESS = () => { const C = "#2f4f9a", D = "#223a78"; return [
+  [...row(9, i => [i * 1.9 - 0.6, 0.2, 0, 0.7, 7.4, 0.18, "#6b4226"]), [-0.8, 1.2, 0.18, 17.6, 0.35, 0.25, "#c6d0da"], [-0.8, 6, 0.18, 17.6, 0.35, 0.25, "#c6d0da"], [0.4, 1.2, 1.7, 14.6, 5.2, 0.7, IRON], ...[0.6, 4.4, 8.2].map(x => [x, 6.4, 0.4, 3.4, 0.3, 3.4, "#d8322a/spoke/#ffd86a"]), [12, 6.4, 0.4, 2, 0.3, 2, "#d8322a/spoke/#ffd86a"], [2, 6.72, 1.9, 8.4, 0.2, 0.4, "#c6d0da"],
+    [5, 1.5, 2.4, 9.4, 4.6, 4.8, C], [5, 1.9, 7.2, 9.4, 3.8, 0.5, C], ...[6, 8.6, 11.2].map(x => [x, 1.35, 2.4, 0.5, 4.9, 4.95, BRASS]), [14.4, 1.7, 2.5, 0.5, 4.2, 4.6, IRON], ...faceR(14.9, 1.9, 2.8, 3.8),
+    [0.4, 0.8, 2.4, 4.6, 6, 6.4, D], [1, 6.8, 5, 1.4, 0.06, 2.2, "#ffe27a/pane/#ffc93c"], [3, 6.8, 5, 1.4, 0.06, 2.2, "#ffe27a/pane/#ffc93c"], [0.4, 6.8, 3.6, 4.6, 0.08, 0.4, BRASS], [0, 0.3, 8.8, 5.4, 7, 0.5, "#d8322a"], [15, 1.6, 0.4, 1.2, 4.4, 1.3, "#d8322a", [0, 0.9, 0, 0]], [14.9, 3.1, 7.2, 0.5, 1.4, 1.2, "#ffe27a"]],
+  [[11.6, 2.8, 7.7, 1.9, 1.9, 2.6, IRON], [11.1, 2.3, 10.3, 2.9, 2.9, 0.8, BRASS], [8.4, 3, 7.7, 1.5, 1.5, 1.3, BRASS], [6.6, 3.2, 7.7, 0.9, 1.1, 0.9, "#c6d0da"]],
+  [[2, 6.9, 1.2, 0.01, 0.01, 0.01, IRON], [2.2, 3.4, 9.3, 0.7, 0.7, 1.4, "#c6d0da"], [0.6, 3.5, 10.7, 1.7, 0.6, 2, BRASS], [2.8, 3.5, 10.7, 1.7, 0.6, 2, BRASS], [1.1, 4.08, 11.2, 0.7, 0.06, 1, "#8a5a1c"], [3.3, 4.08, 11.2, 0.7, 0.06, 1, "#8a5a1c"], [2.1, 3.45, 11.2, 0.9, 0.7, 0.9, "#d9a02a"]],
+  bare([[11.6, 2.4, 12, 2.2, 2, 1.4, "#ffffff"], [9.6, 1.6, 13.8, 3, 2.6, 1.8, "#f1eee8"], [7, 1, 16, 2.4, 2, 1.4, "#ffffff"]])]; };
+const SHED = () => [[[0, 0, 0, 7, 6, 0.3, "#b9a890/slab"], [0.3, 0.3, 0.3, 6.4, 5.4, 3.6, "#c9553a/brick"], [1.4, 5.7, 0.3, 4.2, 0.06, 3, "#2a2430"], [6.7, 1, 1.6, 0.06, 1.5, 1.4, "#ffe27a/pane/#f4ead0"], [6.7, 3.4, 1.6, 0.06, 1.5, 1.4, "#ffe27a/pane/#f4ead0"], taper(0, 0, 3.9, 7, 6, 2.2, "#5b6878/tile", 2), [1.6, 1.4, 5, 0.9, 0.9, 2.4, "#7a4a30/brick"]]];
+const LAMPPOST = () => LIFE.lamp(), RAILTHINGS = { "engine a": loco("#d8453a"), "engine b": facing(loco("#3f8f78")), signal: SIGNAL(true), cactus: cactus(), barrels: BARREL, handcar: HANDCAR, gear: GEARS, bags: BAGS, clock: LIFE.clock, bench: LIFE.bench, booth: TICKETS, lamp: LAMPPOST, wagon: wagon("#4f86c0"), "wagon b": facing(wagon("#e0a83c", "goods")), coal: COALING, tower: WATERTANK, key: WINDKEY };
+// Where tracks run: from, to, along x or y. Each ends at a red stop, a shed, or off the map.
+const TRACKS = [[[57, 74], [260, 74]], [[66, -160], [66, 55]], [[42, 108], [260, 108]], [[111.5, 60], [111.5, 70]]];
+const railNear = (x, y) => { let d = 9, along = 0; for (const [[a, b], [c, e]] of TRACKS) { const flat = b === e, u = flat ? x : y, v = flat ? Math.abs(y - b) : Math.abs(x - a), lo = flat ? a : b, hi = flat ? c : e; if (u >= lo && u <= hi && v < d) { d = v; along = u; } } return [d, along]; };
+const stopper = () => [[[0, 0, 0, 0.5, 2.6, 0.5, IRON], [0, 0, 0.5, 0.45, 2.6, 0.9, "#d8322a/stripe/#ffffff"]]];
+const CANYON = { name: "Clockwork Railway", seed: 11, top: 7, floor: -2.6, lo: -40, size: 190, out: 0, wide: 1.15, reach: 12,
+  land: [[52, 52, 200, 200, 0, "box"], [27, 28, 17, 17, 2], [25, 25, 12.5, 12, 4], [93, 24, 8, 7, 2.4], [21, 62, 7, 7, 1.8], [86, 0, 11, 9, 2.8], [83, -2, 6, 5, 5], [115, 14, 9, 10, 3.2], [116, 11, 5, 5, 5.4], [5, 4, 13, 12, 2.6], [2, 1, 7, 7, 4.6], [0, 96, 10, 11, 2.6], [-2, 93, 5, 6, 4.4], [104, -22, 13, 11, 3], [101, -25, 6, 6, 5.2], [30, -26, 12, 9, 2.4], [-24, 46, 11, 13, 3.4], [-27, 42, 6, 7, 5.4], [56, 138, 12, 9, 2.8], [53, 140, 6, 5, 4.8], [112, 134, 11, 10, 2.4], [142, 92, 8, 9, 2.8], [142, 48, 8, 9, 3.4]],
+  rivers: [{ pts: [[260, -30], [190, -4], [150, 22], [112, 45], [92, 50], [74, 57], [58, 67], [47, 80], [38, 98], [26, 116], [16, 150], [-8, 190], [-20, 260]], half: 4.2 }],
+  nodes: WORLDS[2].nodes, links: WORLDS[2].links, active: (n, o) => o.paths[n],
+  bridge: span("#b5703c", "#9c5e30", ["#6b3f22", "#6b3f22"]),
+  sea: (x, y, s, a, b) => s <= 1 ? "#a8ecea" : part(y + x * 0.4 + Math.sin(x), 3) < 0.1 && rnd(a >> 3, b >> 1) > 0.45 ? "#c4f6f4" : "#3fb4bc",
+  ground: (x, y, h, p, a, b, way, o, step) => { const [r, u] = h < 0.05 ? railNear(x, y) : [9, 0], on = p < (step ? 1.25 : 0.95) && (step || o.paths[way]);
+    const d = Math.hypot(x - 111.5, y - 74); if (h < 0.05 && d < 4.8) { if (d > 4.5) return "#4a4f5a"; if (d > 4) return "#f0b42e"; if (Math.abs(r - 0.75) < 0.16) return "#dbe4ec"; return part(d < 1 ? 0.5 : x, 1.1) < 0.12 ? "#4b5766" : d < 1 ? "#f0b42e" : "#5f6d7e"; }      // the turntable in front of the engine shed
+    if (r < 1.5) { if (Math.abs(r - 0.75) < 0.13) return "#dbe4ec"; if (Math.abs(r - 0.75) < 0.26) return "#4a4f5a"; if (on) return part(u, 0.9) < 0.12 ? "#7a4e30" : "#b98a5c"; return r < 1.25 && part(u, 1.1) < 0.42 ? "#7a4a2e" : grain(a, b, ["#c9a888", "#bd9b7a", "#d6b898"]); }
+    if (on) return p > 0.75 ? "#b98a5c" : dab(x, y, 1.5, 0.35, 6) ? "#fff4dc" : "#f2dcb4";
+    if (h > 3) return grain(a, b, ["#d97a4c", "#cf7044", "#e4875a"]); if (h > 1) return dab(x, y, 2.4, 0.25, 9) ? "#8fae5a" : grain(a, b, ["#e08a58", "#d68050", "#ea9766"]);
+    return o.blooms.some(([i, j]) => Math.hypot(x - i, y - j) < 7) && dab(x, y, 1.7, 0.28, 4) ? ["#ffd23c", "#ff8fb8", "#ffffff"][Math.floor(rnd(Math.floor(x / 1.7), Math.floor(y / 1.7)) * 3)] : dab(x, y, 3.1, 0.3, 5) ? "#8fae5a" : dab(x, y, 4.3, 0.3, 8) ? "#c9713f" : clump(x, y, 8, 3) ? grain(a, b, ["#f0b678", "#e8ac6e", "#f6c088"]) : grain(a, b, ["#eba968", "#e39f5e", "#f2b476"]); },
+  cliff: (t, z, h, right, p) => p < 1.3 && h > 0.05 ? "#e6c89a" : z > h - 0.25 ? "#f2b476" : part(z + Math.sin(t * 0.7) * 0.12, 1.3) < 0.3 ? "#a84e34" : part(z, 1.3) < 0.62 ? "#c9643e" : "#dc7f50",
+  props: [["express", 24.4, 25, EXPRESS], ["station", 112.5, 92.7, RAILSTATION], ["tickets", 60, 98, facing(TICKETS)], ["bags", 90, 90.4, BAGS], ["tank", 88.4, 32, WATERTANK], ["coal", 76, 31.4, COALING], ["signal", 90.6, 71, SIGNAL(true)], ["signal b", 63, 45.2, SIGNAL(false)], ["crossing a", 79.4, 76.6, CROSSING], ["crossing b", 63.4, 35.2, CROSSING],
+    ["train a", 126.8, 74, facing(facing(loco("#d8453a"))), { on: 1 }], ["wagon a", 120.4, 74, wagon("#4f86c0"), { on: 1 }], ["train b", 66, 21, facing(loco("#3f8f78")), { on: 1 }], ["wagon b", 66, 14.4, facing(wagon("#e0a83c", "goods")), { on: 1 }], ["train c", 80, 108, loco("#e0a020", "#d8322a"), { on: 1 }], ["wagon c", 73.8, 108, wagon("#8a5ac0", "goods"), { on: 1 }], ["wagon d", 68.2, 108, wagon("#4f86c0"), { on: 1 }], ["handcar", 104, 108, HANDCAR, { on: 1 }],
+    ["stop a", 57.4, 74, stopper], ["stop b", 66, 55.4, facing(stopper)], ["stop c", 42.4, 108, stopper], ["gears", 92, 60, GEARS], ["key", 42, 24, WINDKEY], ["clockhouse", 26.6, 82, facing(CLOCKHOUSE)], ["mill", 74.3, 66.3, facing(MILL)], ["shed", 111.5, 57, SHED],
+    ["cactus a", 95, 103.4, cactus(4)], ["cactus b", 53, 93, cactus(3)], ["cactus c", 127, 92, cactus(4.4)], ["cactus d", 41, 45, cactus(3.6)], ["cactus e", 100, 34, cactus(3)], ["cactus f", 21, 62, cactus(4.2)], ["sign", 102.6, 101.6, WAYSIGN], ["gear b", 47, 65.6, () => [cogUp(0, 0, 0, 4.4, 0.8, "#c9793a")]], ["lamp a", 74.6, 102.6, LAMPPOST], ["lamp b", 57, 34.6, LAMPPOST], ["rowboat", 88, 51.4, ROWBOAT, { afloat: 1 }], ["cactus g", 132, 62, cactus(4)], ["cactus h", 100, 12, cactus(3.6)], ["cactus i", 4, 64, cactus(4)], ["cactus j", 74, 128, cactus(3.4)], ["cactus k", 130, 100, cactus(3)], ["cactus l", 50, 4, cactus(4.2)]] };
+const LANDS = [GARDEN, PIRATE, CANYON];
 let landed = null, trek = null, picked = null;                // a stage just cleared, a walk under way, and the stage whose card is showing
 const hereAt = () => placeIn(save, worldNow(save));
 function trailNow(w = worldNow(save)) {
@@ -6564,11 +6803,11 @@ const nameList = names => names.length > 1 ? `${names.slice(0, -1).join(", ")} o
 function showStop() {
   const el = $(".stop"); if (!el) return;
   const w = worldNow(save), q = WORLDS[w], n = picked ?? save.trail.at[q.id] ?? 0, at = picked === null ? hereAt() : n, open = stageOpen(save, w, at), stars = stageStars(save, w, at), have = worldStars(save, w);
-  put(".bar b", q.name); put(".bar small", `${have} of ${q.stages.length * 2} gems`);
+  put(".bar b", q.name); $(".bar b").className = q.name.length > 14 ? "long" : ""; put(".bar small", `${have} of ${q.stages.length * 2} gems`);
   const tag = at === q.big ? "Big Job" : at === q.bonus ? "Bonus Stage" : `Stage ${at + 1 - (at > q.bonus ? 1 : 0)}`, back = stashed(TRAIL), on = back && back.mode === "trail" && back.run.world === w && back.run.stage === at;
   if (at === q.big && !open) { const near = stageNear(save, w, at), short = gemsShort(save, w, at); el.className = "stop shut"; el.innerHTML = `<div><b>${q.stages[at][0]}</b><small>${near ? `${tag}. Needs ${q.need} gems. You have ${have}.` : `${tag}. Clear ${q.stages[q.big - 1][0]}${short ? ` and earn ${q.need} gems` : ""} to open it.`}</small></div><i>${icon("lock")}</i>`; return; }
   if (!open) { const by = q.links.filter(([a, b]) => a === at || b === at).map(([a, b]) => a === at ? b : a).filter(n => n !== q.big); el.className = "stop shut"; el.innerHTML = `<div><b>${q.stages[at][0]}</b><small>${tag}. Clear ${by.length > 2 ? "any stage beside it" : nameList(by.map(n => q.stages[n][0]))} to open it.</small></div><i>${icon("lock")}</i>`; return; }
-  el.className = "stop"; el.innerHTML = `<div><b>${q.stages[at][0]}</b><small>${stars ? starsOut(stars, true) : `<span>${tag}${q.stages[at][1].length > 1 ? `, ${q.stages[at][1].length} sheets` : ""}</span>`}<span class="laws">${stageLaws(w, at).map(l => icon(l.icon)).join("")}</span></small></div><button class="begin">${on ? "Continue" : stars ? "Again" : "Play"}</button>`;
+  el.className = "stop"; el.innerHTML = `<div><b>${q.stages[at][0]}</b><small>${stars ? starsOut(stars, true) : `<span>${tag}${q.stages[at][1].length > 1 && stageLaws(w, at).length < 5 ? `, ${q.stages[at][1].length} sheets` : ""}</span>`}<span class="laws${stageLaws(w, at).length > 4 ? " many" : ""}">${stageLaws(w, at).map(l => icon(l.icon)).join("")}</span></small></div><button class="begin">${on ? "Continue" : stars ? "Again" : "Play"}</button>`;
   el.querySelector("button").addEventListener("click", () => { trek = null; openStage(w, at); });
 }
 // Every world, with who lives there. The ones to come are only outlines.
@@ -7558,7 +7797,9 @@ function showHelp() {
     <p>Where a customer's box is shown, a good shape has to match it with the print on the outside. On the ranks with a second try, the clock keeps running.</p>
     <h2>Explorer</h2><p>Worlds to walk through, one stage at a time. They are all open from the start, so go to any you like, in any order. Tap a stage to walk to it, then Play. Clearing one folds it into a box and opens the paths from it. A stage has its world’s own rule and never more than one other. You can choose your own way, and come back for any you passed. Later stages have several sheets, one after another, and there is no clock. A stage earns 2 gems with no hints, or 1 with any. The big job at the end mixes the whole world’s rules, a sheet at a time. It stays locked until you have ${WORLDS[0].need} of that world’s gems, so the stages off to the side are worth a visit. It earns the world’s outfit.</p>
     <p>In the Paper Garden new squares come up as you fold. A number on the soil says how many boxes to fold before a square is there, and the brightest come up next. A square with a flower on it grows back once after you use it.</p>
-    <p>Pirate Cove opens once the Paper Garden’s big job is done. There the sea wants the sand. A number on a square says how many boxes until a wave takes it, and the water on it grows as the time gets near, so use that square before then. A square that is taken is lost, but Undo brings it back. A box with a life ring on it holds the sea back for one turn. Some squares start under water and dry out later, and one island has falling lava instead. The arrows beside a world’s name, or the list next to them, take you from one world to another.</p>
+    <p>In Pirate Cove the sea wants the sand. A number on a square says how many boxes until a wave takes it, and the water on it grows as the time gets near, so use that square before then. A square that is taken is lost, but Undo brings it back. A box with a life ring on it holds the sea back for one turn. Some squares start under water and dry out later, and one island has falling lava instead.</p>
+    <p>On the Clockwork Railway the paper moves. After every box, a row on rails slides one square the way its arrows point. With double arrows it comes back after the next box, and a turntable goes a quarter of the way round. A cut or a join between a row that moves and one that doesn’t is only good until the next box. Fold a box with a red light on it and nothing moves that time.</p>
+    <p>The arrows beside a world’s name, or the list next to them, take you from one world to another.</p>
     <h2>Shift Change</h2><p>A board game against three of the locals. Roll the die to move, do jobs to earn boxes, and pass a truck to bank them. With Shift Change open on the home screen, How to Play goes through it step by step.</p>
     ${spaceTable()}
     <p>Only banked boxes count, and boxes you are still carrying settle a tie. On your own turn, jobs take some working out: cutting a sheet, a big order, finding the right net, or following a box as it tumbles. Every fifth turn everybody does the same quick job, where being fast counts. You can leave a game and carry on later.</p>
