@@ -1276,10 +1276,10 @@ const SHEETS = [
   ".bb...d/.abcc.d/.abbcddd/aaabccd/.aeecf/..effff/..e..fg/.ee.gggg/.......g order:0,4,1,1,3,1,6 faces:..x/.x..x.x/..x/.x..x.x/.....x/..x/.....x/..x.x.x",
   ".aa/cca...d/.caabddd/.ccabbbdd/gecbb/geefff/ggee.fff/.ge...hhh/.g..hhh order:9,6,6,9,7,7,10,9 tape:2,1|2,2;1,3|2,3;6,1|6,2;5,5|5,6;6,6|7,6;1,6|1,7;5,8|6,8 hues:.xx/..x...x/..xx.xxx/...x...xx/x/x..xxx/xx...xxx/.x/.x seals://......x/..xx/....x/x...x/...x//.....x"
 ];
-const SETS = [["Small Sheets", "Use every square. There is no clock."], ["One Answer", "Only one way of cutting each sheet works."], ["Paperweights", "Holes, and boxes that have to be finished on a marked square."],
+const SETS = [["Small Sheets", "Use every square. No time limit."], ["One Answer", "Each sheet has only one answer."], ["Paperweights", "Holes, and boxes to finish on marked squares."],
   ["Shape Rules", "Each sheet has a rule about the shapes."], ["Big Sheets", "Up to twelve boxes, with everything mixed together."],
-  ["Tape and Tags", "Lines you can't cut, and prices that have to add up."], ["Marked Sheets", "Hearts, dots and two colors of paper."],
-  ["Leftovers", "Three squares too many on every sheet, and often more rules."], ["Made to Order", "Rules on top of rules, and often an order to make the shapes in."]];
+  ["Tape and Tags", "Tape you can't cut, and prices to add up."], ["Marked Sheets", "Hearts, dots and two colors of paper."],
+  ["Leftovers", "Three spare squares on every sheet, and often more rules."], ["Made to Order", "Several rules at once, and often shapes to make in order."]];
 // The set that opens each set. The last four came later, and branch off from earlier ones.
 const SET_AFTER = [0, 0, 1, 2, 3, 1, 3, 5, 6], CORE_SETS = 5;
 function readSheet(text) {
@@ -2384,12 +2384,12 @@ class Swipe {
 const PARTY = { turns: [0, 10, 10, 5, 5], lengths: [5, 10, 15, 20], hands: 5, prize: [5, 3, 1, 0], last: 3, bonus: 2, job: [0.5, 0.68, 0.8], cutMs: 60000, pickMs: [13000, 13000, 12000, 12000, 11000], matchMs: [18000, 16000, 16000, 15000, 15000], faultMs: [9000, 8000, 8000, 7000, 7000], orderMs: 45000, rollMs: [12000, 12000, 13000, 13000, 14000], countMs: [18000, 20000, 23000, 26000, 30000], spotMs: [9000, 9000, 8000, 7000, 6000] };
 const LEVELS = ["Easy", "Normal", "Hard"];
 const SPACES = {
-  job: ["Job", "Do a quick job to earn up to 5 boxes."], van: ["Delivery", "The truck banks every box you are carrying as you pass. Land right on it for 2 extra."], shred: ["Shredder", "It eats half the boxes you are carrying."],
-  swap: ["Swap", "Somebody is picked at random. Trade boxes with them, or trade places. You have to do one."], cup: ["Break Room", "Pick one of two helpers."], clock: ["Shift Change", "A new rule for everybody."],
-  belt: ["Belt", "On the Conveyor. It carries you along to its end."], points: ["Switch", "In the Switchyard. It flips every time somebody goes through. Land on it to find 1 spare box."], bay: ["Empty Bay", "On the Loading Dock. No truck just now, but you find 1 spare box."], dark: ["In the Dark", "On the Night Shift. You can't see what it is, and it may not be the same next turn."]
+  job: ["Job", "Do a quick job to earn up to 5 boxes."], van: ["Delivery", "Banks the boxes you carry as you pass. Land on it for 2 extra."], shred: ["Shredder", "Eats half the boxes you carry."],
+  swap: ["Swap", "Trade boxes or places with somebody picked at random. You must do one."], cup: ["Break Room", "Pick one of two helpers."], clock: ["Shift Change", "A new rule for everybody."],
+  belt: ["Belt", "On the Conveyor. It carries you along to its end."], points: ["Switch", "In the Switchyard. It flips every time somebody goes through. Land on it to find 1 spare box."], bay: ["Empty Bay", "On the Loading Dock. No truck just now, but you find 1 spare box."], dark: ["In the Dark", "On the Night Shift. You can't see what it is, and it can change every turn."]
 };
 const RULES = {
-  pay: ["Double Pay", "Jobs earn twice as many boxes."], half: ["Half the Time", "Every job has half as long on the clock."], jam: ["Hungry Shredders", "Shredders eat every box you are carrying, not just half."],
+  pay: ["Double Pay", "Jobs earn twice as many boxes."], half: ["Half the Time", "Jobs have half as much time."], jam: ["Hungry Shredders", "Shredders eat every box you carry, not just half."],
   flat: ["Flat Tire", "The trucks can't take any boxes."], far: ["Long Strides", "Everybody moves twice as far as the die says."]
 };
 const HELPERS = { guard: ["Shredder Guard", "No loss at your next shredder."], double: ["Extra Hands", "Your next job counts double."], courier: ["Courier", "Delivers up to 3 boxes now."], snack: ["Lucky Find", "Carry 2 more boxes."], dice: ["Two Dice", "Roll twice and pick one."] };
@@ -2570,13 +2570,13 @@ function readParty(text) {
   } catch { return null; }
 }
 // The kinds of job, each worth up to five boxes.
-const JOBS = { cut: ["Quick Cut", "Cut the sheet into three boxes and fold them. One box for each, one for using every square, and one more for speed."], spot: ["Last Square", "Five shapes are each one square short. Pick the only place where the last square makes a box. One box for each right answer."], look: ["Quick Look", "Five shapes come down the belt. Does a plain one fold into a box? Does a printed one make the customer's box? One box for each right answer."],
-  odd: ["Odd One Out", "Four shapes at a time, and only one is different: the one that folds, or the one that won't. One box for each right answer."],
-  match: ["Which Net", "Four printed shapes. Only one folds into the customer's box, print side out. One box for each right answer."],
-  fault: ["Name the Fault", "Count the squares: 5 is too few, 7 is too many. If there are 6, does it fold or overlap? One box for each right answer."],
-  order: ["Big Order", "Fresh paper keeps coming. Make boxes before time runs out, up to five boxes' worth."],
-  roll: ["Tumble", "A box rolls along the marked squares, one side at a time. Which side ends up on top? One box for each right answer."],
-  count: ["Stock Count", "How many boxes are in the pile? Nothing floats, so count the hidden ones too. One box for each right answer."] };
+const JOBS = { cut: ["Quick Cut", "Cut out and fold three boxes. Earn 1 for each, 1 for using every square, and 1 for speed."], spot: ["Last Square", "Pick where the missing square goes to make a box. 1 box per right answer."], look: ["Quick Look", "Does a plain shape fold into a box? Does a printed one make the customer's box? 1 box per right answer."],
+  odd: ["Odd One Out", "Find the odd one out of four: the only one that folds, or the only one that won't. 1 box per right answer."],
+  match: ["Which Net", "Find the one shape of four that makes the customer's box, print side out. 1 box per right answer."],
+  fault: ["Name the Fault", "Count the squares: 5 is too few, 7 is too many. If there are 6, does it fold or overlap? 1 box per right answer."],
+  order: ["Big Order", "Make up to five boxes before time runs out. Fresh paper keeps coming."],
+  roll: ["Tumble", "A box rolls along the marked squares. Which side ends up on top? 1 box per right answer."],
+  count: ["Stock Count", "How many boxes are in the pile? Count the hidden ones too. 1 box per right answer."] };
 // The quick ones are for everybody at once, where being fast settles it. The ones that take more working out are done alone.
 const GROUP_JOBS = ["spot", "look", "odd", "fault", "count"];
 // Quick Cut has a rule each time, or none, and Big Order has the paper of one of the Factory's floors.
@@ -2824,9 +2824,9 @@ function letters(text) {
 const canvas = $("#field"), ctx = new Pixels(canvas), tools = $("#tools"), tip = $("#tip"), page = $("#page");
 const calm = matchMedia("(prefers-reduced-motion: reduce)");
 const TIPS = {
-  cut: "Drag along a grid line. Start at an edge or an earlier cut.",
+  cut: "Drag along a grid line, from an edge or another cut.",
   fold: "Drag across six loose squares. Let go on the bottom one.",
-  mend: "Drag across a cut, square to square, to join it again."
+  mend: "Drag across a cut to join it again."
 };
 const INK = "#1b1819", GAP = "#1b1819";
 const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
@@ -3066,7 +3066,7 @@ const ART = {
   job_ticket: "....#....../...###...../..#####..../.####.###../########.#./##.#######./.##.#######/..##.#####./...######../....####.../.....##....",
   job_coal: ".........../....##...../..#####.##./.##########/###########/.........../###########/.#########./.#########./..#.....#../.###...###.",
   job_lantern: "....###..../...#...#.../..#######../...#...#.../..#.....#../..#..#..#../..#.###.#../..#.###.#../..#######../.#########./...........",
-  job_blade: ".........##/........###/.......###./......###../.....###.../....###..../.#.###...../.####....../..##......./.####....../##..#......",
+  job_blade: "...............#/..............##/..............##/.............##./............##../...........###../..........###.../.........###..../.....#..###...../.....##.#......./......##......../....##.##......./...#.#........../..###.........../.#.#............/.##.............",
   job_star: ".....#...../.....#...../....###..../....###..../..###.###../###.....###/..###.###../....###..../....###..../.....#...../.....#.....",
   job_scroll: ".#########./###########/.#.......#./.#.##.##.#./.#.......#./.#.#####.#./.#.......#./.#.##.##.#./.#.......#./###########/.#########.",
   job_bamboo: "..###..##../..###.####./..###.###../.......##../..###....../..###..###./..###.####./..###.##.../.........../..###....../..###......",
@@ -3548,7 +3548,7 @@ class FoldView {
     return busy;
   }
 }
-const pinned = () => `The ${game.shift ? "bomb" : game.puzzle && { pot: "flowerpot", anchor: "anchor", coal: "coal sack", owl: "stone owl", bell: "temple bell", hydrant: "hydrant" }[game.puzzle.skin] || "paperweight"} holds its square down. Finish the box on that square.`;
+const pinned = () => `The ${game.shift ? "bomb" : game.puzzle && { pot: "flowerpot", anchor: "anchor", coal: "coal sack", owl: "stone owl", bell: "temple bell", hydrant: "hydrant" }[game.puzzle.skin] || "paperweight"} is on that shape. Finish the box on its square.`;
 const foldOf = c => folds.find(f => f.fold.all.has(c));
 function complete(f) {
   const no = game.refuse && game.refuse(netId(f.fold.all), [...f.fold.all]);
@@ -3572,13 +3572,13 @@ function strokeStart(e) {
   try { canvas.setPointerCapture(e.pointerId); } catch { /* pointer already gone */ }
   const p = gridAt(e), c = cellAt(p), kind = tool();
   hover = null; say();
-  if (kind === "mend" && game.puzzle && game.puzzle.nomend) { say(game.puzzle.blade ? "A slice can't be mended here. Undo takes it back." : "No mending on this sheet. Reset gives you a fresh one."); sfx("no"); return; }
+  if (kind === "mend" && game.puzzle && game.puzzle.nomend) { say(game.puzzle.blade ? "Slices can't be mended. Undo takes them back." : "No mending here. Reset starts the sheet again."); sfx("no"); return; }
   if (game.unseen && game.unseen(p)) return;                 // paper still under the rail
   stroke = { kind, id: e.pointerId, p, touch: pressed || e.pointerType === "touch", was: game.undoes && { cuts: new Set(sheet.cuts), look: paperNow() }, on: sheet };
   if (kind !== "fold") folds = folds.filter(f => f.state === "held");     // other tools flatten the paper first
   if (kind === "cut") {
     stroke.cut = new (game.puzzle && game.puzzle.blade ? BladeStroke : CutStroke)(sheet, ...p, stroke.touch ? CONFIG.touchKeep : 0);
-    if (stroke.cut.refused) { say("Cuts have to start at an edge or an earlier cut."); sfx("no"); }
+    if (stroke.cut.refused) { say("Start cuts at an edge or another cut."); sfx("no"); }
   } else if (kind === "mend") stroke.cell = c;
   else if (sheet.cells.has(c)) {
     let f = foldOf(c);
@@ -3618,7 +3618,7 @@ function strokeTo(p) {
   }
   const s = stroke, [x0, y0] = s.p, n = Math.max(1, Math.ceil(Math.hypot(p[0] - x0, p[1] - y0) / 0.15));
   s.p = p;
-  if (s.cut) { cutting(() => s.cut.move(...p)); if (s.cut.stuck && !s.told) { s.told = true; say(sheet.tape.size ? "That line is taped, so it can't be cut." : "That square is weighed down. It stays joined to the ones beside it."); sfx("no"); } return; }
+  if (s.cut) { cutting(() => s.cut.move(...p)); if (s.cut.stuck && !s.told) { s.told = true; say(sheet.tape.size ? "Taped lines can't be cut." : "You can't cut around a weighed-down square."); sfx("no"); } return; }
   for (let i = 1; i <= n; i++) {
     const x = x0 + (p[0] - x0) * i / n, y = y0 + (p[1] - y0) * i / n;
     if (s.kind === "mend") {
@@ -3971,45 +3971,45 @@ const CAREER = [["The Factory Floor", 1], ["The Office", 9], ["The Craft", 13], 
 const TWISTS = {
   shown: ["job_shown", "Shapes Shown", "The shapes to make are shown from the start."],
   same: ["job_same", "Matching Set", "Every box on a sheet is the same shape."],
-  hues: ["floor_colors", "One Color Each", "Every box has to be cut from one color. A half-and-half square goes with either.", "That box mixes two colors. Cut each one from a single color."],
-  fixup: ["job_fixup", "Fix It Up", "Someone cut these sheets badly. Mend what's wrong."],
-  seals: ["job_seals", "One Heart Each", "Every box needs one heart, no more and no less.", "Every box needs exactly one heart."],
-  tape: ["job_tape", "Taped Up", "Lines under tape can't be cut.", "Squares joined by tape have to go in the same box."],
-  spare: ["job_spare", "Spare Squares", `Each sheet has ${CONFIG.spareSquares} squares too many. Leave them over.`],
-  order: ["job_order", "In Order", "Make the shapes in the order shown, left to right.", "Not that one yet. Make the first shape still waiting in the row."],
+  hues: ["floor_colors", "One Color Each", "Cut each box from one color. Half-and-half squares go with either.", "That box mixes two colors."],
+  fixup: ["job_fixup", "Fix It Up", "Some cuts are wrong. Mend them."],
+  seals: ["job_seals", "One Heart Each", "Every box needs exactly one heart.", "Every box needs exactly one heart."],
+  tape: ["job_tape", "Taped Up", "Taped lines can't be cut.", "Taped squares must go in the same box."],
+  spare: ["job_spare", "Spare Squares", `Leave ${CONFIG.spareSquares} squares unused on each sheet.`],
+  order: ["job_order", "In Order", "Make the shapes in order, left to right.", "Not yet. Make the next shape in the row first."],
   faces: ["job_faces", "Opposite Dots", "Every box needs two dots, on opposite sides.", "Every box needs two dots, on opposite sides."],
   nomend: ["job_nomend", "No Mending", "Cuts are final. Only Reset takes them back."],
-  weights: ["floor_weights", "Paperweights", "Finish a box on the square under each paperweight, one to a box."], holes: ["floor_holes", "Holes", "This sheet has holes. Cuts can start from a hole."],
-  sprouts: ["job_sprout", "New Squares", "The numbers say how many boxes to fold before a square comes up there."],
-  tide: ["job_tide", "The Tide", "A number says how many boxes until a wave takes that square. Use it before then."],
-  ebb: ["job_ebb", "Rock Pools", "Some squares start under water. Their number says how many boxes until they dry."],
-  float: ["job_ring", "Life Rings", "Fold a box with a life ring on it and the sea waits. No number goes down that time."],
-  lava: ["job_lava", "Falling Lava", "A number says how many boxes until lava lands on that square. Use it before then."],
-  rails: ["job_rails", "Rows on Rails", "After every box, a row on rails slides one square the way its arrows point."],
-  shuttle: ["job_shuttle", "There and Back", "A row marked with double arrows slides one square after a box, and back after the next."],
-  turn: ["job_table", "Turntables", "After every box, a turntable goes a quarter of the way round."],
-  lantern: ["job_lantern", "By Lantern Light", `Fold boxes only where it is light. The lantern lights ${LIGHT} steps, then moves to where each box was.`],
-  blade: ["job_blade", "One Clean Slice", "Every slice runs straight on until it meets a gap, an edge or an earlier cut. There's no mending."],
-  fire: ["job_fire", "Spreading Fire", `Fire spreads after every box, even over cuts. Only gaps stop it. A box can hold ${SMOTHER} fires at most.`, `That box has more than ${SMOTHER} burning squares. Get to it before the fire spreads so far.`],
-  wet: ["job_wet", "Wet Squares", "A wet square never burns, and fire can't get past it."],
-  candles: ["job_candle", "Candles", `A candle lights ${LIGHT} steps around it, until it goes into a box.`],
-  signals: ["job_signal", "Red Lights", "Fold a box with a red light on it and nothing moves that time."],
-  bulbs: ["job_bulb", "Bulbs", "A square with a flower on it grows back once after you use it."],
-  tags: ["job_tags", "Price Tags", `The prices on every box have to add up to $${CONFIG.tagTotal}.`, `The prices on that box don't come to $${CONFIG.tagTotal}.`]
+  weights: ["floor_weights", "Paperweights", "Finish one box on each paperweight."], holes: ["floor_holes", "Holes", "Cuts can start from holes too."],
+  sprouts: ["job_sprout", "New Squares", "Numbers show how many boxes to fold before a square appears."],
+  tide: ["job_tide", "The Tide", "Numbers show how many boxes you can fold before a wave hits."],
+  ebb: ["job_ebb", "Rock Pools", "Numbers show how many boxes to fold before a flooded square dries."],
+  float: ["job_ring", "Life Rings", "After you fold a box with a life ring, no numbers go down."],
+  lava: ["job_lava", "Falling Lava", "Numbers show how many boxes you can fold before lava hits."],
+  rails: ["job_rails", "Rows on Rails", "After every box you fold, rows with arrows slide one square."],
+  shuttle: ["job_shuttle", "There and Back", "Rows with double arrows slide after you fold a box, then back after the next."],
+  turn: ["job_table", "Turntables", "After every box you fold, turntables make a quarter turn."],
+  lantern: ["job_lantern", "By Lantern Light", `Fold only where it's light. The lantern lights ${LIGHT} steps and moves to each box you fold.`],
+  blade: ["job_blade", "One Clean Slice", "Slices run straight to the next gap, edge or cut. No mending."],
+  fire: ["job_fire", "Spreading Fire", `Fire spreads after every box you fold, even over cuts. Only gaps stop it. Max ${SMOTHER} fires in a box.`, `A box can hold ${SMOTHER} fires at most. Fold there sooner.`],
+  wet: ["job_wet", "Wet Squares", "Wet squares never burn, and they stop fire."],
+  candles: ["job_candle", "Candles", `A candle lights ${LIGHT} steps until you fold it into a box.`],
+  signals: ["job_signal", "Red Lights", "After you fold a box with a red light, nothing moves."],
+  bulbs: ["job_bulb", "Bulbs", "Squares with a flower grow back once after you use them."],
+  tags: ["job_tags", "Price Tags", `The prices on every box must add up to $${CONFIG.tagTotal}.`, `The prices on that box don't add up to $${CONFIG.tagTotal}.`]
 };
 const WORK = [...CONFIG.twists.slice(0, 11).map(q => TWISTS[q.twist[0]]),
-  ["job_seals", "Hearts and Spares", `One heart on every box, and ${CONFIG.spareSquares} squares left over.`], ["job_tape", "Taped Orders", "Make the shapes in order, and leave the tape whole."], ["job_exam", "Final Exam", "A new twist on every sheet."],
-  ["floor_weights", "Paperweights", "Finish a box on the square under each paperweight."], ["job_big", "Big Sheets", "Bigger sheets, with six boxes in each."], ["floor_holes", "Holes", "Sheets with holes. Cuts can start from a hole."],
+  ["job_seals", "Hearts and Spares", `One heart on every box, and ${CONFIG.spareSquares} squares left over.`], ["job_tape", "Taped Orders", "Make the shapes in order, without cutting tape."], ["job_exam", "Final Exam", "A new twist on every sheet."],
+  ["floor_weights", "Paperweights", "Finish one box on each paperweight."], ["job_big", "Big Sheets", "Six boxes on every sheet."], ["floor_holes", "Holes", "Cuts can start from holes too."],
   ["floor_weights", "Heavy Load", "A paperweight on every box."], ["floor_holes", "Holes and Weights", "Seven boxes, with holes and paperweights."], ["job_big", "Eight Boxes", "Eight boxes, holes, and a paperweight on every one."],
-  ["job_unlike", "All Different", "Every box on a sheet has to be a different shape."], ["job_ban", "Not This One", "Each sheet has a shape you can't use."], ["job_need", "Use It Again", "Each sheet has a shape you must use more than once."],
+  ["job_unlike", "All Different", "Every box must be a different shape."], ["job_ban", "Not This One", "Each sheet has a shape you can't use."], ["job_need", "Use It Again", "Each sheet has a shape to use more than once."],
   ["job_unlike", "Odd Lot", "All different shapes, with holes."], ["job_need", "Heavy Repeats", "A shape to use more than once, and paperweights."], ["job_ban", "Out of Stock", "Seven boxes, holes, and a shape you can't use."],
-  ["job_unlike", "Full Range", "All different shapes, with holes and paperweights."], ["job_need", "Big Repeats", "Eight boxes, holes, and a shape to use more than once."], ["job_ban", "Tall Order", "Up to nine boxes, with a shape you can't use and a paperweight on every one."],
-  ["job_exam", "Every Rule", "Every rule there is, taking turns."], ["job_unlike", "Nine Different", "Nine boxes, all different shapes, with a paperweight on every one."], ["job_exam", "The Masterpiece", "Up to ten boxes, a paperweight on every one, and every rule taking turns."]];
+  ["job_unlike", "Full Range", "All different shapes, with holes and paperweights."], ["job_need", "Big Repeats", "Eight boxes, holes, and a shape to use more than once."], ["job_ban", "Tall Order", "Up to nine boxes, paperweights, and a shape you can't use."],
+  ["job_exam", "Every Rule", "Every rule, taking turns."], ["job_unlike", "Nine Different", "Nine different shapes, with a paperweight on every one."], ["job_exam", "The Masterpiece", "Up to ten boxes, paperweights, and every rule taking turns."]];
 // A sheet's rule about its shapes, as a card, in words, and why a fold was turned down.
 const ruleCard = rule => !rule ? "" : rule.kind === "unlike" ? "<div>All Different</div>" : rule.kind === "order" ? "<div>In Order</div>" : `<div class="${rule.kind}">${rule.kind === "ban" ? "Not This" : rule.kind === "only" ? "Only This" : `Use ${rule.times}+`}<i>${netPicture(rule.net)}</i></div>`;
 // The twist on a sheet, for the corner of the screen. Two at once show just their icons.
 const twistCard = z => { const list = z.twist.filter(t => t !== "shown"); return z.rule && z.rule.kind === "only" ? ruleCard(z.rule) : !list.length ? "" : `<div class="twist">${list.map(t => icon(TWISTS[t][0])).join("")}${list.length > 1 ? "" : `<span>${TWISTS[list[0]][1]}</span>`}</div>`; };
-const ruleWords = rule => !rule ? "" : rule.kind === "unlike" ? "Every box has to be a different shape." : rule.kind === "ban" ? "You can't use the shape on the card." : `Use the shape on the card at least ${rule.times} times.`;
+const ruleWords = rule => !rule ? "" : rule.kind === "unlike" ? "Every box must be a different shape." : rule.kind === "ban" ? "You can't use the shape on the card." : `Use the shape on the card at least ${rule.times} times.`;
 // ---- rule cards ----
 // Every rule is explained before it counts: its icon and name, pictures of what is right and what isn't, and a sentence.
 // `sample` draws a few squares. A letter is a square's color, and `marks` puts things on squares: { "x,y": "heart" }, or a price.
@@ -4079,7 +4079,7 @@ const EGS = {
   colors: () => [["yes", sample(".p../pppp/.p.."), "Pays Double"], ["", sample(".p../ppcc/.c.."), "Normal Pay"]]
 };
 // One rule as { key, icon, name, words, egs }, for a puzzle or a check.
-const lawOf = (k, z) => ({ ...(z && z.rule && ["ban", "need", "same"].includes(k) ? { net: z.rule.net } : {}), icon: TWISTS[k] ? TWISTS[k][0] : { unlike: "job_unlike", ban: "job_ban", need: "job_need" }[k], name: TWISTS[k] ? TWISTS[k][1] : { unlike: "All Different", ban: "Not This One", need: "Use It Again" }[k], words: TWISTS[k] ? TWISTS[k][2] : z && z.rule ? { unlike: "Every box has to be a different shape.", ban: "This sheet has to be done without this shape.", need: `Use this shape at least ${z.rule.times} times.` }[k] : { unlike: "Every box on a sheet has to be a different shape.", ban: "Each sheet shows a shape you can't use.", need: "Each sheet shows a shape you have to use more than once." }[k], egs: EGS[k] ? EGS[k](z) : [] });
+const lawOf = (k, z) => ({ ...(z && z.rule && ["ban", "need", "same"].includes(k) ? { net: z.rule.net } : {}), icon: TWISTS[k] ? TWISTS[k][0] : { unlike: "job_unlike", ban: "job_ban", need: "job_need" }[k], name: TWISTS[k] ? TWISTS[k][1] : { unlike: "All Different", ban: "Not This One", need: "Use It Again" }[k], words: TWISTS[k] ? TWISTS[k][2] : z && z.rule ? { unlike: "Every box must be a different shape.", ban: "Don't use this shape on this sheet.", need: `Use this shape at least ${z.rule.times} times.` }[k] : { unlike: "Every box must be a different shape.", ban: "Each sheet shows a shape you can't use.", need: "Each sheet shows a shape to use more than once." }[k], egs: EGS[k] ? EGS[k](z) : [] });
 const checkLaw = kind => ({ icon: INSPECT_KINDS[kind][0], name: INSPECT_KINDS[kind][1], words: INSPECT_KINDS[kind][2], egs: EGS[kind] ? EGS[kind]() : [] });
 // The reminder while playing: the rules in full, or just their names when there are many.
 const tellAll = laws => laws.map(q => laws.length > 2 ? `${q.name}.` : q.words).filter(Boolean).join(" ");
@@ -4152,11 +4152,11 @@ class TrainingGame {
     const { rule } = this.puzzle, fault = this.puzzle.twist && boxFault(this.puzzle, cells);
     if (fault) return TWISTS[fault][3];
     if (rule && rule.kind === "order" && net !== rule.nets[this.made.length]) return TWISTS.order[3];
-    return ruleAllows(rule, this.made, net) ? "" : rule.kind === "ban" ? "This sheet has to be done without that shape." : rule.kind === "only" ? "Every box on this sheet has to be the shape on the card." : "You've already made that shape. They all have to be different.";
+    return ruleAllows(rule, this.made, net) ? "" : rule.kind === "ban" ? "You can't use that shape on this sheet." : rule.kind === "only" ? "Every box here must be the shape on the card." : "You've made that shape already. Each must be different.";
   }
   tip() {
     const { twist, rule } = this.puzzle;
-    return this.stuck ? "What's left can't all be used up now. Reset puts the sheet back." : this.made.length ? "" : this.run.again ? "You skipped this one earlier. Here it is again."
+    return this.stuck ? "The rest can't all be used now. Reset starts the sheet again." : this.made.length ? "" : this.run.again ? "Here's the one you skipped."
       : twist ? twist.length > 1 && this.rank && this.rank < 14 ? WORK[this.rank - 1][2] : twist.length > 1 ? tellAll(this.laws) : TWISTS[twist[0]][2] : rule ? ruleWords(rule) : !this.run.at ? WORK[this.run.style - 1][2] : "";
   }
   // Paperweights stand on the paper, as [depth, draw].
@@ -4253,7 +4253,7 @@ class SheetGame extends TrainingGame {
   get tune() { return 71 + setOf(this.run.sheet); }
   get paper() { return RANK_PAPER[(this.run.sheet * 7 - 6) % 20]; }
   get room() { return ["#dfe8f3", "plan"]; }
-  get facts() { return [`Use every square${this.puzzle.spare ? " but those" : ""} to make ${this.run.boxes} boxes. There is no clock.`]; }
+  get facts() { return [`Use every square${this.puzzle.spare ? " but those" : ""} to make ${this.run.boxes} boxes. No time limit.`]; }
   solve() { return solveNets(sheet.cells, sheet.bombs, this.puzzle.rule, this.made, this.puzzle, sheet.bulbs, seaAfter(this.puzzle, this.folded), this.folded, sheet.cuts); }
   think() { const rest = this.solve(), { rule } = this.puzzle; this.plan = rest && (rule && rule.kind === "order" ? rule.nets.slice(this.made.length) : rest.map(s => s.net)); }
   pack() { if (!this.between) sheet.tints = [...paperNow().tint]; return packRun(this.run, this.between ? null : sheet, this.between ? [] : this.made, !!this.left, this.between ? [] : this.folded); }
@@ -4321,7 +4321,7 @@ class SheetGame extends TrainingGame {
     if (this.guide) return this.moved ? `${this.moved === 1 ? "A box was" : `${this.moved} boxes were`} in the way and had to go back. Now cut out the dashed one.` : "Cut along the dashed line, then fold that box.";
     if (this.between) return this.run.over ? "All done!" : "On to the next sheet!";
     if (this.made.length === this.size) return "That's every square, but the shapes don't fit the rule. Undo takes a box back.";
-    if (this.dead) return "No more boxes fit in what's left. Undo takes the last one back.";
+    if (this.dead) return "No more boxes fit. Undo takes the last one back.";
     return this.made.length ? "" : this.laws.length > 1 ? "Tap a rule above to read it again." : tellAll(this.laws) || `Use every square to make ${this.run.boxes} boxes.`;
   }
   get mark() { return starsOut(this.run.stars); }
@@ -4357,7 +4357,7 @@ class SheetGame extends TrainingGame {
     if (this.run.asked === 2) return this.showBox();
     this.waiting = paused = true;
     const { rule } = this.puzzle, told = this.run.asked || !!rule && rule.kind === "order", prize = this.gems ? "gem" : "star";      // told: the shapes are on show already
-    cover("Hint", this.run.day ? "Your result for the day shows the hints you used." : this.run.hints ? `You've had a hint already, so another costs nothing.` : `With no hints this earns 2 ${prize}s. With any, it earns 1.`,
+    cover("Hint", this.run.day ? "Today's result will show the hints you used." : this.run.hints ? `You've used a hint already, so more cost nothing.` : `No hints earns 2 ${prize}s. Any hint earns 1.`,
       [...(told ? [] : [["Show Shapes", () => { this.run.hint(1); resume(); this.settle(); }]]), ["Show a Box", () => { resume(); this.showBox(); }], ["Cancel", resume]]);
   }
   // Mark a box that is part of an answer. Any folded since the last point with an answer go back first.
@@ -4420,31 +4420,31 @@ function showSheet(run, was, extra, opened) {
 const TRAIL = "box-shift-trail", GROW_MS = 260;
 const LANTERN = [["....kkk....", "...k...k...", "...k...k...", "..kkkkkkk..", ".kkkkkkkkk.", "..kyyyyyk..", "..kywwwyk..", "..kywowyk..", "..kywowyk..", "..kywwwyk..", "..kyyyyyk..", ".kkkkkkkkk.", ".kkkkkkkkk."], { k: "#4a3a5c", y: "#ffc93c", w: "#fff6c8", o: "#ff8a34" }];
 const SKINS = {
-  lily: { bulbs: ["job_lily", "Lily Pads", "A square with a lily on it grows back once after you use it.", "", () => [["", sample(CROSS, { marks: { "1,1": "lily" } }), "Fold a Box"], ["yes", sample(".d../dodd/.d.."), "It's Back"]]] },
-  bee: { seals: ["job_bee", "One Bee Each", "Every box needs one bee, no more and no less.", "Every box needs exactly one bee.", () => [["yes", sample(CROSS, { marks: { "2,1": "bee" } }), "One Bee"], ["no", sample(CROSS, { marks: { "1,0": "bee", "2,1": "bee" } }), "Two"]]] },
-  berry: { tags: ["job_berry", "Count the Berries", `The berry numbers on every box have to add up to ${CONFIG.tagTotal}.`, `The berries on that box don't come to ${CONFIG.tagTotal}.`, () => [["yes", sample(CROSS, { marks: { "0,1": 4, "2,1": 6 } }), "4 + 6 = 10"], ["no", sample(CROSS, { marks: { "0,1": 4, "1,0": 3 } }), "Only 7"]]] },
-  pencil: { tape: ["job_pencil", "Pencil Fence", "Lines under a pencil can't be cut.", "Squares joined by a pencil have to go in the same box.", () => [["yes", sample(CROSS, { tape: [["1,1", "2,1"]], pencil: true }), "Kept Whole"], ["no", sample("ooo/.oo", { tape: [["1,0", "2,0"]], cut: [["1,0", "2,0"]], pencil: true }), "Cut Pencil"]]] },
-  chest: { seals: ["job_chest", "One Chest Each", "Every box needs one treasure chest, no more and no less.", "Every box needs exactly one chest.", () => [["yes", sample(CROSS, { marks: { "2,1": "chest" } }), "One Chest"], ["no", sample(CROSS, { marks: { "1,0": "chest", "2,1": "chest" } }), "Two"]]] },
-  coin: { tags: ["job_coin", "Count the Gold", `The gold on every box has to add up to ${CONFIG.tagTotal}.`, `The gold on that box doesn't come to ${CONFIG.tagTotal}.`, () => [["yes", sample(CROSS, { marks: { "0,1": 4, "2,1": 6 } }), "4 + 6 = 10"], ["no", sample(CROSS, { marks: { "0,1": 4, "1,0": 3 } }), "Only 7"]]] },
-  rope: { tape: ["job_rope", "Tied Up", "Lines under a rope can't be cut.", "Squares tied by a rope have to go in the same box.", () => [["yes", sample(CROSS, { tape: [["1,1", "2,1"]], rope: true }), "Kept Whole"], ["no", sample("ooo/.oo", { tape: [["1,0", "2,0"]], cut: [["1,0", "2,0"]], rope: true }), "Cut Rope"]]] },
-  anchor: { weights: ["job_anchor", "Anchors", "Finish a box on the square under each anchor, one to a box.", "", () => [["yes", sample(CROSS, { marks: { "1,1": "anchor" } }), "One Each"]]] },
-  case: { seals: ["job_case", "One Suitcase Each", "Every box needs one suitcase, no more and no less.", "Every box needs exactly one suitcase.", () => [["yes", sample(CROSS, { marks: { "2,1": "case" } }), "One Suitcase"], ["no", sample(CROSS, { marks: { "1,0": "case", "2,1": "case" } }), "Two"]]] },
-  ticket: { tags: ["job_ticket", "Count the Tickets", `The tickets on every box have to add up to ${CONFIG.tagTotal}.`, `The tickets on that box don't come to ${CONFIG.tagTotal}.`, () => [["yes", sample(CROSS, { marks: { "0,1": 4, "2,1": 6 } }), "4 + 6 = 10"], ["no", sample(CROSS, { marks: { "0,1": 4, "1,0": 3 } }), "Only 7"]]] },
-  link: { tape: ["job_link", "Coupled Up", "Lines under a coupling can't be cut.", "Squares coupled together have to go in the same box.", () => [["yes", sample(CROSS, { tape: [["1,1", "2,1"]], link: true }), "Kept Whole"], ["no", sample("ooo/.oo", { tape: [["1,0", "2,0"]], cut: [["1,0", "2,0"]], link: true }), "Cut Coupling"]]] },
-  coal: { weights: ["job_coal", "Coal Sacks", "Finish a box on the square under each coal sack, one to a box.", "", () => [["yes", sample(CROSS, { marks: { "1,1": "coal" } }), "One Each"]]] },
-  print: { seals: ["job_print", "One Print Each", "Every box needs one fingerprint, no more and no less.", "Every box needs exactly one fingerprint.", () => [["yes", sample(CROSS, { marks: { "2,1": "print" } }), "One Print"], ["no", sample(CROSS, { marks: { "1,0": "print", "2,1": "print" } }), "Two"]]] },
-  clue: { tags: ["job_clue", "Count the Clues", `The clue numbers on every box have to add up to ${CONFIG.tagTotal}.`, `The clues on that box don't come to ${CONFIG.tagTotal}.`, () => [["yes", sample(CROSS, { marks: { "0,1": 4, "2,1": 6 } }), "4 + 6 = 10"], ["no", sample(CROSS, { marks: { "0,1": 4, "1,0": 3 } }), "Only 7"]]] },
-  web: { tape: ["job_web", "Cobwebs", "Lines under a cobweb can't be cut.", "Squares joined by a cobweb have to go in the same box.", () => [["yes", sample(CROSS, { tape: [["1,1", "2,1"]], web: true }), "Kept Whole"], ["no", sample("ooo/.oo", { tape: [["1,0", "2,0"]], cut: [["1,0", "2,0"]], web: true }), "Cut Cobweb"]]] },
-  owl: { weights: ["job_owl", "Stone Owls", "Finish a box on the square under each stone owl, one to a box.", "", () => [["yes", sample(CROSS, { marks: { "1,1": "owl" } }), "One Each"]]] },
-  star: { seals: ["job_star", "One Star Each", "Every box needs one throwing star, no more and no less.", "Every box needs exactly one star.", () => [["yes", sample(CROSS, { marks: { "2,1": "star" } }), "One Star"], ["no", sample(CROSS, { marks: { "1,0": "star", "2,1": "star" } }), "Two"]]] },
-  scroll: { tags: ["job_scroll", "Count the Scrolls", `The scroll numbers on every box have to add up to ${CONFIG.tagTotal}.`, `The scrolls on that box don't come to ${CONFIG.tagTotal}.`, () => [["yes", sample(CROSS, { marks: { "0,1": 4, "2,1": 6 } }), "4 + 6 = 10"], ["no", sample(CROSS, { marks: { "0,1": 4, "1,0": 3 } }), "Only 7"]]] },
-  bamboo: { tape: ["job_bamboo", "Bamboo Ties", "No blade cuts bamboo. A slice stops when it gets to one.", "Squares joined by bamboo have to go in the same box.", () => [["yes", sample(CROSS, { tape: [["1,1", "2,1"]], bamboo: true }), "Kept Whole"], ["no", sample("ooo/.oo", { tape: [["1,0", "2,0"]], cut: [["1,0", "2,0"]], bamboo: true }), "Cut Bamboo"]]] },
-  bell: { weights: ["job_bell", "Temple Bells", "Finish a box on the square under each temple bell, one to a box.", "", () => [["yes", sample(CROSS, { marks: { "1,1": "bell" } }), "One Each"]]] },
-  hydrant: { weights: ["job_hydrant", "Fire Hydrants", "Finish a box on the square under each hydrant, one to a box.", "", () => [["yes", sample(CROSS, { marks: { "1,1": "hydrant" } }), "One Each"]]] },
-  hose: { tape: ["job_hose", "Fire Hoses", "Lines under a hose can't be cut.", "Squares joined by a hose have to go in the same box.", () => [["yes", sample(CROSS, { tape: [["1,1", "2,1"]], hose: true }), "Kept Whole"], ["no", sample("ooo/.oo", { tape: [["1,0", "2,0"]], cut: [["1,0", "2,0"]], hose: true }), "Cut Hose"]]] },
-  helmet: { seals: ["job_helmet", "One Helmet Each", "Every box needs one helmet, no more and no less.", "Every box needs exactly one helmet.", () => [["yes", sample(CROSS, { marks: { "2,1": "helmet" } }), "One Helmet"], ["no", sample(CROSS, { marks: { "1,0": "helmet", "2,1": "helmet" } }), "Two"]]] },
-  gauge: { tags: ["job_gauge", "Count the Gauges", `The gauges on every box have to add up to ${CONFIG.tagTotal}.`, `The gauges on that box don't come to ${CONFIG.tagTotal}.`, () => [["yes", sample(CROSS, { marks: { "0,1": 4, "2,1": 6 } }), "4 + 6 = 10"], ["no", sample(CROSS, { marks: { "0,1": 4, "1,0": 3 } }), "Only 7"]]] },
-  pot: { weights: ["job_pot", "Flowerpots", "Finish a box on the square under each flowerpot, one to a box.", "", () => [["yes", sample(CROSS, { marks: { "1,1": "pot" } }), "One Each"]]] }
+  lily: { bulbs: ["job_lily", "Lily Pads", "Squares with a lily grow back once after you use them.", "", () => [["", sample(CROSS, { marks: { "1,1": "lily" } }), "Fold a Box"], ["yes", sample(".d../dodd/.d.."), "It's Back"]]] },
+  bee: { seals: ["job_bee", "One Bee Each", "Every box needs exactly one bee.", "Every box needs exactly one bee.", () => [["yes", sample(CROSS, { marks: { "2,1": "bee" } }), "One Bee"], ["no", sample(CROSS, { marks: { "1,0": "bee", "2,1": "bee" } }), "Two"]]] },
+  berry: { tags: ["job_berry", "Count the Berries", `The berry numbers on every box must add up to ${CONFIG.tagTotal}.`, `The berries on that box don't add up to ${CONFIG.tagTotal}.`, () => [["yes", sample(CROSS, { marks: { "0,1": 4, "2,1": 6 } }), "4 + 6 = 10"], ["no", sample(CROSS, { marks: { "0,1": 4, "1,0": 3 } }), "Only 7"]]] },
+  pencil: { tape: ["job_pencil", "Pencil Fence", "You can't cut a pencil.", "Squares joined by a pencil must go in the same box.", () => [["yes", sample(CROSS, { tape: [["1,1", "2,1"]], pencil: true }), "Kept Whole"], ["no", sample("ooo/.oo", { tape: [["1,0", "2,0"]], cut: [["1,0", "2,0"]], pencil: true }), "Cut Pencil"]]] },
+  chest: { seals: ["job_chest", "One Chest Each", "Every box needs exactly one treasure chest.", "Every box needs exactly one chest.", () => [["yes", sample(CROSS, { marks: { "2,1": "chest" } }), "One Chest"], ["no", sample(CROSS, { marks: { "1,0": "chest", "2,1": "chest" } }), "Two"]]] },
+  coin: { tags: ["job_coin", "Count the Gold", `The gold on every box must add up to ${CONFIG.tagTotal}.`, `The gold on that box doesn't add up to ${CONFIG.tagTotal}.`, () => [["yes", sample(CROSS, { marks: { "0,1": 4, "2,1": 6 } }), "4 + 6 = 10"], ["no", sample(CROSS, { marks: { "0,1": 4, "1,0": 3 } }), "Only 7"]]] },
+  rope: { tape: ["job_rope", "Tied Up", "You can't cut a rope.", "Squares tied by a rope must go in the same box.", () => [["yes", sample(CROSS, { tape: [["1,1", "2,1"]], rope: true }), "Kept Whole"], ["no", sample("ooo/.oo", { tape: [["1,0", "2,0"]], cut: [["1,0", "2,0"]], rope: true }), "Cut Rope"]]] },
+  anchor: { weights: ["job_anchor", "Anchors", "Finish one box on each anchor.", "", () => [["yes", sample(CROSS, { marks: { "1,1": "anchor" } }), "One Each"]]] },
+  case: { seals: ["job_case", "One Suitcase Each", "Every box needs exactly one suitcase.", "Every box needs exactly one suitcase.", () => [["yes", sample(CROSS, { marks: { "2,1": "case" } }), "One Suitcase"], ["no", sample(CROSS, { marks: { "1,0": "case", "2,1": "case" } }), "Two"]]] },
+  ticket: { tags: ["job_ticket", "Count the Tickets", `The tickets on every box must add up to ${CONFIG.tagTotal}.`, `The tickets on that box don't add up to ${CONFIG.tagTotal}.`, () => [["yes", sample(CROSS, { marks: { "0,1": 4, "2,1": 6 } }), "4 + 6 = 10"], ["no", sample(CROSS, { marks: { "0,1": 4, "1,0": 3 } }), "Only 7"]]] },
+  link: { tape: ["job_link", "Coupled Up", "You can't cut a coupling.", "Squares coupled together must go in the same box.", () => [["yes", sample(CROSS, { tape: [["1,1", "2,1"]], link: true }), "Kept Whole"], ["no", sample("ooo/.oo", { tape: [["1,0", "2,0"]], cut: [["1,0", "2,0"]], link: true }), "Cut Coupling"]]] },
+  coal: { weights: ["job_coal", "Coal Sacks", "Finish one box on each coal sack.", "", () => [["yes", sample(CROSS, { marks: { "1,1": "coal" } }), "One Each"]]] },
+  print: { seals: ["job_print", "One Print Each", "Every box needs exactly one fingerprint.", "Every box needs exactly one fingerprint.", () => [["yes", sample(CROSS, { marks: { "2,1": "print" } }), "One Print"], ["no", sample(CROSS, { marks: { "1,0": "print", "2,1": "print" } }), "Two"]]] },
+  clue: { tags: ["job_clue", "Count the Clues", `The clue numbers on every box must add up to ${CONFIG.tagTotal}.`, `The clues on that box don't add up to ${CONFIG.tagTotal}.`, () => [["yes", sample(CROSS, { marks: { "0,1": 4, "2,1": 6 } }), "4 + 6 = 10"], ["no", sample(CROSS, { marks: { "0,1": 4, "1,0": 3 } }), "Only 7"]]] },
+  web: { tape: ["job_web", "Cobwebs", "You can't cut a cobweb.", "Squares joined by a cobweb must go in the same box.", () => [["yes", sample(CROSS, { tape: [["1,1", "2,1"]], web: true }), "Kept Whole"], ["no", sample("ooo/.oo", { tape: [["1,0", "2,0"]], cut: [["1,0", "2,0"]], web: true }), "Cut Cobweb"]]] },
+  owl: { weights: ["job_owl", "Stone Owls", "Finish one box on each stone owl.", "", () => [["yes", sample(CROSS, { marks: { "1,1": "owl" } }), "One Each"]]] },
+  star: { seals: ["job_star", "One Star Each", "Every box needs exactly one throwing star.", "Every box needs exactly one star.", () => [["yes", sample(CROSS, { marks: { "2,1": "star" } }), "One Star"], ["no", sample(CROSS, { marks: { "1,0": "star", "2,1": "star" } }), "Two"]]] },
+  scroll: { tags: ["job_scroll", "Count the Scrolls", `The scroll numbers on every box must add up to ${CONFIG.tagTotal}.`, `The scrolls on that box don't add up to ${CONFIG.tagTotal}.`, () => [["yes", sample(CROSS, { marks: { "0,1": 4, "2,1": 6 } }), "4 + 6 = 10"], ["no", sample(CROSS, { marks: { "0,1": 4, "1,0": 3 } }), "Only 7"]]] },
+  bamboo: { tape: ["job_bamboo", "Bamboo Ties", "Bamboo can't be cut. It stops a slice.", "Squares joined by bamboo must go in the same box.", () => [["yes", sample(CROSS, { tape: [["1,1", "2,1"]], bamboo: true }), "Kept Whole"], ["no", sample("ooo/.oo", { tape: [["1,0", "2,0"]], cut: [["1,0", "2,0"]], bamboo: true }), "Cut Bamboo"]]] },
+  bell: { weights: ["job_bell", "Temple Bells", "Finish one box on each temple bell.", "", () => [["yes", sample(CROSS, { marks: { "1,1": "bell" } }), "One Each"]]] },
+  hydrant: { weights: ["job_hydrant", "Fire Hydrants", "Finish one box on each hydrant.", "", () => [["yes", sample(CROSS, { marks: { "1,1": "hydrant" } }), "One Each"]]] },
+  hose: { tape: ["job_hose", "Fire Hoses", "You can't cut a hose.", "Squares joined by a hose must go in the same box.", () => [["yes", sample(CROSS, { tape: [["1,1", "2,1"]], hose: true }), "Kept Whole"], ["no", sample("ooo/.oo", { tape: [["1,0", "2,0"]], cut: [["1,0", "2,0"]], hose: true }), "Cut Hose"]]] },
+  helmet: { seals: ["job_helmet", "One Helmet Each", "Every box needs exactly one helmet.", "Every box needs exactly one helmet.", () => [["yes", sample(CROSS, { marks: { "2,1": "helmet" } }), "One Helmet"], ["no", sample(CROSS, { marks: { "1,0": "helmet", "2,1": "helmet" } }), "Two"]]] },
+  gauge: { tags: ["job_gauge", "Count the Gauges", `The gauges on every box must add up to ${CONFIG.tagTotal}.`, `The gauges on that box don't add up to ${CONFIG.tagTotal}.`, () => [["yes", sample(CROSS, { marks: { "0,1": 4, "2,1": 6 } }), "4 + 6 = 10"], ["no", sample(CROSS, { marks: { "0,1": 4, "1,0": 3 } }), "Only 7"]]] },
+  pot: { weights: ["job_pot", "Flowerpots", "Finish one box on each flowerpot.", "", () => [["yes", sample(CROSS, { marks: { "1,1": "pot" } }), "One Each"]]] }
 };
 const stageLaw = (k, z) => { const s = SKINS[z.skin] && SKINS[z.skin][k]; return s ? { icon: s[0], name: s[1], words: s[2], egs: s[4]() } : lawOf(k, z); };
 const stageLaws = (w, n) => { const seen = new Map(); WORLDS[w].stages[n][1].forEach((_, i) => { const z = stagePuzzle(w, n, i); for (const k of rulesOf(z)) { const q = stageLaw(k, z); if (!seen.has(q.name)) seen.set(q.name, q); } }); return [...seen.values()]; };
@@ -4517,7 +4517,7 @@ class TrailGame extends SheetGame {
   get title() { const { run } = this, n = run.puzzles.length; return `${this.world.stages[run.stage][0]}<small>${n > 1 ? `Sheet ${Math.min(run.at + !this.between, n)} of ${n}` : this.world.name}</small>`; }
   get mark() { return starsOut(this.run.stars, true); }
   lawsOf(z) { return rulesOf(z).map(k => stageLaw(k, z)); }
-  get facts() { const n = this.run.puzzles.length; return [n > 1 ? `${n} sheets, one after another, and no clock.` : `Use every square to make ${this.run.boxes} boxes. There is no clock.`]; }
+  get facts() { const n = this.run.puzzles.length; return [n > 1 ? `${n} sheets, no time limit.` : `Use every square to make ${this.run.boxes} boxes. No time limit.`]; }
   reset() {
     if (this.laid !== this.base) { this.layBed(this.base); this.tracks = null; } this.wash = this.shunt = this.stroll = null;
     this.folded = []; this.flare = null; this.marks = []; this.looks = []; this.past = []; this.steps = []; this.goal = null; this.made = []; this.plan = this.puzzle.solution.map(s => s.net);
@@ -4553,8 +4553,8 @@ class TrailGame extends SheetGame {
     w.t += dt; if (w.t > (w.lava ? 520 + 90 * w.lost.length : 1250)) this.wash = null; return true;
   }
   putBack(quiet) { this.flare = this.wash = this.shunt = this.stroll = null; super.putBack(quiet); }
-  tip() { if (this.base.fire && !this.between) { if (this.dead && anyFits(sheet.cells, sheet.bombs, this.puzzle.rule, this.made, { ...this.puzzle, hot: null })) return "The fire has spread too far for another box. Undo takes the last one back."; }
-    if (this.base.blade && !this.between) { if (this.guide) return this.slice.lost ? "That slice went through a box you needed. Undo takes it back." : this.slice.next ? "Slice along the arrow to free the dashed box." : "The dashed box is free now. Fold it."; if (this.dead) return "No more boxes fit between those slices. Undo takes the last thing back."; } if (this.dead && darkIn(this.puzzle) && anyFits(sheet.cells, sheet.bombs, this.puzzle.rule, this.made, this.puzzle)) return "There's no light where the next box could go. Undo takes the last one back."; return this.dead && lostTo(this.puzzle, this.folded) ? `The ${this.puzzle.sea === "lava" ? "lava" : "sea"} took a square you needed. Undo brings it back.` : super.tip(); }
+  tip() { if (this.base.fire && !this.between) { if (this.dead && anyFits(sheet.cells, sheet.bombs, this.puzzle.rule, this.made, { ...this.puzzle, hot: null })) return "The fire has spread too far. Undo takes the last box back."; }
+    if (this.base.blade && !this.between) { if (this.guide) return this.slice.lost ? "That slice went through a box you needed. Undo takes it back." : this.slice.next ? "Slice along the arrow to free the dashed box." : "Now fold the dashed box."; if (this.dead) return "No more boxes fit. Undo takes the last thing back."; } if (this.dead && darkIn(this.puzzle) && anyFits(sheet.cells, sheet.bombs, this.puzzle.rule, this.made, this.puzzle)) return "No box fits in the light. Undo takes the last one back."; return this.dead && lostTo(this.puzzle, this.folded) ? `The ${this.puzzle.sea === "lava" ? "lava" : "sea"} took a square you needed. Undo brings it back.` : super.tip(); }
   place() { this.decor = null; }
   // The bed that the paper grows in, with a rim round it, and what is still to come up.
   under() {
@@ -4844,7 +4844,7 @@ function levelsOf(mode) {
       name: n => n ? `Blueprint ${n}` : `Daily Sheet, ${dateName(now)}`, need: n => `Solve ${CONFIG.sheetsToOpen} of ${SETS[SET_AFTER[setOf(n)]][0]}`, goals: n => starsOut(sheetStars(save, n)),
       groups: SETS.map(([name], i) => [name, i * 8 + 1, `${solvedIn(i)(save)} of 8`]),
       best: n => n ? "" : back ? "Not Finished" : done ? "Solved" : days ? `Streak ${days}` : "New", play: n => half(n) ? "Continue" : !n && done ? "See Result" : "Play",
-      about: n => n ? `${SETS[setOf(n)][1]} No hints earns 2 stars. ${solvedIn(setOf(n))(save) < 8 ? "Solve all 8 for" : "You earned"} ${prize(setOf(n))}.` : `${dayIcons(mode)}${dailyBoxes(now)} boxes, no clock, and one go that counts. New every day, and hardest on Sundays.`
+      about: n => n ? `${SETS[setOf(n)][1]} No hints earns 2 stars. ${solvedIn(setOf(n))(save) < 8 ? "Solve all 8 for" : "You earned"} ${prize(setOf(n))}.` : `${dayIcons(mode)}${dailyBoxes(now)} boxes, no time limit, and one try that counts. New every day, and hardest on Sundays.`
     };
   }
   const training = mode === "training", inspect = mode === "inspection", floor = mode === "factory", titles = training ? TRAINING_TITLES : inspect ? INSPECT_TITLES : FACTORY_TITLES;
@@ -4861,7 +4861,7 @@ function levelsOf(mode) {
       return late(r) ? `${was.best} ${was.best === 1 ? "box" : "boxes"}` : (inspect ? `${was.best}/${CONFIG.inspect.count}` : training ? `${was.best}` : `$${Math.floor(was.best / 100).toLocaleString("en-US")}`) + (!floor && was.best && was.time ? ` in ${clock(was.time)}` : "");
     },
     about: r => {
-      if (late(r)) return `No closing time. Fold as many boxes as you can before the shredder jams. Pays ${money(new Shift(topFloor(save)).pay)} a box.`;
+      if (late(r)) return `Fold as many boxes as you can before the shredder jams. Pays ${money(new Shift(topFloor(save)).pay)} a box.`;
       const style = r || (floor ? 0 : styleOn(mode, today())), fresh = r ? "" : "New every day, and hardest on Sundays. ", today5 = r ? "" : dayIcons(mode);
       if (!r && inspect) return `${today5}Five checks, six shapes for each. ${fresh}Pays ${money(dailyJob().job.pay)} a shape.`;
       if (!r && training) return `${today5}Five rules, two sheets of each in ${clock(new RankRun(0, today()).limit)}. ${fresh}`;
@@ -4921,17 +4921,17 @@ function block(c, v, [x, y, z, w, d, h, colour]) {
 const SHOP = { left: -CONFIG.sheetHalf - 1, right: CONFIG.sheetHalf + 1, top: 0, bottom: CONFIG.sheetRows + 1, tight: true };
 // Every floor's own rule: its name, and what to know about it.
 const FLOORS = {
-  plain: ["First Day", () => "No bombs today. Cut out boxes, and fill orders for extra pay."],
-  bombs: ["Bomb Watch", () => "Bombs land on the paper. Finish a box on one before it goes off."],
+  plain: ["First Day", () => "No bombs. Cut out boxes, and fill orders for extra pay."],
+  bombs: ["Bomb Watch", () => "Finish a box on each bomb before it goes off."],
   bulk: ["Bulk Orders", s => `Each customer wants ${s.need} of the same box, for a bonus worth ${s.orderBonus} boxes.`],
-  holes: ["Moth-Eaten", () => "Something has been at the paper. Cuts can start from any hole."],
+  holes: ["Moth-Eaten", () => "Cuts can start from holes too."],
   gold: ["Gold Squares", () => `Each gold square in a box adds the pay of ${CONFIG.goldBonus} more boxes.`],
   belt: ["Moving Belt", s => `The paper moves down by itself every ${s.belt / 1000} seconds.`],
-  colors: ["Two Colors", () => "A box cut from just one color of paper pays double."],
-  rush: ["Rush Hour", s => `Customers come fast and wait ${s.orderMs / 1000} seconds, but pay double.`],
-  pair: ["Two Customers", () => "Two orders are open at once. Fill either, or both."],
-  weights: ["Paperweights", () => `A square under a weight can't be cut from its neighbors. Box it for ${CONFIG.pinBonus} boxes' extra pay.`],
-  squad: ["Bomb Squad", s => `Bombs keep coming, and each one you box is worth ${s.bombBonus} boxes.`],
+  colors: ["Two Colors", () => "Boxes of a single color pay double."],
+  rush: ["Rush Hour", s => `Customers wait only ${s.orderMs / 1000} seconds, but pay double.`],
+  pair: ["Two Customers", () => "Two orders at once. Fill either, or both."],
+  weights: ["Paperweights", () => `You can't cut around a paperweight. Box it for ${CONFIG.pinBonus} boxes' extra pay.`],
+  squad: ["Bomb Squad", s => `Bombs keep coming. Each one you box is worth ${s.bombBonus} boxes.`],
   change: ["Grand Finale", () => `A new rule every ${CONFIG.turnMs / 1000} seconds. Watch for the call.`]
 };
 const FLOOR_EXTRAS = { gold: "Gold squares", colors: "One-color boxes", weights: "Paperweights", change: "Rule bonuses" };
@@ -5217,7 +5217,7 @@ class OvertimeGame extends FactoryGame {
   constructor(shift = new Shift(topFloor(save), Math.random, null, true)) { super(shift.rank, shift); this.leave = "Clock Out"; }
   get brief() {
     const { jam, clears } = CONFIG.overtime;
-    return `No closing time. The paper comes down by itself, faster and faster. The shredder holds ${jam} squares of scrap, and then it jams. Each box you fold clears ${clears}. ${money(this.shift.pay)} a box, the rate of the highest Factory rank you have a star for.`;
+    return `The paper comes down by itself, faster and faster. The shredder jams at ${jam} squares of scrap, and each box you fold clears ${clears}. ${money(this.shift.pay)} a box, the rate of the highest Factory rank you have a star for.`;
   }
   get overtime() { return true; }
   get redo() { return () => { if (this.shift.boxes) { recordShift(save, this.shift); changed(); } return new OvertimeGame(); }; }
@@ -5356,18 +5356,18 @@ const INSPECT_KINDS = {
   first: ["see_first", "First Look", "Does it fold into a box? A row of four with one square on each side always does."],
   odd: ["see_odd", "Bad One Out", "Four shapes, and one won't fold into a box. Find it."],
   count: ["see_count", "Count to Six", "Count too: a box takes exactly six squares."],
-  fault: ["see_fault", "Name the Fault", "Count the squares first. 5 is too few and 7 is too many. With 6, it's good if it folds, and overlap if two sides land on each other."],
-  prints: ["see_prints", "Customer's Box", "Match the customer's box. Prints that end up on opposite sides can't be seen together."],
-  fix: ["see_fix", "Final Fix", "The red square is in the wrong place. Say where it should go."],
+  fault: ["see_fault", "Name the Fault", "5 squares is too few and 7 is too many. With 6, it either folds or two sides overlap."],
+  prints: ["see_prints", "Customer's Box", "Match the customer's box. Opposite sides can't be seen together."],
+  fix: ["see_fix", "Final Fix", "Show where the red square should go."],
   mirror: ["see_mirror", "Mirror Images", "Watch for mirror images. The prints have to go round the same way."],
-  fussy: ["see_fussy", "Fussy Customer", "The customer wants a different box every two to four shapes."],
-  fast: ["see_fast", "Rush Hour", "No prints this time, but the belt has never been faster."],
+  fussy: ["see_fussy", "Fussy Customer", "The customer's box changes every two to four shapes."],
+  fast: ["see_fast", "Rush Hour", "No prints, but the fastest belt yet."],
   lone: ["see_lone", "One Good One", "Four shapes, and only one folds into a box. Find it."],
   pairs: ["see_pairs", "Matching Pairs", "Two of these four make the same box. Pick both."],
-  down: ["see_down", "Brown Paper", "Brown shapes lie print side down. You see their prints through the paper, so they go round the other way."],
-  report: ["see_report", "Full Report", "Say what's wrong. Shape: it won't fold. Print: one the customer didn't ask for. Place: the right prints, but in the wrong places."],
-  two: ["see_two", "Two Customers", "Send each box to the customer on the left or the right, or to neither."],
-  cover: ["see_cover", "Shutters Down", "A shutter comes down over the belt. Judge the shape from memory."],
+  down: ["see_down", "Brown Paper", "Brown shapes are print side down, so you see their prints mirrored."],
+  report: ["see_report", "Full Report", "Say what's wrong. Shape: it won't fold. Print: a wrong print. Place: a print in the wrong place."],
+  two: ["see_two", "Two Customers", "Send each box to the left customer, the right one, or neither."],
+  cover: ["see_cover", "Shutters Down", "A shutter hides the belt. Judge each shape from memory."],
   all: ["see_all", "Grand Tour", "Every kind of check, taking turns. Read the question each time."]
 };
 const inspectWords = style => checkWords(CONFIG.inspectRanks[style - 1].kind);
@@ -5427,7 +5427,7 @@ class InspectGame {
     this.note = this.ask; this.hud();
     const { job } = this; if (this.back) { for (const q of job.items.slice(0, job.turn + 1)) if (q.from) this.met.add(q.from); return; }
     const { pay, fine } = job, { count, pass, streak } = CONFIG.inspect; this.met.add(this.check);
-    brief(this.rank ? `Inspection ${this.rank}` : "Daily Inspection", this.laws, [`${job.mixed ? this.rank ? "Every kind of check, taking turns. " : "Five checks today, six shapes for each. " : ""}${money(pay)} a shape, and more after ${streak} in a row. A mistake costs up to ${money(fine)}.`, this.rank ? starRow("inspection", this.rank) : ""],
+    brief(this.rank ? `Inspection ${this.rank}` : "Daily Inspection", this.laws, [`${job.mixed ? this.rank ? "Every kind of check, taking turns. " : "Five checks today, six shapes for each. " : ""}${money(pay)} a shape, more after ${streak} in a row. Mistakes cost up to ${money(fine)}.`, this.rank ? starRow("inspection", this.rank) : ""],
       [["Start Shift", resume], ["Back", () => this.quit()]]);
   }
   tip() { return this.note; }
@@ -7674,10 +7674,10 @@ const drawRack = () => { for (const c of document.querySelectorAll(".rack .items
 const T_NET = ".#./###/.#./.#.";
 const LESSONS = [
   { name: "Cut", tool: "cut", cells: "####/####/####", guide: [[2, 0], [2, 1], [2, 2], [2, 3]],
-    text: "Pick Cut, then drag along the dashed line. A cut has to start at an edge or an earlier cut.",
-    goal: g => sheet.piece([...sheet.cells][0]).size < sheet.cells.size, praise: "Snip. A piece that has come free changes color." },
+    text: "Pick Cut, then drag along the dashed line. Cuts start at an edge or another cut.",
+    goal: g => sheet.piece([...sheet.cells][0]).size < sheet.cells.size, praise: "Snip! Loose pieces change color." },
   { name: "Mend", tool: "mend", cells: T_NET, cuts: [["1,1", "1,2"]],
-    text: "Cut the wrong line? Pick Mend and drag across the cut, from one square to the next.",
+    text: "Cut the wrong line? Pick Mend and drag across the cut.",
     goal: () => !sheet.cuts.size, praise: "Good as new. Mending is free." },
   { name: "Fold", tool: "fold", cells: T_NET,
     text: "Six squares in the right shape make a box. Pick Fold, drag from the far end of the long arm to the middle, and let go.",
@@ -7686,13 +7686,13 @@ const LESSONS = [
     text: "Two boxes are hiding in this sheet. Cut it into two pieces of six, then fold both.",
     goal: () => !sheet.cells.size, praise: "Every square used. That's how you clear a Workshop puzzle." },
   { name: "Send", tool: "cut",
-    text: "In the Factory the paper never ends. Hold Send to bring more down. Paper that reaches the shredder is wasted. Send three rows.",
+    text: "In the Factory, hold Send for more paper. Any that reaches the shredder is wasted. Send three rows.",
     goal: g => g.shift.scroll >= 3, praise: "Gaps waste nothing, so make boxes near the shredder before you send." },
   { name: "Chains", tool: "fold", cells: [[0, 0], [4, 0], [0, 5], [4, 5]].flatMap(([x, y]) => parseSheet(T_NET, x, y)), chain: true,
     text: "Finish each box within three seconds of the last and the pay doubles, up to 16 times. Fold three in a row.",
-    goal: g => g.shift.step >= 2, praise: "Four times the pay. In the Factory, boxes can fold themselves: leave the last cut of each, then make those cuts one after another." },
+    goal: g => g.shift.step >= 2, praise: "Four times the pay! In the Factory, boxes can fold themselves. Leave the last cut of each, then make those cuts in a row." },
   { name: "Bombs", tool: "fold", cells: T_NET, bomb: "1,1",
-    text: "A bomb wrecks its square and the four around it. Finish a box on the bomb's square to collect it for a big bonus.",
+    text: "A bomb wrecks its square and the four around it. Finish a box on its square for a big bonus.",
     goal: g => g.shift.bombs > 0, praise: "Bomb collected, worth ten boxes. You're ready." }
 ];
 class LessonGame extends FactoryGame {
@@ -7996,11 +7996,11 @@ function ask(text, buttons = []) {
 const boxesPic = (safe, load) => `<span class="counts"><span>${icon("van")} ${safe}</span><span>${icon("carton")} ${load}</span></span>`;
 const HOW = () => [
   [spaceChip("van", 3), "The Goal", "Bank more boxes than anybody else before the last turn is over."],
-  [icon("dice"), "Your Turn", "Roll the die. It folds itself up, and the number on top is how far you go. What you land on is what you get. Everybody plays by the same rules."],
-  [spaceChip("job", 3), "Earn Boxes", "A Job is a quick puzzle worth up to 5 boxes. You carry those with you. They don't count yet!"],
-  [boxesPic(12, 4), "Bank Boxes", "Reach or pass a green truck and it banks everything you're carrying. By each name, the truck counts boxes banked and the carton counts boxes still being carried."],
-  [spaceChip("shred", 3) + spaceChip("swap", 3), "Watch Out", "A shredder eats half of what you're carrying, and a Swap makes two people trade boxes or places. Banked boxes are always safe."],
-  [spaceChip("cup", 3) + spaceChip("clock", 3), "Surprises", "A Break Room gives you a helper. One that waits its turn has a badge under your name card. Shift Change brings a new rule for a few turns. Every fifth turn, everybody does the same quick job, and the fastest wins a tie. Tap any space to see what it does."]
+  [icon("dice"), "Your Turn", "Roll the die. The number on top is how far you go, and you get what you land on."],
+  [spaceChip("job", 3), "Earn Boxes", "A Job is a quick puzzle worth up to 5 boxes. You carry them, but they don't count yet!"],
+  [boxesPic(12, 4), "Bank Boxes", "Reach or pass a green truck to bank what you carry. By each name, the truck shows boxes banked and the carton shows boxes carried."],
+  [spaceChip("shred", 3) + spaceChip("swap", 3), "Watch Out", "A shredder eats half of what you carry. A Swap trades boxes or places. Banked boxes are always safe."],
+  [spaceChip("cup", 3) + spaceChip("clock", 3), "Surprises", "A Break Room gives you a helper, and Shift Change brings a new rule for a few turns. Every fifth turn, everybody does the same quick job. Tap any space to see what it does."]
 ];
 async function howCards() { const all = HOW(); for (const [i, [pic, title, text]] of all.entries()) if (await card("", title, `${i + 1} of ${all.length}`, `<div class="pic">${pic}</div><p>${text}</p>`, i < all.length - 1 ? "Next" : "Start", i < all.length - 1 ? "Skip" : "")) return; }
 function showHow() {
@@ -8159,7 +8159,7 @@ function endParty() {
 
 // ---------- quick jobs ----------
 const jobSeed = (g, i) => g.seed % 1e6 + g.round * 7 + g.players[i].at * 211 + i * 1e4 + (g.phase === "hands" ? 5e5 : 0);
-const ORDER_WORDS = { gold: "A box with a gold square in it counts as two.", colors: "A box cut from just one color counts as two.", weights: "A box that lifts a paperweight counts as two. The squares round one can't be cut from it.", holes: FLOORS.holes[1]() };
+const ORDER_WORDS = { gold: "A box with a gold square counts as two.", colors: "A box of a single color counts as two.", weights: "A box with a paperweight counts as two. You can't cut around one.", holes: FLOORS.holes[1]() };
 // What a job is, with the rule it has this time.
 function jobCard(kind, i) {
   const seed = jobSeed(party, i), rule = kind === "cut" ? cutRule(seed) : kind === "order" ? orderRule(seed) : "", z = kind === "cut" && rule ? makeCutJob(seed) : null;
@@ -8383,43 +8383,43 @@ function showHelp() {
     <h2>The Eleven Shapes</h2><p>Only these fold into a box. Turning or flipping one doesn't change it.</p>
     <div class="nets">${NETS.map((_, i) => `<figure>${netPicture(i)}<figcaption>${i + 1}</figcaption></figure>`).join("")}</div>
     <h2>The Three Tools</h2>
-    <p><b>Cut</b> along grid lines, starting from an edge, a hole or an earlier cut. Loose pieces change color, and hatched ones are too small to use.</p>
+    <p><b>Cut</b> along grid lines, starting from an edge, a hole or another cut. Loose pieces change color. Hatched ones are too small to use.</p>
     <p><b>Fold</b> by dragging across a loose piece. Let go on the square you want at the bottom. If a long arm is still flat, you have a second to fold it in too.</p>
-    <p><b>Mend</b> by dragging across a cut, from one square to the next.</p>
-    <h2>Workshop</h2><p>Use every square to clear a puzzle for 10 points. The tape runs down as you work. The number at its end is what the puzzle is worth, never less than 5, and the shapes to make appear once it passes the question mark. Skip saves a puzzle for later: it comes back after the others if there is time left, with its tape where you left it. Give it up then and it scores nothing. ${CONFIG.passScore} points clears the rank, opens the next and earns a star. ${CONFIG.passStars[0]} earns two, and a perfect ${CONFIG.passStars[1]} earns all three. Each rank has a time limit too. The lamps on the stopwatch show how each puzzle went.</p>
-    <p>The first ranks each have a twist of their own, and the later ones mix them:</p><div class="floors">${CONFIG.twists.slice(0, 11).map((q, i) => { const t = TWISTS[q.twist[0]]; return `<p>${icon(t[0])}<span><b>${i + 1}. ${t[1]}.</b> ${t[2]}</span></p>`; }).join("")}</div>
-    <p>From rank 15, some squares have a paperweight. The box made from that square has to be finished on it, so no box can hold two. Some sheets have holes, and a cut can start from one.</p>
-    <h2>Blueprints</h2><p>${SHEETS.length} sheets with no clock, so take as long as you like. Each has to be cut into boxes with no square left over, and most have only one answer. Solve ${CONFIG.sheetsToOpen} in a set to open the next. Undo takes back your last cut, or your last box along with the cuts that freed it. Reset, in the corner of the sheet, starts it again. Neither costs anything. Solving with no hints earns 2 stars, and with any it earns 1. Finishing a set earns something for your town or a new outfit. The later sets use rules from the Workshop: tape, price tags, hearts, dots, colored paper, where a half-and-half square goes with either color, spare squares and shapes to make in order. A sheet with rules shows them before you start, and again when you pause.</p>
-    <h2>Rule Cards</h2><p>Some sheets come with a card. Not This means you can’t use the shape on it. Use 3+ means you need at least that many of it. All Different means no shape twice. Turning a shape or flipping it over doesn’t make it a different one.</p>
-    <h2>Daily Puzzles</h2><p>Workshop, Inspection and Blueprints each have one, in blue above the list. They are new every day and the same for everyone. They are made from the date, so they need no internet. Mondays are easiest and Sundays hardest. The Workshop and Inspection ones have five rules or checks a day, and the pictures above Play show which. Every rule has its turn before any comes back. The Daily Sheet is one more blueprint, with one rule a day. Solve it several days running to earn some special things. The other two don’t count towards that. Daily puzzles have no stars, only your score or the hints you used.</p>
-    <h2>Factory</h2><p>Each shift lasts three minutes. Boxes made within three seconds of each other pay 1, 2, 4, 8, then 16 times as much. Send moves the paper down to the shredder. Paper that is shredded, blown up or left in small pieces is waste. It costs nothing, but a tidy shift ends with a bonus of up to ${CONFIG.tidy.most} boxes' pay, one less for every ${CONFIG.tidy.per} squares wasted. End a shift with any money to earn the rank's first star. The list of ranks shows how much the other two take. Two stars open the next rank, and so does clearing enough of the Workshop.</p>
-    <p>Auto-Fold is on to begin with: cut a shape loose and, if it makes a box, it folds itself, on a bomb's square if it has one. For a chain, leave the last cut of each shape and then make them one after another. Turn it on or off at any moment with the switch in the corner of the Factory screen, and fold by hand when you like.</p>
-    <p>Customers ask for a shape on a card above the sheet. Fold that shape before its bar runs out for extra pay. Turned or flipped is fine, and missing an order costs nothing.</p>
-    <p>Finish a box on a bomb's square to collect it for ten boxes' pay. Bombs that land where there is no paper do nothing, and the marked spot stays still while the paper moves.</p>
+    <p><b>Mend</b> by dragging across a cut.</p>
+    <h2>Workshop</h2><p>Use every square to clear a puzzle for 10 points. The longer you take, the less it’s worth, down to 5. The tape shows how much. Once it passes the question mark, the shapes to make appear. Skip saves a puzzle for later, with its tape where you left it. ${CONFIG.passScore} points clears the rank, opens the next and earns a star. ${CONFIG.passStars[0]} earns two, and a perfect ${CONFIG.passStars[1]} earns three. Each rank has a time limit too.</p>
+    <p>The first ranks each have one rule, and later ones mix them:</p><div class="floors">${CONFIG.twists.slice(0, 11).map((q, i) => { const t = TWISTS[q.twist[0]]; return `<p>${icon(t[0])}<span><b>${i + 1}. ${t[1]}.</b> ${t[2]}</span></p>`; }).join("")}</div>
+    <p>From rank 15, some sheets have holes or paperweights. A box with a paperweight in it has to be finished on that square, so no box can hold two.</p>
+    <h2>Blueprints</h2><p>${SHEETS.length} sheets with no time limit. Cut each into boxes with no square left over. Most have only one answer. Solve ${CONFIG.sheetsToOpen} in a set to open the next. Undo takes back your last cut, or your last box with the cuts that freed it. Reset starts the sheet again. Both are free. Solving with no hints earns 2 stars, and with any it earns 1. Finishing a set earns something for your town or a new outfit. Later sets use rules from the Workshop. You see a sheet’s rules before you start, and again when you pause.</p>
+    <h2>Rule Cards</h2><p>Some sheets come with a card. Not This: don’t use that shape. Use 3+: use it at least that many times. All Different: use no shape twice. A turned or flipped shape is still the same shape.</p>
+    <h2>Daily Puzzles</h2><p>Workshop, Inspection and Blueprints each have one, in blue above the list. They are new every day, the same for everyone, and work with no internet. Mondays are easiest and Sundays hardest. The Workshop and Inspection ones mix five rules or checks, shown above Play. The Daily Sheet is one blueprint with one rule. Solve it several days running to earn special things. Dailies have no stars, only your score or the hints you used.</p>
+    <h2>Factory</h2><p>Each shift lasts three minutes. Boxes made within three seconds of each other pay 1, 2, 4, 8, then 16 times as much. Send brings paper down to the shredder. Paper that is shredded, blown up or left in small pieces is waste. It costs nothing, but a tidy shift earns a bonus of up to ${CONFIG.tidy.most} boxes' pay, one less for every ${CONFIG.tidy.per} squares wasted. Any money at all earns the first star, and the list of ranks shows what the other two take. Two stars open the next rank, and so does clearing enough of the Workshop.</p>
+    <p>Auto-Fold starts on: cut a box loose and it folds itself, on a bomb's square if it has one. For a chain, leave the last cut of each box, then make those cuts in a row. The switch in the corner of the Factory screen turns it on or off.</p>
+    <p>Customers ask for a shape on a card. Fold it before the bar runs out for extra pay. Turned or flipped is fine, and missing an order costs nothing.</p>
+    <p>Finish a box on a bomb's square to collect it for ten boxes' pay. Bombs that land where there is no paper do nothing.</p>
     <p>Every floor has its own rule:</p><div class="floors">${CONFIG.factory.map((f, i) => `<p>${icon("floor_" + f.rule)}<span><b>${i + 1}. ${FLOORS[f.rule][0]}.</b> ${FLOORS[f.rule][1](new Shift(i + 1))}</span></p>`).join("")}</div>
-    <p>When the paper moves by itself, the Send buttons fill up as the next row comes due, and it waits while your finger is on the paper.</p>
-    <h2>Overtime</h2><p>Overtime is the blue row above the Factory list. It has no closing time. The paper comes down by itself, faster and faster. Wasted squares cost no money here, but the shredder jams at ${CONFIG.overtime.jam} squares of scrap and that ends it. Each box you fold clears ${CONFIG.overtime.clears}. Your record is the most boxes folded, and you can clock out from the pause menu and keep your score.</p>
-    <h2>Inspection</h2><p>Shapes come down a belt, ${CONFIG.inspect.count} to a shift. Pass the ones that fold into a box and reject the rest before they reach the shredder. ${CONFIG.inspect.streak} right in a row doubles your pay and ${2 * CONFIG.inspect.streak} triples it. A mistake costs up to three times the pay, but never more than the shift has made, and ends the run. ${CONFIG.inspect.pass} right clears the rank, opens the next and earns a star. ${CONFIG.inspect.stars[0]} earns two, and all ${CONFIG.inspect.stars[1]} earns three.</p>
+    <p>When the paper moves by itself, the Send buttons fill up as the next row comes due. It waits while your finger is on the paper.</p>
+    <h2>Overtime</h2><p>The blue row above the Factory list. It has no time limit, but the paper comes down by itself, faster and faster. The shredder jams at ${CONFIG.overtime.jam} squares of scrap, which ends it. Each box you fold clears ${CONFIG.overtime.clears}. Your record is the most boxes folded. You can clock out from the pause menu and keep your score.</p>
+    <h2>Inspection</h2><p>${CONFIG.inspect.count} shapes come down a belt. Pass the ones that fold into a box and reject the rest before they reach the shredder. ${CONFIG.inspect.streak} right in a row doubles your pay and ${2 * CONFIG.inspect.streak} triples it. A mistake ends the streak and costs up to three times the pay, but never more than you have made. ${CONFIG.inspect.pass} right clears the rank, opens the next and earns a star. ${CONFIG.inspect.stars[0]} earns two, and all ${CONFIG.inspect.stars[1]} earns three.</p>
     <p>Every rank has a check of its own:</p><div class="floors">${CONFIG.inspectRanks.map((q, i) => `<p>${icon(INSPECT_KINDS[q.kind][0])}<span><b>${i + 1}. ${INSPECT_KINDS[q.kind][1]}.</b> ${inspectWords(i + 1)}</span></p>`).join("")}</div>
-    <p>Where a customer's box is shown, a good shape has to match it with the print on the outside. On the ranks with a second try, the clock keeps running.</p>
-    <h2>Explorer</h2><p>Worlds to walk through, one stage at a time. They are all open from the start, so go to any you like, in any order. Tap a stage to walk to it, then Play. Clearing one folds it into a box and opens the paths from it. A stage has its world’s own rule and never more than one other. You can choose your own way, and come back for any you passed. Later stages have several sheets, one after another, and there is no clock. A stage earns 2 gems with no hints, or 1 with any. The big job at the end mixes the whole world’s rules, a sheet at a time. It stays locked until you have ${WORLDS[0].need} of that world’s gems, so the stages off to the side are worth a visit. It earns the world’s outfit.</p>
-    <p>In the Paper Garden new squares come up as you fold. A number on the soil says how many boxes to fold before a square is there, and the brightest come up next. A square with a flower on it grows back once after you use it.</p>
-    <p>In Pirate Cove the sea wants the sand. A number on a square says how many boxes until a wave takes it, and the water on it grows as the time gets near, so use that square before then. A square that is taken is lost, but Undo brings it back. A box with a life ring on it holds the sea back for one turn. Some squares start under water and dry out later, and one island has falling lava instead.</p>
-    <p>On the Clockwork Railway the paper moves. After every box, a row on rails slides one square the way its arrows point. With double arrows it comes back after the next box, and a turntable goes a quarter of the way round. A cut or a join between a row that moves and one that doesn’t is only good until the next box. Fold a box with a red light on it and nothing moves that time.</p>
-    <p>In Midnight Manor it is dark. You can only fold a box where there is light, though you can cut anywhere. The lantern lights every square within 3 steps of it, counting along the grid lines and not across corners, and after each box it moves to where that box was. A candle lights just as far, but its light is gone once its square goes into a box. So the order you fold in matters: don’t leave the lantern with nothing in reach.</p>
-    <p>In the Ninja Temple the scissors are a sword. A slice starts at an edge or an earlier cut and runs straight on until it meets a gap, an edge or another cut. It can’t stop early and can’t be mended, though Undo takes it back. So the order you slice in matters: make a cut first where you want a later one to stop, and remember that every box you fold leaves a gap.</p>
-    <p>On Ember Mountain some squares are burning. After every box, each fire spreads one square up, down, left and right. A cut won’t stop it, but a gap will, and a wet square never burns. The sparks show where it goes next. A box puts out the fires folded into it, but no more than ${SMOTHER} at once. So the order you fold in matters: put a fire out while it is small, or fold the paper beside it first and leave it nowhere to go.</p>
-    <p>The arrows beside a world’s name, or the list next to them, take you from one world to another.</p>
-    <h2>Shift Change</h2><p>A board game against three of the locals. Roll the die to move, do jobs to earn boxes, and pass a truck to bank them. With Shift Change open on the home screen, How to Play goes through it step by step.</p>
+    <p>Where a customer's box is shown, a good shape has to match it with the print on the outside. The clock keeps running during a second try.</p>
+    <h2>Explorer</h2><p>Six worlds, all open from the start, with no time limits. Tap a stage to walk to it, then Play. Clearing it opens the paths from it. Each stage has its world’s own rule and at most one other. A stage earns 2 gems with no hints, or 1 with any. The big job at the end mixes all of the world’s rules and earns its outfit. It opens at ${WORLDS[0].need} of that world’s gems, so the stages off to the side are worth a visit.</p>
+    <p><b>Paper Garden.</b> New squares come up as you fold. The number on the soil is how many boxes to fold before a square is there. Squares with a flower grow back once after you use them.</p>
+    <p><b>Pirate Cove.</b> The number on a square is how many boxes you can fold before a wave takes it. Fold a box with a life ring and the sea waits one turn. Some squares start flooded and dry out later. One island has falling lava instead.</p>
+    <p><b>Clockwork Railway.</b> After every box you fold, rows on rails slide one square along their arrows. Rows with double arrows come back after the next box, and turntables make a quarter turn. A cut or join between a moving row and a still one only lasts until the next box. After you fold a box with a red light, nothing moves.</p>
+    <p><b>Midnight Manor.</b> You can cut anywhere, but only fold where there is light. The lantern lights squares within ${LIGHT} steps, counted along the grid lines, and moves to each box you fold. A candle lights just as far, until its square goes into a box. Don’t leave the lantern with nothing in reach.</p>
+    <p><b>Ninja Temple.</b> A slice starts at an edge or another cut and runs straight until it meets a gap, an edge or a cut. It can’t stop early or be mended, though Undo takes it back. To stop a slice early, make the cut it should stop at first. Every box you fold leaves a gap.</p>
+    <p><b>Ember Mountain.</b> After every box you fold, each fire spreads one square up, down, left and right. Cuts don’t stop it, but gaps and wet squares do. Sparks show where it goes next. A box puts out the fires folded into it, up to ${SMOTHER} at once. Put a fire out while it’s small, or fold the paper beside it first so it has nowhere to go.</p>
+    <p>The arrows beside a world’s name, or the list next to them, take you to another world.</p>
+    <h2>Shift Change</h2><p>A board game for four. Roll the die to move, do jobs to earn boxes, and pass a truck to bank them. With Shift Change open on the home screen, How to Play goes through it step by step.</p>
     ${spaceTable()}
-    <p>Only banked boxes count, and boxes you are still carrying settle a tie. On your own turn, jobs take some working out: cutting a sheet, a big order, finding the right net, or following a box as it tumbles. Every fifth turn everybody does the same quick job, where being fast counts. You can leave a game and carry on later.</p>
-    <p>Choose the board, the rivals and the number of turns on the home screen. The dice there picks a board by luck. Tap somebody’s card to choose who sits there: any of the neighbors, or a real person. With real people, pass the phone round, and everybody rolls for themselves and does their own jobs.</p>
-    <h2>Stars</h2><p>Every rank has three stars and every blueprint has two. Explorer pays in gems instead. Your badge on the home screen counts both. The money in the Factory and Inspection is only a score, and it’s what the stars there are measured by. Stars and gems make your town grow, and some outfits and seasons come with them.</p>
-    <h2>Your Town</h2><p>The town grows by itself, from a tiny village to a metropolis, a building or two at a time. Stars, gems, Daily Sheets, favors and outfits you earn all help it along. New neighbors move in as it grows. Nothing in town breaks, runs out or goes away. It keeps the same time as your clock, so in the evening the lights come on.</p>
-    <p>Drag to look around, and pinch or use the buttons to zoom. Once you have moved, a button above them goes back to the view you started with. With a mouse, scroll to move and hold Control to zoom. Tap somebody or something to see its name.</p>
-    <p>The button with two people shows how far the town has grown. Neighbors ask for favors there: you do them just by playing, there is no hurry, and you can skip any you don’t like. Landmarks come to town for one special thing each, and it lists how to earn them. It has the seasons too. A season changes the whole town.</p>
-    <h2>Your Character</h2><p>Your badge on the home screen changes your outfit. Most outfits come with Workshop promotions, and the rest are earned in other ways: tap a question mark to see how. Records, on the same page, has everything you have done so far. Anything you haven’t seen yet is marked New where you choose it.</p>
-    <h2>Keeping Your Progress</h2><p>If the game closes during a round, the round is waiting when you open it again. The game remembers your progress in this browser. Save File on the home screen keeps it in a file too. In Chrome or Edge on a computer, choose a file once and the game saves to it after every round and loads it when you open the game. Phones and other browsers don’t allow that, so there you save and load copies yourself. The button turns red when you have something new to copy.</p>
+    <p>Only banked boxes count, and boxes you still carry settle a tie. A helper that waits its turn has a badge under your name card. Every fifth turn everybody does the same quick job, and the fastest wins a tie. You can leave a game and carry on later.</p>
+    <p>Choose the board, the players and the number of turns on the home screen. The dice there picks a board by luck. Tap somebody’s card to swap them for another neighbor or a real person. With real people, pass the phone round and everybody plays their own turns.</p>
+    <h2>Stars and Gems</h2><p>Every rank has three stars and every blueprint has two. Explorer stages have two gems. Your badge on the home screen counts them all. They make your town grow, and some earn outfits and seasons. The money in the Factory and Inspection is only a score, and decides your stars there.</p>
+    <h2>Your Town</h2><p>The town grows by itself, from a tiny village to a metropolis. Stars, gems, Daily Sheets, favors and outfits all help it along, and new neighbors move in as it grows. Nothing in town breaks, runs out or goes away. It keeps the same time as your clock, so the lights come on in the evening.</p>
+    <p>Drag to look around, and pinch or use the buttons to zoom. The button above those goes back to the first view. With a mouse, scroll to move and hold Control to zoom. Tap somebody or something to see its name.</p>
+    <p>The button with two people shows how far the town has grown. Neighbors ask for favors there. You do them just by playing, with no hurry, and can skip any you don’t like. It also shows how to earn each landmark, and changes the season.</p>
+    <h2>Your Character</h2><p>Your badge on the home screen changes your outfit. Most come with Workshop promotions. Tap a question mark to see how to earn the others. Records, on the same page, has everything you have done so far. New things are marked New until you’ve seen them.</p>
+    <h2>Keeping Your Progress</h2><p>The game remembers your progress in this browser, and an unfinished round waits for you. Save File on the home screen keeps a copy in a file too. In Chrome or Edge on a computer, choose a file once and the game keeps it up to date. Phones and other browsers don’t allow that, so there you save and load copies yourself. The button turns red when you have something new to copy.</p>
     <h2>Keys</h2><p>Hold a key to use that tool, and let go to return to the last one.</p>
     <table><tr><td></td><td>Pointer in right hand</td><td>Pointer in left hand</td></tr>
     <tr><td>Cut</td><td>${key("A", "←")}</td><td>${key("J")}</td></tr><tr><td>Fold</td><td>${key("W", "S", "↑", "↓")}</td><td>${key("I", "K")}</td></tr><tr><td>Mend</td><td>${key("D", "→")}</td><td>${key("L")}</td></tr>
@@ -8446,7 +8446,7 @@ function showOffline() {
   if (!el) return;
   const installed = navigator.standalone || matchMedia("(display-mode: standalone)").matches, phone = matchMedia("(pointer: coarse)").matches;
   el.textContent = offline.ready ? installed || !phone ? "Ready. The game opens with no internet."
-      : "To play with no internet, tap Share, then Add to Home Screen. Open the game from its new icon once while you are online. It starts fresh there, so bring your progress across with the Save File button."
+      : "To play with no internet, tap Share, then Add to Home Screen. Open the new icon once while you are online. It starts fresh, so bring your progress across with Save File."
     : offline.failed ? "The game couldn’t be stored for offline play. Open it again while you are online." : "Storing the game for offline play. Stay online for a moment.";
 }
 
