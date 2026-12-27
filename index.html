@@ -174,7 +174,7 @@ kbd { font: inherit; display: inline-block; min-width: 26px; padding: 2px 7px 0;
 tr.you td { background: #fff3a8; } .bar { display: grid; grid-template-columns: 48px minmax(0, 1fr) 48px 54px; gap: 6px; } .bar > * { min-width: 0; min-height: 0; height: 48px; padding: 0 0 5px; } .bar button { display: grid; place-items: center; } .bar div { display: grid; align-content: center; padding: 0 4px 2px; background: var(--card); box-shadow: inset 0 0 0 2px var(--ink); white-space: nowrap; } .bar b { line-height: 1; } @media (max-width: 440px) { .bar b.long { font-size: 18px; } } @media (max-width: 390px) { .bar b.long { font-size: 16px; } } @media (max-width: 350px) { .bar b.long { font-size: 14px; } .bar:not(.lone) { grid-template-columns: 38px minmax(0, 1fr) 38px 42px; gap: 4px; } } @media (max-height: 500px) and (max-width: 760px) { .bar b.long { font-size: 14px !important; } } @media (max-width: 390px), (max-height: 500px) and (max-width: 760px) { .stop small:has(.many) { gap: 7px; } .stop .laws.many { gap: 4px; } } @media (max-width: 350px), (max-height: 500px) and (max-width: 760px) { .stop small:has(.many) { font-size: 13px; gap: 4px; } .stop .laws.many { gap: 1px; } } .bar small { font-size: 15px; line-height: 1.1; color: var(--ink); margin: 0; }
 .seats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; } .seats button { min-width: 0; min-height: 0; height: 102px; padding: 7px 4px 8px; display: grid; justify-items: center; align-content: space-between; background: color-mix(in srgb, var(--seat) 30%, #fff); box-shadow: inset 0 0 0 4px var(--seat); line-height: 1; } .seats canvas { width: 54px; height: 54px; } .seats b { font-size: 16px; white-space: nowrap; } .seats small { font-size: 14px; line-height: 1; color: var(--ink); white-space: nowrap; margin: 0; }
 .picks { display: grid; grid-template-columns: 62px repeat(3, minmax(0, 1fr)); gap: 6px; align-items: center; } .picks.four { grid-template-columns: 62px repeat(4, minmax(0, 1fr)); } .picks b { text-align: left; } .picks button { min-width: 0; min-height: 0; height: 40px; padding: 0 0 4px; } .picks [aria-pressed="true"], .faces [aria-pressed="true"], .seat .row [aria-pressed="true"] { background: #42b4f0; box-shadow: inset 0 5px #a5dcfa, inset 0 -7px #1b78ad; }
-.start { display: grid; gap: 6px; } .start.two { grid-template-columns: 1fr 1fr; } .start button { min-width: 0; min-height: 0; height: 52px; padding: 0 4px 6px; line-height: 1; } .start small { display: block; font-size: 15px; color: inherit; margin-top: 2px; } #onward, .start:not(.two) #begin { background: #1f7a45; color: #fff; box-shadow: inset 0 5px #4fae76, inset 0 -7px #0f4c29; }
+.start { display: grid; gap: 6px; } .start.two { grid-template-columns: 1fr 1fr; } .start button { min-width: 0; min-height: 0; height: 52px; padding: 0 4px 6px; line-height: 1; } .start small { display: block; font-size: 15px; color: inherit; margin-top: 2px; } .start #onward { padding-bottom: 2px; } .start #onward small { margin-top: 0; } #onward, .start:not(.two) #begin { background: #1f7a45; color: #fff; box-shadow: inset 0 5px #4fae76, inset 0 -7px #0f4c29; }
 .faces { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; } .faces button { min-width: 0; min-height: 0; height: 98px; padding: 6px 3px 10px; display: grid; justify-items: center; align-content: space-between; line-height: 1; background: var(--card); } .faces canvas { width: 50px; height: 50px; } .faces b { font-size: 16px; } .faces small { font-size: 14px; line-height: 1; color: var(--ink); white-space: nowrap; margin: 0; } #pick.seat { gap: 8px; } #pick.seat .row { grid-template-columns: 1fr 1fr; } #pick.seat .till i { width: 26px; height: 26px; border: 2px solid var(--ink); }
 .board #page { gap: 8px; overflow: hidden; } .who { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 16px; } .who > div { background: var(--card); border: 1.5px solid var(--line); display: grid; grid-template: "name name" auto "face safe" 1fr "face load" 1fr / 40px 1fr; line-height: 1; position: relative; }
 .who .lots b, .who .lots small { font-size: 15px; letter-spacing: -0.5px; } .helps { position: absolute; left: 4px; top: calc(100% - 2px); display: flex; gap: 2px; z-index: 1; } .helps .chip { width: 22px; height: 18px; padding: 0; } #choices .chip { display: inline-grid; vertical-align: middle; } #choices .chip.held { padding: 1px 3px; } .board .hd h1 { white-space: nowrap; } .who > div.on { outline: 3px solid var(--blue); outline-offset: -1px; }
@@ -265,7 +265,7 @@ body.job.order #order { display: none; } .quiz #foot button { display: grid; pla
 /* The party's page has the most on it, so it gives way first on small phones. */
 @media (max-width: 385px) and (orientation: portrait), (max-width: 760px) and (orientation: landscape) { .seats small { letter-spacing: -0.5px; } .trio button { font-size: 17px; } }
 @media (max-width: 350px), (max-width: 760px) and (max-height: 460px) and (orientation: landscape) { .seats small { display: none; } .seats b { font-size: 15px; letter-spacing: -0.5px; } .faces small { letter-spacing: -0.5px; } .trio { gap: 4px; } .trio button { font-size: 15px; } }
-@media (max-height: 700px) and (orientation: portrait) { .title.t2 #page { gap: 6px; } .t2 .menu { gap: 6px; } .title.t2 #page > #map { min-height: 130px; } .t2 .bar > * { height: 42px; } .t2 .seats button { height: 78px; } .t2 .seats canvas { width: 38px; height: 38px; } .t2 .picks button { height: 34px; } .t2 .start button { height: 44px; } .t2 .tail button { height: 42px; } .t2 .trio button { height: 46px; } .faces button { height: 80px; } .faces canvas { width: 36px; height: 36px; } .t2 #news { display: none; } .t2 #home { height: calc(100% - 38px); } }
+@media (max-height: 700px) and (orientation: portrait) { .title.t2 #page { gap: 6px; } .t2 .menu { gap: 6px; } .title.t2 #page > #map { min-height: 130px; } .t2 .bar > * { height: 42px; } .t2 .seats button { height: 78px; } .t2 .seats canvas { width: 38px; height: 38px; } .t2 .picks button { height: 34px; } .t2 .start button { height: 44px; } .t2 .start #onward { font-size: 18px; } .t2 .tail button { height: 42px; } .t2 .trio button { height: 46px; } .faces button { height: 80px; } .faces canvas { width: 36px; height: 36px; } .t2 #news { display: none; } .t2 #home { height: calc(100% - 38px); } }
 @media (max-height: 600px) and (orientation: portrait) { .t2 .seats button { height: 66px; } .t2 .bar > * { height: 38px; } .t2 .tail button { height: 38px; } .t2 .trio button { height: 42px; } .t2 .start button { height: 40px; } .faces button { height: 72px; } #pick.seat { gap: 6px; } #pick.seat button { min-height: 38px; } #pick.seat .till h2 { font-size: 22px; } }
 /* A table of words, not numbers. */
 .spaces td:last-child { text-align: left; white-space: normal; }
@@ -2123,7 +2123,7 @@ function readPuzzle(raw, puzzle, paper, must) {
 // `stamp` changes whenever progress does, so two copies can be compared. `opened` counts Training ranks passed on the easier rules that version 1 of the save also had.
 const RANKS = 32;                                           // in the Workshop
 const newSave = () => ({ v: 6, training: {}, factory: {}, inspection: {}, sheets: {}, overtime: { best: 0, time: null, runs: [] }, opened: 0, stamp: 0, show: {},
-  daily: { last: 0, streak: 0, best: 0, solved: 0, clean: 0, top: 0, runs: [] }, tally: { boxes: 0, orders: 0, bombs: 0, chain: 0, neat: 0, puzzles: 0, right: 0, gold: 0, pins: 0, clean: 0, pairs: 0, fixes: 0, ring: 0, yard: 0, cart: 0 }, music: 0.5, effects: 0.7, muted: false, tune: 0, auto: true, seen: [], kept: [], party: { games: 0, wins: 0, told: 0 }, town: newTown(), trail: newTrail() });
+  daily: { last: 0, streak: 0, best: 0, solved: 0, clean: 0, top: 0, runs: [] }, tally: { boxes: 0, orders: 0, bombs: 0, chain: 0, neat: 0, puzzles: 0, right: 0, gold: 0, pins: 0, clean: 0, pairs: 0, fixes: 0, ring: 0, yard: 0, cart: 0, kraken: 0, rail: 0, vault: 0, orbit: 0 }, music: 0.5, effects: 0.7, muted: false, tune: 0, auto: true, seen: [], kept: [], party: { games: 0, wins: 0, told: 0 }, town: newTown(), trail: newTrail() });
 // Read a saved game, falling back to a new one for anything missing or damaged.
 function readSave(text) {
   const out = newSave();
@@ -2367,6 +2367,7 @@ const ASKS = {
   gold: ["Use 15 gold squares", 15, s => s.tally.gold, "factory", s => hasFloor(s, "gold")], pins: ["Lift 5 Factory paperweights", 5, s => s.tally.pins, "factory", s => hasFloor(s, "weights")],
   fixes: ["Fix 6 shapes in Inspection", 6, s => s.tally.fixes, "inspection", s => inspectionOpen(s, INSPECT_WITH("fix"))], pairs: ["Find 4 matching pairs", 4, s => s.tally.pairs, "inspection", s => inspectionOpen(s, INSPECT_WITH("pairs"))],
   win: ["Win a Shift Change game", 1, s => s.party.wins, "party"], ring: ["Finish a game on the Carousel", 1, s => s.tally.ring, "party"], yard: ["Finish a game on the Switchyard", 1, s => s.tally.yard, "party"], cart: ["Finish a game of On the Loose", 1, s => s.tally.cart, "party"],
+  kraken: ["Finish a game on Kraken Bay", 1, s => s.tally.kraken, "party"], rail: ["Finish a game on Full Steam", 1, s => s.tally.rail, "party"], vault: ["Finish a game in the King's Vault", 1, s => s.tally.vault, "party"], orbit: ["Finish a game on Turnabout", 1, s => s.tally.orbit, "party"],
   daily: ["Solve a Daily Sheet", 1, s => s.daily.solved, "plans", s => !dailyDone(s, dayOf(new Date()))],
   build: ["Earn 3 new stars", 3, starTotal, "training", s => starTotal(s) < STARS_ALL - 3]
 };
@@ -2376,13 +2377,13 @@ const FAVORS = {
   Kid: [["boxes", "I'm building a fort!"], ["bombs", "Can I see a big bang? A safe one."], ["cart", "The runaway shredder is the best one!"]], Gardener: [["right", "My seed trays keep falling apart."], ["build", "This town could use something new."], ["fixes", "A little care puts most things right."]],
   Shopkeeper: [["orders", "My customers are waiting."], ["right", "Bad boxes are bad for business."], ["gold", "Gold paper sells itself."]], Farmer: [["boxes", "The eggs won't carry themselves."], ["puzzles", "I hate to see good paper wasted."], ["pins", "Those look heavy. Good, honest work."]],
   "Little One": [["party", "Play with me!"], ["boxes", "Boxes are the best toy."], ["ring", "Round and round and round!"]], Baker: [["boxes", "I have cakes, and nowhere to put them."], ["orders", "The morning rush is on its way."], ["daily", "A fresh one every morning, like bread."]],
-  Postie: [["orders", "My bag is empty for once."], ["right", "One more split box and I'll cry."], ["pairs", "Two parcels, one label. Help!"]], Gran: [["puzzles", "Keep that mind of yours sharp, dear."], ["party", "I'll beat you this time."], ["clean", "Measure twice, cut once, dear."]],
+  Postie: [["orders", "My bag is empty for once."], ["right", "One more split box and I'll cry."], ["pairs", "Two parcels, one label. Help!"]], Gran: [["puzzles", "Keep that mind of yours sharp, dear."], ["party", "I'll beat you this time."], ["clean", "Measure twice, cut once, dear."], ["vault", "A king has no need of that many boxes."]],
   Miller: [["boxes", "Flour everywhere. Please help."], ["puzzles", "Waste not, want not."], ["pins", "Somebody left weights all over the place."]], Builder: [["stars", "I need somebody who can read a plan."], ["build", "Give me something to put up!"], ["fixes", "Good as new, that's my motto."]],
   Teacher: [["puzzles", "My class wants to see how it's done."], ["stars", "Let's do some geometry."], ["perfect", "No peeking at the answers!"]], Vet: [["right", "Pets need boxes that hold."], ["boxes", "Every kitten wants one."], ["fixes", "Poor thing. Can it be mended?"]],
-  Sailor: [["bombs", "Clear the decks!"], ["orders", "Cargo sails on the tide."], ["gold", "There's gold about, I can smell it."]], Driver: [["orders", "My van is standing empty."], ["party", "Let's have a race."], ["yard", "I know every switch in that yard."]],
+  Sailor: [["bombs", "Clear the decks!"], ["orders", "Cargo sails on the tide."], ["gold", "There's gold about, I can smell it."], ["kraken", "There's something big out in that bay."]], Driver: [["orders", "My van is standing empty."], ["party", "Let's have a race."], ["yard", "I know every switch in that yard."]],
   Firefighter: [["bombs", "Somebody has to deal with these."], ["right", "Safety first."], ["cart", "Somebody has to stop that shredder."]], "Film Star": [["party", "I do love an audience."], ["build", "My view is a little dull."], ["win", "I only have lunch with winners."]],
-  Clockmaker: [["puzzles", "Neat work, like clockwork."], ["right", "I notice every little fault."], ["clean", "One cut, in the right place."]], Explorer: [["stars", "Uncharted paper awaits."], ["boxes", "I'm packing for a trip."], ["yard", "Which way does the arrow point?"]],
-  Pilot: [["orders", "Air mail leaves soon."], ["bombs", "Clear my runway, would you?"], ["win", "Show them how it's done."]], Scientist: [["right", "I need more data."], ["stars", "I have a theory about cubes."], ["pairs", "Are they really identical? Prove it."]],
+  Clockmaker: [["puzzles", "Neat work, like clockwork."], ["right", "I notice every little fault."], ["clean", "One cut, in the right place."], ["rail", "That train is never late."]], Explorer: [["stars", "Uncharted paper awaits."], ["boxes", "I'm packing for a trip."], ["yard", "Which way does the arrow point?"]],
+  Pilot: [["orders", "Air mail leaves soon."], ["bombs", "Clear my runway, would you?"], ["win", "Show them how it's done."]], Scientist: [["right", "I need more data."], ["stars", "I have a theory about cubes."], ["pairs", "Are they really identical? Prove it."], ["orbit", "Which way is up out there?"]],
   Mayor: [["build", "A growing town is a happy town."], ["party", "Come and meet the voters."], ["perfect", "The town deserves a flawless plan."]]
 };
 const askOf = f => ASKS[FAVORS[f.who][f.line][0]], favorDone = (save, f) => Math.max(0, Math.min(askOf(f)[1], askOf(f)[2](save) - f.from));
@@ -2496,7 +2497,9 @@ const LEVELS = ["Easy", "Normal", "Hard"];
 const SPACES = {
   job: ["Job", "Do a quick job to earn up to 5 boxes."], van: ["Delivery", "Banks the boxes you carry as you pass. Land on it for 2 extra."], shred: ["Shredder", "Eats half the boxes you carry."],
   swap: ["Swap", "Trade boxes or places with somebody picked at random. You must do one."], cup: ["Break Room", "Pick one of two helpers."], clock: ["Shift Change", "A new rule for everybody."],
-  belt: ["Belt", "On the Conveyor. It carries you along to its end."], points: ["Switch", "In the Switchyard. It flips every time somebody goes through. Land on it to find 1 spare box."], bay: ["Empty Bay", "On the Loading Dock. No truck just now, but you find 1 spare box."], dark: ["In the Dark", "On the Night Shift. You can't see what it is, and it can change every turn."]
+  belt: ["Belt", "On the Conveyor. It carries you along to its end."], points: ["Switch", "In the Switchyard. It flips every time somebody goes through. Land on it to find 1 spare box."], bay: ["Empty Bay", "On the Loading Dock. No truck just now, but you find 1 spare box."], dark: ["In the Dark", "On the Night Shift. You can't see what it is, and it can change every turn."],
+  claw: ["Kraken's Reach", "In Kraken Bay. Whoever is here when the turn ends is thrown across the bay and drops up to 3 boxes."], train: ["The Train", "On Full Steam. It banks your boxes when you meet, just like a truck. Land beside it for 2 extra."],
+  key: ["Vault Key", "In the King's Vault. Reach or pass it to pick it up. It opens a gate."], vault: ["The Vault", "In the King's Vault. Bring the key to carry off every box inside. Land on it to find 1 spare box."], thrust: ["Thruster", "On Turnabout. Land on it, and everybody goes the other way round. You find 1 spare box."]
 };
 const RULES = {
   pay: ["Double Pay", "Jobs earn twice as many boxes."], half: ["Half the Time", "Jobs have half as much time."], jam: ["Hungry Shredders", "Shredders eat every box you carry, not just half."],
@@ -2528,8 +2531,19 @@ const BOARDS = {
   yard: { name: "Switchyard", about: "You go where the arrow points. It flips every time somebody goes through.", vans: 0, rest: { shred: 6, swap: 1, cup: 3, clock: 3 },
     spaces: fork(fork(round([[0, 0], [6, 0], [6, 6], [0, 6], [0, 1]], [[2, "points"], [4, "points"], [9, "van"], [21, "van"]]), 2, [[2, 1], [2, 5]], 16), 4, [[4, 1], [4, 5]], 14).map((q, i) => i === 26 || i === 31 ? [q[0], q[1], q[2], "van"] : q) },
   cart: { name: "On the Loose", about: "A runaway shredder comes round every turn and halves any load in its way.", vans: 0, rest: { shred: 2, swap: 1, cup: 3, clock: 3 },
-    spaces: fork(round([[0, 0], [6, 0], [6, 6], [0, 6], [0, 1]], [[5, "van"], [13, "van"], [21, "van"]]), 9, [[5, 3], [3, 3], [3, 5]], 15, ["Main Floor", "Side Lane"]) }
+    spaces: fork(round([[0, 0], [6, 0], [6, 6], [0, 6], [0, 1]], [[5, "van"], [13, "van"], [21, "van"]]), 9, [[5, 3], [3, 3], [3, 5]], 15, ["Main Floor", "Side Lane"]) },
+  kraken: { name: "Kraken Bay", about: "The Kraken strikes the purple spaces when the turn ends. Anybody there is thrown across the bay and drops up to 3 boxes.", vans: 0, rest: { shred: 4, swap: 1, cup: 3, clock: 3 },
+    spaces: fork(round([[0, 0], [6, 0], [6, 6], [0, 6], [0, 1]], [[5, "van"], [13, "van"], [21, "van"]]), 10, [[5, 4], [4, 4], [4, 5]], 14, ["Main Pier", "Rope Bridge"]) },
+  rail: { name: "Full Steam", about: "The train is your truck, and it runs the other way round. Meet it, or pass the station, to bank your boxes.", vans: 0, rest: { shred: 5, swap: 1, cup: 3, clock: 3 },
+    spaces: fork(round([[0, 0], [6, 0], [6, 6], [0, 6], [0, 1]], [[20, "van"]]), 21, [[1, 3], [3, 3], [3, 1]], 3, ["Round the Bend", "Main Street"]) },
+  vault: { name: "King's Vault", about: "The vault gets 2 more boxes every turn. Pick up the key, then go in through a gate to carry them all off.", vans: 0, rest: { shred: 5, swap: 1, cup: 3, clock: 3 },
+    spaces: [...round([[0, 0], [6, 0], [6, 6], [0, 6], [0, 1]], [[1, "van"], [7, "van"], [13, "van"], [19, "van"]]),      // four lanes: in from spaces 3 and 9, and out to 15 and 21
+      [3, 1, [25]], [3, 2, [28]], [5, 3, [27]], [4, 3, [28]], [3, 3, [29, 31], "vault", ["South Gate", "West Gate"]], [3, 4, [30]], [3, 5, [15]], [2, 3, [32]], [1, 3, [21]]].map((q, i) => i === 3 || i === 9 ? [q[0], q[1], [q[2][0], i === 3 ? 24 : 26], "job", ["Stay on the Wall", "Open the Gate"]] : q) },
+  orbit: { name: "Turnabout", about: "Land on a Thruster and the whole station turns about. Everybody goes the other way round.", vans: 0, rest: { shred: 5, swap: 1, cup: 3, clock: 3 },
+    spaces: fork(round([[0, 0], [6, 0], [6, 6], [0, 6], [0, 1]], [[1, "van"], [9, "van"], [17, "van"], [6, "thrust"], [12, "thrust"], [18, "thrust"], [22, "thrust"]]), 3, [[3, 1], [3, 5]], 15, ["Outer Ring", "Through the Core"]).map((q, i) => i === 26 ? [q[0], q[1], q[2], "thrust"] : q) }
 };
+// The spaces each gate of the vault is reached from, and what the vault starts with, gains a turn and holds at most.
+const VAULT = { gates: [3, 9], at: 28, start: 0, more: 2, most: 20 };
 // The spaces of a board, shuffled by a seed. Trucks on the loop are spread out, and only jobs come two in a row.
 function layBoard(name, seed) {
   const { spaces, vans, rest } = BOARDS[name], rand = rng(seed), out = spaces.map(([x, y, to, kind = "", ways]) => ({ x, y, to, kind, ways })), any = n => Math.floor(rand() * n);
@@ -2544,11 +2558,18 @@ function layBoard(name, seed) {
   for (const i of free) out[i].kind = "job";
   return out;
 }
+// The spaces that hold a spare box.
+const SPARE = ["bay", "points", "thrust", "vault"];
 class Party {
   constructor({ board, level, rivals, people = [], turns, seed = Math.floor(Math.random() * 2 ** 31) }) {
     Object.assign(this, { board, level, rivals, seed, spaces: layBoard(board, seed), n: 0, round: 1, who: 0, phase: "roll", moves: 0, rule: null, offer: null, scores: [], sweep: null });
     this.kinds = board === "night" ? this.spaces.map(s => s.kind) : null;       // what is where in the dark
     this.points = board === "yard" ? { 2: 0, 4: 1 } : null;                      // which way each switch is set
+    if (board === "kraken") this.claw = [3 + seed % 3, 0];                        // the first of the four spaces the Kraken is after, and the one before that
+    if (board === "vault") Object.assign(this, { pot: VAULT.start, key: 6 + seed % 3, holder: -1 });      // what is in the vault, where the key lies, and who has it
+    if (board === "orbit") this.way = 1;                                          // 1 one way round, and -1 the other
+    // What was picked up on the last step: "key", or how many boxes from the vault. It is only for showing, so it isn't saved.
+    Object.defineProperty(this, "got", { value: 0, writable: true, enumerable: false });
     // `people` holds the names of the locals that a real person is playing as.
     this.players = ["", ...rivals].map(name => ({ name, cpu: name && !people.includes(name) ? 1 : 0, at: 0, held: 0, banked: 0, guard: 0, double: 0, dice: 0 }));
     this.turns = turns || PARTY.turns[this.people];
@@ -2564,11 +2585,21 @@ class Party {
     if (this.kinds) return this.kinds[i];
     if (this.board === "ring" && i < 24) return this.spaces[(i + round) % 24].kind;
     if (this.board === "cart" && i === this.cartAt(round)) return "shred";
+    if (this.board === "rail" && i === this.cartAt(round)) return "van";
     const s = this.spaces[i]; return s.bay === undefined ? s.kind : (s.bay + round) % 3 ? "bay" : "van";
   }
   // The ways on from a space. A switch leaves only one.
-  outs(i) { const { to } = this.spaces[i]; return this.points && to.length > 1 ? [to[this.points[i]]] : to; }
-  // The runaway shredder comes round the other way, towards everybody. Where it is depends only on the turn and the seed.
+  outs(i) {
+    const { to } = this.spaces[i];
+    if (this.way === -1) return this.spaces.flatMap((s, j) => s.to.includes(i) ? [j] : []).sort((a, b) => a - b);
+    if (this.board === "vault" && VAULT.gates.includes(i) && this.holder !== this.who) return [to[0]];
+    return this.points && to.length > 1 ? [to[this.points[i]]] : to;
+  }
+  // What the ways on are called. Going backwards through a fork, they are the same ways.
+  ways(i) { return this.way === -1 ? BOARDS.orbit.spaces[3][4] : this.spaces[i].ways; }
+  // The spaces the Kraken will strike when the turn ends.
+  reached(from = this.claw[0]) { return [0, 1, 2, 3].map(i => (from + i) % 24); }
+  // The runaway shredder, and the train on Full Steam, come round the other way, towards everybody. Where it is depends only on the turn and the seed.
   cartAt(round = this.round) { let at = 12; for (let r = 2; r <= round; r++) at -= 2 + Math.floor(rng(Math.imul(this.seed + r * 6151, 0x9E3779B1 | 0))() * 4); return (at % 24 + 24) % 24; }
   // The spaces it rolled over to get where it is now, in order.
   cartPath() { const to = this.cartAt(), out = []; for (let at = this.cartAt(this.round - 1); at !== to;) out.push(at = (at + 23) % 24); return out; }
@@ -2587,7 +2618,12 @@ class Party {
   // What the die says: one number, or two to choose from.
   roll(p = this.now) { const one = () => 1 + Math.floor(this.rand() * 6), out = p.dice ? [one(), one()] : [one()]; p.dice = 0; return out; }
   // One space on. Returns how many boxes the truck took there.
-  step(j, p = this.now) { if (this.points && p.at in this.points) this.points[p.at] ^= 1; p.at = j; if (!--this.moves && this.kind(j) === "belt") this.moves = 1; return this.kind(j) === "van" && !this.on("flat") ? this.deliver(p) : 0; }
+  step(j, p = this.now) { if (this.points && p.at in this.points) this.points[p.at] ^= 1; p.at = j; this.got = 0; if (!--this.moves && this.kind(j) === "belt") this.moves = 1;
+    if (this.key === j) { this.key = -1; this.holder = this.players.indexOf(p); this.got = "key"; }
+    if (this.board === "vault" && j === VAULT.at && this.players[this.holder] === p) { p.held += this.got = this.pot; this.pot = 0; this.holder = -1; this.key = this.hide(); }
+    return this.kind(j) === "van" && !this.on("flat") ? this.deliver(p) : 0; }
+  // Where the key turns up next: a few spaces before a gate, as far from everybody as can be.
+  hide() { const far = i => Math.min(...this.players.map(p => p.at < 24 ? (i - p.at + 24) % 24 || 24 : 12)), all = [0, 2, 4, 5, 6, 8, 20, 22, 23], best = Math.max(...all.map(far)); return this.any(all.filter(i => far(i) >= best - 2)); }
   // Landing right on a truck. Its extra boxes go straight on it.
   tip(p = this.now) { if (this.on("flat")) return 0; p.banked += PARTY.bonus; return PARTY.bonus; }
   deliver(p = this.now, most = Infinity) { const n = Math.min(p.held, most); p.held -= n; p.banked += n; return n; }
@@ -2615,6 +2651,14 @@ class Party {
       for (let k = free.length - 1; k > 0; k--) { const j = Math.floor(this.rand() * (k + 1)), a = free[k], b = free[j]; [this.kinds[a], this.kinds[b]] = [this.kinds[b], this.kinds[a]]; }
     }
     // `sweep` is who the shredder rolled over, as [player, boxes lost], until it has been shown. A guard makes it none.
+    // The Kraken throws whoever is in its reach to the other side, then goes for the spaces just ahead of somebody. The sweep has where they were, too.
+    if (this.claw) {
+      this.sweep = this.players.flatMap((p, k) => { if (!this.reached().includes(p.at)) return []; const from = p.at, lost = Math.min(3, p.held); p.held -= lost; p.at = (from + 12) % 24; return [[k, lost, from]]; });
+      const near = this.any(this.players.filter(p => p.at < 24).concat(this.players[0].at < 24 ? [] : [{ at: 12 }])); this.claw = [(near.at + 1 + Math.floor(this.rand() * 3)) % 24, this.claw[0]];
+    }
+    // The train takes the boxes of everybody it meets.
+    if (this.board === "rail") this.sweep = this.cartPath().flatMap(i => this.players.flatMap((p, k) => p.at === i && p.held && !this.on("flat") ? [[k, this.deliver(p)]] : []));
+    if (this.board === "vault") this.pot = Math.min(VAULT.most, this.pot + VAULT.more);
     if (this.board === "cart") this.sweep = this.cartPath().flatMap(i => this.players.flatMap((p, k) => p.at === i && p.held ? [[k, this.shred(p)]] : []));
   }
   // Who is still to do the job for everybody, of the real people, or -1.
@@ -2635,15 +2679,16 @@ class Party {
   }
   // A rival's whole turn. Returns what happened, so that it can be shown.
   rival() {
-    const p = this.now, value = r => this.worth(this.lit(r[r.length - 1]) ? this.kind(this.lands(r[r.length - 1])) : "dark", p) + (!this.on("flat") && r.some(j => this.lit(j) && this.kind(j) === "van") ? this.worth("van", p) : 0);
+    const late = this.round >= this.turns - 1, extra = r => (this.claw && this.reached().includes(r[r.length - 1]) ? -1 - Math.min(3, p.held) * (late ? 2 : 1) * RIVALS[p.name][3] : 0) + (r.includes(this.key) ? 3 : 0) + (this.board === "vault" && this.holder === this.who && r.includes(VAULT.at) ? 20 : 0) + (this.holder === this.who && r.some(j => j === 24 || j === 26) ? 10 : 0);
+    const p = this.now, value = r => extra(r) + this.worth(this.lit(r[r.length - 1]) ? this.kind(this.lands(r[r.length - 1])) : "dark", p) + (!this.on("flat") && r.some(j => this.lit(j) && this.kind(j) === "van") ? this.worth("van", p) : 0);
     const best = n => this.routes(p.at, n * this.stride).map(r => [value(r), r]).sort((a, b) => b[0] - a[0])[0], n = this.roll().sort((a, b) => best(b)[0] - best(a)[0])[0];
     const route = best(n)[1], from = p.at; this.moves = route.length;
-    const took = route.map(j => this.step(j, p)); while (this.moves) { route.push(this.spaces[p.at].to[0]); took.push(this.step(route[route.length - 1], p)); }
-    const kind = this.kind(p.at), out = { who: this.who, n, from, route, kind, took };
+    const got = [], took = route.map(j => { const n = this.step(j, p); got.push(this.got); return n; }); while (this.moves) { route.push(this.spaces[p.at].to[0]); took.push(this.step(route[route.length - 1], p)); }
+    const kind = this.kind(p.at), out = { who: this.who, n, from, route, kind, took, got };
     if (kind === "job") out.boxes = this.earn(this.toil());
     if (kind === "van") out.boxes = this.tip();
     if (kind === "shred") { out.safe = !!p.guard; out.boxes = this.shred(); }
-    if (kind === "bay" || kind === "points") p.held += out.boxes = 1;
+    if (SPARE.includes(kind)) { p.held += out.boxes = 1; if (kind === "thrust") this.way *= -1; }
     if (kind === "swap") {                                  // a bigger pile, or a better place for the pile they have
       const q = this.mate(), pile = (q.held - p.held) * 0.8, place = (this.toTruck(p.at) - this.toTruck(q.at)) * p.held * 0.12;
       out.other = this.players.indexOf(q); out.what = pile >= place ? "held" : "at"; this.swap(q, out.what);
@@ -2670,7 +2715,10 @@ function readParty(text) {
     if (raw.v < 5 && raw.board === "path") for (const o of raw.players) o.at = OLD_PATH[whole(o.at, 0, 26)];
     if (p.kinds && raw.kinds) { must([...raw.kinds].sort().join() === [...p.kinds].sort().join()); p.kinds = [...raw.kinds]; }
     if (p.points && raw.points) for (const k in p.points) p.points[k] = whole(raw.points[k], 0, 1);
-    if (raw.sweep) { must(raw.sweep.length < 5); p.sweep = raw.sweep.map(([k, n]) => [whole(k, 0, 3), whole(n, 0, 1e5)]); }
+    if (raw.sweep) { must(raw.sweep.length < 5); p.sweep = raw.sweep.map(([k, n, from]) => [whole(k, 0, 3), whole(n, 0, 1e5), ...(p.claw ? [whole(from, 0, 23)] : [])]); }
+    if (p.claw) p.claw = [0, 1].map(i => whole(raw.claw[i], 0, 23));
+    if (p.way) { must(raw.way === 1 || raw.way === -1); p.way = raw.way; }
+    if (p.board === "vault") { Object.assign(p, { pot: whole(raw.pot, 0, VAULT.most), key: whole(raw.key, -1, 23), holder: whole(raw.holder, -1, 3) }); must((p.key < 0) !== (p.holder < 0)); }
     if (Object.hasOwn(JOBS, raw.lastJob)) p.lastJob = raw.lastJob;
     p.scores = raw.scores.slice(0, 4).map(v => { must(v === null || v >= 0 && v < 6); return v; });
     if (raw.rule) { must(Object.hasOwn(RULES, raw.rule.kind)); p.rule = { kind: raw.rule.kind, left: whole(raw.rule.left, 0, PARTY.last) }; }
@@ -3519,6 +3567,18 @@ const PARTY_SONGS = [
   // On the Loose: tiptoes, with something rattling after you
   { bpm: 138, root: 0, scale: MINOR, chords: [0, 0, 3, 4], alt: [5, 3, 1, 4], order: [0, 1, 0, 2, 1, null], kick: "x.......x...x...", snare: "............x...", hat: "x...x...x...x.x.", clank: "..x...x...x...x.", bass: "0...2...4...2...", voice: "pluck", rest: ["press", "x...x...x.x.xxxx"],
     lead: ["7...8...7...4...7...8...9...7...a...9...a...c...b...8...6.......", "c.b.a.......9...a.9.7.......5...8.7.5.......3...4...6...8.......", "7.7.7...b...7...7.7.7...9...7...a.a.a...c...a...b...b...8......."] },
+  // Kraken Bay: a slow heave of the sea, and something big coming up from under it
+  { bpm: 100, swing: 0.24, root: -5, scale: MINOR, chords: [0, 0, 5, 4], alt: [3, 6, 5, 4], order: [0, 1, 0, 2, 1, null], kick: "x.....x.x.......", soft: true, snare: "........x.....x.", surf: "x...............", bass: "0..0..1.0..0..4.", arp: "..7...8...7...4.", pick: "pluck", voice: "reed", rest: ["surf", "x.......x...x.x."],
+    lead: ["4..4..5.4...2...4..4..7.8.......b..b..a.8...7...8..7..5.4.......", "a...c.b.a...7...8...a.9.8.......7...a.9.7...5...8...7.6.4.......", "7..8..7.4.......9..a..9.7.......c..b..a.8.......b..a..8.6......."] },
+  // Full Steam: rods and pistons, and a whistle across the flats
+  { bpm: 142, swing: 0.1, root: -3, scale: MAJOR, chords: [0, 0, 3, 0], alt: [3, 3, 0, 4], order: [0, 0, 1, 2, 1, null], kick: "x..xx..xx..xx..x", snare: "....x.......x...", hat: "x.xxx.xxx.xxx.xx", bass: "0.4.0.4.0.4.5.4.", comp: "..x...x...x...x.", voice: "pluck", rest: ["toot", "x...x.x.x......."],
+    lead: ["7.9.b.b.9.7.9...b.d.e.d.b.......a.a.c.a.7.9.b...a.9.7.6.7.......", "c.c.e.c.a...c...a.c.d.c.a.......b.b.d.b.9...7...8.9.b.9.8.......", "e...d.b.9...b...d...b.9.7.......c.d.e.c.a...9...7.9.b.9.7......."] },
+  // King's Vault: a stately dance in the hall, with coins at the end of it
+  { bpm: 108, root: 0, scale: [0, 2, 3, 5, 7, 9, 10], chords: [0, 3, 6, 0], alt: [2, 6, 3, 4], order: [0, 1, 0, 2, 1, null], kick: "x.......x...x...", snare: "....x.x.....x...", bass: "0...4...0...4...", arp: "7.9.b.9.7.9.b.9.", pick: "pluck", voice: "reed", rest: ["beep", "x..x..x...x....."],
+    lead: ["7...7.8.9...b...a...9.8.a.......d...c.b.a...8...9...8.6.7.......", "b...b.c.d...b...d...c.b.a.......a...b.c.a...9...8...9.a.8.......", "e...d.c.b...7...c...b.a.8.......d...c.b.a...6...7...8.9.7......."] },
+  // Turnabout: weightless, with a tune that comes back the way it went
+  { bpm: 118, root: 4, scale: MAJOR, chords: [0, 2, 5, 3], alt: [3, 5, 2, 4], order: [0, 1, 0, 2, 1, null], kick: "x.......x..x....", soft: true, hat: "..x...x...x...x.", bass: "0.....4...0.....", arp: "047b9b74047b9b74", pick: "bell", pad: true, echo: true, voice: "chip", rest: ["drip", "x...x..x..x...x."],
+    lead: ["7...9...b...e...e...b...9.......9...b...d...g...e...b...a.......", "c...a...e...c...a...c...e.......b...9...d...b...9...b...d.......", "e.d.b.9.7.......7.9.b.d.e.......c.b.a.9.7.......8.9.b.d.b......."] },
   // The start page and the results
   { bpm: 128, root: 0, scale: MAJOR, chords: [0, 5, 3, 4], alt: [3, 4, 5, 4], order: [0, 0, 1, 2, 1, null], kick: "x...x...x...x...", snare: "....x.......x.xx", hat: "..x...x...x...x.", bass: "0..0..4.7..4..2.", comp: "..x...x...x...x.", voice: "chip",
     lead: ["7.7.9.b...9.7...c.c.b.9...7.9...a.a.c.a...9.7...8.9.b...8.......", "a...c...a.9.7...b...d...b.a.8...c...e...c.b.9...b.......8.9.a...", "b.b...b.b.9...7.c.c...c.c.9...7.a.a...a.a.7...5.8.8...b.8......."] }
@@ -6041,17 +6101,19 @@ const around = list => { const lo = [0, 1, 2].map(i => Math.min(...list.map(b =>
 // Paint a set of things from back to front, with shadows on the grass and an outline around each.
 function drawThings(c, v, things) {
   const n = c.W * c.H, mark = new Uint8Array(n);
-  const low = q => Math.max(...q.map(b => b[2] + b[5])) <= 0.35;
+  const low = q => !q.paint && Math.max(...q.map(b => b[2] + b[5])) <= 0.35;      // something that paints itself waits for its turn
   for (const q of things.filter(low)) for (const b of sortBlocks(q)) solid(c, v, b);
   const tall = things.filter(q => !low(q));
   c.mark = mark; const shade = c.data.slice();
-  for (const q of tall) for (const [x, y, z, w, d, h] of q) if (z < 1.2) {
+  const edge = n => c.wide ? n : Math.max(0, Math.min(16, n));
+  for (const q of tall) if (!q.paint) for (const [x, y, z, w, d, h] of q) if (z < 1.2) {
     const far = Math.min(1.5, 0.25 + h * 0.4), p = [[x - 0.1, y], [x + w, y], [x + w, y + d], [x + w - 0.3 * far, y + d + far], [x - 0.3 * far, y + d + far]];
-    c.beginPath(); p.forEach((a, i) => c[i ? "lineTo" : "moveTo"](...v.toScreen([Math.max(0, Math.min(16, a[0])), Math.max(0, Math.min(16, a[1]))]))); c.closePath(); c.fillStyle = "#000000"; c.fill();
+    c.beginPath(); p.forEach((a, i) => c[i ? "lineTo" : "moveTo"](...v.toScreen([edge(a[0]), edge(a[1])]))); c.closePath(); c.fillStyle = "#000000"; c.fill();
   }
   for (let i = 0; i < n; i++) { const p = shade[i]; c.data[i] = mark[i] ? (p & 0xff000000 | (p >> 16 & 255) * 0.7 << 16 | (p >> 8 & 255) * 0.66 << 8 | (p & 255) * 0.62) >>> 0 : p; }
   const rim = ink("#1c2229");
   for (const [, , , , , , q] of sortBlocks(tall.map(q => [...around(q), q]))) {
+    if (q.paint) { c.mark = null; q.paint(); c.mark = mark; continue; }
     mark.fill(0);
     for (const b of sortBlocks(q)) solid(c, v, b);
     if (q.bare) continue;
@@ -8425,9 +8487,12 @@ const SPACE_ART = {
   points: ["#4b5058", "...#...#...|...#...#...|..##...##..|..#.....#..|.##..#..##.|.#..###..#.|##.#####.##|#....#....#|#....#....#"], turn: ["#e58ab4", "...#####...|..#######..|.##.....##.|##.......#.|#..........|..........#|.#.......##|.##.....##.|..#######..|...#####..."],
   belt: ["#5b6069", "##...##....|.##...##...|..##...##..|...##...##.|...##...##.|..##...##..|.##...##...|##...##...."], bay: ["#b9b4b6", "##..##..##.|#.........#|...........|#.........#|#.........#|...........|#.........#|.##..##..##"], dark: ["#39406b", "...#####...|..##...##..|.......##..|.....###...|.....##....|...........|.....##....|.....##...."],
   guard: ["#0f8f86", "###########|#....#....#|#....#....#|#....#....#|#####.#####|.#...#...#.|.#...#...#.|..##.#.##..|....###...."], double: ["#ef7f2c", ".......###.|#...#.#...#|.#.#......#|..#......#.|..#.....#..|.#.#...#...|#...#.#####"], dice: ["#fbfaf6", "#########|#.......#|#.#...#.#|#.......#|#...#...#|#.......#|#.#...#.#|#.......#|#########"],
-  cup: ["#42b4f0", "..#..#.....|...#..#....|...........|.########..|.########.#|.########.#|.########..|..######..."], clock: ["#fbfaf6", "...#####...|..#.....#..|.#...#...#.|.#...#...#.|.#...###.#.|.#.......#.|..#.....#..|...#####..."]
+  cup: ["#42b4f0", "..#..#.....|...#..#....|...........|.########..|.########.#|.########.#|.########..|..######..."], clock: ["#fbfaf6", "...#####...|..#.....#..|.#...#...#.|.#...#...#.|.#...###.#.|.#.......#.|..#.....#..|...#####..."],
+  claw: ["#8a3fae", "....####...|...##..##..|...#....#..|........#..|.......##..|.#....##..#|.##..##..##|..####..##.|...######.."], train: ["#2f62b5", "##.......#.|##......###|.#..##...#.|##########.|###########|###########|###########|.##..##.##.|.##..##.##."],
+  key: ["#ffd62e", ".###.......|##.##......|#...#######|#...#######|##.##..#.#.|.###...#.#."], vault: ["#4a5470", ".#########.|###########|#.........#|####...####|####.#.####|####...####|###########|###########"],
+  thrust: ["#ef7f2c", "...#.......|..##.......|.########..|..##.....#.|...#.....#.|.#.....#...|.#.....##..|..########.|.......##..|.......#..."]
 };
-for (const k in SPACE_ART) SPACE_ART[k] = { colour: SPACE_ART[k][0], ink: k === "dark" ? "#aab2e6" : ["van", "shred", "swap", "belt", "guard", "points"].includes(k) ? "#ffffff" : INK, rows: SPACE_ART[k][1].split("|") };
+for (const k in SPACE_ART) SPACE_ART[k] = { colour: SPACE_ART[k][0], ink: k === "dark" ? "#aab2e6" : ["van", "shred", "swap", "belt", "guard", "points", "claw", "train"].includes(k) ? "#ffffff" : k === "vault" ? "#ffd62e" : INK, rows: SPACE_ART[k][1].split("|") };
 const spaceIcon = (k, px = 2) => { const { rows, ink: fill } = SPACE_ART[k]; return `<svg class="art" viewBox="0 0 ${rows[0].length} ${rows.length}" style="width:${rows[0].length * px}px;height:${rows.length * px}px;fill:${fill}" aria-hidden="true"><path d="${squares(rows, "#")}"/></svg>`; };
 const spaceChip = (k, px) => `<i class="chip" style="background:${SPACE_ART[k].colour}">${spaceIcon(k, px)}</i>`;
 const whoIs = name => name ? CAST.find(p => p.name === name) : outfitWorn(save), boxesOf = n => `${n} ${n === 1 ? "box" : "boxes"}`;
@@ -8568,17 +8633,93 @@ function dockDoors(g, turn) {
     return open ? flip([[u + 0.2, -2.15, 0.35, 1.9, 1.7, 1.9, "#f4f1ea"], [u + 0.2, -0.44, 0.45, 1.9, 0.05, 1.7, "#3fae62/coach/#dff3e4"], [u + 0.3, -0.42, 0.18, 0.35, 0.05, 0.2, "#e0322b"], [u + 1.65, -0.42, 0.18, 0.35, 0.05, 0.2, "#e0322b"], [u + 0.35, -0.9, 0, 0.4, 0.4, 0.4, "#2a2628"], [u + 1.55, -0.9, 0, 0.4, 0.4, 0.4, "#2a2628"]])
       : flip([[u + 0.1, -2.2, 0, 2.1, 0.12, 2.4, "#59646f"], [u + 0.25, -2.08, 0, 1.8, 0.05, 2.2, "#c9ced3/tile"]]); });
 }
+// ---------- the boards out of doors ----------
+// These four are set in the Explorer worlds, with things from their maps at the size of the people here. `ground` paints what lies under it all, and `lift` raises spaces.
+const PART = 16 / 7, set = (make, x, y, k = 0.42, z = 0) => { const q = smaller(make, k)(), [a, b, , w, d] = around(q.flat()); return q.map(g => Object.assign(g.map(([X, Y, Z, ...r]) => [X - a - w / 2 + x, Y - b - d / 2 + y, Z + z, ...r]), { bare: g.bare })); };
+const ringCells = [...Array(24)].map((_, i) => [[i, 0], [6, i - 6], [18 - i, 6], [0, 24 - i]][i / 6 | 0]);
+const isle = (x, y, r, z = -0.6) => [...plate(x, y, z, r + 0.45, 0.06, "#8fe0ea"), ...plate(x, y, z + 0.06, r, 0.34, "#f0d79a")];
+// The spaces the bridge or a lane goes over, as [x, y].
+const BRIDGE = [[5, 4], [4, 4], [4, 5]];
+const armsUp = () => seat.claw == null ? [] : party.reached(seat.claw).filter((_, i) => i % 3 === 0 || i === 1).map((i, n) => {      // they come up beside the spaces in reach: from the open sea behind the board, and from the lagoon in front
+  const [x, y] = ringCells[i], C = "#a8488f", X = (x + 0.5) * PART, Y = (y + 0.5) * PART, [a, b, dx, dy] = y === 0 ? [X, -0.75, 0, 1] : x === 0 ? [-0.75, Y, 1, 0] : x === 6 ? [5.7 * PART, Y, 1, 0] : [X, 5.7 * PART, 0, 1], q = (u, z, s, h) => [a + dx * u - s / 2, b + dy * u - s / 2, z, s, s, h, C];
+  const low = [q(0, -0.6, 0.62, 1.1), q(0.04, 0.5, 0.52, 0.75)];
+  return [...low, ...low.flatMap(suckers), q(0.16, 1.25, 0.44, 0.5), ...(n % 2 ? [q(0.42, 1.55, 0.34, 0.4)] : [q(0.4, 1.65, 0.36, 0.34), q(0.7, 1.45, 0.28, 0.32)])];
+});
+// The Kraken: a domed head with a heavy brow over yellow eyes, and arms curling out of the water round it.
+const KRAKENHEAD = () => { const C = "#a8488f", D = "#7c2f6a", P = "#f3a6c9", arm = (x, y, dx, dy) => [[0, 0, 0.56, 0.9], [0.12, 0.9, 0.48, 0.7], [0.3, 1.6, 0.4, 0.5], [0.62, 1.86, 0.32, 0.34], [0.9, 1.56, 0.26, 0.42]].map(([u, z, n, h], i) => [x + dx * u - n / 2, y + dy * u - n / 2, z, n, n, h, i > 3 ? P : C]); return [
+  [taper(0.15, 0.15, 0, 3.1, 2.9, 0.75, C, 0.2), [0.35, 0.35, 0.75, 2.7, 2.5, 1.1, C], taper(0.35, 0.35, 1.85, 2.7, 2.5, 0.55, C, 0.42), taper(0.77, 0.77, 2.4, 1.86, 1.66, 0.3, "#b9589f", 0.4),
+    ...[0.62, 1.88].flatMap((x, i) => [[x, 2.85, 0.92, 0.88, 0.05, 0.66, "#ffe15a"], [x + (i ? 0.1 : 0.42), 2.9, 0.92, 0.32, 0.05, 0.5, INK], [x - 0.08, 2.85, 1.5, 1.04, 0.16, 0.22, D]]),
+    ...[[0.8, 1.2, 0.4], [1.7, 1.45, 0.3], [1.3, 0.95, 0.25]].map(([y, z, n]) => [3.05, y, z, 0.05, n, n, "#c678b0"])],
+  arm(-0.9, 1.2, -1, 0), arm(4, 0.3, 1, 0), arm(-0.5, 3.9, -1, 0), arm(4, 3.6, 1, 0)]; };
+const suckers = ([x, y, z, w, d, h]) => [[x + w * 0.3, y + d, z + h * 0.3, w * 0.4, 0.04, h * 0.4, "#f3a6c9"], [x + w, y + d * 0.3, z + h * 0.3, 0.04, d * 0.4, h * 0.4, "#f3a6c9"]];
+const siding = (x, y, n) => [...Array.from({ length: n }, (_, i) => [x + i * 0.62, y, 0, 0.22, 1.3, 0.05, "#7a5a3c"]), [x - 0.1, y + 0.2, 0.05, n * 0.62, 0.1, 0.06, STEEL], [x - 0.1, y + 0.95, 0.05, n * 0.62, 0.1, 0.06, STEEL]];
+Object.assign(SHOPS, {
+  kraken: { walls: [], hands: [],
+    ground: (c, v, put) => {
+      for (let i = 0; i < c.data.length; i++) { const x = i % c.W, y = Math.floor(i / c.W), q = rnd((x + (y >> 2) * 5) >> 4, y >> 1); c.data[i] = ink(!(y & 1) && q > 0.965 ? "#7fd0ee" : clump(x, y, 26, 5) ? "#3aa0d6" : "#2f96ce"); }
+      for (const q of [[-5.4, 4.2, 2.6], [-7.6, -5.6, 4], [20.8, 8.6, 2.4], [8.6, 21, 2.8]]) put(isle(...q));
+      const deck = (x, y) => [[x * PART - 0.14, y * PART - 0.14, -0.22, PART + 0.28, PART + 0.28, 0.22, "#a8743f/plank"]], posts = (x, y) => [[x * PART + 0.1, (y + 1) * PART - 0.1, -0.62, 0.24, 0.24, 0.42, "#5b3a20"], [(x + 1) * PART - 0.1, y * PART + 0.1, -0.62, 0.24, 0.24, 0.42, "#5b3a20"], [(x + 1) * PART - 0.1, (y + 1) * PART - 0.1, -0.62, 0.24, 0.24, 0.42, "#5b3a20"]];
+      for (const q of [...ringCells, ...BRIDGE].sort((a, b) => a[0] + a[1] - b[0] - b[1])) put([...posts(...q), ...deck(...q)]);
+    },
+    things: () => [...set(SHIP, 2.6, -5.6, 0.42, -0.75), ...set(facing(SKULL), -7.4, -6.2, 0.42, -0.2), ...set(palm2(4.4), -9.8, -3.8, 0.42, -0.2), ...set(facing(LOOKOUT), -5.8, 3.8, 0.42, -0.2), ...set(palm2(4.4), -4.4, 5.6, 0.42, -0.2),
+      ...set(KRAKENHEAD, 6, 6, 0.92, -0.75), ...set(CAPTAIN, 10.6, 22.3, 0.42, -0.2), ...set(SEADOG("#2f7bff", bandana("#2f7bff")), -6.6, 5.6, 0.42, -0.2), ...set(SEADOG("#e0483a", bandana("#e0483a")), -5.6, -7.6, 0.42, -0.2), ...armsUp(), ...set(BUOY, 11.6, 3.4, 0.42, -0.7), ...set(boat("#f4a3a0"), 3.6, 11.4, 0.42, -0.65), ...set(ROCKS, 12.9, 5.6, 0.32, -0.65),
+      ...set(whale, 14.6, -4.6, 0.5, -0.8), ...set(facing(ROWBOAT), -3.2, 11.4, 0.42, -0.7), ...set(FORT, 21, 8.2, 0.34, -0.2), ...set(palm2(4.4), 21.4, 10.3, 0.42, -0.2), ...set(SANDFORT, 8, 21.6, 0.34, -0.2), ...set(palm2(4.4), 10.4, 20.4, 0.42, -0.2), ...set(fin, 15.6, 19.6, 0.42, -0.65), ...set(DOLPHIN, 19.4, 15.6, 0.42, -0.65)] },
+  rail: { walls: [], hands: [],
+    ground: (c, v, put) => {
+      put([[-40, -40, -0.6, 100, 100, 0.6, "#e3a868/grit"]]);
+      put([[-0.5, -0.5, 0, 17, 3.3, 0.06, "#b98f62/grit"], [-0.5, 2.8, 0, 3.3, 10.4, 0.06, "#b98f62/grit"], [13.2, 2.8, 0, 3.3, 10.4, 0.06, "#b98f62/grit"], [-0.5, 13.2, 0, 17, 3.3, 0.06, "#b98f62/grit"], [2.8, 6.6, 0, 6.6, 2.8, 0.06, "#d8b483/slab"], [6.6, 2.8, 0, 2.8, 3.8, 0.06, "#d8b483/slab"]]);
+    },
+    things: () => [...set(facing(RAILSTATION), -4, 8.6, 0.42), ...set(SHOPFRONT(), 1.8, -3.4, 0.42), ...set(SHOPFRONT("#5fa8b4", "#fff4dc", "#d8453a"), 5.6, -3.4, 0.42), ...set(SHOPFRONT("#e0b04a", "#fff4dc", "#8a5ac0"), 9.4, -3.4, 0.42), ...set(facing(MINE), -4.6, 0.6, 0.5),
+      ...set(WATERTANK, 11.4, 10.4, 0.32), ...set(CROSSING, 8.8, 13, 0.3), ...set(cactus(4), 4.4, 11.4, 0.4), ...set(BARREL, 11.8, 4, 0.4), ...set(COALING, 6, 11.6, 0.3), siding(3.2, 3.9, 5), ...set(wagon("#4f86c0"), 4.6, 4.45, 0.4, 0.08), ...set(PORTER("#d8322a"), -1.6, 7.4, 0.42), ...set(TRAVELLER("#d8567a", brimHat("#ffe0a0", "#d8567a")), -1.5, 10.6, 0.42), ...set(PERSON("#2f5ac0", "#2f3a5a", "#5b3a28", peaked("#2f5ac0", GOLD)), 11.6, 12, 0.42), ...set(TRAVELLER("#3f9f6a", brimHat("#8a5a32", "#5b3a20")), 7.4, -1.2, 0.42),
+      ...set(cactus(3), 13.4, -2.4, 0.42), ...set(HOODOO(0.7), -11.4, 1, 0.8), ...set(HOODOO(0.9), 2, -11, 0.9), ...set(cactus(4), -5, 14, 0.42), ...set(HOODOO(0.7), 19.6, 5.4, 0.6), ...set(cactus(4), 19, 9.6, 0.42), ...set(WINDPUMP, 6, 20.6, 0.42), ...set(cactus(3), 13, 19.4, 0.42)] },
+  vault: { walls: [], hands: [], lift: { 24: 0.3, 25: 0.6, 26: 0.3, 27: 0.6, 28: 0.9, 29: 0.6, 30: 0.3, 31: 0.6, 32: 0.3 },
+    ground: (c, v, put) => {
+      put([[-40, -40, -0.8, 100, 100, 0.8, "#7cc452/grit"], [-0.9, -0.9, 0, 17.8, 17.8, 0.05, "#b9b4ac/slab"], [-5.2, -1.6, 0, 1.6, 4, 0.05, "#b9b4ac/slab"], [-3.6, 0.8, 0, 2.7, 1.6, 0.05, "#b9b4ac/slab"]]);
+      for (const [x, y] of [[2.5, 2.5], [9.3, 2.5], [2.5, 9.3], [9.3, 9.3]]) put([[x, y, 0.05, 4.2, 4.2, 0.08, "#6db548/grit"]]);
+    },
+    things: () => [...set(GREATCASTLE, -5.4, -5.4, 0.46), ...set(facing(STAIRTOWER), 6.6, -3.2, 0.4), ...set(STAIRTOWER, -3.2, 6.6, 0.4), ...set(POPLAR(1), 10.4, -2.6, 0.42), ...set(POPLAR(1), -2.6, 10.4, 0.42), ...set(POPLAR(1), 12.4, -2.6, 0.42), ...set(POPLAR(1), -2.6, 12.4, 0.42),
+      ...[24, 26].flatMap(i => { const row = i === 24, a = 3 * PART, b = PART + 0.02, shut = seat.holder < 0, q = [[a - 0.42, b, 0, 0.34, 0.4, 0.7, "#9a958e/stone"], [a - 0.46, b - 0.04, 0.7, 0.42, 0.48, 0.12, GOLD], [a + PART + 0.02, b, 0, 0.34, 0.4, 0.7, "#9a958e/stone"], [a + PART - 0.02, b - 0.04, 0.7, 0.42, 0.48, 0.12, GOLD]], bar = shut ? [[a, b, 0.3, PART, 0.12, 0.34, "#c9402f/rail"]] : [], out = [q.slice(0, 2), q.slice(2), ...bar.map(b => [b])];
+        return row ? out : out.map(g => g.map(([x, y, z, w, d, h, l]) => [16 - y - d, x, z, d, w, h, l])); }),
+      ...set(WELL, 4.6, 4.6, 0.36), ...set(STONEKNIGHT(), 11.4, 4.6, 0.3), ...set(facing(STONEKNIGHT()), 4.6, 11.4, 0.3), ...set(FLOWERBOX, 10.4, 12.6, 0.4), ...set(FLOWERBOX, 12.6, 10.4, 0.4), ...set(GUARD(), 11.4, 11.4, 0.42),
+      ...set(OAK(1.1), 20.6, 4.4, 0.42), ...set(OAK(1.1), 4.4, 20.6, 0.42), ...set(COTTAGE(), 20.4, 10, 0.42), ...set(STALL(), 10, 20, 0.42), ...set(OAK(0.9), 17.4, 21.4, 0.42), ...set(GUARD(), -6, -0.7, 0.42), ...set(GUARD(), -2.8, -0.7, 0.42), ...set(TRAVELLER("#8a5ac0", brimHat("#f4ead0", "#8a5ac0")), 12.4, 18.6, 0.42)] },
+  orbit: { walls: [], hands: [],
+    ground: (c, v, put) => {
+      for (let i = 0; i < c.data.length; i++) { const x = i % c.W, y = Math.floor(i / c.W), q = rnd(x, y); c.data[i] = ink(q > 0.997 ? "#ffffff" : q > 0.994 ? "#9fb4ff" : q > 0.992 ? "#ffd8a0" : STARRY[Math.floor(rnd(x >> 3, y >> 2) * 3)]); }
+      for (const q of [...set(RINGPLANET, -12.6, -6.4, 0.6, -2), ...set(CUBEARTH, 21, 9, 0.62, -3), ...set(REDPLANET, 7.6, 24, 0.6, -2)]) sortBlocks(q).forEach(b => solid(c, v, b));
+      const deck = "#a9b3c4/slab", strip = "#5fd8f0";
+      put([[-0.5, -0.5, -0.7, 17, 4.1, 0.7, deck], [-0.5, 3.6, -0.7, 4.1, 8.8, 0.7, deck], [12.4, 3.6, -0.7, 4.1, 8.8, 0.7, deck], [6.5, 3.6, -0.7, 3, 8.8, 0.7, deck], [-0.5, 12.4, -0.7, 17, 4.1, 0.7, deck], [1.6, -5.4, -0.7, 11.2, 4.5, 0.7, deck], [-6.4, 3, -0.7, 5.5, 8.4, 0.7, deck], [6.6, -0.9, -0.5, 3, 0.4, 0.4, "#6d7788"], [-0.9, 5.8, -0.5, 0.4, 3, 0.4, "#6d7788"], [-0.5, 16.5, -0.4, 17, 0.04, 0.14, strip], [16.5, -0.5, -0.4, 0.04, 17, 0.14, strip]]);
+      const way = seat.way || 1;                              // which way round everybody goes, on the deck inside the ring
+      for (const [x, y, dx, dy] of [[4.6, 2.95, 1, 0], [11.4, 2.95, 1, 0], [13.05, 8, 0, 1], [11.4, 13.05, -1, 0], [4.6, 13.05, -1, 0], [2.95, 8, 0, -1]]) { const a = dx * way, b = dy * way; c.beginPath(); [[-0.95, -0.2], [0.05, -0.2], [0.05, -0.5], [0.95, 0], [0.05, 0.5], [0.05, 0.2], [-0.95, 0.2]].forEach(([u, w]) => c.lineTo(...v.toScreen([x + a * u - b * w, y + b * u + a * w, 0]))); c.closePath(); c.fillStyle = "#ffd62e"; c.fill(); c.strokeStyle = INK; c.lineWidth = 1.5; c.stroke(); }
+    },
+    things: () => [...set(facing(CREWPOD("#e8402e")), 3.6, -3.2, 0.42), ...set(BIGDISH(), 7, -3.4, 0.4), ...set(SOLARWING, 9.3, -3.6, 0.4), ...set(SOLARWING, 11.4, -3.6, 0.4), ...set(facing(SPACER("#ff8a3c")), 5.6, -1.7, 0.42), ...set(facing(SHUTTLE), -3.8, 5.2, 0.42), ...set(FUELTANK(), -4.6, 9.6, 0.42), ...set(FUELTANK("#2f7bff"), -2.8, 9.8, 0.36), ...set(SPACER("#2f7bff"), -2, 7.4, 0.42), ...set(ROCKLET(0.8), 17, -6, 0.6, 1.4), ...set(ROCKLET(1.3), -4.4, 16, 0.5, 1.4),
+      ...set(parked(0.5, "#ffb4d8"), 6.4, 9.9, 0.42, 1.25), ...set(FLOATCAT, 12.7, 10.3, 0.42, 1.25), ...set(SATELLITE, 21, 1.6, 0.5, 1.4), ...set(ROCKLET(0.8), 12.4, 22.4, 0.6, 1.4), ...set(facing(SATELLITE), 1.4, 20.6, 0.5, 1.4)] }
+});
 // What is being shown decides when the board has to be drawn again: the turn moves the trucks, and light follows whoever is playing.
 const litNow = () => new Set([...party.ahead(seat.at[Math.max(0, seat.who)], 3), ...seat.at]);
 // The kind of space the board shows, which can be behind the game itself. The runaway shredder is drawn on its own, over whatever is there.
-const shownKind = i => party.board === "night" ? litNow().has(i) ? seat.kinds[i] : "dark" : party.board === "cart" ? party.spaces[i].kind : party.kind(i, seat.turn);
-const boardKey = () => ["dock", "ring"].includes(party.board) ? seat.turn : party.board === "night" ? [...litNow()].sort().join() + seat.kinds.join() : party.board === "yard" ? Object.values(seat.points).join() : "";
+const shownKind = i => party.board === "night" ? litNow().has(i) ? seat.kinds[i] : "dark" : ["cart", "rail"].includes(party.board) ? party.spaces[i].kind : party.kind(i, seat.turn);
+const boardKey = () => ["dock", "ring"].includes(party.board) ? seat.turn : party.board === "night" ? [...litNow()].sort().join() + seat.kinds.join() : party.board === "yard" ? Object.values(seat.points).join() : String([seat.claw, seat.way, seat.holder >= 0]);
 function drawBoard(el = $("#board")) {
   if (!el || !party || !seat) return;
-  const g = party, { spaces } = g, room = SHOPS[g.board], s = 16 / (g.board === "loop" ? 6 : 7), high = 0.22, night = g.board === "night", W = el.clientWidth, H = el.clientHeight, wall = Math.max(3.3, Math.min(5, (H / (W / 16.6) - 9.3) / 0.612));
+  const g = party, { spaces } = g, room = SHOPS[g.board], s = 16 / (g.board === "loop" ? 6 : 7), high = 0.22, night = g.board === "night", lift = i => high + (room.lift ? room.lift[i] || 0 : 0), W = el.clientWidth, H = el.clientHeight, wall = Math.max(3.3, Math.min(5, (H / (W / 16.6) - 9.3) / 0.612));
   table = null;
   const v = drawScene(el, [-16.7, 16.7, -4.8, 32.9, wall + 0.1], (c, v) => {
     const put = list => list.forEach(b => solid(c, v, b)), floor = room.floor;
+    const paint = i => {
+      const q = spaces[i], kind = shownKind(i), art = SPACE_ART[kind], up = lift(i), a = [q.x * s + 0.05, q.y * s + 0.05], b = [(q.x + 1) * s - 0.05, (q.y + 1) * s - 0.05], [x, y] = v.toScreen([(q.x + 0.5) * s, (q.y + 0.5) * s, up]).map(n => Math.round(n * c.k)), hit = seat.claw != null && g.reached(seat.claw).includes(i);
+      slab(c, v, a, b, up, hit ? "#8a3fae" : art.colour);
+      if (hit) { c.beginPath(); [[a[0], a[1]], [b[0], a[1]], [b[0], b[1]], [a[0], b[1]]].forEach(([X, Y]) => c.lineTo(...v.toScreen([X + (X === a[0] ? 0.36 : -0.36), Y + (Y === a[1] ? 0.36 : -0.36), up]))); c.closePath(); c.fillStyle = art.colour; c.fill(); }
+      if (g.board === "rail" && i < 24) {                     // the rails run on over the spaces, round the corners too
+        const mid = [(q.x + 0.5) * s, (q.y + 0.5) * s], way = j => [Math.sign(spaces[j].x - q.x), Math.sign(spaces[j].y - q.y)], [p, n] = [way((i + 23) % 24), way((i + 1) % 24)], on = (e, w) => v.toScreen([mid[0] + e[0] * s * 0.47 + w[0], mid[1] + e[1] * s * 0.47 + w[1], up]);
+        for (const o of [-0.62, 0.62]) { const A = [-p[1] * -o, p[0] * -o], B = [-n[1] * o, n[0] * o], turn = p[0] + n[0] || p[1] + n[1] ? [[mid[0] + (p[0] ? B[0] : A[0]), mid[1] + (p[0] ? A[1] : B[1])]] : []; c.beginPath(); c.moveTo(...on(p, A)); turn.forEach(m => c.lineTo(...v.toScreen([...m, up]))); c.lineTo(...on(n, B)); c.strokeStyle = INK; c.lineWidth = 1.5; c.stroke(); }
+      }
+      stampOn(c, x, y, art.rows, art.ink);
+    };
+    if (room.ground) {                                        // out of doors: no walls, and each space is painted in its turn among the things
+      c.wide = true; room.ground(c, v, put);
+      drawThings(c, v, [...room.things(), ...spaces.map((q, i) => Object.assign([[q.x * s, q.y * s, 0, s, s, lift(i)]], { paint: () => paint(i) }))]);
+      c.wide = false; table = { c, still: c.data.slice(), s, high, lift }; return;
+    }
     put([[-2.4, -2.4, -0.35, 16.6, 2.4, 0.35, floor], [-2.4, 0, -0.35, 2.4, 14.2, 0.35, floor], [0, 0, -0.35, 16, 16, 0.35, floor], [-2.4, 14.2, -0.35, 2.4, 0.06, 0.35, HAZARD], [14.2, -2.4, -0.35, 0.06, 2.4, 0.35, HAZARD], [0, 16, -0.35, 16.2, 0.2, 0.35, HAZARD], [16, 0, -0.35, 0.2, 16.2, 0.35, HAZARD]]);
     put([[-2.4, -2.4, 0, 0.2, 16.6, wall, room.wall], [-2.2, -2.4, 0, 16.4, 0.2, wall, room.wall], onWall(-2.2, 0, 16.4, 0.7, room.band, 0.04)(0), onWall(-2.2, 0, 16.4, 0.7, room.band, 0.04)(1)]);
     room.walls.forEach((list, side) => list.forEach(f => solid(c, v, f(side))));
@@ -8601,7 +8742,7 @@ function drawBoard(el = $("#board")) {
       if (kind === "points") { c.beginPath(); [[-0.4, -0.13], [-0.02, -0.13], [-0.02, -0.36], [0.42, 0], [-0.02, 0.36], [-0.02, 0.13], [-0.4, 0.13]].forEach(p => c.lineTo(...at(...p))); c.closePath(); c.fillStyle = "#ffd62e"; c.fill(); c.strokeStyle = INK; c.lineWidth = 1.5; c.stroke(); continue; }
       for (const u of [-0.3, 0.02]) { c.beginPath(); [[u, -0.3], [u + 0.28, 0], [u, 0.3], [u + 0.12, 0.3], [u + 0.4, 0], [u + 0.12, -0.3]].forEach(p => c.lineTo(...at(...p))); c.closePath(); c.fillStyle = "#ffffff"; c.fill(); }
     }
-    table = { c, still: c.data.slice(), s, high };
+    table = { c, still: c.data.slice(), s, high, lift };
   });
   if (v && table) { Object.assign(table, { v, w: el.clientWidth, h: el.clientHeight, key: boardKey() }); drawSeats(); }
 }
@@ -8610,20 +8751,32 @@ function fitBoard() { const el = $("#board"); if (el && (!table || table.w !== e
 // Where somebody stands: [x, y] on the board, a little apart from anybody on the same space.
 function seatAt(i) {
   const at = seat.at[i], q = party.spaces[at], same = seat.at.map((a, j) => a === at ? j : -1).filter(j => j >= 0), k = same.indexOf(i), n = same.length, d = n > 1 ? (k - (n - 1) / 2) * 0.32 : 0;
-  return [(q.x + 0.5 + d) * table.s, (q.y + 0.5 - d) * table.s];
+  return [(q.x + 0.5 + d) * table.s, (q.y + 0.5 - d) * table.s, table.lift(at)];
 }
 const CART = ["..........YYYY..........", ".........KYYYYK.........", "..KKKKKKKKKKKKKKKKKKKK..", ".KRRRRRRRRRRRRRRRRRRRRK.", ".KRSSSSSSSSSSSSSSSSSSRK.", ".KRKKKKKKKKKKKKKKKKKKRK.", ".KRKWWWKWWWKWWWKWWWKKRK.", ".KRKWWWKWWWKWWWKWWWKKRK.", ".KRKKWKKKWKKKWKKKWKKKRK.", ".KRKKKKKKKKKKKKKKKKKKRK.", ".KRKKKWKKKWKKKWKKKWKKRK.", ".KRKKWWWKWWWKWWWKWWWKRK.", ".KRKKWWWKWWWKWWWKWWWKRK.", ".KRKKKKKKKKKKKKKKKKKKRK.", ".KRRRRRRRRRRRRRRRRRRRRK.", ".KDDDDDDDDDDDDDDDDDDDDK.", "..KKKKKKKKKKKKKKKKKKKK..", "...KKKKK........KKKKK...", "...KSSSK........KSSSK...", "....KKK..........KKK...."];
 // Each seat has a color: an edge round whoever sits there, and the name on their card.
 const SEATS = ["#4f8dff", "#ff5fb4", "#8be03a", "#ff9430"];
-const CART_INKS = { K: INK, Y: "#ffd62e", R: "#e0322b", D: "#a3211c", S: "#8d99a3", W: "#ffffff" };
+// The train on Full Steam, pointing the way it is going, and the vault's chest and key.
+const heading = (q, dx, dy) => q.map(g => Object.assign(g.map(([x, y, z, w, d, h, look, lean = []]) => { const [l = 0, r = 0, b = 0, f = 0, e] = lean, X = dx < 0 || dy < 0 ? -x - w : x, [L, R] = dx < 0 || dy < 0 ? [r, l] : [l, r]; return dy ? [y, X, z, d, w, h, look, [b, f, L, R, e]] : [X, y, z, w, d, h, look, [L, R, b, f, e]]; }), { bare: g.bare }));
+const engine = () => smaller(() => loco("#2f7a5a")().map(g => g.map(([x, y, ...q]) => [x - 3.6, y - 1.5, ...q])), 0.3)();
+const CHEST = [".KKKKKKKKKKKKKK.", "KBBBGBBBBBBGBBBK", "KBBBGBBBBBBGBBBK", "KBBBGBBBBBBGBBBK", "KKKKKKKGGKKKKKKK", "KBBBGBBGGBBGBBBK", "KBBBGBBBBBBGBBBK", "KBBBGBBBBBBGBBBK", "KDDDGDDDDDDGDDDK", ".KKKKKKKKKKKKKK."], KEY_ART = [".KKKK..........", "KGGGGKKKKKKKKKK", "KGKKGGGGGGGGGGK", "KGKKGGGGGGGGGGK", "KGGGGKKKKGKGKKK", ".KKKK...KGKGK..", "........KKKKK.."];
+const CART_INKS = { B: "#a5643a", G: "#ffd62e", K: INK, Y: "#ffd62e", R: "#e0322b", D: "#a3211c", S: "#8d99a3", W: "#ffffff" };
 function drawSeats() {
   if (table.key !== boardKey()) return drawBoard();
   const { c, v, still, high } = table;
   c.data.set(still); c.labels = [];
-  const all = seat.at.map((_, i) => ({ i, at: seat.slide && seat.slide.i === i ? seat.slide.at : seatAt(i) })); if (seat.cart != null) { const q = party.spaces[seat.cart]; all.push({ cart: true, at: seat.roll || [(q.x + 0.5) * table.s, (q.y + 0.5) * table.s] }); } const deep = q => q.at[0] + q.at[1] + (q.cart ? 0.9 : 0); all.sort((a, b) => deep(a) - deep(b));      // it rolls in front of anybody on its space
+  const all = seat.at.map((_, i) => ({ i, at: seat.slide && seat.slide.i === i ? seat.slide.at : seatAt(i) })); if (seat.cart != null) { const q = party.spaces[seat.cart]; all.push({ cart: true, at: seat.roll || [(q.x + 0.5) * table.s, (q.y + 0.5) * table.s] }); }
+  const put = (rows, i, up) => { const q = party.spaces[i]; all.push({ rows, up, at: [(q.x + 0.5) * table.s, (q.y + 0.5) * table.s, table.lift(i)] }); };
+  if (seat.key >= 0) put(KEY_ART, seat.key, 9); if (seat.pot != null) put(CHEST, VAULT.at, 6);
+  const deep = q => q.at[0] + q.at[1] + (q.cart ? 0.9 : q.rows ? -1 : 0); all.sort((a, b) => deep(a) - deep(b));      // it rolls in front of anybody on its space
   for (const p of all) {
+    if (p.rows) { const [sx, sy] = v.toScreen(p.at).map(n => Math.round(n * c.k)); p.rows.forEach((row, j) => [...row].forEach((q, i) => { const x = sx - (row.length >> 1) + i, y = sy - p.up + j; if (q !== "." && x >= 0 && y >= 0 && x < c.W && y < c.H) c.data[y * c.W + x] = ink(CART_INKS[q]); })); continue; }
+    if (p.cart && party.board === "rail") {
+      const a = party.spaces[seat.cart], b = party.spaces[(seat.cart + 23) % 24]; c.wide = true;
+      drawThings(c, v, heading(engine(), Math.sign(b.x - a.x), Math.sign(b.y - a.y)).map(g => g.map(([x, y, z, ...q]) => [x + p.at[0], y + p.at[1], z + high, ...q]))); c.wide = false; continue;
+    }
     if (p.cart) { const [sx, sy] = v.toScreen([...p.at, high]).map(n => Math.round(n * c.k)); CART.forEach((row, j) => [...row].forEach((q, i) => { const x = sx - 12 + i, y = sy - 13 + j; if (q !== "." && x >= 0 && y >= 0 && x < c.W && y < c.H) c.data[y * c.W + x] = ink(CART_INKS[q]); })); continue; }
-    const [sx, sy] = v.toScreen([...p.at, high]).map(n => Math.round(n * c.k)), dot = (x, y, q) => { if (x >= 0 && y >= 0 && x < c.W && y < c.H) c.data[y * c.W + x] = q(c.data[y * c.W + x]); };
+    const [sx, sy] = v.toScreen(p.at).map(n => Math.round(n * c.k)), dot = (x, y, q) => { if (x >= 0 && y >= 0 && x < c.W && y < c.H) c.data[y * c.W + x] = q(c.data[y * c.W + x]); };
     for (let j = -2; j <= 2; j++) for (let i = -7; i < 7; i++) if (Math.abs(i + 0.5) + Math.abs(j) * 2 < 8) dot(sx + i, sy + j, q => (q & 0xff000000 | (q >> 16 & 255) * 0.6 << 16 | (q >> 8 & 255) * 0.6 << 8 | (q & 255) * 0.6) >>> 0);
     const hop = seat.slide && seat.slide.i === p.i ? seat.slide.hop : 0; let top = 0;
     const body = shrink(whoIs(party.players[p.i].name), false), full = new Set(body.map(([i, j]) => i + "," + j)), glow = ink(SEATS[p.i]);
@@ -8634,6 +8787,7 @@ function drawSeats() {
     for (let b = 0; b < load; b++) CARTON.forEach((row, j) => [...row].forEach((q, i) => dot(sx + 5 + i, sy - 3 - b * 5 + j - hop, () => ink(q === "#" ? INK : "#dca86c"))));
     p.mark = [sx, sy + top - hop];
   }
+  if (seat.pot != null) { const q = party.spaces[VAULT.at], [x, y] = v.toScreen([(q.x + 0.5) * table.s, (q.y + 0.5) * table.s, table.lift(VAULT.at)]); c.label(seat.pot, x, y - 8 / c.k, 2, "#ffe15a", INK); }
   const p = all.find(q => q.i === seat.who);
   if (p) {
     const [x, y] = p.mark, arrow = (n, top, q) => { for (let j = 0; j < n; j++) for (let i = -n + j + 1; i < n - j; i++) if (top + j >= 0) c.data[(top + j) * c.W + x + i] = q; };
@@ -8646,13 +8800,14 @@ function drawSeats() {
 }
 const nap = ms => new Promise(r => setTimeout(r, hurry ? Math.min(ms, 15) : ms));
 // Everything on the board page, as `seat` has it: what has been shown so far, which can be behind the game itself.
-const helpNow = () => party.players.map(p => ["guard", "double", "dice"].filter(k => p[k]));
-const sitDown = () => ({ help: helpNow(), turn: party.round, kinds: party.kinds && [...party.kinds], points: party.points && { ...party.points }, cart: party.board === "cart" ? party.cartAt() : null, at: party.players.map(p => p.at), held: party.players.map(p => p.held), banked: party.players.map(p => p.banked), who: party.phase === "roll" || party.phase === "move" || party.phase === "space" ? party.who : -1 });
+const HOLDS = { ...HELPERS, key: SPACES.key };
+const helpNow = () => party.players.map((p, i) => [...["guard", "double", "dice"].filter(k => p[k]), ...(party.holder === i ? ["key"] : [])]);
+const sitDown = () => ({ help: helpNow(), turn: party.round, kinds: party.kinds && [...party.kinds], points: party.points && { ...party.points }, cart: ["cart", "rail"].includes(party.board) ? party.cartAt() : null, claw: party.claw ? party.claw[0] : null, pot: party.pot, key: party.key, holder: party.holder, way: party.way, at: party.players.map(p => p.at), held: party.players.map(p => p.held), banked: party.players.map(p => p.banked), who: party.phase === "roll" || party.phase === "move" || party.phase === "space" ? party.who : -1 });
 function hudBoard() {
   const { rule } = party, last = rule && (rule.left ? `${rule.left} More ${rule.left === 1 ? "Turn" : "Turns"}` : "Last Turn");
   put("#turn", `Turn ${party.round}/${party.turns}`); put("#law", rule ? `${RULES[rule.kind][0]}: ${last}` : "");
   if (!(seat.who >= 0 && party.players[seat.who].cpu) && !seat.busy) seat.help = helpNow();      // a rival's turn is worked out before it is shown
-  page.querySelectorAll(".who > div").forEach((el, i) => { put(el.querySelector(".helps"), seat.help[i].map(k => spaceChip(k, 1.3333)).join("")); el.classList.toggle("on", i === seat.who); el.classList.toggle("lots", seat.banked[i] > 99 || seat.held[i] > 99); put(el.querySelector("b"), seat.banked[i]); put(el.querySelector("small"), String(seat.held[i])); put(el.querySelector("em"), nameOf(party, i)); el.setAttribute("aria-label", `${nameOf(party, i)}: ${seat.banked[i]} banked, carrying ${seat.held[i]}${seat.help[i].map(k => `, ${HELPERS[k][0]}`).join("")}`); });
+  page.querySelectorAll(".who > div").forEach((el, i) => { put(el.querySelector(".helps"), seat.help[i].map(k => spaceChip(k, 1.3333)).join("")); el.classList.toggle("on", i === seat.who); el.classList.toggle("lots", seat.banked[i] > 99 || seat.held[i] > 99); put(el.querySelector("b"), seat.banked[i]); put(el.querySelector("small"), String(seat.held[i])); put(el.querySelector("em"), nameOf(party, i)); el.setAttribute("aria-label", `${nameOf(party, i)}: ${seat.banked[i]} banked, carrying ${seat.held[i]}${seat.help[i].map(k => `, ${HOLDS[k][0]}`).join("")}`); });
 }
 function drawFaces() { page.querySelectorAll(".who canvas").forEach((el, i) => { drawPhoto(el, whoIs(party.players[i].name)); }); }
 // Words under the board, and what can be pressed. Each button is [label, what it does, a line under the label].
@@ -8700,28 +8855,34 @@ function showBoard(news, still) {
   addButton(page.querySelector(".hd .small"), "Leave", () => showTitle(2));
   $("#board").addEventListener("click", e => {
     if (!table || !table.v || seat.busy) return;
-    const r = e.target.getBoundingClientRect(), [x, y] = table.v.toGrid(e.clientX - r.left, e.clientY - r.top + table.high * table.v.up), q = party.spaces.find(q => q.x === Math.floor(x / table.s) && q.y === Math.floor(y / table.s));
-    if (q) { const i = party.spaces.indexOf(q), kind = i === seat.cart ? "shred" : shownKind(i); put("#say", `<b>${SPACES[kind][0]}.</b> ${SPACES[kind][1]}`); }
+    const r = e.target.getBoundingClientRect(), i = party.spaces.findLastIndex((q, i) => { const [x, y] = table.v.toGrid(e.clientX - r.left, e.clientY - r.top + table.lift(i) * table.v.up); return q.x === Math.floor(x / table.s) && q.y === Math.floor(y / table.s); });
+    if (i >= 0) { const kind = i === seat.cart ? party.board === "rail" ? "train" : "shred" : i === seat.key ? "key" : seat.claw != null && party.reached(seat.claw).includes(i) ? "claw" : shownKind(i); put("#say", `<b>${SPACES[kind][0]}.</b> ${SPACES[kind][1]}`); }
   });
-  page.querySelectorAll(".who > div").forEach((el, i) => el.addEventListener("click", () => { if (!seat.busy) put("#say", seat.help[i].length ? seat.help[i].map(k => `<b>${HELPERS[k][0]}.</b> ${HELPERS[k][1]}`).join(" ") : `${nameOf(party, i)}: no helper just now.`); }));
+  page.querySelectorAll(".who > div").forEach((el, i) => el.addEventListener("click", () => { if (!seat.busy) put("#say", seat.help[i].length ? seat.help[i].map(k => `<b>${HOLDS[k][0]}.</b> ${HOLDS[k][1]}`).join(" ") : `${nameOf(party, i)}: no helper just now.`); }));
   hudBoard(); drawFaces(); drawBoard();
   if (!still) runParty(party, seat, news).catch(e => { if (e !== GONE) throw e; });
 }
 // Plays the game on from wherever it is, until the player has something to do on the paper. If the page is left meanwhile, it stops.
 const GONE = {};
 // The boards that need a word before the first turn, with the space that stands for each.
-const OPENERS = { path: "shred", belts: "belt", dock: "bay", night: "dark", ring: "turn", yard: "points", cart: "shred" };
+const OPENERS = { path: "shred", belts: "belt", dock: "bay", night: "dark", ring: "turn", yard: "points", cart: "shred", kraken: "claw", rail: "train", vault: "key", orbit: "thrust" };
 async function runParty(g, mine, news = "") {
   const here = q => { if (party !== g || seat !== mine || document.body.className !== "board") throw GONE; return q; }, wait = async p => here(await p);
   const show = () => { Object.assign(mine, sitDown(), { slide: null, die: 0 }); hudBoard(); drawBoard(); };
-  const walk = async (i, to, ms = 230) => {
+  const walk = async (i, to, ms = 230, high = 4) => {
     const from = seatAt(i); { const was = mine.at[i]; if (mine.points && was in mine.points && party.spaces[was].to.includes(to)) mine.points[was] ^= 1; } mine.at[i] = to; const end = seatAt(i), n = calm.matches || hurry ? 0 : 6;
-    for (let k = 1; k < n; k++) { mine.slide = { i, at: from.map((a, j) => a + (end[j] - a) * k / n), hop: Math.round(Math.sin(k / n * Math.PI) * 4) }; drawSeats(); await wait(nap(ms / n)); }
+    for (let k = 1; k < n; k++) { mine.slide = { i, at: from.map((a, j) => a + (end[j] - a) * k / n), hop: Math.round(Math.sin(k / n * Math.PI) * high) }; drawSeats(); await wait(nap(ms / n)); }
     mine.slide = null; sfx("tick"); drawSeats(); if (n < 1) await wait(nap(ms));
   };
   // A few words over whoever is playing, with the scores brought up to date.
   const pop = (text, colour = TINT.mend) => { mine.pop = text ? [text, colour] : null; hudBoard(); drawSeats(); };
   const bank = async (i, n) => { mine.held[i] = Math.max(0, mine.held[i] - n); mine.banked[i] += n; sfx("deliver"); pop(`Banked ${n}!`); await wait(nap(800)); pop(""); };
+  // Something picked up on the way: the vault's key, or what was in the vault.
+  const find = async (i, got) => {
+    if (got === "key") { mine.key = -1; mine.holder = i; mine.help[i] = [...mine.help[i], "key"]; sfx("bonus"); pop("Vault Key!"); drawBoard(); }
+    else { mine.held[i] += got; mine.pot = 0; mine.holder = -1; mine.key = g.key; mine.help[i] = mine.help[i].filter(k => k !== "key"); sfx("win"); pop(`+${got} from the Vault!`); drawBoard(); }
+    await wait(nap(1000)); pop("");
+  };
   const throwDice = async (list, ms) => {
     const dice = mine.cubes = list.map(n => Object.assign(dieShape(n), { ink: hex(SEATS[mine.who]).map(v => v + (255 - v) * 0.3) })), show = (t, done) => { dice.forEach(d => Object.assign(d, { t, done })); drawSeats(); };
     if (!calm.matches) for (let k = 0; k < 10 && !hurry; k++) { show(0.2 + k * 0.08); if (k === 2 || k === 6) sfx("fold", k / 2); await wait(nap(ms / 25)); }      // quick: it happens every turn
@@ -8743,14 +8904,35 @@ async function runParty(g, mine, news = "") {
       const p = g.now, turn = g.rival(); keepParty();
       mine.who = turn.who; mine.busy = true; hudBoard(); ask(`${news ? news + " " : ""}${p.name}'s turn.`, [["Skip Ahead", () => { hurry = true; }]]); news = "";
       await wait(nap(350)); await throwDice([turn.n], 700); mine.die = turn.n; drawSeats(); await wait(nap(150));
-      for (const [k, to] of turn.route.entries()) { await walk(turn.who, to, 150); if (turn.took[k]) await bank(turn.who, turn.took[k]); }
+      for (const [k, to] of turn.route.entries()) { await walk(turn.who, to, 150); if (turn.got[k]) await find(turn.who, turn.got[k]); if (turn.took[k]) await bank(turn.who, turn.took[k]); }
       mine.die = 0; mine.cubes = null; put("#say", rivalNews(p, turn, g)); sfx(turn.kind === "shred" && turn.boxes ? "shred" : turn.kind === "job" ? "box" : turn.kind === "van" ? "deliver" : "tick");
-      Object.assign(mine, { held: g.players.map(q => q.held), banked: g.players.map(q => q.banked), at: g.players.map(q => q.at), help: helpNow() }); pop(turn.kind === "cup" ? "Helper!" : turn.safe ? "Saved!" : turn.kind === "job" || turn.kind === "bay" || turn.kind === "points" ? `+${turn.boxes}` : turn.kind === "shred" && turn.boxes ? `-${turn.boxes}` : turn.kind === "van" && turn.boxes ? `Banked ${turn.boxes}` : turn.other !== undefined ? "Swap!" : "", turn.kind === "shred" ? TINT.cut : TINT.mend);
+      Object.assign(mine, { held: g.players.map(q => q.held), banked: g.players.map(q => q.banked), at: g.players.map(q => q.at), help: helpNow(), key: g.key, holder: g.holder, way: g.way }); pop(turn.kind === "cup" ? "Helper!" : turn.safe ? "Saved!" : turn.kind === "job" || SPARE.includes(turn.kind) ? `+${turn.boxes}` : turn.kind === "shred" && turn.boxes ? `-${turn.boxes}` : turn.kind === "van" && turn.boxes ? `Banked ${turn.boxes}` : turn.other !== undefined ? "Swap!" : "", turn.kind === "shred" ? TINT.cut : TINT.mend);
       await wait(nap(turn.kind === "swap" ? 1900 : 1300)); mine.pop = null; mine.busy = false;
       if (turn.rule) await wait(card("clock", "Shift Change!", RULES[turn.rule][0], `<p>${RULES[turn.rule][1]}</p>`));
       continue;
     }
-    if (g.sweep && g.phase === "roll" && !g.who) {           // the runaway shredder has its go before everybody else
+    if (g.sweep && g.claw && g.phase === "roll" && !g.who) {      // the Kraken strikes, and then goes for somewhere else
+      const hits = g.sweep; hurry = false; show(); mine.busy = true; mine.claw = g.claw[1];
+      for (const [i, n, from] of hits) { mine.at[i] = from; mine.held[i] += n; }
+      hudBoard(); drawBoard(); ask(hits.length ? "The Kraken strikes!" : "The Kraken missed. Now it wants somebody else."); await wait(nap(hits.length ? 700 : 900));
+      for (const [i, n] of hits) { mine.who = i; sfx(n ? "shred" : "tick"); mine.held[i] -= n; pop(n ? `-${n}` : "Splash!", TINT.cut); await walk(i, g.players[i].at, 700, 26); await wait(nap(500)); mine.pop = null; }
+      mine.claw = g.claw[0]; g.sweep = null; keepParty(); mine.busy = false; drawBoard();
+      if (hits.length) news = `${news ? news + " " : ""}The Kraken threw ${hits.map(([i]) => nameOf(g, i).replace("You", "you")).join(", ").replace(/, ([^,]*)$/, " and $1")} across the bay.`;
+    }
+    if (g.sweep && g.board === "rail" && g.phase === "roll" && !g.who) {      // the train comes round, and takes the boxes of everybody it meets
+      const hits = g.sweep, path = g.cartPath(); hurry = false; show(); mine.busy = true; mine.cart = g.cartAt(g.round - 1);
+      for (const [i, n] of hits) { mine.held[i] += n; mine.banked[i] -= n; }
+      hudBoard(); ask("Here comes the train!"); drawSeats(); await wait(nap(350));
+      for (const to of path) {
+        const a = g.spaces[mine.cart], b = g.spaces[to], n = calm.matches ? 1 : 5;
+        for (let k = 1; k < n; k++) { mine.roll = [(a.x + (b.x - a.x) * k / n + 0.5) * table.s, (a.y + (b.y - a.y) * k / n + 0.5) * table.s]; drawSeats(); await wait(nap(200 / n)); }
+        mine.roll = null; mine.cart = to; drawSeats(); await wait(nap(200 / n));
+        for (const [i, n] of hits) if (g.players[i].at === to) { mine.who = i; await bank(i, n); }
+      }
+      g.sweep = null; keepParty(); mine.busy = false;
+      if (hits.length) news = `${news ? news + " " : ""}The train banked ${hits.map(([i, n]) => `${n} for ${nameOf(g, i).replace("You", "you")}`).join(", ").replace(/, ([^,]*)$/, " and $1")}.`;
+    }
+    if (g.sweep && g.board === "cart" && g.phase === "roll" && !g.who) {      // the runaway shredder has its go before everybody else
       const hits = g.sweep, path = g.cartPath(), lost = hits.filter(q => q[1]); hurry = false; show(); mine.busy = true; mine.cart = g.cartAt(g.round - 1);
       for (const [i, n] of hits) mine.held[i] += n;
       hudBoard(); ask("Look out! Here comes the shredder."); drawSeats(); await wait(nap(350));
@@ -8776,8 +8958,9 @@ async function runParty(g, mine, news = "") {
       let riding = g.kind(p.at) === "belt" && g.moves === 1 && p.at !== mine.from;
       while (g.moves) {
         const left = g.moves, s = g.spaces[p.at], outs = g.outs(p.at); let to = outs[0];
-        if (outs.length > 1) { mine.busy = false; const ends = s.to.map(j => g.reach((g.moves - 1) / g.stride, j)); to = s.to[await wait(pickOne(`Which way? ${g.moves} to go.`, s.ways.map((w, i) => [w, ends[i].map(k => `<span title="${SPACES[k][0]}">${spaceChip(k, 2)}</span>`).join("")])))]; mine.busy = true; ask(`${g.moves} to go.`); }
+        if (outs.length > 1) { mine.busy = false; const ends = outs.map(j => g.reach((g.moves - 1) / g.stride, j)); to = outs[await wait(pickOne(`Which way? ${g.moves} to go.`, g.ways(p.at).map((w, i) => [w, ends[i].map(k => `<span title="${SPACES[k][0]}">${spaceChip(k, 2)}</span>`).join("")])))]; mine.busy = true; ask(`${g.moves} to go.`); }
         const took = g.step(to); mine.die = riding ? 0 : g.moves; await walk(me, to, riding ? 130 : 230); if (g.kind(p.at) === "belt" && g.moves === 1 && left === 1) riding = true; put("#say", riding && g.moves ? "Riding the belt!" : g.moves ? `${g.moves} to go.` : "");
+        if (g.got) await find(me, g.got);
         if (took) await bank(me, took);
         keepParty();
       }
@@ -8792,7 +8975,10 @@ async function runParty(g, mine, news = "") {
       }
       if (kind === "van") { const n = g.tip(); sfx(n ? "deliver" : "tick"); mine.banked[me] = p.banked; pop(n ? `Banked ${n} Extra!` : ""); done(n ? `${You} landed right on the truck. ${n} extra boxes banked!` : "Flat Tire: the truck can't take anything."); }
       else if (kind === "shred") { const safe = p.guard, n = g.shred(); sfx(n ? "shred" : "tick"); mine.held[me] = p.held; pop(n ? `-${n}` : safe ? "Saved!" : "", n ? TINT.cut : TINT.mend); done(safe ? "The Shredder Guard jammed it. Nothing lost." : n ? `The shredder ate ${boxesOf(n)}.` : "The shredder had nothing to eat."); }
-      else if (kind === "bay" || kind === "points") { p.held++; mine.held[me] = p.held; sfx("box"); pop("+1"); done(kind === "bay" ? `No truck in this bay, but ${many ? You : "you"} found a spare box.` : `${You} found a spare box by the switch.`); }
+      else if (SPARE.includes(kind)) {
+        p.held++; mine.held[me] = p.held; if (kind === "thrust") { g.way *= -1; mine.way = g.way; drawBoard(); } sfx(kind === "thrust" ? "order" : "box"); pop(kind === "thrust" ? "Turnabout!" : "+1");
+        done(kind === "bay" ? `No truck in this bay, but ${many ? You : "you"} found a spare box.` : kind === "thrust" ? `Turnabout! Everybody goes the other way now. ${You} found a spare box.` : `${You} found a spare box by the ${kind === "vault" ? "vault" : "switch"}.`);
+      }
       else if (kind === "swap") {
         const q = g.mate(), them = g.players.indexOf(q), name = nameOf(g, them), off = i => g.toTruck(i);
         const what = ["held", "at"][await wait(pickOne(`Swap with ${name}! Which one?`, [["Boxes", `Carry ${q.held}, not ${p.held}`], ["Places", `Truck in ${off(q.at)}, not ${off(p.at)}`]]))];
@@ -8807,9 +8993,9 @@ async function runParty(g, mine, news = "") {
   }
 }
 function rivalNews(p, t, g) {
-  const got = t.took.reduce((a, b) => a + b, 0), by = got ? ` ${boxesOf(got)} banked on the way.` : "";
+  const got = t.took.reduce((a, b) => a + b, 0), by = (t.got.includes("key") ? " Picked up the Vault Key." : "") + (t.got.some(n => n > 0) ? ` Took ${boxesOf(t.got.find(n => n > 0))} from the vault!` : "") + (got ? ` ${boxesOf(got)} banked on the way.` : "");
   return `<b>${p.name}</b> ` + ({ job: () => `earned ${boxesOf(t.boxes)} from a job.`, van: () => t.boxes ? `landed right on the truck: ${t.boxes} extra banked.` : "found the truck with a flat tire.", shred: () => t.safe ? "was saved by a Shredder Guard." : t.boxes ? `lost ${boxesOf(t.boxes)} to the shredder.` : "had nothing to shred.",
-    bay: () => "found a spare box in an empty bay.", points: () => "found a spare box by the switch.", swap: () => `traded ${t.what === "held" ? "boxes" : "places"} with ${nameOf(g, t.other).replace("You", "you")}.`, cup: () => `took a break: ${HELPERS[t.help][0]}.`, clock: () => "changed the rules." })[t.kind]() + by;
+    bay: () => "found a spare box in an empty bay.", points: () => "found a spare box by the switch.", vault: () => "found a spare box by the vault.", thrust: () => "hit a Thruster. Everybody goes the other way now.", swap: () => `traded ${t.what === "held" ? "boxes" : "places"} with ${nameOf(g, t.other).replace("You", "you")}.`, cup: () => `took a break: ${HELPERS[t.help][0]}.`, clock: () => "changed the rules." })[t.kind]() + by;
 }
 // Everybody's results, best first, then back to the board.
 async function handsCard(out, g) {
