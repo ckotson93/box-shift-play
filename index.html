@@ -156,7 +156,7 @@ kbd { font: inherit; display: inline-block; min-width: 26px; padding: 2px 7px 0;
 /* The three pages, where a thumb can reach. */
 /* What to play: a dark bar right across the foot of the screen, unlike anything above it. The page that is open stands up out of it. */
 .title #page > .trio { max-width: none; } .trio { display: grid; grid-template-columns: 93fr 106fr 154fr; gap: 6px; padding: 8px 0 2px; margin-top: 2px; background: #22305e; box-shadow: 0 0 0 100vmax #22305e; clip-path: inset(0 -100vmax -100vmax); } .trio button { min-width: 0; min-height: 0; height: 50px; padding: 0 0 5px; white-space: nowrap; background: #3a4a80; color: #fff; outline-color: #10183a; box-shadow: inset 0 3px #5a6ca8, inset 0 -5px #1a2550; } .trio [aria-pressed="true"] { background: var(--box); color: var(--ink); box-shadow: inset 0 4px #ffeaa0, inset 0 -6px #c8901c; }
-.bar.lone { grid-template-columns: minmax(0, 1fr) 54px; } .stop { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: center; height: 66px; padding: 0 8px 0 12px; text-align: left; line-height: 1.05; background: var(--card); box-shadow: inset 0 0 0 2px var(--ink); } .stop > div { min-width: 0; } .stop b { display: block; white-space: nowrap; } .stop small { display: flex; align-items: center; gap: 12px; font-size: 16px; line-height: 1.05; color: var(--ink); margin: 4px 0 0; } .stop .stars { gap: 3px; } .stop .star { width: 20px; height: 20px; } .stop .laws { display: flex; gap: 8px; } .stop .laws .art { --px: 1.5px; } .stop > .begin { display: grid; place-items: center; width: 116px; min-width: 0; min-height: 0; height: 50px; padding: 0 0 5px; background: #1f7a45; color: #fff; box-shadow: inset 0 5px #4fae76, inset 0 -7px #0f4c29; } .stop.shut small { display: block; } .stop i { padding-right: 6px; }
+.bar.lone { grid-template-columns: minmax(0, 1fr) 54px; } .stop { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: center; height: 66px; padding: 0 8px 0 12px; text-align: left; line-height: 1.05; background: var(--card); box-shadow: inset 0 0 0 2px var(--ink); } .stop > div { min-width: 0; } .stop b { display: block; white-space: nowrap; } @media (max-width: 390px) { .stop b.long { font-size: 16px; } } .stop small { display: flex; align-items: center; gap: 12px; font-size: 16px; line-height: 1.05; color: var(--ink); margin: 4px 0 0; } .stop .stars { gap: 3px; } .stop .star { width: 20px; height: 20px; } .stop .laws { display: flex; gap: 8px; } .stop .laws .art { --px: 1.5px; } .stop > .begin { display: grid; place-items: center; width: 116px; min-width: 0; min-height: 0; height: 50px; padding: 0 0 5px; background: #1f7a45; color: #fff; box-shadow: inset 0 5px #4fae76, inset 0 -7px #0f4c29; } .stop.shut small { display: block; } .stop i { padding-right: 6px; }
 .lands { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; } .world small i { font-style: normal; } .world small .star { display: inline-block; width: 15px; height: 15px; margin: 0 4px 0 0; vertical-align: -3px; } .world small .tick { width: 16.5px; height: 13.5px; margin: 0 0 0 6px; vertical-align: -2px; } .world small { white-space: nowrap; } @media (max-height: 600px) and (orientation: portrait) { #page:has(#pick) #zoom { grid-auto-flow: column; } } .world { display: grid; grid-template-columns: 46px minmax(0, 1fr); gap: 7px; align-items: center; height: 60px; min-width: 0; min-height: 0; padding: 0 4px 4px 7px; text-align: left; line-height: 1; background: var(--card); } .world canvas { width: 44px; height: 44px; background: #a5dcfa; } .world b { display: block; font-size: 17px; } .world small { display: block; font-size: 14px; line-height: 1; color: var(--ink); margin: 3px 0 0; } .world.dark { background: #cfc7c8; box-shadow: inset 0 0 0 2px var(--line); padding-top: 4px; } .world.dark canvas { filter: brightness(0) opacity(0.45); background: none; } .world.dark :is(b, small) { color: #55505a; } .world[aria-pressed] { background: #fff; }
 @media (max-width: 350px) { .world { grid-template-columns: 34px minmax(0, 1fr); height: 44px; gap: 6px; } .world canvas { width: 32px; height: 32px; } .world b { font-size: 15px; } .world.dark small { display: none; } .stop { height: 62px; padding: 0 6px 0 9px; } .stop > .begin { width: 92px; height: 46px; } #pick.worlds { gap: 5px; } .world small { margin: 0; } #pick.worlds .back { min-height: 40px; } }
 @media (max-width: 350px), (max-height: 460px) and (orientation: landscape) { .world { height: 46px; } .world b { font-size: 15px; } .world:not(.dark) { height: 56px; } .world.dark small { display: none; } .world canvas { width: 36px; height: 36px; } .world { grid-template-columns: 38px minmax(0, 1fr); gap: 5px; } .lands { gap: 5px; } #pick.worlds { gap: 5px; } #pick.worlds .back { min-height: 40px; } }
@@ -873,6 +873,7 @@ function blend(z) {
 }
 // What is wrong with a box made from these squares of a puzzle: the twist it breaks, or nothing.
 function boxFault(z, cells) {
+  if (z.hot && cells.filter(k => z.hot.includes(k)).length > SMOTHER) return "fire";
   if (z.hue && [0, 1].every(h => cells.some(k => z.hue[k] === h))) return "hues";
   if (z.seals && cells.filter(k => z.seals.includes(k)).length !== 1) return "seals";
   if (z.tags && cells.reduce((n, k) => n + (z.tags[k] || 0), 0) !== CONFIG.tagTotal) return "tags";
@@ -949,6 +950,7 @@ function solveNets(cells, weights = new Set(), rule = null, made = [], z = null,
   if (z && z.blade) return solveBlade(cells, weights, rule, made, z, cuts);
   if (trainOf(z)) return solveTrain(cells, weights, rule, made, z, ticks);
   if (darkIn(z)) return solveDark(cells, weights, rule, made, z, folded);
+  if (z && z.fire) return solveFire(cells, weights, rule, made, z);
   const soon = z && z.wave ? Object.keys(z.wave).filter(k => z.wave[k] > made.length) : [], all = [...cells, ...soon], at = new Map(all.map((k, i) => [k, i])), heavy = all.map(k => weights.has(k)), nets = [...made], room = Uint8Array.from(all, k => bulbs.has(k) ? 2 : 1);
   const gone = z && z.gone, extra = gone ? all.length - 6 * (z.boxes - made.length) : z && z.spare || 0, total = all.length + bulbs.size - extra, wait = all.map((k, i) => i < all.length - soon.length ? 0 : z.wave[k] - made.length), late = new Uint8Array(100); if (total % 6 || extra < 0) return null;
   const due = all.map(k => gone && gone[k] !== undefined ? gone[k] - ticks : 99);
@@ -1095,6 +1097,30 @@ function solveBlade(cells, weights, rule, made, z, cuts) {
     return false;
   };
   return go(all.length) ? answer : null;
+}
+// On Ember Mountain some squares are on fire. After each box, every fire spreads to all the squares it is joined to, so a cut stops it, and a wet square never burns.
+// Folding a box puts out what burns in it, but no more than three squares. `fire` is what burns at the start, and `hot` what does now.
+const SMOTHER = 3;
+const spreads = (z, hot, s) => { const on = hot.filter(k => s.cells.has(k)), out = new Set(on); for (const k of on) for (const b of nbrs(k)) if (s.cells.has(b) && s.joined(k, b) && !(z.wet || []).includes(b)) out.add(b); return [...out]; };
+// How many boxes can go before this one, if it is cut off from everything else. The boxes with the least time go first.
+function burnTime(z, cells) {
+  const wet = z.wet || []; let on = cells.filter(k => z.hot.includes(k));
+  for (let n = 0; ; n++) { if (on.length > SMOTHER) return n - 1; const next = cells.filter(k => on.includes(k) || !wet.includes(k) && nbrs(k).some(b => on.includes(b))); if (next.length === on.length) return Infinity; on = next; }
+}
+function solveFire(cells, weights, rule, made, z) {
+  const all = [...cells], at = new Map(all.map((k, i) => [k, i])), spots = all.map(() => []), free = all.map(() => true), nets = [...made], got = []; if (all.length % 6) return null;
+  FORMS.forEach((forms, net) => { if (ruleAllows(rule, made, net)) for (const form of forms) for (const k of all) {
+    const [x, y] = xy(k), on = form.map(([a, b]) => at.get(key(x + a - form[0][0], y + b - form[0][1]))); if (on.some(i => i === undefined)) continue; const ks = on.map(i => all[i]);
+    if (ks.filter(q => weights.has(q)).length > 1 || boxFault(z, ks)) continue; const spot = { net, on, cells: ks, by: burnTime(z, ks) }; for (const i of on) spots[i].push(spot);
+  } });
+  const timely = () => [0, 1, 2, 3, 4].every(n => got.filter(s => s.by <= n).length <= n + 1);
+  const go = left => {
+    if (!left) return ruleMet(rule, nets);
+    let best = null; for (let i = 0; i < all.length; i++) if (free[i]) { const ways = spots[i].filter(s => s.on.every(j => free[j]) && ruleAllows(rule, nets, s.net)); if (!best || ways.length < best.length) best = ways; if (!best.length) return false; }
+    for (const s of best) { got.push(s); s.on.forEach(j => { free[j] = false; }); nets.push(s.net); if (timely() && go(left - 6)) return true; nets.pop(); s.on.forEach(j => { free[j] = true; }); got.pop(); }
+    return false;
+  };
+  return go(all.length) ? got.sort((a, b) => a.by === b.by ? 0 : a.by - b.by).map(({ net, cells }) => ({ net, cells })) : null;
 }
 // In the manor a box can only be folded where there is light. The lantern lights every square within three steps of it. It starts on one square, and after each box
 // it stands where that box was. A candle lights as far, for as long as it is on the paper.
@@ -1276,7 +1302,8 @@ function readSheet(text) {
     how.split("/").forEach((row, y) => [...row].forEach((c, x) => { if (c !== ".") marks.push([key(x, y), c]); }));
     if (what === "tide" || what === "lava") { z.sea = what; z.gone = Object.fromEntries(marks.map(([k, c]) => [k, +c])); }
     else if (what === "tags") z.tags = Object.fromEntries(marks.map(([k, c]) => [k, +c]));
-    else if (what === "bulbs" || what === "float" || what === "signals" || what === "candles") z[what] = marks.map(m => m[0]);
+    else if (what === "bulbs" || what === "float" || what === "signals" || what === "candles" || what === "wet") z[what] = marks.map(m => m[0]);
+    else if (what === "fire") z.fire = z.hot = marks.map(m => m[0]);
     else if (what === "hues") { z.hue = Object.fromEntries([...cells, ...Object.keys(z.wave || {})].map(k => [k, 0])); for (const [k, c] of marks) z.hue[k] = c === "o" ? 2 : 1; if (!how.includes("o")) blend({ ...z, cells }); }
     else z[what === "seals" ? "seals" : "dots"] = marks.map(m => m[0]);
   }
@@ -1399,6 +1426,21 @@ const DOJO = [
   ["The Pagoda", [".aaaaaa/.a.a.a/aaaaaa/a.aa.a/.aa..a/.a.aaa/aaaa blade:x", "a....aa/aa.aaa/.aa.a/a.aaaaa/aaaa.a/.a.a.a/.aaaaa blade:x", ".a....a/.aaaaaa/.a..a.a/aa.aaaa/..aaa.a/aaa.aaa/.a.aa blade:x", "..a.aa/aaaa.aa/a.aaaa.a/aaa.aa.a/..aaa.aa/aaa.aaa/..aaa.a blade:x"]],
   ["The Shadow Master", ["..aaa/aaa.aaa/aaaaa.a/.a.aaaa/.aa.a.a/..aaaaa/...a blade:x tags:..31/..6.9.1/4/...5.5/..6/...7.3 skin:scroll", "...aaa/.aaa.a/aa.aaaa/.aaaa.a/.a.aaaa/.a.a.a/..aaaa blade:x tape:1,3|2,3;5,4|5,5;5,2|6,2;3,4|3,5 skin:bamboo", "..aaa/aaa.aaa/a.aaaaa/aaaa.a/a.a.aa/aaaaa/...a blade:x seals:/x.....x/x///..x.x skin:star", ".aaa/.a.aaaa/.aaaa.a/a.a.aaa/aaaaaa/.a.a.a/.aaa blade:x hues:.xxx/.x.xxo/.xxxx/..x.oo/.oxxxo/...x/...x", ".aaa.A/.a.aaa/aAaa.aa/a.aaA.a/aaa..Aa/.a..aa/.A.aa blade:x skin:bell"]]
 ];
+// On Ember Mountain the squares that burn set light to their neighbors after every box.
+const EMBER = [
+  ["First Alarm", [".aaa/.a.aa/aaa.aa/a.aaa/aaa.aaa/..aaa fire:////..x.x"]],
+  ["Campfire", ["...aaa/.aaa.a/.a.aaaa/aa..a.a/.a.aaaa/.aa.a fire://.....x/.x", "...aaa/aaaa.aaa/a.a...a/.aaaa/aa.a...a/.aaaaaaa/..a....a fire:/......x//..x"]],
+  ["Hot Springs", ["..aa.a/aaa.aaaa/a.aaa..a/aaa.aaa/.a..a.a/.a..aaa/......aa fire:/..x..x//x wet:..x/.......x///.x", ".aa.a.aa/.a.aaaa/.a.a..a/aaaa..a/...aaa/.aaa.aaa/...aaa fire://......x/.x//...x wet:.x/.....x////..x"]],
+  ["Hydrant Row", [".aaa..aa/.a.AaaA/aaaa..a/A.A..aa/aaaa..a/.a.aAaa/.....a fire://.x//..x skin:hydrant", ".aAaaa/.aAaaaaa/aa.a.A/a..a..a/...a.aaA/Aaaaaa/.a fire:/.x///......x skin:hydrant"]],
+  ["Hose Bridge", ["..aaaa/aaaaa/aa..a.a/aaaaa.a/a.a...a/..aaaaaa/.aa fire:/..x////..x tape:4,1|4,2;1,3|2,3;1,6|2,6;6,3|6,4;0,1|1,1 skin:hose", ".aaa/.a.aaaa/.aaaaaaa/aa.a..a/..aaaa/...a.aaa/...aaa fire:/...x/......x tape:6,2|6,3;2,2|3,2;3,4|3,5;3,0|3,1 skin:hose"]],
+  ["Red Helmets", ["..aaa/.aa.aaa/..aaa.a/..a.aaa/..aaa.aa/aaa.aaa/..aaa fire:/..x.x seals:/.....x/......x/..x.x//..x skin:helmet", "......a/.a...aaa/aaaaa.a/a.a.aaa/aaaaa..a/.a.aaaaa/.a...a fire:////...x/.....x seals:/.....x/x/..x.x//....x skin:helmet", "..aaa/aaa.aaa/.aaaa/.a..aaa/.a.aa.a/aaa.aaaa/....a..a fire:/..x///....x seals:/x/....x/.x...x//.....x skin:helmet"]],
+  ["The Geysers", ["..a.aa/.aaaaaaa/.a.a...a/aaaa..a/a.a..aa/aaaaaa/.a...a fire:/..x////.....x tags:.....6/.7..3.13//.3.7/..8...4/...25/.....1 skin:gauge", "...aaa/aaaa.aaa/aaaaaa/.aaa.a/.aaaaaa/..a..a/....aa fire:/.....x///.....x tags:/.316..64/3/.552.2/..3/..2/....53 skin:gauge", "..a..a/aaaaaaaa/.aa..aa/.aaa.aaa/aa.aaaa/.aaa..a fire:..x///..x...x tags:.....3/.46.52/.3/...3.1.6/.7...1/...6..3 skin:gauge"]],
+  ["Smoke Jumpers", ["...a..a/.aaa..a/...aa.aa/.a.a.aa/aaaaaa/.a.a.aaa/.aaaaa fire:/...x//.x///...x", "a..aaa/aaaa.aaa/.a.aaa/.aaa..a/...a..aa/.aaaaaa/..a...a fire:.....x//.....x///......x", ".aaa..a/.a.aaaa/aaaa..a/.a.a.aaa/.aaaa/a...a.aa/aaa.aaa/..aaa fire:/......x/..x//..x"]],
+  ["Fire Drill", ["...a/..aaa.a/.aa.aaaa/.aaa.a.a/.a.a.aaa/.a.aa.a/aaa.a.a fire://.....x//......x unlike", ".aaaaa/.a.a.aaa/aa.aaaaa/a.a.a.a/aaaaaaa/..a...a fire:...x//.....x///......x unlike", ".aaa..a/aaaaaaaa/.a..aaa/.a.aa.a/.aaa...a/...aaaaa/....a fire:/....x.x unlike"]],
+  ["Lava Falls", [".a....a/aaaaaaaa/a.a.a..a/aaaaaaaa/a...a..a/..aaaa/....a fire:/.x//.......x hues:.x....x/xxxxxxxx/o.o.x..x/...ooxxx/....o..x", ".a.aaaa/aa..a.a/.aa.aaaa/.a.aaa.a/aaaa.aaa/...aaa fire://......x//.....x hues:.x.xxxx/xx..x.x/.xx.xxxx/.o..xo.o/.o", "..aaa/aaa.a/.aaaaaaa/aa.a..a/.aa.aaa/.a.aaaa/..aa fire://....x//......x hues://.xo/xx/.xx.xoo/.x.xoo/..xx"]],
+  ["The Lookout", ["..aaa/aaa.aaaa/..a...a/.aaa/.a.aaaa/.aaa.aaa/aa..aa fire:/..x....x////..x wet:...xx//////.x", ".a..aaa/.aaaa.a/aaa.aaaa/a.a.a..a/aaaaaaa/.a..a/.a fire://.....x//..x..x", "...aaa/.aaaaaaa/.a.a..a/.aaa.aaa/aa.aaa.a/..a.a.aa/.aaaa.a/...a..a fire:/......x///.x.x wet:....x/.x//..x", "a......a/aaaaaaaa/.a.a.a.a/.aaaaaaa/..a.a..a/..aaaaa/aaa..a/..aaa fire:/.......x//.x.....x"]],
+  ["The Sleeping Dragon", ["a...a/aaaaaaaa/a..a.a.a/.aaaaaaa/..a..a.a/..a.aaaa/......a fire:/.....x////......x tape:4,0|4,1;5,5|6,5;0,0|0,1 skin:hose", ".aa..a/..aaaaaa/.aaa.a.a/aaaaaa/.aaaaa/.aaa.aa fire:.....x//.....x//..x tags:..2/.....4/...9...6/.48..6/...1.3/.6....1 skin:gauge", ".a...a/aaaa.a/.a.aaaa/aaaa.a/a.a..aa/aaaaaa/..aaa fire://....x/x//..x seals:/x/...x.x//.....x//..x skin:helmet", "....a/..a.aaaa/..aaaa.a/.aaa.a/aa.aaa/.a.a.aaa/.aaaaa fire:////...x/.....x hues:....x/..x.xxxx/..oxxx.x/..o..o/.....o", ".a.aa/.aA.aaa/aa..A.a/aaaaaaaA/aa.a...a/.A.Aa/.aaa fire:/....x///.x skin:hydrant"]]
+];
 const WORLDS = [
   { id: "garden", name: "Paper Garden", outfit: 18, big: 11, bonus: 5, need: 18,
     nodes: [[95, 98], [80, 94], [95, 76], [80, 76], [64, 66], [58, 94, "bonus"], [42, 66], [64, 46], [63, 28], [51, 46], [51, 28], [30, 28, "big"]],
@@ -1432,10 +1474,14 @@ const WORLDS = [
   { id: "temple", name: "Ninja Temple", outfit: 25, big: 11, bonus: 8, need: 18,
     nodes: [[102, 100], [84, 100], [102, 82], [84, 82], [66, 100], [84, 64], [66, 82], [66, 64], [106, 64, "bonus"], [47, 82], [56, 46], [33, 35, "big"]],
     links: [[0, 1, "plank"], [0, 2], [1, 3], [2, 3, "rope"], [1, 4], [3, 6], [4, 6], [3, 5, "plank"], [6, 7, "plank"], [5, 8], [5, 7], [6, 9], [7, 10, "", [[66, 46]]], [9, 10, "plank", [[47, 46]]], [10, 11, "", [[56, 35]]]],
-    stages: DOJO }
+    stages: DOJO },
+  { id: "ember", name: "Ember Mountain", outfit: 20, big: 11, bonus: 8, need: 18,
+    nodes: [[100, 102], [82, 102], [100, 84], [82, 84], [100, 66], [64, 84], [82, 66], [64, 66], [64, 104, "bonus"], [82, 47], [46, 47], [35, 33, "big"]],
+    links: [[0, 1], [0, 2], [1, 3], [2, 3], [2, 4, "plank"], [3, 5, "plank"], [3, 6, "plank"], [4, 6], [5, 7], [6, 7], [5, 8], [6, 9, "plank"], [7, 10, "plank", [[46, 66]]], [9, 10], [10, 11, "", [[46, 33]]]],
+    stages: EMBER }
 ];
 // The worlds still to come: a name, and the outfit of whoever lives there.
-const WORLDS_AHEAD = [["Ember Mountain", 20], ["Castle of Keys", 29], ["Cube Station", 23]];
+const WORLDS_AHEAD = [["Castle of Keys", 29], ["Cube Station", 23]];
 const stagesMade = new Map();
 function stagePuzzle(w, n, i = 0) {
   const id = `${w} ${n} ${i}`; if (stagesMade.has(id)) return stagesMade.get(id);
@@ -1863,7 +1909,7 @@ const packShift = s => JSON.stringify({ v: 1, mode: "factory", rank: s.rank, she
   lastBox: s.lastBox === -Infinity ? null : s.lastBox, ...(s.overtime ? { overtime: true, jam: s.jam } : {}), ...Object.fromEntries(SHIFT_NUMBERS.map(k => [k, s[k]])) });
 // `sheet` is null between two puzzles, and `made` lists the shapes of the boxes folded from it so far.
 // `folded` lists their squares, for the modes that can put a box back.
-const packRun = (run, sheet, made, left, folded) => JSON.stringify({ v: 1, ...(run.day ? { mode: "daily", day: run.day, left, hints: run.hints } : run.world !== undefined ? { mode: "trail", world: WORLDS[run.world].id, n: run.stage, left, hints: run.hints, asked: run.asked } : run.sheet ? { mode: "sheet", n: run.sheet, left, hints: run.hints } : { mode: "training", rank: run.rank, date: run.date, order: run.order, later: [...run.later], mends: run.mends }), t: run.t, began: run.began, results: run.results, sheet: sheet && packSheet(sheet), made, folded });
+const packRun = (run, sheet, made, left, folded, fires) => JSON.stringify({ v: 1, ...(run.day ? { mode: "daily", day: run.day, left, hints: run.hints } : run.world !== undefined ? { mode: "trail", world: WORLDS[run.world].id, n: run.stage, left, hints: run.hints, asked: run.asked } : run.sheet ? { mode: "sheet", n: run.sheet, left, hints: run.hints } : { mode: "training", rank: run.rank, date: run.date, order: run.order, later: [...run.later], mends: run.mends }), t: run.t, began: run.began, results: run.results, sheet: sheet && packSheet(sheet), made, folded, fires });
 const packJob = j => JSON.stringify({ v: 1, mode: "inspection", rank: j.rank, seed: j.seed, pay: j.pay, t: j.t, began: j.began, results: j.results, tried: j.tried });
 function readRound(text) {
   const must = ok => { if (!ok) throw Error("damaged"); }, num = (v, lo, hi) => { must(typeof v === "number" && v >= lo && v <= hi); return v; };
@@ -1932,9 +1978,10 @@ function readRound(text) {
       if (run.over || !raw.sheet) return { mode: "trail", left: raw.left === true, run, folded, made: [], sheet: null };
       const z = run.now;
       // Fold the same boxes again, to be sure that each could be made from what was up by then.
-      for (const q of raw.folded) { const { cells } = bedAfter(z, folded), net = netId(new Set(q)); must(q.length === 6 && new Set(q).size === 6 && q.every(k => cells.has(k)) && net >= 0 && q.every(lightOn(z, folded)) && !boxFault(carried(z, trainOf(z) ? movesAfter(z, folded) : 0), q) && ruleAllows(z.rule, folded.map(b => netId(new Set(b))), net)); folded.push(q); }
+      const fires = z.fire ? [z.fire] : undefined, now = () => fires ? { ...z, hot: fires[folded.length] } : carried(z, trainOf(z) ? movesAfter(z, folded) : 0);
+      for (const q of raw.folded) { const { cells } = bedAfter(z, folded), net = netId(new Set(q)); must(q.length === 6 && new Set(q).size === 6 && q.every(k => cells.has(k)) && net >= 0 && q.every(lightOn(z, folded)) && !boxFault(now(), q) && ruleAllows(z.rule, folded.map(b => netId(new Set(b))), net)); folded.push(q); if (fires) fires.push(burnt(z, fires[folded.length - 1], (raw.fires || [])[folded.length], bedAfter(z, folded).cells, must)); }
       const s = bedAfter(z, folded); for (const e of raw.sheet ? raw.sheet.cuts : []) { const [a, b] = e.split("|"); if (s.joined(a, b) && edgeKey(a, b) === e && !s.pinned(a, b)) s.cuts.add(e); }
-      return { mode: "trail", left: raw.left === true, run, folded, made: folded.map(q => netId(new Set(q))), sheet: colored(raw.sheet, s) };
+      return { mode: "trail", left: raw.left === true, run, folded, fires, made: folded.map(q => netId(new Set(q))), sheet: colored(raw.sheet, s) };
     }
     must(raw.mode === "training" && Number.isInteger(num(raw.rank, 0, RANKS)));
     const run = new RankRun(raw.rank, raw.rank ? 0 : num(raw.date, 1, 1e5));
@@ -1948,6 +1995,10 @@ function readRound(text) {
     }
     return { mode: "training", run, ...readPuzzle(raw, run.puzzles[run.at], paper, must) };
   } catch { return null; }
+}
+// What burned after a box, from a saved round: all that burned before it and is still there, and at most the squares beside that.
+function burnt(z, was, hot, cells, must) {
+  must(Array.isArray(hot) && new Set(hot).size === hot.length && hot.every(k => cells.has(k) && (was.includes(k) || !(z.wet || []).includes(k) && nbrs(k).some(b => was.includes(b)))) && was.every(k => !cells.has(k) || hot.includes(k))); return hot;
 }
 // The paper left of a puzzle, which must be part of that puzzle's own sheet.
 function readPuzzle(raw, puzzle, paper, must) {
@@ -2110,7 +2161,7 @@ const GOALS = [
   ["Score 100 in any Workshop rank", s => +(bestOf(s.training, t => t.best) === 100), 1],            // Painter: a perfect piece
   ["Finish the Paper Garden", s => +worldDone(s, 0), 1],                                             // Gardener
   ["Solve 5 Daily Sheets with no hints", s => s.daily.top === 100 ? 5 : s.daily.clean, 5],            // Wizard: at puzzles. When the sheet had a clock, it took a perfect score
-  ["Collect 15 bombs", s => s.tally.bombs, 15], ["Finish Pirate Cove", s => +worldDone(s, 1), 1],        // Firefighter, Pirate
+  ["Finish Ember Mountain", s => +worldDone(s, 5), 1], ["Finish Pirate Cove", s => +worldDone(s, 1), 1],        // Firefighter, Pirate
   ["Reach an 8 times chain", s => +(s.tally.chain >= 3), 1], ["Reach a 16 times chain", s => +(s.tally.chain >= 4), 1],      // Racing Driver, Astronaut
   ["Finish Midnight Manor", s => +worldDone(s, 3), 1],                                               // Detective
   ["Finish the Ninja Temple", s => +worldDone(s, 4), 1],                                             // Ninja: earned in their world
@@ -2802,8 +2853,10 @@ const WALLS = {
   panel: [96, 64, (x, y) => { if (!x || !y) return -22; if (x === 1 || y === 1) return 9; for (const a of [6, 89]) for (const b of [6, 57]) if (x >= a && x < a + 2 && y >= b && y < b + 2) return x === a && y === b ? -12 : -28; return y > 60 ? -9 : -4; }],
   tiles: [24, 24, (x, y) => !x || !y ? -20 : x === 1 || y === 1 ? 12 : x + y > 40 && x + y < 43 ? 9 : 0],
   lawn: [120, 120, (x, y) => { for (const [a, b, c] of [[14, 20, "#ffffff"], [71, 9, "#ffe15a"], [98, 52, "#ff9ac0"], [40, 66, "#ffe15a"], [22, 101, "#ff9ac0"], [83, 95, "#ffffff"], [109, 111, "#ffffff"]]) { const d = Math.abs(x - a) + Math.abs(y - b); if (!d) return c === "#ffe15a" ? "#f09a2e" : "#ffd23c"; if (d === 1) return c; if (x === a && y > b && y < b + 5) return -46; } const i = Math.floor(x / 10), j = Math.floor(y / 10), u = x % 10, v = y % 10, k = (i * 7 + j * 5 + i * j) % 9; return k < 3 && (u === 3 + k && v > 3 && v < 7 || u === 5 + k && v > 4 && v < 7) ? -22 : (x + y) % 60 < 30 ? 7 : 0; }],
-  shoji: [64, 96, (x, y) => y < 8 ? -58 : y < 10 ? -76 : x < 4 ? -52 : x < 6 ? -70 : x % 20 === 14 || y % 22 === 20 ? -30 : 0],
-  damask: [48, 64, (x, y) => { const a = Math.abs((x + 24) % 48 - 24), v = (y + (x >= 24 ? 0 : 0)) % 64, one = (dx, dy) => { const d = dx + Math.abs(dy); return d < 3 ? 14 : d > 6 && d < 9 ? 9 : dx < 2 && Math.abs(dy) < 14 ? 9 : 0; }, m = one(a, v - 16) || one(24 - a, v - 48); return x % 24 === 12 ? -6 : m; }],
+  // Sand raked in straight lines, and a floor of stone tiles set cornerwise. Both lie flat, at the same slope as the sheet.
+  raked: [96, 72, (x, y) => { const v = (3 * x + 4 * y) % 48, n = (x * 7 + y * 13 + (x >> 2) * 5) % 53; return v < 5 ? -17 : v < 11 ? 10 : v > 43 ? -6 : n < 2 ? -8 : 0; }],
+  marble: [128, 96, (x, y) => { const a = 3 * x + 4 * y, b = 3 * x - 4 * y + 384, i = Math.floor(a / 96), j = Math.floor(b / 96), u = a % 96, v = b % 96; if (u < 4 || v < 4) return -20; if (u < 9 || v > 90) return 11; const vein = Math.abs((u * 2 + v * 3 + i * 40) % 160 - 60 - 10 * Math.sin(v / 13)) < 3 ? 6 : 0; return ((i + j) % 2 ? -11 : 4) + vein; }],
+  basalt: [128, 96, (x, y) => { const a = 3 * x + 4 * y + 6 * Math.sin((3 * x - 4 * y) * Math.PI / 96), b = 3 * x - 4 * y + 384, row = Math.floor(a / 48), v = ((a % 48) + 48) % 48, u = (b + row * 36) % 96, d = (x * 11 + y * 17 + (x >> 3) * 3) % 211; if (v < 4 || u < 4) return (x >> 4) * 5 % 7 + (y >> 3) % 5 === 3 ? "#ff9a52" : -26; if (v < 8) return 9; return d === 7 ? "#ffb060" : ((row * 5 + Math.floor((b + row * 36) / 96) * 3) % 4 - 1) * 5; }],
   yard: [96, 96, (x, y) => { const d = (x * 5 + y * 11 + (x >> 3) * 7 + (y >> 2) * 3) % 89; if (y % 48 === 20 && x % 96 < 60 && x % 6 < 4) return -11; return d < 2 ? -20 : d < 4 ? 14 : (Math.sin((x + 2 * y) / 96 * 2 * Math.PI) + Math.sin(y / 48 * 2 * Math.PI)) * 3 | 0; }],
   waves: [160, 96, (x, y) => { for (const [a, b, l] of [[12, 10, 15], [92, 22, 19], [48, 40, 13], [124, 54, 17], [16, 66, 19], [76, 80, 15]]) { const u = x - a, v = y - b; if (u >= 0 && u < l && v === [1, 0, 0, 1, 1][Math.floor(u / l * 5)]) return "#8fdcec"; if (u >= 3 && u < l + 2 && v === [3, 2, 2, 3, 3][Math.floor((u - 3) / l * 5)]) return -16; } return (x * 3 + y * 7 + (x >> 4) * 5) % 97 < 2 ? 12 : 0; }],
   plan: [60, 60, (x, y) => !x || !y ? -34 : x % 12 && y % 12 ? 0 : -14]
@@ -3019,6 +3072,12 @@ const ART = {
   job_star: ".....#...../.....#...../....###..../....###..../..###.###../###.....###/..###.###../....###..../....###..../.....#...../.....#.....",
   job_scroll: ".#########./###########/.#.......#./.#.##.##.#./.#.......#./.#.#####.#./.#.......#./.#.##.##.#./.#.......#./###########/.#########.",
   job_bamboo: "..###..##../..###.####./..###.###../.......##../..###....../..###..###./..###.####./..###.##.../.........../..###....../..###......",
+  job_fire: ".....#...../....##...../...###..#../...###.##../..########./.##########/.####.#####/.###...####/.###...###./..###.###../...#####...",
+  job_wet: ".....#...../....###..../....###..../...#####.../..#######../..#.#####../.##.######./.##.######./..#..####../..#######../....###....",
+  job_hydrant: "....###..../...#####.../..#######../...#####.../..#######../####.#.####/####...####/..##.#.##../...#####.../...#####.../..#######..",
+  job_hose: ".........../..#####..../.#######.../##.....##../##.###.##../##.#.#.##../##.###.##../##.....##../.#########./..#######.#/...........",
+  job_helmet: "...#####.../..#######../.####.####./.###...###./.###...###./.####.####./.#########./.#########./###########/###########/...........",
+  job_gauge: "...#####.../..#.....#../.#...#...#./#.......#.#/#......#..#/#.....#...#/#....##...#/.#.......#./..#.....#../...#####.../....###....",
   job_bell: "....###..../....#.#..../...#####.../..#######../..#######../..#######../..#######../.#########./.#########./###########/....###....",
   job_candle: ".....#...../....##...../....###..../....###..../.....#...../...#####.../...#####.../...#####.../...#####.../.#########./..#######..",
   job_print: "...#####.../..#.....#../.#..###..#./.#.#...#.#./#..#.#.#.#./#.#..#.#.#./#.#.##.#.#./..#.#..#.#./.#..#.#..#./...#..#.#../..#..#.....",
@@ -3222,6 +3281,8 @@ function hiss(out, at, len, vol, freq, kind = "bandpass", to = freq) {
 const pitch = n => 220 * 2 ** (n / 12);
 const SOUNDS = {
   cut: (o, t) => { hiss(o, t, 0.05, 0.5, 5200, "highpass"); hiss(o, t + 0.045, 0.04, 0.35, 3200); },
+  flare: (o, t) => { hiss(o, t + 0.12, 0.42, 0.26, 420, "bandpass", 2600); hiss(o, t + 0.3, 0.05, 0.12, 5200, "highpass"); hiss(o, t + 0.44, 0.04, 0.1, 5600, "highpass"); note(o, 110, t + 0.12, 0.3, "sine", 0.16, 220); },
+  douse: (o, t) => hiss(o, t, 0.5, 0.2, 6500, "bandpass", 2200),
   slice: (o, t) => { hiss(o, t, 0.13, 0.34, 7000, "bandpass", 2200); note(o, 2600, t + 0.05, 0.16, "triangle", 0.07, 3100); },
   mend: (o, t) => { note(o, 520, t, 0.07, "triangle", 0.3, 780); hiss(o, t, 0.06, 0.12, 1800); },
   fold: (o, t, n = 0) => { note(o, pitch(5 + n * 4), t, 0.11, "triangle", 0.4, pitch(7 + n * 4)); hiss(o, t, 0.06, 0.18, 1200); },
@@ -3365,7 +3426,13 @@ const WORLD_SONGS = [
     lead: ["7...8.9.b.......c...b.9.7.......b...c.b.9...8...b.....8.........", "c...b.c.e.......b...9.b.7.......8...9.8.7...8...b...c.b.b.......", "7.8.9...b.b.c...c.b.9...7.7.8...7.8.9...b.9.8...b.8.b.c.b......."] },
   // The Shadow Master: big drums, and a chase over the rooftops
   { bpm: 156, root: -4, scale: MINOR, chords: [0, 0, 5, 4], alt: [5, 1, 0, 4], order: [0, 0, 1, 2, 1, null], kick: "x..x..x.x.x.x...", snare: "....x.......x.xx", hat: "..x...x...x...x.", bass: "0.0.0.7.0.0.4.7.", arp: "7b8b7b9b7b8b7bcb", pick: "pluck", voice: "reed", rest: ["swish", "x...x...x.x.x.x."],
-    lead: ["7.7.8.9.b...9...e...c.b.9.8.7...c.c.b.9.c...e...b.b.8.b.b.......", "e...c.e.c.b.9...8...b.8.b.c.b...e...c.b.9.b.7...8.9.b.c.b.......", "7.b.7.b.8.9.b...7.b.7.b.c.b.9...c.7.c.7.9.b.c...b.8.b.8.b......."] }
+    lead: ["7.7.8.9.b...9...e...c.b.9.8.7...c.c.b.9.c...e...b.b.8.b.b.......", "e...c.e.c.b.9...8...b.8.b.c.b...e...c.b.9.b.7...8.9.b.c.b.......", "7.b.7.b.8.9.b...7.b.7.b.c.b.9...c.7.c.7.9.b.c...b.8.b.8.b......."] },
+  // Ember Mountain: a steady march for the fire crew, with a bell answering
+  { bpm: 116, root: 0, scale: MAJOR, chords: [0, 5, 3, 4], alt: [3, 4, 5, 1], order: [0, 1, 0, 2, 1, null], kick: "x.......x..x....", snare: "....x.......x...", rim: "..x...x...x...xx", bass: "0..0..4.0..0.4..", arp: "4.7.9.7.4.7.b.7.", pick: "pluck", voice: "reed", rest: ["tick", "x...x.x.x...x.x.x...x.x.x.x.x..."],
+    lead: ["7..79.b...b...9.7..79.c.......b.a..ac.e...c...a.b..b9.8.........", "a.c.e...e.d.c...b.d.f...e.d.b...c.b.a...9.a.c...b...8...b.......", "b.b.b.9.7...9...c.c.c.b.9...b...a.a.a.c.e...c...d.c.b.9.b......."] },
+  // The Sleeping Dragon: it stirs, and then it wakes
+  { bpm: 148, root: -5, scale: MINOR, chords: [0, 0, 3, 4], alt: [5, 6, 0, 4], order: [0, 0, 1, 2, 1, null], kick: "x...x.x.x...x.x.", snare: "....x..x....x.x.", hat: "x.x.x.x.x.x.x.x.", bass: "0.00.0.40.00.4.7", arp: "7.b.e.b.7.b.f.b.", pick: "pluck", voice: "reed", rest: ["press", "x.......x...x...x.......x.x.x..."],
+    lead: ["7...7.8.9...7...b...b.a.9.......a...a.b.c...a...b...9...8.......", "c..c..e.d.c.b...d..d..f.e.d.....c.b.9...b.c.e...d.c.b...8.......", "e.e...c.b...9...e.e...f.e...c...a.c.e...c.a.9...b.d.b.8.b......."] }
 ];
 // Sounds of the rooms, kept in time with the music.
 const ROOM = {
@@ -3483,7 +3550,7 @@ class FoldView {
     return busy;
   }
 }
-const pinned = () => `The ${game.shift ? "bomb" : game.puzzle && { pot: "flowerpot", anchor: "anchor", coal: "coal sack", owl: "stone owl", bell: "temple bell" }[game.puzzle.skin] || "paperweight"} holds its square down. Finish the box on that square.`;
+const pinned = () => `The ${game.shift ? "bomb" : game.puzzle && { pot: "flowerpot", anchor: "anchor", coal: "coal sack", owl: "stone owl", bell: "temple bell", hydrant: "hydrant" }[game.puzzle.skin] || "paperweight"} holds its square down. Finish the box on that square.`;
 const foldOf = c => folds.find(f => f.fold.all.has(c));
 function complete(f) {
   const no = game.refuse && game.refuse(netId(f.fold.all), [...f.fold.all]);
@@ -3832,6 +3899,15 @@ const CARRIERS = {
     limbs(at, [[-0.2, -0.24, 0, 0.18, 0.18, 0.34, "#262a38"], [-0.2, 0.08, 0, 0.18, 0.18, 0.34, "#262a38"], [-0.28, -0.3, 0.3, 0.5, 0.62, 0.56, "#2f3444"], [-0.29, -0.31, 0.46, 0.53, 0.64, 0.12, "#c9302a"], [-0.28, -0.3, 0.86, 0.5, 0.62, 0.5, "#2f3444"], [0.22, -0.24, 1.06, 0.02, 0.5, 0.16, "#f3c49a"], [0.24, -0.16, 1.08, 0.02, 0.1, 0.12, INK], [0.24, 0.08, 1.08, 0.02, 0.1, 0.12, INK], [-0.1, -0.46, 0.7, 0.16, 0.16, 1.5, "#2f3444"], [-0.1, 0.34, 0.7, 0.16, 0.16, 1.5, "#2f3444"],
       [-1.05, -0.95, 2.2 + s, 1.25, 1.9, 0.08, "#6a4ab8"], [-1.05, -0.95, 2.28 + s, 0.22, 1.9, 0.02, "#ffc93c"], [-0.02, -0.95, 2.28 + s, 0.22, 1.9, 0.02, "#ffc93c"], [-0.6, -0.6, 2.28 + s, 0.34, 0.4, 0.02, "#ffffff"], [-0.6, 0.2, 2.28 + s, 0.34, 0.4, 0.02, "#ffffff"], [-0.42, -0.45, 2.3 + s, 0.16, 0.16, 0.02, INK], [-0.42, 0.35, 2.3 + s, 0.16, 0.16, 0.02, INK]]);
   } },
+  // The rescue helicopter, and the dragon itself, awake after all and glad to help.
+  chopper: { ms: 1450, beat: 34, draw(at, flap) {
+    const a = 0.15 + 0.85 * Math.abs(flap), b = 1.15 - a; limbs(at, [[-1.5, -0.1, 0.62, 1, 0.2, 0.2, "#d8322a"], [-1.62, -0.08, 0.6, 0.2, 0.16, 0.56, "#ffc93c"], [-0.5, -0.42, 0.06, 1, 0.06, 0.06, "#c6d0da"], [-0.5, 0.36, 0.06, 1, 0.06, 0.06, "#c6d0da"], [-0.5, -0.4, 0.24, 0.9, 0.8, 0.72, "#d8322a"], [0.4, -0.34, 0.34, 0.3, 0.68, 0.52, "#8fd4f4"], [-0.4, 0.4, 0.4, 0.6, 0.02, 0.14, "#ffffff"], [0, 0.4, 0.58, 0.32, 0.02, 0.3, "#8fd4f4"], [-0.12, -0.08, 0.96, 0.16, 0.16, 0.2, "#4a4f5a"], [-0.04 - 1.35 * a, -0.05, 1.16, 2.7 * a, 0.1, 0.05, "#4a4f5a"], [-0.09, -1.35 * b, 1.16, 0.1, 2.7 * b, 0.05, "#4a4f5a"]]);
+  } },
+  dragon: { ms: 1500, beat: 110, draw(at, flap) {
+    wing(-0.26, -1, ["#c23a4a", INK], flap, 0.95, 1.7);
+    limbs(at, [[-1.6, -0.09, 0.4, 0.4, 0.18, 0.16, "#ffc93c"], [-1.24, -0.14, 0.36, 0.8, 0.28, 0.26, "#d8453a"], [-0.2, -0.24, 0, 0.14, 0.14, 0.3, "#b8342e"], [-0.2, 0.1, 0, 0.14, 0.14, 0.3, "#b8342e"], [-0.55, -0.34, 0.24, 0.85, 0.68, 0.6, "#d8453a"], [-0.35, -0.08, 0.84, 0.16, 0.16, 0.18, "#ffc93c"], [0, -0.08, 0.84, 0.16, 0.16, 0.18, "#ffc93c"], [0.2, -0.3, 0.6, 0.56, 0.6, 0.56, "#e8604a"], [0.74, -0.24, 0.6, 0.34, 0.48, 0.3, "#ffc97a"], [1.08, -0.16, 0.76, 0.02, 0.08, 0.08, INK], [1.08, 0.08, 0.76, 0.02, 0.08, 0.08, INK], [0.76, -0.24, 0.94, 0.02, 0.12, 0.14, "#ffffff"], [0.76, 0.12, 0.94, 0.02, 0.12, 0.14, "#ffffff"], [0.78, -0.2, 0.94, 0.02, 0.06, 0.1, INK], [0.78, 0.14, 0.94, 0.02, 0.06, 0.1, INK], [0.24, -0.28, 1.16, 0.14, 0.14, 0.26, "#fff3dc"], [0.24, 0.14, 1.16, 0.14, 0.14, 0.26, "#fff3dc"]]);
+    wing(0.26, 1, ["#ff8a5a", INK], flap, 0.95, 1.7);
+  } },
   // An arm out of the sea behind the sandbank. It takes the box back under with it.
   kraken: { ms: 1300, arm: true }
 };
@@ -3916,6 +3992,8 @@ const TWISTS = {
   turn: ["job_table", "Turntables", "After every box, a turntable goes a quarter of the way round."],
   lantern: ["job_lantern", "By Lantern Light", `Fold boxes only where it is light. The lantern lights ${LIGHT} steps, then moves to where each box was.`],
   blade: ["job_blade", "One Clean Slice", "Every slice runs straight on until it meets a gap, an edge or an earlier cut. There's no mending."],
+  fire: ["job_fire", "Spreading Fire", `Fire spreads after every box. A cut stops it. No box can hold more than ${SMOTHER} burning squares.`, `That box has more than ${SMOTHER} burning squares. Cut the fire off sooner.`],
+  wet: ["job_wet", "Wet Squares", "A wet square never burns, and fire can't get past it."],
   candles: ["job_candle", "Candles", `A candle lights ${LIGHT} steps around it, until it goes into a box.`],
   signals: ["job_signal", "Red Lights", "Fold a box with a red light on it and nothing moves that time."],
   bulbs: ["job_bulb", "Bulbs", "A square with a flower on it grows back once after you use it."],
@@ -3938,17 +4016,17 @@ const ruleWords = rule => !rule ? "" : rule.kind === "unlike" ? "Every box has t
 // Every rule is explained before it counts: its icon and name, pictures of what is right and what isn't, and a sentence.
 // `sample` draws a few squares. A letter is a square's color, and `marks` puts things on squares: { "x,y": "heart" }, or a price.
 const FILLS = { o: "#fbf6e8", p: "#f088bd", c: "#58b4e8", r: "#e0322b", b: "#2f6df0", y: "#f7d22e", g: "#2fa35a", s: "#b9b4c4", k: "#c79a63", G: "#ffc81e", e: "#c08a58", w: "#58cfe0", l: "#ff7a2e", x: "#e8506a", n: "#7a78a8" };
-function sample(text, { marks = {}, tape = [], cut = [], pencil = false, rope = false, link = false, web = false, bamboo = false } = {}) {
+function sample(text, { marks = {}, tape = [], cut = [], pencil = false, rope = false, link = false, web = false, bamboo = false, hose = false } = {}) {
   const rows = text.split("/"), S = 14, W = Math.max(...rows.map(r => r.length)) * S + 2, H = rows.length * S + 2, line = "#1b1819", out = [];
   rows.forEach((r, y) => [...r].forEach((q, x) => { if (q === "h") return out.push(`<rect x="${x * S + 1}" y="${y * S + 1}" width="${S}" height="${S}" fill="${FILLS.p}" stroke="${line}" stroke-width="2"/><path fill="${FILLS.c}" d="M${x * S + 2} ${y * S + 2}h${S - 2}v${S - 2}z"/>`); if (q !== ".") out.push(`<rect x="${x * S + 1}" y="${y * S + 1}" width="${S}" height="${S}" fill="${q === "d" ? "#fff" : FILLS[q]}" stroke="${line}" stroke-width="2"${q === "d" ? ' stroke-dasharray="3 3"' : ""}/>`); }));
   for (const at in marks) {
     const [x, y] = xy(at), what = marks[at], put = (rows, colour, w = 9) => `<path transform="translate(${x * S + 8 - Math.floor(w / 2)} ${y * S + 8 - Math.floor(rows.length / 2)})" fill="${colour}" d="${squares(rows, "#")}"/>`;
-    const toon = { bulb: "tulip", lily: "lily", bee: "bee", pot: "pot", ring: "ring", chest: "chest", anchor: "anchor", lamp: "lamp", case: "case", coal: "coal", lantern: "lantern", candle: "candle", print: "print", owl: "owl", star: "star", bell: "bell" }[what]; if (toon) { const [, rows, dyes] = STICKERS[toon]; out.push(...Object.keys(dyes).map(c => `<path transform="translate(${x * S + 4} ${y * S + 4})" fill="${dyes[c]}" d="${squares(rows, c)}"/>`)); continue; }
+    const toon = { bulb: "tulip", lily: "lily", bee: "bee", pot: "pot", ring: "ring", chest: "chest", anchor: "anchor", lamp: "lamp", case: "case", coal: "coal", lantern: "lantern", candle: "candle", print: "print", owl: "owl", star: "star", bell: "bell", fire: "fire", wet: "wet", hydrant: "hydrant", helmet: "helmet" }[what]; if (toon) { const [, rows, dyes] = STICKERS[toon]; out.push(...Object.keys(dyes).map(c => `<path transform="translate(${x * S + 4} ${y * S + 4})" fill="${dyes[c]}" d="${squares(rows, c)}"/>`)); continue; }
     out.push(what === "heart" ? put(STICKERS.seals[1], STICKERS.seals[0]) : what === "dot" ? put(STICKERS.dots[1], STICKERS.dots[0]) : what === "weight" ? put(["...###...", "...#.#...", "...###...", "..#####..", ".#######.", ".#######.", "#########", "#########"], "#37414b") : `<text x="${x * S + 8}" y="${y * S + 12}" text-anchor="middle">${what}</text>`);
   }
   const edge = ([a, b], thick, long, colour) => { const [x, y] = xy(a), [X, Y] = xy(b), mx = (x + X + 1) * S / 2 + 1, my = (y + Y + 1) * S / 2 + 1, w = x !== X ? thick : long, h = x !== X ? long : thick; return `<rect x="${mx - w / 2}" y="${my - h / 2}" width="${w}" height="${h}" fill="${colour}"/>`; };
   if (pencil) for (const [a, b] of tape) { const [x, y] = xy(a), [X] = xy(b), side = X !== x; out.push(`<g transform="translate(${(x + X + 1) * S / 2 + 1} ${(y + xy(b)[1] + 1) * S / 2 + 1})${side ? "" : " rotate(90)"}"><path fill="${line}" d="M-8-3h13v1h2v1h1v2h-1v1h-2v1h-13z"/><path fill="#ff8fa8" d="M-7-2h2v4h-2z"/><path fill="#ffc62e" d="M-5-2h9v4h-9z"/><path fill="#f6dcae" d="M4-2h1v1h1v2h-1v1h-1z"/></g>`); }
-  else for (const e of tape) out.push(edge(e, 12, 8, line), edge(e, 10, 6, rope ? "#b9803e" : web ? "#e8e4f6" : bamboo ? "#7fb84a" : "#d9b56a"), ...(rope ? [edge(e, 6, 6, "#e6c88f"), edge(e, 2, 6, "#b9803e")] : link ? [edge(e, 12, 4, "#4a5563"), edge(e, 4, 8, "#e0a820")] : web ? [edge(e, 2, 8, "#6a6488"), edge(e, 12, 2, "#6a6488")] : bamboo ? [edge(e, 2, 6, "#4f8a2c")] : []));
+  else for (const e of tape) out.push(edge(e, 12, 8, line), edge(e, 10, 6, rope ? "#b9803e" : web ? "#e8e4f6" : bamboo ? "#7fb84a" : hose ? "#f2e6c8" : "#d9b56a"), ...(rope ? [edge(e, 6, 6, "#e6c88f"), edge(e, 2, 6, "#b9803e")] : link ? [edge(e, 12, 4, "#4a5563"), edge(e, 4, 8, "#e0a820")] : web ? [edge(e, 2, 8, "#6a6488"), edge(e, 12, 2, "#6a6488")] : bamboo ? [edge(e, 2, 6, "#4f8a2c")] : hose ? [edge(e, 8, 2, "#d8322a")] : []));
   for (const e of cut) out.push(edge(e, 4, S + 2, "#ff5a2c"));
   return `<svg class="eg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" aria-hidden="true">${out.join("")}</svg>`;
 }
@@ -3977,6 +4055,8 @@ const EGS = {
   turn: () => [["", sample("oooo/opco/oyyo/oooo"), "At the Start"], ["yes", sample("oooo/oypo/oyco/oooo"), "1 Box Later"]],
   lantern: () => [["", sample("ooonn/oooon/ooonn", { marks: { "0,1": "lantern" } }), "At the Start"], ["yes", sample("o.ooo/....o/o.ooo", { marks: { "1,1": "lantern" } }), "1 Box Later"]],
   blade: () => [["", sample("oooo/oooo/oooo", { cut: [["0,0", "0,1"], ["1,0", "1,1"], ["2,0", "2,1"], ["3,0", "3,1"]] }), "Runs Right On"], ["yes", sample("oooo/oooo/oooo", { cut: [["0,0", "0,1"], ["1,0", "1,1"], ["1,0", "2,0"], ["1,1", "2,1"], ["1,2", "2,2"]] }), "Stops at a Cut"]],
+  fire: () => [["", sample("ooo/ooo", { marks: { "0,0": "fire" }, cut: [["1,0", "2,0"], ["1,1", "2,1"]] }), "At the Start"], ["", sample("ooo/ooo", { marks: { "0,0": "fire", "1,0": "fire", "0,1": "fire" }, cut: [["1,0", "2,0"], ["1,1", "2,1"]] }), "1 Box Later"], ["no", sample(CROSS, { marks: { "1,0": "fire", "0,1": "fire", "1,1": "fire", "2,1": "fire" } }), "Too Many"]],
+  wet: () => [["", sample("oooo", { marks: { "0,0": "fire", "2,0": "wet" } }), "At the Start"], ["yes", sample("oooo", { marks: { "0,0": "fire", "1,0": "fire", "2,0": "wet" } }), "It Stops Here"]],
   candles: () => [["yes", sample("nooooon/ooooooo/nooooon", { marks: { "3,1": "candle" } }), "Lit"], ["no", sample("nnn.nnn/nn....n/nnn.nnn"), "Gone With Its Box"]],
   signals: () => [["", sample(CROSS, { marks: { "1,1": "lamp" } }), "Fold This"], ["yes", sample("ooo./ooo./ooo.", { marks: { "0,1": ">", "1,1": ">", "2,1": ">" } }), "Nothing Moves"]],
   ebb: () => [["", sample("ooow/ooww/ooo.", { marks: { "3,0": 1, "2,1": 1, "3,1": 2 } }), "At the Start"], ["yes", sample("oooo/ooow/ooo.", { marks: { "3,1": 1 } }), "1 Box Later"]],
@@ -4005,7 +4085,7 @@ const lawOf = (k, z) => ({ ...(z && z.rule && ["ban", "need", "same"].includes(k
 const checkLaw = kind => ({ icon: INSPECT_KINDS[kind][0], name: INSPECT_KINDS[kind][1], words: INSPECT_KINDS[kind][2], egs: EGS[kind] ? EGS[kind]() : [] });
 // The reminder while playing: the rules in full, or just their names when there are many.
 const tellAll = laws => laws.map(q => laws.length > 2 ? `${q.name}.` : q.words).filter(Boolean).join(" ");
-const lawHead = q => `<b class="law">${icon(q.icon)}${q.name}</b>`, lawCard = (q, many) => many > 2 ? `<div class="rule line">${icon(q.icon)}<p>${q.words}</p></div>` : `<div class="rule">${lawHead(q)}${q.egs.length ? `<div class="egs">${(many < 2 ? q.egs : q.icon === lawOf("spare").icon ? q.egs.slice(-1) : ["job_rails", "job_shuttle", "job_table", "job_lantern"].includes(q.icon) ? q.egs.slice(1, 2) : q.egs.slice(0, 1)).map(([look, pic, text]) => `<figure class="${look}"><span>${pic}</span><figcaption>${text}</figcaption></figure>`).join("")}</div>` : ""}<p>${q.words}</p></div>`;
+const lawHead = q => `<b class="law">${icon(q.icon)}${q.name}</b>`, lawCard = (q, many) => many > 2 ? `<div class="rule line">${icon(q.icon)}<p>${q.words}</p></div>` : `<div class="rule">${lawHead(q)}${q.egs.length ? `<div class="egs">${(many < 2 ? q.egs : q.icon === lawOf("spare").icon ? q.egs.slice(-1) : ["job_rails", "job_shuttle", "job_table", "job_lantern", "job_fire", "job_wet"].includes(q.icon) ? q.egs.slice(1, 2) : q.egs.slice(0, 1)).map(([look, pic, text]) => `<figure class="${look}"><span>${pic}</span><figcaption>${text}</figcaption></figure>`).join("")}</div>` : ""}<p>${q.words}</p></div>`;
 // All of the rules for what comes next, over the play field, with the clock stopped until it has been read. `facts` are the smaller things below.
 function brief(title, laws, facts, buttons) {
   title = title || "The Rule";
@@ -4190,7 +4270,7 @@ class SheetGame extends TrainingGame {
     const { back, run } = this;
     this.between = false; this.puzzle = run.now; base = "cut"; this.back = null; this.before = null;
     this.reset(); showTool();
-    if (back && back.sheet) { this.folded = back.folded; setSheet(back.sheet, extent); if (sheet.tints) tint = new Map(sheet.tints.map(([k, n]) => [k, n % PAPERS.length])); sheet.tape = new Set(this.puzzle.tape); this.made = back.made; this.marks = []; this.looks = []; this.past = []; this.settle(); }
+    if (back && back.sheet) { this.folded = back.folded; if (back.fires) this.fires = back.fires; setSheet(back.sheet, extent); if (sheet.tints) tint = new Map(sheet.tints.map(([k, n]) => [k, n % PAPERS.length])); sheet.tape = new Set(this.puzzle.tape); this.made = back.made; this.marks = []; this.looks = []; this.past = []; this.settle(); }
     const fresh = this.laws.filter(q => !this.met.has(q.name)); for (const z of run.puzzles.slice(0, run.at + 1)) for (const q of this.lawsOf(z)) this.met.add(q.name);
     if (!back && fresh.length) brief(run.at ? fresh.length > 1 ? "New Rules" : "New Rule" : this.title.split("<")[0], run.at ? fresh : this.laws, run.at ? [] : this.facts, run.at ? [["Go", resume]] : [["Start", resume], ["Back", () => this.quit()]]);
     else if (!back && run.at) this.arrive();
@@ -4290,7 +4370,7 @@ class SheetGame extends TrainingGame {
     this.answer = rest.map(q => q.cells);
     this.settle();
     const open = q => q.cells.reduce((n, k) => n + nbrs(k).filter(b => !q.cells.includes(b) && sheet.cells.has(b)).length, 0);
-    const { rule } = this.puzzle, next = trainOf(this.puzzle) || darkIn(this.puzzle) || this.puzzle.blade ? rest.slice(0, 1) : rule && rule.kind === "order" ? rest.filter(q => q.net === rule.nets[this.made.length]) : rest.filter(q => q.cells.every(k => sheet.cells.has(k)));
+    const { rule } = this.puzzle, next = trainOf(this.puzzle) || darkIn(this.puzzle) || this.puzzle.blade || this.puzzle.fire ? rest.slice(0, 1) : rule && rule.kind === "order" ? rest.filter(q => q.net === rule.nets[this.made.length]) : rest.filter(q => q.cells.every(k => sheet.cells.has(k)));
     this.guide = [...next].sort((a, b) => open(a) - open(b))[0].cells; this.moved = moved;       // the easiest to cut free
     for (const k of this.guide) for (const b of nbrs(k)) if (this.guide.includes(b)) sheet.mend(k, b);
     this.steps = []; scrap = null; base = "cut"; showTool(); say(); redraw();
@@ -4362,41 +4442,59 @@ const SKINS = {
   scroll: { tags: ["job_scroll", "Count the Scrolls", `The scroll numbers on every box have to add up to ${CONFIG.tagTotal}.`, `The scrolls on that box don't come to ${CONFIG.tagTotal}.`, () => [["yes", sample(CROSS, { marks: { "0,1": 4, "2,1": 6 } }), "4 + 6 = 10"], ["no", sample(CROSS, { marks: { "0,1": 4, "1,0": 3 } }), "Only 7"]]] },
   bamboo: { tape: ["job_bamboo", "Bamboo Ties", "No blade cuts bamboo. A slice stops when it gets to one.", "Squares joined by bamboo have to go in the same box.", () => [["yes", sample(CROSS, { tape: [["1,1", "2,1"]], bamboo: true }), "Kept Whole"], ["no", sample("ooo/.oo", { tape: [["1,0", "2,0"]], cut: [["1,0", "2,0"]], bamboo: true }), "Cut Bamboo"]]] },
   bell: { weights: ["job_bell", "Temple Bells", "Finish a box on the square under each temple bell, one to a box.", "", () => [["yes", sample(CROSS, { marks: { "1,1": "bell" } }), "One Each"]]] },
+  hydrant: { weights: ["job_hydrant", "Fire Hydrants", "Finish a box on the square under each hydrant, one to a box.", "", () => [["yes", sample(CROSS, { marks: { "1,1": "hydrant" } }), "One Each"]]] },
+  hose: { tape: ["job_hose", "Fire Hoses", "Lines under a hose can't be cut.", "Squares joined by a hose have to go in the same box.", () => [["yes", sample(CROSS, { tape: [["1,1", "2,1"]], hose: true }), "Kept Whole"], ["no", sample("ooo/.oo", { tape: [["1,0", "2,0"]], cut: [["1,0", "2,0"]], hose: true }), "Cut Hose"]]] },
+  helmet: { seals: ["job_helmet", "One Helmet Each", "Every box needs one helmet, no more and no less.", "Every box needs exactly one helmet.", () => [["yes", sample(CROSS, { marks: { "2,1": "helmet" } }), "One Helmet"], ["no", sample(CROSS, { marks: { "1,0": "helmet", "2,1": "helmet" } }), "Two"]]] },
+  gauge: { tags: ["job_gauge", "Count the Gauges", `The gauges on every box have to add up to ${CONFIG.tagTotal}.`, `The gauges on that box don't come to ${CONFIG.tagTotal}.`, () => [["yes", sample(CROSS, { marks: { "0,1": 4, "2,1": 6 } }), "4 + 6 = 10"], ["no", sample(CROSS, { marks: { "0,1": 4, "1,0": 3 } }), "Only 7"]]] },
   pot: { weights: ["job_pot", "Flowerpots", "Finish a box on the square under each flowerpot, one to a box.", "", () => [["yes", sample(CROSS, { marks: { "1,1": "pot" } }), "One Each"]]] }
 };
 const stageLaw = (k, z) => { const s = SKINS[z.skin] && SKINS[z.skin][k]; return s ? { icon: s[0], name: s[1], words: s[2], egs: s[4]() } : lawOf(k, z); };
 const stageLaws = (w, n) => { const seen = new Map(); WORLDS[w].stages[n][1].forEach((_, i) => { const z = stagePuzzle(w, n, i); for (const k of rulesOf(z)) { const q = stageLaw(k, z); if (!seen.has(q.name)) seen.set(q.name, q); } }); return [...seen.values()]; };
 // For each world: the color of its paper from stage to stage, and what stands round the bed.
-const BEDS = [{ carriers: ["bee", "robin"],
+const BEDS = [{ carriers: ["bee", "robin"], more: ["berry", "daisy", "lady", "cabbage", "bath"],
   papers: ["#fbfaf6", "#ffe79a", "#fbfaf6", "#ffcf9e", "#fdf6e0", "#ffe27a", "#fbeaf0", "#d3e8fb", "#f0dcb8", "#f8d0e2", "#fbfaf6", "#fdf6e0"], wall: ["#b4dc8c", "lawn"], duo: [["#f58ab8", "#fbd3e4"], ["#7ecb56", "#cdeeb8"]].map(q => q.map(dye)),
   decor: () => [["can", "daisy", "tulip a"], ["snail", "tulip b", "daisy"], ["tulip a", "tulip b", "tulip c"], ["ants", "daisy", "lady"], ["frog", "crane", "tulip c"], ["hive", "daisy", "tulip b"], ["berry", "trowel", "lady"], ["pencils", "pot", "daisy"], ["boot", "pot", "mole"], ["trowel", "can", "tulip a"], ["tulip b", "lady", "daisy"], ["gnome", "tulip c", "mole"]],
-  things: () => ({ can: facing(CAN), daisy: daisy(4), "tulip a": tulip("#ff6f91", 5), "tulip b": tulip("#ffc93c", 5.4), "tulip c": tulip("#b06af0", 4.6), snail: SNAIL, ants: ANTS, lady: LADY, frog: () => [...LILY(1)().slice(0, 1), ...FROG().map(q => q.map(b => [b[0] + 0.4, b[1] + 0.4, b[2] + 0.22, ...b.slice(3)]))], crane: CRANEB("#ffffff"), hive: HIVE, berry, trowel: TROWEL, pencils: PENCILS, pot: POT, boot: BOOT, mole: MOLE, gnome: GNOME })
+  things: () => ({ can: facing(CAN), daisy: daisy(4), "tulip a": tulip("#ff6f91", 5), "tulip b": tulip("#ffc93c", 5.4), "tulip c": tulip("#b06af0", 4.6), snail: SNAIL, ants: ANTS, lady: LADY, frog: () => [...LILY(1)().slice(0, 1), ...FROG().map(q => q.map(b => [b[0] + 0.4, b[1] + 0.4, b[2] + 0.22, ...b.slice(3)]))], crane: CRANEB("#ffffff"), hive: HIVE, berry, trowel: TROWEL, pencils: PENCILS, pot: POT, boot: BOOT, mole: MOLE, gnome: GNOME, cabbage: CABBAGE(), bath: BIRDBATH })
 }, {
-  sea: true, carriers: ["parrot", "kraken"], papers: ["#fbfaf6", "#d3f0e6", "#fbfaf6", "#ffc9b4", "#fbfaf6", "#ddd6fb", "#c6e4fb", "#fbfaf6", "#fbd6e2", "#f8d0e2", "#fbfaf6", "#ffe79a"], wall: ["#3aaad2", "waves"], duo: [["#f2684e", "#fbd0c4"], ["#5aa2ee", "#d3e6fb"]].map(q => q.map(dye)),
+  sea: true, carriers: ["parrot", "kraken"], more: ["coral", "bottle", "buoy", "star"], papers: ["#fbfaf6", "#d3f0e6", "#fbfaf6", "#ffc9b4", "#fbfaf6", "#ddd6fb", "#c6e4fb", "#fbfaf6", "#fbd6e2", "#f8d0e2", "#fbfaf6", "#ffe79a"], wall: ["#3aaad2", "waves"], duo: [["#f2684e", "#fbd0c4"], ["#5aa2ee", "#d3e6fb"]].map(q => q.map(dye)),
   decor: () => [["palm", "crab", "bottle"], ["raft", "barrel", "fin"], ["boat a", "whale", "buoy"], ["dig", "crab", "bottle"], ["gold", "parrot", "barrel"], ["turtle", "star", "buoy"], ["rowboat", "barrel", "fin"], ["boat b", "whale", "buoy"], ["smoke", "rocks", "fin"], ["flag a", "flag b", "gun"], ["arm", "gold", "fin"], ["gold", "parrot", "gun"]],
   things: () => SEAFLOAT
 }, {
-  carriers: ["clockbird", "airship"], papers: ["#fbfaf6", "#d6e8fb", "#fbfaf6", "#ffe0b8", "#fdf6e0", "#d8efe0", "#e4e0f8", "#fbfaf6", "#ffe79a", "#fbeaf0", "#fbfaf6", "#d6e8fb"], wall: ["#e3b184", "yard"], duo: [["#e8705a", "#fbd6cc"], ["#4f9fc8", "#d0e8f4"]].map(q => q.map(dye)),
+  carriers: ["clockbird", "airship"], more: ["cactus", "lamp", "barrels", "gear"], papers: ["#fbfaf6", "#d6e8fb", "#fbfaf6", "#ffe0b8", "#fdf6e0", "#d8efe0", "#e4e0f8", "#fbfaf6", "#ffe79a", "#fbeaf0", "#fbfaf6", "#d6e8fb"], wall: ["#e3b184", "yard"], duo: [["#e8705a", "#fbd6cc"], ["#4f9fc8", "#d0e8f4"]].map(q => q.map(dye)),
   decor: () => [["engine a", "signal", "cactus"], ["engine b", "signal", "barrels"], ["handcar", "gear", "cactus"], ["bags", "clock", "bench"], ["booth", "bags", "clock"], ["signal", "engine a", "lamp"], ["wagon", "engine b", "gear"], ["coal", "tower", "wagon"], ["gear", "engine a", "key"], ["wagon", "wagon b", "signal"], ["tower", "engine b", "gear"], ["key", "clock", "engine a"]],
   things: () => RAILTHINGS
 }, {
-  carriers: ["bat", "ghost"], papers: ["#fbfaf6", "#ffe9b0", "#fbfaf6", "#e6dcfb", "#fdf6e0", "#ffdcb0", "#d8efe0", "#fbeaf0", "#fbfaf6", "#d6e8fb", "#ffe79a", "#fbfaf6"], wall: ["#b9a4dc", "damask"], duo: [["#4fb8a8", "#c8ece4"], ["#f0a040", "#fce0ba"]].map(q => q.map(dye)),
+  carriers: ["bat", "ghost"], more: ["candles", "topiary", "chest", "cobweb"], papers: ["#fbfaf6", "#ffe9b0", "#fbfaf6", "#e6dcfb", "#fdf6e0", "#ffdcb0", "#d8efe0", "#fbeaf0", "#fbfaf6", "#d6e8fb", "#ffe79a", "#fbfaf6"], wall: ["#b9a4dc", "marble"], duo: [["#4fb8a8", "#c8ece4"], ["#f0a040", "#fce0ba"]].map(q => q.map(dye)),
   decor: () => [["jack", "candles", "topiary"], ["suit", "clock", "candles"], ["candles", "books", "chair"], ["glass", "books", "suit"], ["cobweb", "chest", "candles"], ["glass", "clock", "desk"], ["owl", "suit", "candles"], ["clock", "chair", "books"], ["candles", "barrels", "chest"], ["chair", "glass", "suit"], ["books", "desk", "candles"], ["ghost", "clock", "suit"]],
   things: () => MANORTHINGS
 }, {
-  carriers: ["crane", "kite"], papers: ["#fbfaf6", "#e4f2c8", "#fde4d0", "#e2e8f2", "#d2eef4", "#fff0cc", "#f6e6c0", "#dfe4f4", "#fbe0ec", "#d8eefa", "#ffe4d8", "#fbfaf6"], wall: ["#f0dcb4", "shoji"], duo: [["#e2574a", "#fbcfc8"], ["#4a86c8", "#cbdff6"]].map(q => q.map(dye)),
+  carriers: ["crane", "kite"], more: ["bonsai", "lantern", "tea", "rocks"], papers: ["#fbfaf6", "#e4f2c8", "#fde4d0", "#e2e8f2", "#d2eef4", "#fff0cc", "#f6e6c0", "#dfe4f4", "#fbe0ec", "#d8eefa", "#ffe4d8", "#fbfaf6"], wall: ["#f0dcb4", "raked"], duo: [["#e2574a", "#fbcfc8"], ["#4a86c8", "#cbdff6"]].map(q => q.map(dye)),
   decor: () => [["drum", "rack", "bonsai"], ["bamboo", "bonsai", "tea"], ["bamboo", "lantern", "dummy"], ["target", "rack", "dummy"], ["lantern", "bonsai", "cat"], ["scrolls", "screen", "tea"], ["bell", "lantern", "drum"], ["screen", "rack", "cat"], ["dummy", "target", "drum"], ["bamboo", "lantern", "bonsai"], ["scrolls", "cat", "screen"], ["master", "drum", "rack"]],
   things: () => TEMPLETHINGS
+}, {
+  carriers: ["chopper", "dragon"], more: ["rocks", "sprouts", "spray", "hydrant"], papers: ["#fbfaf6", "#ffe7c4", "#d8eefa", "#fbfaf6", "#e2f0d8", "#fbeaf0", "#dfeef6", "#fff0cc", "#e6dcfb", "#fbfaf6", "#d6e8fb", "#fbfaf6"], wall: ["#c9a3a0", "basalt"], duo: [["#5a9ae0", "#cfe2fa"], ["#8ccc62", "#d6f0c4"]].map(q => q.map(dye)),
+  decor: () => [["truck", "bell", "spray"], ["fire", "tent", "pine"], ["geyser", "rocks", "sprouts"], ["hydrant", "truck", "buckets"], ["reel", "spray", "bell"], ["helmet", "hydrant", "buckets"], ["geyser", "sprouts", "rocks"], ["heli", "tent", "bell"], ["drill", "buckets", "reel"], ["rocks", "pine", "heli"], ["tower", "pine", "bell"], ["dragon", "truck", "hydrant"]],
+  things: () => EMBERTHINGS
 }];
+const SPARKLET = [["..o..", ".oo..", ".oyo.", "ooyoo", "oyyyo", ".oyo."], { o: "#ff5a1e", y: "#ffe05a" }];
 const BUD = [["...g.g...", "...ggg..."], ["ggg...ggg", "gggg.gggg", ".ggggggg."]];
 class TrailGame extends SheetGame {
   constructor(run) { super(run); this.slot = TRAIL; this.look = "plan trail"; this.pictures = this.gems = true; this.duo = BEDS[run.world].duo; }
   // On the railway the squares move, so the puzzle is always as it is after the boxes so far.
-  get puzzle() { const z = this.base; if (!trainOf(z)) return z; const t = movesAfter(z, this.folded); if (!this.nowAt || this.nowAt.first !== z || this.nowAt.moved !== t) this.nowAt = carried(z, t); return this.nowAt; }
+  // On Ember Mountain `fires` lists what burns after each number of boxes, as that depends on the cuts there were at the time.
+  get puzzle() { const z = this.base; if (z.fire) { const hot = this.fires && this.fires[this.folded.length] || z.fire; return this.blaze && this.blaze.hot === hot && this.blaze.first === z ? this.blaze : this.blaze = { ...z, first: z, hot }; } if (!trainOf(z)) return z; const t = movesAfter(z, this.folded); if (!this.nowAt || this.nowAt.first !== z || this.nowAt.moved !== t) this.nowAt = carried(z, t); return this.nowAt; }
   set puzzle(z) { this.base = z.first || z; }
   // In the temple a slice can spoil the last box that could be made, so that is looked at after each one.
   drew(was) { super.drew(was); if (!this.base.blade) return; const { rule } = this.puzzle; this.dead = !anyFits(sheet.cells, sheet.bombs, rule, this.made, this.puzzle, () => true, sheet.cuts); this.aim = null; say(); }
-  settle() { this.aim = null; super.settle(); }
+  settle() { this.aim = this.breaks = null; super.settle(); }
+  pack() { const text = super.pack(); return this.base.fire && !this.between ? JSON.stringify({ ...JSON.parse(text), fires: this.fires.slice(0, this.folded.length + 1) }) : text; }
+  startOver() { const { fires, before } = this; super.startOver(); if (this.before && this.before !== before) this.before.fires = fires; }
+  // With fires about, a hint also shows what else has to be cut off so that nothing spreads: the other boxes of its answer that hold a fire.
+  showBox() { super.showBox(); if (!this.base.fire) return; const { hot } = this.puzzle; this.breaks = this.answer.filter(b => !b.every(k => this.guide.includes(k)) && b.some(k => hot.includes(k))); say(); redraw(); }
+  firebreaks() {
+    if (!this.breaks || !this.guide || this.between) return; const seen = new Set(); ctx.strokeStyle = "#1f5eff"; ctx.lineWidth = 4; ctx.setLineDash([8, 6]);
+    for (const b of this.breaks) for (const k of b) for (const q of nbrs(k)) { if (b.includes(q) || !sheet.cells.has(q) || this.guide.includes(q)) continue; const e = edgeKey(k, q); if (seen.has(e)) continue; seen.add(e); path(edgeEnds(e), false); ctx.stroke(); } ctx.setLineDash([]); return seen.size;
+  }
   // The next slice of a hint, or null when the box is free or can't be got any more.
   get slice() { if (!this.aim) { const q = this.guide && this.answer && slicesFor([...sheet.cells], sheet.cuts, this.answer.filter(b => b.every(k => sheet.cells.has(k))), this.puzzle.tape || []); this.aim = { lost: !q, next: q && q.slices[0] || null }; } return this.aim; }
   arrow() {
@@ -4417,7 +4515,9 @@ class TrailGame extends SheetGame {
   layBed(z) {
     const n = z.solution.length - (z.signals || []).length, at = (this.bed = trainOf(z) ? [...new Set(z.cells.flatMap(k => Array.from({ length: Math.max(1, n) }, (_, t) => spotAt(z, k, t))))] : [...z.cells, ...Object.keys(z.wave || {})]).map(xy), across = at.map(([x, y]) => x - y), down = at.map(([x, y]) => x + y), span = Math.max(...across) - Math.min(...across), slim = this.slim = span > 14, side = slim ? 1.65 : 2.3;
     this.laid = z; this.outline = { left: Math.min(...across) - side, right: Math.max(...across) + side, top: Math.min(...down) - side + 0.9, bottom: Math.max(...down) + side + 1.2 };
-    const has = new Set(this.bed), gaps = new Set(this.bed.flatMap(nbrs).filter(k => { const [x, y] = xy(k); return !has.has(k) && (has.has(key(x - 1, y)) && has.has(key(x + 1, y)) || has.has(key(x, y - 1)) && has.has(key(x, y + 1))); })); this.ground = [...this.bed, ...gaps];      // no slits in the soil
+    const has = new Set(this.bed), gaps = new Set(this.bed.flatMap(nbrs).filter(k => { const [x, y] = xy(k); return !has.has(k) && (has.has(key(x - 1, y)) && has.has(key(x + 1, y)) || has.has(key(x, y - 1)) && has.has(key(x, y + 1))); })); this.ground = [...this.bed, ...gaps];      // no slits in the soil, nor holes
+    if (!z.sea && !(z.skin === "lily")) { const on = new Set(this.ground), xs = this.ground.map(c => xy(c)[0]), ys = this.ground.map(c => xy(c)[1]), hit = (x, y, i, j) => { for (let n = 1; n < 12; n++) if (on.has(key(x + i * n, y + j * n))) return true; return false; }; for (let x = Math.min(...xs); x <= Math.max(...xs); x++) for (let y = Math.min(...ys); y <= Math.max(...ys); y++) if (!on.has(key(x, y)) && DIRS.every(([i, j]) => hit(x, y, i, j))) this.ground.push(key(x, y)); const all = new Set(this.ground), has = (x, y) => all.has(key(x, y)); for (let x = Math.min(...xs); x <= Math.max(...xs); x++) for (let y = Math.min(...ys); y <= Math.max(...ys); y++) if (!has(x, y) && DIRS.some(([i, j]) => has(x + i, y + j) && [-1, 0, 1].some(q => has(x - i + q * j, y - j + q * i)))) this.ground.push(key(x, y)); }
+    if (!z.sea) for (let more = true; more;) { const on = new Set(this.ground), slits = new Set(this.ground.flatMap(nbrs).filter(k => { const [x, y] = xy(k); return !on.has(k) && (on.has(key(x - 1, y)) && on.has(key(x + 1, y)) || on.has(key(x, y - 1)) && on.has(key(x, y + 1))); })); more = slits.size > 0; this.ground.push(...slits); }
     if (z.sea) { const out = new Set(), todo = [key(-1, -1)], on = new Set(this.ground); for (const k of todo) for (const b of nbrs(k)) { const [x, y] = xy(b); if (x < -1 || y < -1 || x > 12 || y > 12 || out.has(b) || on.has(b)) continue; out.add(b); todo.push(b); } for (let y = 0; y < 12; y++) for (let x = 0; x < 12; x++) if (!out.has(key(x, y)) && !on.has(key(x, y))) this.ground.push(key(x, y)); }      // or ponds in the sand
   }
   get world() { return WORLDS[this.run.world]; }
@@ -4430,7 +4530,7 @@ class TrailGame extends SheetGame {
   get facts() { const n = this.run.puzzles.length; return [n > 1 ? `${n} sheets, one after another, and no clock.` : `Use every square to make ${this.run.boxes} boxes. There is no clock.`]; }
   reset() {
     if (this.laid !== this.base) { this.layBed(this.base); this.tracks = null; } this.wash = this.shunt = this.stroll = null;
-    this.folded = []; this.marks = []; this.looks = []; this.past = []; this.steps = []; this.goal = null; this.made = []; this.plan = this.puzzle.solution.map(s => s.net);
+    this.folded = []; this.fires = this.base.fire ? [this.base.fire] : null; this.flare = null; this.marks = []; this.looks = []; this.past = []; this.steps = []; this.goal = null; this.made = []; this.plan = this.puzzle.solution.map(s => s.net);
     setSheet(bedAfter(this.base, []), this.outline); this.settle();
   }
   // The next sheet of the stage comes up square by square.
@@ -4440,6 +4540,10 @@ class TrailGame extends SheetGame {
   // New squares come up where their boxes to wait are done, and bulbs grow back.
   grow() {
     if (trainOf(this.base)) return this.roll(movesAfter(this.base, this.folded.slice(0, -1)));
+    if (this.base.fire) {
+      const n = this.folded.length, was = this.fires[n - 1], hot = this.fires[n] = spreads(this.base, was, sheet), on = hot.filter(k => !was.includes(k)); this.fires.length = n + 1; this.flare = calm.matches || !on.length ? null : { t: 0, on };
+      if (on.length) sfx("flare"); else if (this.folded[n - 1].some(k => was.includes(k))) sfx("douse"); return;
+    }
     if (darkIn(this.base)) { this.stroll = calm.matches || !sheet.cells.size ? null : { t: 0 }; if (sheet.cells.size) sfx("lamp", !!this.base.lantern); return; }
     const next = bedAfter(this.puzzle, this.folded), up = [...next.cells].filter(k => !sheet.cells.has(k)), lost = [...sheet.cells].filter(k => !next.cells.has(k)), n = this.folded.length;
     if (lost.length) {
@@ -4452,13 +4556,15 @@ class TrailGame extends SheetGame {
   }
   // A wave or a fall of lava takes about a second.
   glide(dt) {
+    if (this.flare) { if ((this.flare.t += dt) > 620) this.flare = null; return true; }
     if (this.shunt) { if ((this.shunt.t += dt) > 760) this.shunt = null; return true; }
     if (this.stroll) { if ((this.stroll.t += dt) > 700) this.stroll = null; return true; }
     const w = this.wash; if (!w) return false;
     w.t += dt; if (w.t > (w.lava ? 520 + 90 * w.lost.length : 1250)) this.wash = null; return true;
   }
-  putBack(quiet) { this.wash = this.shunt = this.stroll = null; super.putBack(quiet); }
-  tip() { if (this.base.blade && !this.between) { if (this.guide) return this.slice.lost ? "That slice went through a box you needed. Undo takes it back." : this.slice.next ? "Slice along the arrow to free the dashed box." : "The dashed box is free now. Fold it."; if (this.dead) return "No more boxes fit between those slices. Undo takes the last thing back."; } if (this.dead && darkIn(this.puzzle) && anyFits(sheet.cells, sheet.bombs, this.puzzle.rule, this.made, this.puzzle)) return "There's no light where the next box could go. Undo takes the last one back."; return this.dead && lostTo(this.puzzle, this.folded) ? `The ${this.puzzle.sea === "lava" ? "lava" : "sea"} took a square you needed. Undo brings it back.` : super.tip(); }
+  putBack(quiet) { this.flare = this.wash = this.shunt = this.stroll = null; super.putBack(quiet); }
+  tip() { if (this.base.fire && !this.between) { if (this.guide && this.breaks && this.breaks.length) return "Cut along the blue lines too, so no fire can spread. Then fold the other dashed box."; if (this.dead && anyFits(sheet.cells, sheet.bombs, this.puzzle.rule, this.made, { ...this.puzzle, hot: null })) return "The fire has spread too far for another box. Undo takes the last one back."; }
+    if (this.base.blade && !this.between) { if (this.guide) return this.slice.lost ? "That slice went through a box you needed. Undo takes it back." : this.slice.next ? "Slice along the arrow to free the dashed box." : "The dashed box is free now. Fold it."; if (this.dead) return "No more boxes fit between those slices. Undo takes the last thing back."; } if (this.dead && darkIn(this.puzzle) && anyFits(sheet.cells, sheet.bombs, this.puzzle.rule, this.made, this.puzzle)) return "There's no light where the next box could go. Undo takes the last one back."; return this.dead && lostTo(this.puzzle, this.folded) ? `The ${this.puzzle.sea === "lava" ? "lava" : "sea"} took a square you needed. Undo brings it back.` : super.tip(); }
   place() { this.decor = null; }
   // The bed that the paper grows in, with a rim round it, and what is still to come up.
   under() {
@@ -4466,6 +4572,7 @@ class TrailGame extends SheetGame {
     if (trainOf(this.base)) return this.yard();
     if (darkIn(this.base)) return this.parlor();
     if (this.base.blade) return this.dojo();
+    if (this.base.fire) return this.hearth();
     const { wave = {}, hue, skin } = this.puzzle, pond = skin === "lily", spread = (m, z, how) => { ctx.fillStyle = how; for (const c of this.ground) { path(square(c, z, -m)); ctx.fill(); } };
     const soil = [["#8a5a38", "#835434", "#94623e"], ["#58c8dc", "#58c8dc", "#66d0e2"]][+pond].map(ink), low = ink(pond ? "#48b4cc" : "#74482a"), lit = ink("#c4f6f4");
     const bank = pond ? ["#a8763f", "#ecca8c"] : ["#4f3018", "#6f4526"], ground = (x, y) => pond ? (x + (y >> 1) * 5) % 23 < 5 && y % 6 === 0 ? lit : soil[rnd(x >> 3, y >> 2) > 0.8 ? 2 : 0] : (x + 2 * y) % 18 < 3 ? low : soil[Math.floor(rnd(x >> 1, y) * 3)];
@@ -4502,13 +4609,22 @@ class TrailGame extends SheetGame {
   dojo() {
     const m = this.slim ? 0.32 : 0, spread = (k, h, how) => { ctx.fillStyle = how; for (const c of this.ground) { path(square(c, h, -k)); ctx.fill(); } }, straw = [["#cfcf8e", "#c3c380"], ["#c2c67f", "#b6ba72"]].map(q => q.map(ink)), weave = ([a, b]) => (x, y) => (x + 2 * y) % 8 < 4 ? a : b;
     if (!this.decor) { ctx.mark = new Uint8Array(ctx.W * ctx.H); spread(0.72, 0, "#000000"); spread(0.72, -0.2, "#000000"); this.arrange(ctx.mark); ctx.mark = null; ctx.data.fill(0); }
+    const on = new Set(this.ground), sand = hex(this.room[0]), tone = n => css(sand.map(v => v + n)); for (let k = 1.72; k > 0.8; k -= 0.18) { spread(k - m, -0.2, tone(-17)); spread(k - 0.05 - m, -0.2, tone(9)); spread(k - 0.1 - m, -0.2, tone(0)); }      // rings raked round the platform
     spread(0.62 - m, -0.2, INK); spread(0.56 - m, -0.16, "#5a2f22"); spread(0.6 - m, 0, INK); spread(0.55 - m, 0, "#8f4a34"); spread(0.38 - m * 0.75, 0, weave(straw[0]));
-    const on = new Set(this.ground), xs = this.ground.map(c => xy(c)[0]), ys = this.ground.map(c => xy(c)[1]), hit = (x, y, i, j) => { for (let n = 1; n < 12; n++) if (on.has(key(x + i * n, y + j * n))) return true; return false; }; ctx.fillStyle = weave(straw[0]);
-    for (let x = Math.min(...xs); x <= Math.max(...xs); x++) for (let y = Math.min(...ys); y <= Math.max(...ys); y++) if (!on.has(key(x, y)) && DIRS.every(([i, j]) => hit(x, y, i, j))) { path(square(key(x, y))); ctx.fill(); }
     for (const c of this.ground) { const [x, y] = xy(c), i = Math.floor((x + y % 2) / 2); path(square(c)); ctx.fillStyle = weave(straw[(i + y) % 2 ? 1 : 0]); ctx.fill(); }
-    for (const c of this.ground) { const [x, y] = xy(c), band = p => { path(p, false); ctx.strokeStyle = "#4f6b46"; ctx.lineWidth = PIXEL * 2; ctx.stroke(); }; band([[x, y], [x + 1, y]]); if ((x + y % 2) % 2 === 0) band([[x, y], [x, y + 1]]); }
+    for (const c of this.ground) { const [x, y] = xy(c), band = p => { path(p, false); ctx.strokeStyle = "#4f6b46"; ctx.lineWidth = PIXEL * 2; ctx.stroke(); }; band([[x, y], [x + 1, y]]); if ((x + y % 2) % 2 === 0 || !on.has(key(x - 1, y))) band([[x, y], [x, y + 1]]); if (!on.has(key(x, y + 1))) band([[x, y + 1], [x + 1, y + 1]]); if (!on.has(key(x + 1, y))) band([[x + 1, y], [x + 1, y + 1]]); }
     for (const { tile, x, y } of this.decor) stamp(tile, x, y);
   }
+  // A slab of dark rock with lava glowing all round it.
+  hearth() {
+    const m = this.slim ? 0.32 : 0, spread = (k, h, how) => { ctx.fillStyle = how; for (const c of this.ground) { path(square(c, h, -k)); ctx.fill(); } }, rock = ["#574a58", "#4f4350", "#605262"].map(ink), crack = ink("#3f3441"), ember = ink("#a8483a"), glow = ["#ff8a2e", "#ff7a24", "#ffa23c"].map(ink);
+    if (!this.decor) { ctx.mark = new Uint8Array(ctx.W * ctx.H); spread(0.72, 0, "#000000"); spread(0.72, -0.2, "#000000"); this.arrange(ctx.mark); ctx.mark = null; ctx.data.fill(0); }
+    spread(0.62 - m, -0.2, INK); spread(0.56 - m, -0.16, "#3a2c3a"); spread(0.6 - m, 0, INK); spread(0.55 - m, 0, "#6d5c6e"); spread(0.46 - m * 0.85, 0, (x, y) => glow[Math.floor(rnd(x >> 2, y >> 1) * 3)]); spread(0.34 - m * 0.7, 0, INK);
+    spread(0.3 - m * 0.65, 0, (x, y) => { const u = x + 2 * y, v = x - 2 * y + 9000, j = Math.floor(u / 22), i = Math.floor((v + j * 13) / 26); return u % 22 < 2 || (v + j * 13) % 26 < 2 ? rnd(i + 3, j) > 0.86 ? ember : crack : rock[Math.floor(rnd(i, j) * 3)]; });
+    for (const { tile, x, y } of this.decor) stamp(tile, x, y);
+  }
+  // How far a fire has caught on a square, from 0 to 1.
+  burning(c) { const { hot } = this.puzzle; if (!hot || !hot.includes(c)) return 0; const f = this.flare; return f && f.on.includes(c) ? Math.max(0, Math.min(1, (f.t - 180) / 380)) : 1; }
   // A station yard: gravel, with a track under each row that slides, a stop at both ends of it, and a round table under each block that turns.
   yard() {
     const z = this.base, spread = (m, h, how) => { ctx.fillStyle = how; for (const c of this.ground) { path(square(c, h, -m)); ctx.fill(); } }, m = this.slim ? 0.3 : 0, stones = ["#d9c3a0", "#d0b992", "#e2cfb0"].map(ink), fleck = ink("#b89c74");
@@ -4573,6 +4689,7 @@ class TrailGame extends SheetGame {
   // On a square that will be taken: water coming in at the near corner, or a glow, and more of it as the time gets near.
   damp(c) {
     if (trainOf(this.base)) return this.arrows(c);
+    const f = this.burning(c); if (f) { const m = 0.04 + 0.13 * f; path(square(c, 0, 0.04)); ctx.fillStyle = "#ff6a1e"; ctx.fill(); if (f > 0.6) { path(square(c, 0, 0.09)); ctx.fillStyle = "#ffb52e"; ctx.fill(); } quad(square(c, 0, m), paperOf(c)); return; }
     const { gone, sea } = this.puzzle, left = gone && gone[c] - seaAfter(this.puzzle, this.folded); if (!(left > 0)) return; const [x, y] = xy(c), m = 0.03;
     if (sea === "lava") { const r = [0.42, 0.32, 0.24][Math.min(left, 3) - 1], pts = q => Array.from({ length: 12 }, (_, i) => [x + 0.5 + q * Math.cos(i * Math.PI / 6), y + 0.5 + q * Math.sin(i * Math.PI / 6)]); path(pts(r)); ctx.fillStyle = left === 1 ? "#ff8a34" : "#f7b27a"; ctx.fill(); if (left < 3) { path(pts(r * 0.66)); ctx.fillStyle = left === 1 ? "#ffd24a" : "#ffcf9a"; ctx.fill(); } }
     else {
@@ -4580,8 +4697,14 @@ class TrailGame extends SheetGame {
       path([...edge(l), [x + 1 - m, y + 1 - m]]); ctx.fillStyle = left === 1 ? "#4cc4dc" : "#86dce4"; ctx.fill(); path(edge(l), false); ctx.strokeStyle = "#ffffff"; ctx.lineWidth = PIXEL * (left === 1 ? 2 : 1); ctx.stroke();
     }
   }
-  // The number on it. It makes way for whatever else is on the square.
+  // The number on it, or its fire, or the drop on a wet one. It makes way for whatever else is on the square.
   count(c) {
+    const f = this.burning(c), wet = this.base.wet && this.base.wet.includes(c);
+    if (f || wet) {
+      const { tags = {}, seals = [], weights = [] } = this.puzzle, full = tags[c] || seals.includes(c) || weights.includes(c) || nbrs(c).some(k => sheet.cells.has(k) && sheet.tape.has(edgeKey(c, k))), [x, y] = xy(c), [a, b] = view.toScreen([x + 0.5, y + 0.5, 0]), n = view.w > 110 ? 2 : 1, small = full || view.w < 34;
+      if (wet) return emblem(...STICKERS.wet.slice(1), a, b, n); if (f < 0.35) return;
+      const [rows, dyes] = small ? SPARKLET : STICKERS.fire.slice(1); return emblem(rows, dyes, small && full ? a + view.w * 0.3 : a, b - (small && full ? 1 : 2) * n / ctx.k, f < 0.75 && !small ? 1 : n);
+    }
     const { gone, tags = {}, seals = [], weights = [], sea } = this.puzzle, left = gone && gone[c] - seaAfter(this.puzzle, this.folded); if (!(left > 0)) return;
     const [x, y] = xy(c), full = tags[c] || seals.includes(c) || weights.includes(c), at = full ? 0.8 : sea === "lava" ? 0.5 : 0.62, [a, b] = view.toScreen([x + at, y + at, 0]), size = view.w > 66 && !full ? 2 : view.w > 38 ? 1.5 : 1, dark = sea === "lava" ? "#a02808" : "#12588e";
     ctx.label(left, a, b + 5 * size, size, left === 1 ? "#ffffff" : dark, left === 1 ? dark : "#ffffff");
@@ -4589,7 +4712,7 @@ class TrailGame extends SheetGame {
   // The wave itself, over everything, or the lava coming down.
   over() {
     if (this.shunt) this.rolling();
-    const w = this.wash; super.over(); this.arrow(); if (!w) return;
+    const w = this.wash; this.firebreaks(); super.over(); this.arrow(); if (!w) return;
     for (const c of w.lost) if (!this.hit(c)) { quad(square(c), paperOf(c)); this.damp(c); }
     if (w.lava) return w.lost.forEach((c, i) => {
       const f = (w.t - w.rocks[i]) / 330, [x, y] = xy(c), [a, b] = view.toScreen([x + 0.5, y + 0.5, 0]); if (f < 0) return;
@@ -4602,9 +4725,9 @@ class TrailGame extends SheetGame {
   }
   // Find room beside the bed for a few things, each as near as it can be to a corner of its own. \`taken\` marks the pixels that are not free.
   arrange(taken) {
-    const { W, H, k } = ctx, { decor } = BEDS[this.run.world], things = BEDS[this.run.world].things(), again = $("#again"), floor = Math.floor((tools.offsetTop - 4) * k), s = Math.max(9, Math.min(15, Math.min(W, H) / k / 30)); this.decor = [];
+    const { W, H, k } = ctx, { decor } = BEDS[this.run.world], things = BEDS[this.run.world].things(), again = $("#again"), floor = Math.floor((tools.offsetTop - 4) * k), s = Math.max(9, Math.min(19, Math.min(W, H) / k / 24)), { more } = BEDS[this.run.world], own = decor()[this.run.stage], left = more.filter(q => !own.includes(q)); this.decor = [];
     for (let y = 0; y < (again.offsetTop + again.offsetHeight + 6) * k && y < H; y++) for (let x = Math.max(0, Math.floor((again.offsetLeft - 6) * k)); x < W; x++) taken[y * W + x] = 1;
-    decor()[this.run.stage].forEach((name, i) => {
+    [...own, left[this.run.stage % left.length]].forEach((name, i) => {
       const tile = tileOf(`bed ${name}`, things[name], s, k, false), dots = []; for (let y = 0; y < tile.H; y += 3) for (let x = 0; x < tile.W; x += 3) if (tile.solid[y * tile.W + x]) dots.push([x, y]); if (!dots.length) return;
       const xs = dots.map(d => d[0]), ys = dots.map(d => d[1]), l = Math.min(...xs), r = Math.max(...xs), t = Math.min(...ys), b = Math.max(...ys), side = i % 2, foot = i < 2; let best = null;
       for (let y = 4 - t; y + b < floor - 3; y += 4) for (let x = 4 - l; x + r < W - 4; x += 4) {
@@ -4849,6 +4972,11 @@ const STICKERS = {
   star: ["#5a6478", ["....s....", "....s....", "...sws...", "..swsss..", "sswskssss", "..sssss..", "...sss...", "....s....", "....s...."], { s: "#5a6478", w: "#c9d4e4", k: "#ffffff" }],
   bell: ["#c89a34", ["...kkk...", "...k.k...", "..yyyyy..", ".ywyyyyy.", ".ywyyyyy.", ".yyyyyyy.", ".ooooooo.", "yyyyyyyyy", "....k...."], { y: "#d9a93c", w: "#ffeeb0", o: "#9a6f1e", k: "#5a4020" }],
   scroll: ["#fff3d0", ["rppppppppppppps", "rppppppppppppps", "rppppppppppppps", "rppppppppppppps", "rppppppppppppps", "rppppppppppppps", "rppppppppppppps", "rppppppppppppps", "rppppppppppppps"], { p: "#fff3d0", r: "#c8372c", s: "#c8372c" }],
+  fire: ["#ff6a1e", ["....r....", "...rr....", "..rrr..r.", "..roor.rr", ".rrooorrr", "rrooyoorr", "rroyyyoor", "rroyyyoor", ".rroyoorr", "..rrrrr.."], { r: "#f0441e", o: "#ff9a2a", y: "#ffe466" }],
+  wet: ["#4ab4ee", ["....b....", "...bbb...", "...bbb...", "..bwbbb..", ".bwbbbbb.", ".bwbbbbb.", ".bbbbbbb.", "..bbbbb..", "...bbb..."], { b: "#3a9ff0", w: "#e4f6ff" }],
+  hydrant: ["#e0322b", ["...yyy...", "..rrrrr..", ".rrrrrrr.", "..rrrrr..", "yyrwrrryy", "yyrwrrryy", "..rwrrr..", "..rrrrr..", ".rrrrrrr."], { r: "#e0322b", y: "#ffc93c", w: "#ff9a8c" }],
+  helmet: ["#e0322b", ["...rrr...", "..rrrrr..", ".rrryrrr.", ".rryyyrr.", ".rryyyrr.", ".rrryrrr.", "rrrrrrrrr", "ddddddddd", "........."], { r: "#e0322b", y: "#ffd23c", d: "#a81c1c" }],
+  gauge: ["#e8f4fc", ["...ddddddd...", ".ddwwwwwwwdd.", ".dwwwwwwwwwd.", "dwwwwwwwwwwwd", "dwwwwwwwwwwwd", "dwwwwwwwwwwwd", "dwwwwwwwwwwwd", "dwwwwwwwwwwwd", "dwwwwwwwwwwwd", "dwwwwwwwwwwwd", ".dwwwwwwwwwd.", ".ddwwwwwwwdd.", "...ddddddd..."], { d: "#2f7fc0", w: "#eef8ff" }],
   bee: ["#ffc62e", [".w.....w.", "www...www", ".www.www.", "..yyyyy..", ".kkkkkkk.", ".yyyyyyy.", ".kkkkkkk.", "..yyyyy..", "....k...."], { y: "#ffc62e", k: "#3a3038", w: "#e4f4fc" }],
   tulip: ["#e8405a", ["..r.r.r..", "..rrrrr..", "..rrrrr..", "...rrr...", "g...g...g", "gg..g..gg", ".gg.g.gg.", "..ggggg..", "....g...."], { r: "#e8405a", g: "#3f9a3c" }],
   lily: ["#ff8fc0", ["...p.p...", "..ppppp..", "..ppypp..", "gggpppggg", "ggggggggg", "ggggggggg", ".ggggggg.", "..ggggg..", "........."], { p: "#ff8fc0", y: "#ffe27a", g: "#3fae62" }],
@@ -4860,7 +4988,7 @@ const STICKERS = {
   berry: ["#e02848", ["....gg.gg....", ".....ggg.....", "..rrrrrrrrr..", ".rrrrrrrrrrr.", "rrrrrrrrrrrrr", "rrrrrrrrrrrrr", "rrrrrrrrrrrrr", "rrrrrrrrrrrrr", ".rrrrrrrrrrr.", "..rrrrrrrrr..", "...rrrrrrr...", "....rrrrr....", "......r......"], { r: "#e02848", g: "#4fae45" }],
   seals: ["#e0322b", [".........", ".##...##.", "####.####", "#########", "#########", ".#######.", "..#####..", "...###...", "....#...."]], dots: ["#1f5eff", ["...###...", ".#######.", ".#######.", "#########", "#########", "#########", ".#######.", ".#######.", "...###..."]] };
 function printed(c, q, flat) {
-  const z = game.puzzle, kind = sheet.bulbs.has(c) ? z.skin === "lily" ? "lily" : "tulip" : z && z.float && z.float.includes(c) ? "ring" : z && z.signals && z.signals.includes(c) ? "lamp" : z && z.candles && z.candles.includes(c) ? "candle" : z && z.twist && ["seals", "dots"].find(k => z[k] && z[k].includes(c)); if (!kind) return;
+  const z = game.puzzle, kind = sheet.bulbs.has(c) ? z.skin === "lily" ? "lily" : "tulip" : z && z.float && z.float.includes(c) ? "ring" : z && z.signals && z.signals.includes(c) ? "lamp" : z && z.candles && z.candles.includes(c) ? "candle" : z && z.twist && ["seals", "dots"].find(k => z[k] && z[k].includes(c)) || !flat && z && (z.hot && z.hot.includes(c) ? "fire" : z.wet && z.wet.includes(c) && "wet"); if (!kind) return;
   const [colour, rows, dyes] = STICKERS[kind === "seals" && z.skin ? z.skin : kind];
   if (!flat) { const [a, b, , d] = q, at = (u, v) => a.map((n, i) => n + (b[i] - n) * u + (d[i] - n) * v); path([at(0.28, 0.28), at(0.72, 0.28), at(0.72, 0.72), at(0.28, 0.72)]); ctx.fillStyle = colour; ctx.fill(); ctx.strokeStyle = INK; ctx.lineWidth = PIXEL; ctx.stroke(); return; }
   const [x, y] = xy(c), [mx, my] = view.toScreen([x + 0.5, y + 0.5, 0]), n = view.w > 110 ? 2 : 1, step = n / ctx.k, l = Math.round(mx * ctx.k) / ctx.k - 4 * step, t = Math.round(my * ctx.k) / ctx.k - 4 * step;
@@ -4889,6 +5017,11 @@ function drawBamboo([[x, y], [x2]]) {
   const side = x === x2, at = (u, v) => side ? [x + u, y + 0.5 + v] : [x + 0.5 + v, y + u], bar = (a, b, v, w, look, edge) => { path([at(a, v), at(b, v), at(b, v + w), at(a, v + w)]); ctx.fillStyle = look; ctx.fill(); if (edge) { ctx.strokeStyle = INK; ctx.lineWidth = PIXEL; ctx.stroke(); } };
   for (const v of [-0.2, 0.02]) { bar(-0.42, 0.42, v, 0.18, "#8cc653", 1); for (const u of [-0.26, 0.2]) bar(u, u + 0.06, v, 0.18, "#4f8a2c"); } bar(-0.06, 0.06, -0.24, 0.48, "#c8372c", 1);
 }
+// A length of fire hose, with a brass coupling at each end.
+function drawHose([[x, y], [x2]]) {
+  const side = x === x2, at = (u, v) => side ? [x + u, y + 0.5 + v] : [x + 0.5 + v, y + u], bar = (a, b, w, look, edge) => { path([at(a, -w), at(b, -w), at(b, w), at(a, w)]); ctx.fillStyle = look; ctx.fill(); if (edge) { ctx.strokeStyle = INK; ctx.lineWidth = PIXEL; ctx.stroke(); } };
+  bar(-0.4, 0.4, 0.15, "#f2e6c8", 1); bar(-0.28, 0.28, 0.04, "#d8322a"); bar(-0.46, -0.26, 0.2, "#ffc93c", 1); bar(0.26, 0.46, 0.2, "#ffc93c", 1);
+}
 function drawWeb([[x, y], [x2]]) {
   const side = x === x2, [mx, my] = side ? [x, y + 0.5] : [x + 0.5, y], ring = r => Array.from({ length: 8 }, (_, i) => [mx + r * Math.cos(i * Math.PI / 4), my + r * Math.sin(i * Math.PI / 4)]), line = (pts, shut) => { path(pts, shut); ctx.stroke(); };
   path(ring(0.36)); ctx.fillStyle = "#ece8fa"; ctx.fill(); ctx.strokeStyle = INK; ctx.lineWidth = PIXEL; ctx.stroke(); ctx.strokeStyle = "#6a6488"; for (const p of ring(0.34)) line([[mx, my], p], false); line(ring(0.19), true);
@@ -4902,6 +5035,7 @@ function drawTape(there) {
   if (game.puzzle && game.puzzle.skin === "rope") { for (const e of sheet.tape) if (e.split("|").every(c => there.has(c))) drawRope(edgeEnds(e)); return; }
   if (game.puzzle && game.puzzle.skin === "link") { for (const e of sheet.tape) if (e.split("|").every(c => there.has(c))) drawLink(edgeEnds(e)); return; }
   if (game.puzzle && game.puzzle.skin === "bamboo") { for (const e of sheet.tape) if (e.split("|").every(c => there.has(c))) drawBamboo(edgeEnds(e)); return; }
+  if (game.puzzle && game.puzzle.skin === "hose") { for (const e of sheet.tape) if (e.split("|").every(c => there.has(c))) drawHose(edgeEnds(e)); return; }
   if (game.puzzle && game.puzzle.skin === "web") { for (const e of sheet.tape) if (e.split("|").every(c => there.has(c))) drawWeb(edgeEnds(e)); return; }
   if (game.puzzle && game.puzzle.skin === "pencil") { for (const e of sheet.tape) if (e.split("|").every(c => there.has(c))) drawPencil(edgeEnds(e)); return; }
   for (const e of sheet.tape) if (e.split("|").every(c => there.has(c))) {
@@ -4911,7 +5045,7 @@ function drawTape(there) {
 }
 function drawTags(there) {
   const { tags } = game.puzzle, size = view.w > 66 ? 2 : 1.5;
-  for (const c in tags) if (there.has(c)) { const [x, y] = xy(c), [a, b] = view.toScreen([x + 0.5, y + 0.5, 0]); if (game.puzzle.skin === "berry") { emblem(...STICKERS.berry.slice(1), a, b, 1); ctx.label(tags[c], a, b + 7, 1.5, "#ffffff", "#8f1028"); } else if (game.puzzle.skin === "ticket") { emblem(...STICKERS.ticket.slice(1), a, b, 1); ctx.label(tags[c], a, b + 7, 1.5, INK, "#ffe08a"); } else if (game.puzzle.skin === "scroll") { emblem(...STICKERS.scroll.slice(1), a, b, 1); ctx.label(tags[c], a, b + 7, 1.5, INK, "#fff3d0"); } else if (game.puzzle.skin === "clue") { emblem(...STICKERS.clue.slice(1), a, b, 1); ctx.label(tags[c], a, b + 8, 1.5, INK, "#fff3b8"); } else if (game.puzzle.skin === "coin") { emblem(...STICKERS.coin.slice(1), a, b, 1); ctx.label(tags[c], a, b + 7, 1.5, INK, "#fff0b0"); } else ctx.label("$" + tags[c], a, b + 5 * size, size, INK, "#ffffff"); }
+  for (const c in tags) if (there.has(c)) { const [x, y] = xy(c), [a, b] = view.toScreen([x + 0.5, y + 0.5, 0]); if (game.puzzle.skin === "berry") { emblem(...STICKERS.berry.slice(1), a, b, 1); ctx.label(tags[c], a, b + 7, 1.5, "#ffffff", "#8f1028"); } else if (game.puzzle.skin === "ticket") { emblem(...STICKERS.ticket.slice(1), a, b, 1); ctx.label(tags[c], a, b + 7, 1.5, INK, "#ffe08a"); } else if (game.puzzle.skin === "scroll") { emblem(...STICKERS.scroll.slice(1), a, b, 1); ctx.label(tags[c], a, b + 7, 1.5, INK, "#fff3d0"); } else if (game.puzzle.skin === "clue") { emblem(...STICKERS.clue.slice(1), a, b, 1); ctx.label(tags[c], a, b + 8, 1.5, INK, "#fff3b8"); } else if (game.puzzle.skin === "gauge") { emblem(...STICKERS.gauge.slice(1), a, b, 1); ctx.label(tags[c], a, b + 7, 1.5, "#12588e", "#eef8ff"); } else if (game.puzzle.skin === "coin") { emblem(...STICKERS.coin.slice(1), a, b, 1); ctx.label(tags[c], a, b + 7, 1.5, INK, "#fff0b0"); } else ctx.label("$" + tags[c], a, b + 5 * size, size, INK, "#ffffff"); }
 }
 // Marks on special squares lying flat.
 function markSquare(c) {
@@ -5139,6 +5273,7 @@ function drawWeight(x, y) {
   ctx.lineWidth = 2; ctx.strokeStyle = TINT.fold; path(square(key(x, y), 0, 0.1)); ctx.setLineDash([4, 3]); ctx.stroke(); ctx.setLineDash([]);
   ctx.strokeStyle = INK; ctx.lineWidth = 1.5;
   if (game.puzzle && game.puzzle.skin === "bell") { const [a, b] = view.toScreen([x + 0.5, y + 0.5, 0]); return emblem(...STICKERS.bell.slice(1), a, b - 2, view.w > 110 ? 2 : 1); }
+  if (game.puzzle && game.puzzle.skin === "hydrant") { const [a, b] = view.toScreen([x + 0.5, y + 0.5, 0]); return emblem(...STICKERS.hydrant.slice(1), a, b - 2, view.w > 110 ? 2 : 1); }
   if (game.puzzle && game.puzzle.skin === "owl") { const [a, b] = view.toScreen([x + 0.5, y + 0.5, 0]); return emblem(...STICKERS.owl.slice(1), a, b - 2, view.w > 110 ? 2 : 1); }
   if (game.puzzle && game.puzzle.skin === "coal") { const [a, b] = view.toScreen([x + 0.5, y + 0.5, 0]); return emblem(...STICKERS.coal.slice(1), a, b - 2, view.w > 110 ? 2 : 1); }
   if (game.puzzle && game.puzzle.skin === "anchor") { const [a, b] = view.toScreen([x + 0.5, y + 0.5, 0]); return emblem(...STICKERS.anchor.slice(1), a, b - 2, 1); }
@@ -6153,6 +6288,7 @@ const WAYSIGN = () => [[[0.6, 0, 0, 0.3, 0.3, 2.8, WOOD], [0, 0.3, 1.8, 2, 0.12,
 // Roads follow the ground, climb what is in their way, and cross water by a straight bridge that starts and ends on land.
 // The ground is worked out in squares of 8 by 8, each when it is first looked at. In one, H is the height of every eighth of a square, P how far the nearest road is, Q which road, and U whether the road has changed the height there, as it does on stairs.
 const LAND = 64;                                            // eighths along one square
+const NEAR_SHORE = [[3, 0], [-3, 0], [0, 3], [0, -3], [2, 2], [-2, -2], [2, -2], [-2, 2]];
 function makeWorld(q) {
   const LO = q.lo ?? -14, HI = LO + (q.size || 132), sea = q.floor = Math.fround(q.floor ?? 0), seed = q.seed || 1, wide = q.wide || 1.15, blocks = [], WIDTH = 64, AT = 24;
   const wob = (x, y) => (Math.sin(x / 2.3 + seed) + Math.sin(y / 2.7 + 2 * seed) + Math.sin((x + y) / 1.9)) * 0.032;
@@ -6190,7 +6326,7 @@ function makeWorld(q) {
   const read = kind => (x, y) => { const i = Math.floor(x * 8), j = Math.floor(y * 8); return block(i >> 6, j >> 6)[kind][(j & 63) * LAND + (i & 63)]; }, h = read("H");
   // The highest ground that could stand in front of a spot, or behind it by as much as a hill is deep on the screen.
   const roof = (x, y) => { const bi = Math.floor(x / 8), bj = Math.floor(y / 8), b = block(bi, bj); if (b.roof === undefined) { b.roof = sea; for (let i = -2; i <= 0; i++) for (let j = -2; j <= 0; j++) b.roof = Math.max(b.roof, block(bi + i, bj + j).top); } return b.roof; };
-  const shore = (x, y) => { const a = Math.floor(x) + 0.5, b = Math.floor(y) + 0.5; return h(a, b) > sea ? 0 : h(a + 1, b) > sea || h(a - 1, b) > sea || h(a, b + 1) > sea || h(a, b - 1) > sea ? 1 : 2; };
+  const shore = (x, y) => { const a = Math.floor(x) + 0.5, b = Math.floor(y) + 0.5; return h(a, b) > sea ? 0 : h(a + 1, b) > sea || h(a - 1, b) > sea || h(a, b + 1) > sea || h(a, b - 1) > sea ? 1 : NEAR_SHORE.some(([i, j]) => h(a + i, b + j) > sea) ? 1.5 : 2; };
   return { h, path: read("P"), whose: read("Q"), steps: read("U"), shore, roof, runs, bridges, deckAt, sea, solid: (x, y) => { const d = deckAt(x, y); return d ? d.z : h(x, y); } };
 }
 const worldOf = q => q.map || (q.map = makeWorld(q));
@@ -6384,8 +6520,15 @@ const PENCILS = () => [[[0, 0, 0, 1, 0.9, 0.9, "#ff8fa8"], [1, 0, 0, 0.6, 0.9, 0
 const ANTS = () => row(4, i => [[i * 1.8, 0, 0.2, 0.5, 0.5, 0.5, "#7a2f1c"], [i * 1.8 + 0.5, 0, 0.3, 0.6, 0.5, 0.6, "#8f3a22"], [i * 1.8 - 0.1, 0, 0.9, 1.1, 0.6, 0.6, ["#6cc260", "#ff8fb0", "#ffc93c", "#42b4f0"][i]]]);
 const MOLE = () => [[taper(0, 0, 0, 3.4, 3, 1, "#8a5a38/soil", 0.5), ...soft(0.9, 0.8, 1, 1.6, 1.4, 1.3, "#5b5f69", 0.3), [1.4, 2.1, 1.5, 0.6, 0.3, 0.3, "#ff9ab0"], [1, 2.2, 1.8, 0.25, 0.05, 0.25, INK], [2, 2.2, 1.8, 0.25, 0.05, 0.25, INK]]];
 const padStone = d => LILY(1)().map(q => q.map(b => [b[0] * 1.25 + 0.4, b[1] * 1.25 + 0.4, b[2] + d.z - 0.22, b[3] * 1.25, b[4] * 1.25, b[5], b[6], b[7]])).slice(0, 1);
-const GARDEN = { name: "Paper Garden", seed: 7, top: 6, floor: -0.9, size: 140, out: 0, wide: 1.15, reach: 11,
-  land: [[52, 52, 200, 200, 0, "box"], [74, 107, 11, 8.6, 1.6], [110, 79, 9, 9, 1.8], [44, 62, 9, 8, 1.7], [66, 18, 9.4, 7.4, 1.6], [28, 26, 18, 18, 2], [25, 25, 12, 12, 4]],
+const smaller = (make, k) => () => make().map(q => Object.assign(q.map(([x, y, z, w, d, h, look, lean]) => [x * k, y * k, z * k, w * k, d * k, h * k, look, lean && lean.map(n => typeof n === "number" ? n * k : n)]), { bare: q.bare }));
+// Round the edges of the garden: a fence, beds of vegetables, bushes, a barrow and a bath for the birds.
+const PICKET = (n = 9) => () => [[[0, 0.3, 0.8, n * 1.5 - 0.6, 0.2, 0.35, "#e8e2d4"], [0, 0.3, 2, n * 1.5 - 0.6, 0.2, 0.35, "#e8e2d4"], ...row(n, i => [i * 1.5, 0.5, 0, 0.9, 0.3, 2.7, "#ffffff"]), ...row(n, i => [i * 1.5, 0.5, 2.7, 0.9, 0.3, 0.6, "#ffffff", [0.4, 0, 0.4, 0]])]];
+const CABBAGE = (c = "#8fd46a") => () => [[...soft(0, 0, 0, 2.6, 2.6, 1.1, "#5cae4a/leaf", 0.5), ...soft(0.5, 0.5, 0.9, 1.6, 1.6, 0.9, c + "/leaf", 0.4)]];
+const BUSHY = (c = "#ff9ac0", s = 1) => () => [[...soft(0, 0, 0, 4 * s, 3.4 * s, 2.4 * s, "#4fa648/leaf", 0.6 * s), ...soft(0.6 * s, 0.5 * s, 2.2 * s, 2.6 * s, 2.2 * s, 1.1 * s, "#5cb552/leaf", 0.5 * s), ...[[0.6, 1.4], [2.2, 0.8], [3, 1.7], [1.4, 0.5]].map(([a, z]) => [a * s, 3.4 * s, z * s, 0.45 * s, 0.08, 0.45 * s, c]), ...[[0.8, 1.2], [2, 0.7]].map(([a, z]) => [4 * s, a * s, z * s, 0.08, 0.45 * s, 0.45 * s, c])]];
+const BARROW = () => [[[1.2, 0, 1, 3.6, 2.6, 1.4, "#e0523c", [-0.3, -0.3, -0.2, -0.2]], [1.4, 0.2, 2.4, 3.2, 2.2, 0.35, "#6b4226/soil"], [1.9, 0.7, 2.7, 0.9, 0.9, 1, "#ffc93c"], [3.2, 0.9, 2.7, 0.9, 0.9, 1.4, "#ff8fb8"], [5, 0.9, 0, 0.4, 0.8, 1.5, "#2b3038"], [-1.2, 0.2, 1.5, 2.6, 0.25, 0.25, "#8a5a32"], [-1.2, 2.1, 1.5, 2.6, 0.25, 0.25, "#8a5a32"], [1.6, 0.3, 0, 0.25, 0.25, 1, "#8a5a32"], [1.6, 2.1, 0, 0.25, 0.25, 1, "#8a5a32"]]];
+const BIRDBATH = () => [[[0.6, 0.6, 0, 1.8, 1.8, 0.5, "#c9ccd2/slab"], [1.1, 1.1, 0.5, 0.8, 0.8, 2.2, "#dfe2e8"], [0, 0, 2.7, 3, 3, 0.7, "#c9ccd2", [-0.4, -0.4, -0.4, -0.4]], [0.2, 0.2, 3.4, 2.6, 2.6, 0.05, "#7fd8e8"]], [[2, 1, 3.4, 0.8, 0.6, 0.7, "#4f8fe0"], [2.6, 1.1, 3.8, 0.5, 0.45, 0.5, "#4f8fe0"], [3.1, 1.2, 3.9, 0.25, 0.2, 0.18, "#ffb02e"]]];
+const GARDEN = { name: "Paper Garden", seed: 7, top: 6, floor: -0.9, size: 160, out: 0, wide: 1.15, reach: 11,
+  land: [[52, 52, 200, 200, 0, "box"], [74, 107, 11, 8.6, 1.6], [110, 79, 9, 9, 1.8], [44, 62, 9, 8, 1.7], [66, 18, 9.4, 7.4, 1.6], [28, 26, 18, 18, 2], [25, 25, 12, 12, 4], [121, 118, 12, 9, 1.6], [34, 77, 7.4, 6, 1.4]],
   pools: [[64, 66, 10, 10]], rivers: [{ pts: [[68, 60], [82, 50], [98, 44], [116, 26], [134, 12]], half: 2.6 }],
   nodes: WORLDS[0].nodes, links: WORLDS[0].links, active: (n, o) => o.paths[n],
   decks: [{ x0: 61.5, y0: 63.5, x1: 66.5, y1: 68.5, z: -0.45, make: padStone }],
@@ -6393,7 +6536,10 @@ const GARDEN = { name: "Paper Garden", seed: 7, top: 6, floor: -0.9, size: 140, 
   sea: (x, y, s, a, b) => s <= 1 ? "#a8ecea" : part(y + x * 0.4 + Math.sin(x), 3) < 0.09 && rnd(a >> 3, b >> 1) > 0.45 ? "#c4f6f4" : "#58c8dc",
   ground: (x, y, h, p, a, b, way, o, step) => p < (step ? 1.3 : 0.95) && (step || o.paths[way] || dab(x, y, 1.1, 0.4, 5)) ? (p > 0.75 ? "#c99a5a" : dab(x, y, 1.5, 0.35, 6) ? "#fff0c8" : "#ecca8c") : h > 1 ? (part(x, 3.2) < 0.5 ? grain(a, b, ["#8a5a38", "#825334", "#96643e"]) : grain(a, b, ["#6f4a2e", "#694529", "#7a5234"])) : o.blooms.some(([i, j]) => Math.hypot(x - i, y - j) < 7) && dab(x, y, 1.6, 0.3, 4) ? ["#ff8fb8", "#ffffff", "#ffc93c", "#c79af4"][Math.floor(rnd(Math.floor(x / 1.6), Math.floor(y / 1.6)) * 4)] : dab(x, y, 2.3, 0.26, 3) && clump(x, y, 5, 1) ? "#ffffff" : dab(x, y, 2.6, 0.25, 9) && clump(x, y, 6, 7) ? "#ffe15a" : part(x + y * 0.2, 9) < 0.5 ? grain(a, b, ["#7ccc52", "#74c44c", "#8ad65e"]) : grain(a, b, ["#6fc048", "#68b843", "#7ccb52"]),
   cliff: (t, z, h, right, p) => h <= 0.05 ? "#a8763f" : p < 1.5 ? "#e0ba78" : part(z, 1) < 0.14 || part(t, 6) < 0.05 ? "#7a4a26" : part(t, 0.7) < 0.12 ? "#b5783c" : "#c98a48",
-  props: [["gnome", 24, 25.6, facing(GNOME)], ["can", 74.4, 107, facing(CAN)], ["carrot b", 67, 110, carrot], ["berry", 82, 109, berry], ["t1", 107, 74.6, tulip("#ff6f91", 7)], ["t2", 112, 79, tulip("#ffc93c", 5.4)], ["t3", 113, 85, tulip("#b06af0", 6.2)], ["t4", 107, 83.4, tulip("#ff8a4a", 4.6)], ["toad", 104.6, 93, toad], ["snail", 73, 91, SNAIL], ["lady", 72, 86, LADY], ["hive", 50, 97, facing(HIVE)], ["boot", 65, 18.4, BOOT], ["daisy a", 73, 78.6, daisy(5)], ["daisy b", 96, 58, daisy(6)], ["daisy c", 90, 106, daisy(3.6)], ["trowel", 47, 57.4, facing(TROWEL)], ["berry b", 34, 76, berry], ["crane", 69.6, 60.4, CRANEB("#ffffff"), { afloat: 1 }], ["crane b", 58.6, 71, facing(CRANEB("#ffb0cc")), { afloat: 1 }], ["lily a", 69, 71, LILY(1), { afloat: 1 }], ["lily b", 58, 61, LILY(), { afloat: 1, with: 1 }], ["frog", 58, 61, FROG, { afloat: 1, with: 1, z: -0.68 }], ["pin", 72.6, 28.6, PIN], ["pot", 33, 38, POT], ["pencil", 58, 51.4, PENCILS], ["ants", 87, 72, ANTS], ["mole", 38, 17, MOLE], ["leek", 78, 24, tulip("#ffffff", 4)]] };
+  props: [["gnome", 24, 25.6, facing(GNOME)], ["can", 74.4, 107, facing(CAN)], ["carrot b", 67, 110, carrot], ["berry", 82, 109, berry], ["t1", 107, 74.6, tulip("#ff6f91", 7)], ["t2", 112, 79, tulip("#ffc93c", 5.4)], ["t3", 113, 85, tulip("#b06af0", 6.2)], ["t4", 107, 83.4, tulip("#ff8a4a", 4.6)], ["toad", 104.6, 93, toad], ["snail", 73, 91, SNAIL], ["lady", 72, 86, LADY], ["hive", 50, 97, facing(HIVE)], ["boot", 65, 18.4, BOOT], ["daisy a", 73, 78.6, daisy(5)], ["daisy b", 96, 58, daisy(6)], ["daisy c", 90, 106, daisy(3.6)], ["trowel", 47, 57.4, facing(TROWEL)], ["berry b", 31, 75, berry], ["berry c", 37, 78, berry], ["berry d", 32, 80.6, berry], ["crane", 69.6, 60.4, CRANEB("#ffffff"), { afloat: 1 }], ["crane b", 58.6, 71, facing(CRANEB("#ffb0cc")), { afloat: 1 }], ["lily a", 69, 71, LILY(1), { afloat: 1 }], ["lily b", 58, 61, LILY(), { afloat: 1, with: 1 }], ["frog", 58, 61, FROG, { afloat: 1, with: 1, z: -0.68 }], ["pin", 72.6, 28.6, PIN], ["pot", 33, 38, POT], ["pencil", 58, 51.4, PENCILS], ["ants", 87, 72, ANTS], ["mole", 38, 17, MOLE], ["leek", 78, 24, tulip("#ffffff", 4)],
+    ...[0, 1, 2, 3].map(i => ["cabbage " + i, 113.4 + i * 4, 113.6, CABBAGE(i % 2 ? "#c79af4" : "#a8e07a")]), ...[0, 1, 2].map(i => ["carrot " + i, 114 + i * 5.4, 120.6, smaller(carrot, 0.8)]), ["barrow", 107, 122, BARROW], ["bird bath", 86, 63, BIRDBATH],
+    ...[0, 1, 2, 3, 4].map(i => ["fence x" + i, 8.8 + i * 13.5, 1.4, PICKET()]), ...[0, 1, 2, 3, 4].map(i => ["fence y" + i, 1.4, 8.8 + i * 13.5, facing(PICKET())]), ["fence end", 1.4, 1.4, () => [[[0, 0, 0, 1.2, 1.2, 3.6, "#ffffff"], [0.1, 0.1, 3.6, 1, 1, 0.8, "#4f8fe0"]]]],
+    ["bush a", 14, 8, BUSHY("#ff9ac0", 1.2)], ["bush b", 9, 15, BUSHY("#ffffff")], ["bush c", 46, 8, BUSHY("#ffe15a")], ["bush d", 8, 46, BUSHY("#ff8a6a", 1.1)], ["bush e", 124, 62, BUSHY("#ff9ac0", 1.2)], ["bush f", 90, 122, BUSHY("#ffffff", 1.1)], ["bush g", 56, 116, BUSHY("#c79af4", 1.2)], ["bush h", 86, 8, BUSHY("#ffffff", 1.1)], ["bush i", 20, 92, BUSHY("#ffe15a", 1.1)], ["daisy d", 98, 116, daisy(4.4)], ["daisy e", 24, 62, daisy(5)], ["daisy f", 52, 13, daisy(4)], ["tulip d", 116, 58, tulip("#ffc93c", 5)], ["tulip e", 60, 121, tulip("#ff6f91", 4.6)], ["tulip f", 12, 98, tulip("#b06af0", 5)]] };
 // ---------- the home screen's picture ----------
 // The home screen has three pages: the town, the worlds to explore, and the board for a party. `tab` is the one that is open.
 const TAB_SLOT = "box-shift-tab";
@@ -6849,21 +6995,25 @@ const TURTLE = () => [[[3.2, 0.9, 0.2, 1, 0.9, 0.8, "#8fcf5a"], [3.7, 1.82, 0.6,
 const PARROT = () => [...RAFT().map(q => q.slice(0, 6)), [[1.2, 1, 0.5, 1.4, 1.3, 1.2, "#c98f56/crate"], [1.6, 1.3, 1.7, 0.7, 0.6, 1, "#e0322b"], [1.7, 1.35, 2.7, 0.55, 0.5, 0.6, "#e0322b"], [2.25, 1.45, 2.75, 0.3, 0.3, 0.3, GOLD], [1.85, 1.86, 2.95, 0.16, 0.05, 0.16, INK], [1.2, 1.35, 1.7, 0.4, 0.35, 0.8, "#2f6df0"]]];
 const FLAGBUOY = c => () => [[[0, 0, 0, 1.6, 1.6, 0.8, "#f4f1e6/band/" + c], [0.7, 0.7, 0.8, 0.2, 0.2, 4.4, "#6b3f22"], [0.9, 0.74, 3.4, 2, 0.12, 1.6, c]]];
 const ARM = () => [[[0, 0, 0, 1.5, 1.5, 2.4, "#a8488f"], [0.2, 0.2, 2.4, 1.2, 1.2, 1.4, "#a8488f"], [0.8, 0.3, 3.7, 1, 1, 0.9, "#a8488f"], [1.6, 0.4, 4.2, 0.8, 0.8, 0.7, "#a8488f"], ...row(3, i => [0.5, 1.5, 0.4 + i * 0.9, 0.5, 0.06, 0.45, "#f3a6c9"])], [[4, 1, 0, 1.1, 1.1, 1.2, "#a8488f"], [4.2, 0.6, 1.2, 0.8, 0.8, 0.8, "#a8488f"]]];
-const SEAFLOAT = { palm: () => sandy(shift3(palm2(4.2, 0.5), -0.2, -0.4, 0.6)), crab: () => sandy(shift3(CRAB, 1.3, 0.6, 0.6)), bottle, raft: RAFT, barrel: BARREL, fin, "boat a": boat("#f4a3a0"), "boat b": boat("#8fdc62"), whale, buoy: BUOY, dig: () => sandy([[[2.6, 1.6, 0.6, 0.2, 0.2, 2.6, WOOD], [2.3, 1.6, 3.1, 0.8, 0.2, 0.2, WOOD], [1, 1.2, 0.65, 1.2, 0.35, 0.06, "#e0322b"], [1.4, 0.8, 0.65, 0.35, 1.2, 0.06, "#e0322b"]]]), gold: () => sandy(shift3(HOARD, 1.4, 0.8, 0.6), 5.6), parrot: PARROT, turtle: TURTLE, star: () => sandy(shift3(STAR5, 1, 0.5, 0)), rowboat: ROWBOAT, smoke: () => shift3(VOLCANO, 0, 0, 0), rocks: ROCKS, "flag a": FLAGBUOY("#f2684e"), "flag b": FLAGBUOY("#4f8fe8"), gun: () => [...RAFT().map(q => q.slice(0, 6)), ...shift3(CANNON, 0.9, 0.6, 0.5).slice(0, 1)], arm: ARM };
+const SEAFLOAT = { coral: () => CORAL()(), palm: () => sandy(shift3(palm2(4.2, 0.5), -0.2, -0.4, 0.6)), crab: () => sandy(shift3(CRAB, 1.3, 0.6, 0.6)), bottle, raft: RAFT, barrel: BARREL, fin, "boat a": boat("#f4a3a0"), "boat b": boat("#8fdc62"), whale, buoy: BUOY, dig: () => sandy([[[2.6, 1.6, 0.6, 0.2, 0.2, 2.6, WOOD], [2.3, 1.6, 3.1, 0.8, 0.2, 0.2, WOOD], [1, 1.2, 0.65, 1.2, 0.35, 0.06, "#e0322b"], [1.4, 0.8, 0.65, 0.35, 1.2, 0.06, "#e0322b"]]]), gold: () => sandy(shift3(HOARD, 1.4, 0.8, 0.6), 5.6), parrot: PARROT, turtle: TURTLE, star: () => sandy(shift3(STAR5, 1, 0.5, 0)), rowboat: ROWBOAT, smoke: () => shift3(VOLCANO, 0, 0, 0), rocks: ROCKS, "flag a": FLAGBUOY("#f2684e"), "flag b": FLAGBUOY("#4f8fe8"), gun: () => [...RAFT().map(q => q.slice(0, 6)), ...shift3(CANNON, 0.9, 0.6, 0.5).slice(0, 1)], arm: ARM };
 const LIGHTHOUSE = ITEMS.house.findIndex(q => q[0] === "Square Lighthouse");
-const PIRATE = { name: "Pirate Cove", seed: 4, top: 6, floor: 0, size: 134, wide: 1.05, reach: 12,
-  land: [[96, 92, 15, 12, 0.7], [106, 100, 8, 9, 0.7], [92, 60, 12, 12, 0.7], [102, 55, 7, 6, 0.7], [91, 63, 4.6, 3.6, 1.7], [60, 96, 13, 12, 0.7], [51, 103, 9, 8, 0.7], [54, 92, 6.8, 6, 1.9], [31, 101, 10, 9, 0.7], [24, 97, 5, 5, 1.7], [62, 66, 12, 11, 0.7], [70, 60, 6, 7, 0.7], [58, 34, 13, 13, 0.7], [66, 27, 8, 9, 0.7], [63, 30.4, 6.4, 6.4, 2.2], [31, 62, 11, 11, 0.7], [26, 70, 7, 6, 0.7], [27, 61, 5, 6, 2.2], [46, 9, 12, 9, 0.7], [38, 3, 8, 7, 0.7]],
+const CORAL = (c = "#ff7a8a") => () => [[[0.6, 0.6, -0.6, 0.7, 0.7, 1.7, c], [1.2, 0.7, 0.3, 0.8, 0.45, 0.45, c], [1.8, 0.7, 0.5, 0.45, 0.45, 1.1, c], [-0.3, 0.8, 0, 1, 0.45, 0.45, c], [-0.4, 0.8, 0.2, 0.45, 0.45, 0.9, c], [2.6, 1.8, -0.6, 0.5, 0.5, 1.1, "#ffc46a"], [3.2, 1.6, -0.6, 0.5, 0.5, 0.8, "#ffc46a"]]];
+const DOLPHIN = () => [[[0, 0, 0, 1.2, 1.1, 0.7, "#5f8fc0", [0.9, 0, 0, 0]], [1.2, 0, 0.3, 1.6, 1.1, 1.3, "#6f9fd0"], [2.8, 0.05, 0, 1.2, 1, 1.1, "#6f9fd0", [0, 0.5, 0, 0]], [4, 0.3, 0, 0.6, 0.5, 0.35, "#8fbce4"], [1.7, 0.4, 1.6, 0.7, 0.3, 0.8, "#5f8fc0", [0.5, 0, 0, 0]], [3.2, 1.05, 0.5, 0.25, 0.04, 0.25, "#1b2540"]], [[-2, 0.1, 0.4, 0.8, 0.9, 0.3, "#5f8fc0"], [-1.5, 0.35, 0, 0.5, 0.4, 0.5, "#5f8fc0"]]];
+const SANDFORT = () => [[[0, 0, 0, 5, 4.4, 0.7, "#e6c680"], [0.3, 0.3, 0.7, 1.4, 1.4, 1.8, "#f2d898"], [3.3, 0.3, 0.7, 1.4, 1.4, 1.8, "#f2d898"], [0.3, 2.7, 0.7, 1.4, 1.4, 1.8, "#f2d898"], [3.3, 2.7, 0.7, 1.4, 1.4, 1.8, "#f2d898"], [1.2, 1, 0.7, 2.6, 2.4, 2.8, "#f6e0a4"], taper(1.2, 1, 3.5, 2.6, 2.4, 1.2, "#e6c680", 0.9), [2.4, 2.1, 4.7, 0.12, 0.12, 1.4, "#8a5a32"], [2.5, 2.1, 5.5, 0.9, 0.1, 0.6, "#e0322b"], [2, 3.42, 0.7, 1, 0.05, 1.2, "#a87f42"]], [[6, 3, 0, 1, 1, 1, "#4f8fe8", [-0.15, -0.15, -0.15, -0.15]], [6.4, 1.4, 0, 0.25, 1.4, 0.2, "#e0322b"]]];
+const PIRATE = { name: "Pirate Cove", seed: 4, top: 6, floor: 0, size: 156, wide: 1.05, reach: 12,
+  land: [[96, 92, 15, 12, 0.7], [106, 100, 8, 9, 0.7], [92, 60, 12, 12, 0.7], [102, 55, 7, 6, 0.7], [91, 63, 4.6, 3.6, 1.7], [60, 96, 13, 12, 0.7], [51, 103, 9, 8, 0.7], [54, 92, 6.8, 6, 1.9], [31, 101, 10, 9, 0.7], [24, 97, 5, 5, 1.7], [62, 66, 12, 11, 0.7], [70, 60, 6, 7, 0.7], [58, 34, 13, 13, 0.7], [66, 27, 8, 9, 0.7], [63, 30.4, 6.4, 6.4, 2.2], [31, 62, 11, 11, 0.7], [26, 70, 7, 6, 0.7], [27, 61, 5, 6, 2.2], [46, 9, 12, 9, 0.7], [38, 3, 8, 7, 0.7], [120, 121, 10, 8, 0.7], [114, 127, 7, 6, 0.7], [128, 70, 6, 5, 0.7], [44, 128, 7, 6, 0.7], [8, 82, 6, 6, 0.7]],
   nodes: WORLDS[1].nodes, links: WORLDS[1].links, active: (n, o) => o.paths[n],
   decks: [{ x0: 80, y0: 37, x1: 92, y1: 42, z: 1.45 }, { x0: 30, y0: 34, x1: 39, y1: 42, z: 1 }, { x0: 30, y0: 24, x1: 38, y1: 28.8, z: 2.9, make: () => [[[4, 2.4, 2.86, 0.02, 0.02, 0.02, "#c98f56"]]] }],      // the last is the deck of the ship
   bridge: span("#a8743f", "#94632f", ["#5b3a20", "#e6d3a0"]),
-  sea: (x, y, s, a, b) => { const wave = part(y + x * 0.4 + Math.sin(x * 0.9), 3.2) < 0.08 && rnd(a >> 3, b >> 1) > 0.5 && clump(x, y, 5, 4); return s <= 1 ? "#a5ecec" : wave ? "#7fd4e4" : clump(x, y, 9, 2) ? "#2f9fce" : "#2894c6"; },
+  sea: (x, y, s, a, b) => { const wave = part(y + x * 0.4 + Math.sin(x * 0.9), 3.2) < 0.08 && rnd(a >> 3, b >> 1) > 0.5 && clump(x, y, 5, 4); return s <= 1 ? "#a5ecec" : s < 2 ? wave ? "#a5ecec" : "#52bcd8" : wave ? "#7fd4e4" : clump(x, y, 9, 2) ? "#2f9fce" : "#2894c6"; },
   ground: (x, y, h, p, a, b, way, o, step) => p < (step ? 1.2 : 0.75) && (step || o.paths[way]) ? (p < 0.5 && part(x + y, 1.5) < 0.6 ? "#a87440" : "#cfa666") : h > 1.9 ? grain(a, b, ["#57b04f", "#4fa648", "#64bd59"].map((g, i) => dab(x, y, 1.7, 0.2, 4) ? i ? "#ff7ab0" : "#ffe15a" : g)) : h > 1 ? grain(a, b, ["#8fc05a", "#e6cf8c", "#9acb64"]) : o.blooms.some(([i, j]) => Math.hypot(x - i, y - j) < 7) && dab(x, y, 1.9, 0.22, 4) ? "#ffc81e" : dab(x, y, 3.4, 0.3, 5) ? "#ff8a6a" : dab(x, y, 4.1, 0.35, 8) ? "#fff7ea" : grain(a, b, ["#f6e0a4", "#f0d794", "#fbeabb"]),      // gold coins turn up where a stage is done
   cliff: (t, z, h) => h > 1 ? z > h - 0.35 ? "#6fbf58" : part(z, 0.7) < 0.2 || part(t + Math.floor(z / 0.7) * 0.8, 2) < 0.1 ? "#8a6a4a" : "#b08a5e" : z < 0.25 ? "#c9f4f0" : "#e0bd7c",
   props: [["wreck", 90, 87.6, facing(WRECK)], ["palm a", 109.6, 98.6, palm2(4.4)], ["fire", 110, 104, FIRE], ["crab", 107.6, 91.4, CRAB], ["sign", 102.6, 91, WAYSIGN], ["rowboat", 96, 110, ROWBOAT, { afloat: 1 }],
     ["tiki", 90.6, 62.6, facing(TIKI)], ["palm b", 101.4, 62, palm2(5.4, 0.7)], ["hammock", 93, 52.6, HAMMOCK], ["tavern", 86, 33.2, TAVERN, { afloat: 1, z: 0 }],
     ["skull", 54, 92, facing(SKULL)], ["hoard", 61.6, 97.9, facing(HOARD)], ["palm c", 52, 108.4, palm2(3.6, -0.4)], ["lookout", 25, 97, facing(LOOKOUT)], ["palm f", 28, 107, palm2(4.6, 0.6)], ["barrels", 38, 105, BARREL], ["palm d", 57.5, 74, palm2(4.8, 0.6)], ["ruin", 71.4, 61.4, RUIN],
     ["fort", 63, 30.2, FORT], ["cannon", 69.6, 21.4, CANNON], ["totem", 27.6, 61, facing(TOTEM)], ["gem", 27.4, 66, GEM], ["palm e", 27.4, 72, palm2(4.2, 0.5)], ["volcano", 41.6, 6.6, VOLCANO],
-    ["ship", 34.9, 25.4, SHIP, { afloat: 1, z: 0, on: 1 }], ["kraken", 8, 44, facing(KRAKEN), { afloat: 1, z: 0 }], ["boat a", 77.5, 82, boat("#f4a3a0"), { afloat: 1 }], ["boat b", 18, 32, boat("#a5dcfa"), { afloat: 1 }], ["boat c", 112, 74, boat("#8fdc62"), { afloat: 1 }], ["whale", 45, 80, whale, { afloat: 1 }], ["fin a", 78, 47, fin, { afloat: 1 }], ["fin b", 82, 110, fin, { afloat: 1 }], ["bottle", 72.4, 86, bottle, { afloat: 1 }], ["rocks", 68, 10, ROCKS, { afloat: 1 }], ["buoy", 46, 48, BUOY, { afloat: 1 }]] };
+    ["ship", 34.9, 25.4, SHIP, { afloat: 1, z: 0, on: 1 }], ["kraken", 8, 44, facing(KRAKEN), { afloat: 1, z: 0 }], ["boat a", 77.5, 82, boat("#f4a3a0"), { afloat: 1 }], ["boat b", 18, 32, boat("#a5dcfa"), { afloat: 1 }], ["boat c", 112, 74, boat("#8fdc62"), { afloat: 1 }], ["whale", 45, 80, whale, { afloat: 1 }], ["fin a", 78, 47, fin, { afloat: 1 }], ["fin b", 82, 110, fin, { afloat: 1 }], ["bottle", 72.4, 86, bottle, { afloat: 1 }], ["rocks", 68, 10, ROCKS, { afloat: 1 }], ["buoy", 46, 48, BUOY, { afloat: 1 }],
+    ["sand fort", 122, 120, SANDFORT], ["palm g", 113, 126, palm2(5, 0.5)], ["star", 119, 126.4, STAR5], ["palm h", 128, 70, palm2(4.4, 0.6)], ["palm i", 44, 128, palm2(4.8, -0.4)], ["barrels b", 47, 130, BARREL], ["palm j", 8, 81, palm2(4.4, 0.6)], ["dolphin a", 104, 126, DOLPHIN, { afloat: 1 }], ["dolphin b", 14, 62, facing(DOLPHIN), { afloat: 1 }], ["coral a", 110, 113.4, CORAL(), { afloat: 1 }], ["coral b", 77, 105, CORAL("#c79af4"), { afloat: 1 }], ["coral c", 47, 83.4, CORAL(), { afloat: 1 }], ["coral d", 114, 63, CORAL("#ffa04a"), { afloat: 1 }], ["coral e", 80, 30, CORAL(), { afloat: 1 }], ["rocks b", 96, 130, ROCKS, { afloat: 1 }], ["turtle", 129, 104, TURTLE, { afloat: 1 }]] };
 // ---------- the Clockwork Railway ----------
 // A canyon with a river at the bottom of it. The tracks are part of the ground, and the footpath crosses them only on the level.
 const IRON = "#3a4450", BRASS = "#f0b42e";
@@ -6904,6 +7054,9 @@ const LAMPPOST = () => LIFE.lamp(), RAILTHINGS = { "engine a": loco("#d8453a"), 
 const TRACKS = [[[57, 74], [260, 74]], [[66, -160], [66, 55]], [[42, 108], [260, 108]], [[111.5, 60], [111.5, 70]]];
 const railNear = (x, y) => { let d = 9, along = 0; for (const [[a, b], [c, e]] of TRACKS) { const flat = b === e, u = flat ? x : y, v = flat ? Math.abs(y - b) : Math.abs(x - a), lo = flat ? a : b, hi = flat ? c : e; if (u >= lo && u <= hi && v < d) { d = v; along = u; } } return [d, along]; };
 const stopper = () => [[[0, 0, 0, 0.5, 2.6, 0.5, IRON], [0, 0, 0.5, 0.45, 2.6, 0.9, "#d8322a/stripe/#ffffff"]]];
+const TELEPOLE = () => [[[0, 0.5, 0, 0.5, 0.5, 7, "#7a4e30/board"], [0, -0.7, 5.6, 0.5, 2.9, 0.35, "#7a4e30"], [0, -0.7, 6.5, 0.5, 2.9, 0.35, "#7a4e30"], [0.1, -0.6, 5.95, 0.3, 0.3, 0.35, "#7fd0d8"], [0.1, 1.8, 5.95, 0.3, 0.3, 0.35, "#7fd0d8"]], bare([[-7.75, -0.5, 6.25, 16, 0.08, 0.1, "#4a3a34"], [-7.75, 1.9, 6.25, 16, 0.08, 0.1, "#4a3a34"]])];
+const WINDPUMP = () => [[...[[0, 0], [3, 0], [0, 3], [3, 3]].map(([x, y]) => [x, y, 0, 0.35, 0.35, 8, "#8a5a32", [x ? -1.1 : 1.1, x ? 1.1 : -1.1, y ? -1.1 : 1.1, y ? 1.1 : -1.1]]), [0.5, 0.5, 3, 2.4, 2.4, 0.25, "#8a5a32"], [1, 1, 7.6, 1.4, 1.4, 1.2, "#c6d0da"]], [[1.45, 2.4, 8, 0.5, 0.3, 0.5, "#d8322a"], ...[[1.4, 8.6, 0.6, 2.2], [1.4, 5.7, 0.6, 2.2], [2, 7.95, 2.2, 0.6], [-0.8, 7.95, 2.2, 0.6], [2, 8.7, 1.4, 1.2], [0, 8.7, 1.4, 1.2], [2, 6.5, 1.4, 1.2], [0, 6.5, 1.4, 1.2]].map(([x, z, w, h], i) => [x, 2.5, z, w, 0.12, h, i % 2 ? "#ffffff" : "#e8edf2"])], [[1.4, -2, 8, 0.2, 3, 0.3, "#8a5a32"], [1.4, -3, 7.6, 0.2, 1.6, 1.3, "#d8322a"]], [[4.6, 1, 0, 3.4, 3, 1, "#8a5a32/plank"], [4.8, 1.2, 1, 3, 2.6, 0.04, "#6fcfe0"]]];
+const ROCKARCH = () => { const A = "#d97a4c/strata", B = "#c9643e"; return [[[0, 0, 0, 3.6, 4, 6, "#d07048/grit"], [9.4, 0.3, 0, 3.4, 3.6, 6.4, "#d07048/grit"], [0.3, 0.2, 6, 12.2, 3.6, 2.2, "#e08a58/grit"], [3.6, 0.4, 5, 1.2, 3.2, 1, "#c9643e"], [8.4, 0.5, 5.2, 1, 3, 0.8, "#c9643e"], [2, 0.7, 8.2, 7.6, 2.6, 0.9, "#ea9766/grit"], [-1, 1, 0, 1.2, 2.6, 2.4, "#c9643e/grit"], [12.6, 1, 0, 1.4, 2.4, 1.8, "#c9643e/grit"]]]; };
 const CANYON = { name: "Clockwork Railway", seed: 11, top: 7, floor: -2.6, lo: -40, size: 190, out: 0, wide: 1.15, reach: 12,
   land: [[52, 52, 200, 200, 0, "box"], [27, 28, 17, 17, 2], [25, 25, 12.5, 12, 4], [93, 24, 8, 7, 2.4], [21, 62, 7, 7, 1.8], [86, 0, 11, 9, 2.8], [83, -2, 6, 5, 5], [115, 14, 9, 10, 3.2], [116, 11, 5, 5, 5.4], [5, 4, 13, 12, 2.6], [2, 1, 7, 7, 4.6], [0, 96, 10, 11, 2.6], [-2, 93, 5, 6, 4.4], [104, -22, 13, 11, 3], [101, -25, 6, 6, 5.2], [30, -26, 12, 9, 2.4], [-24, 46, 11, 13, 3.4], [-27, 42, 6, 7, 5.4], [56, 138, 12, 9, 2.8], [53, 140, 6, 5, 4.8], [112, 134, 11, 10, 2.4], [142, 92, 8, 9, 2.8], [142, 48, 8, 9, 3.4]],
   rivers: [{ pts: [[260, -30], [190, -4], [150, 22], [112, 45], [92, 50], [74, 57], [58, 67], [47, 80], [38, 98], [26, 116], [16, 150], [-8, 190], [-20, 260]], half: 4.2 }],
@@ -6920,7 +7073,8 @@ const CANYON = { name: "Clockwork Railway", seed: 11, top: 7, floor: -2.6, lo: -
   props: [["express", 24.4, 25, EXPRESS], ["station", 112.5, 92.7, RAILSTATION], ["tickets", 60, 98, facing(TICKETS)], ["bags", 90, 90.4, BAGS], ["tank", 88.4, 32, WATERTANK], ["coal", 76, 31.4, COALING], ["signal", 90.6, 71, SIGNAL(true)], ["signal b", 63, 45.2, SIGNAL(false)], ["crossing a", 79.4, 76.6, CROSSING], ["crossing b", 63.4, 35.2, CROSSING],
     ["train a", 126.8, 74, facing(facing(loco("#d8453a"))), { on: 1 }], ["wagon a", 120.4, 74, wagon("#4f86c0"), { on: 1 }], ["train b", 66, 21, facing(loco("#3f8f78")), { on: 1 }], ["wagon b", 66, 14.4, facing(wagon("#e0a83c", "goods")), { on: 1 }], ["train c", 80, 108, loco("#e0a020", "#d8322a"), { on: 1 }], ["wagon c", 73.8, 108, wagon("#8a5ac0", "goods"), { on: 1 }], ["wagon d", 68.2, 108, wagon("#4f86c0"), { on: 1 }], ["handcar", 104, 108, HANDCAR, { on: 1 }],
     ["stop a", 57.4, 74, stopper], ["stop b", 66, 55.4, facing(stopper)], ["stop c", 42.4, 108, stopper], ["gears", 92, 60, GEARS], ["key", 42, 24, WINDKEY], ["clockhouse", 26.6, 82, facing(CLOCKHOUSE)], ["mill", 74.3, 66.3, facing(MILL)], ["shed", 111.5, 57, SHED],
-    ["cactus a", 95, 103.4, cactus(4)], ["cactus b", 53, 93, cactus(3)], ["cactus c", 127, 92, cactus(4.4)], ["cactus d", 41, 45, cactus(3.6)], ["cactus e", 100, 34, cactus(3)], ["cactus f", 21, 62, cactus(4.2)], ["sign", 102.6, 101.6, WAYSIGN], ["gear b", 47, 65.6, () => [cogUp(0, 0, 0, 4.4, 0.8, "#c9793a")]], ["lamp a", 74.6, 102.6, LAMPPOST], ["lamp b", 57, 34.6, LAMPPOST], ["rowboat", 88, 51.4, ROWBOAT, { afloat: 1 }], ["cactus g", 132, 62, cactus(4)], ["cactus h", 100, 12, cactus(3.6)], ["cactus i", 4, 64, cactus(4)], ["cactus j", 74, 128, cactus(3.4)], ["cactus k", 130, 100, cactus(3)], ["cactus l", 50, 4, cactus(4.2)]] };
+    ["cactus a", 95, 103.4, cactus(4)], ["cactus b", 53, 93, cactus(3)], ["cactus c", 127, 92, cactus(4.4)], ["cactus d", 41, 45, cactus(3.6)], ["cactus e", 100, 34, cactus(3)], ["cactus f", 21, 62, cactus(4.2)], ["sign", 102.6, 101.6, WAYSIGN], ["gear b", 47, 65.6, () => [cogUp(0, 0, 0, 4.4, 0.8, "#c9793a")]], ["lamp a", 74.6, 102.6, LAMPPOST], ["lamp b", 57, 34.6, LAMPPOST], ["rowboat", 88, 51.4, ROWBOAT, { afloat: 1 }], ["cactus g", 132, 62, cactus(4)], ["cactus h", 100, 12, cactus(3.6)], ["cactus i", 4, 64, cactus(4)], ["cactus j", 74, 128, cactus(3.4)], ["cactus k", 130, 100, cactus(3)], ["cactus l", 50, 4, cactus(4.2)],
+    ...Array.from({ length: 8 }, (_, i) => ["pole " + i, 50 + i * 16, 112, TELEPOLE]), ["wind pump", 134, 119, smaller(WINDPUMP, 1.3)], ["rock arch", 92, 128, ROCKARCH], ["cactus m", 108, 124, cactus(3.6)], ["cactus n", 82, 118, cactus(3)], ["cactus o", 56, 138, cactus(3.6)], ["cactus p", 111, 133, cactus(3.2)], ["barrels a", 124, 124, BARREL], ["cactus q", 4, 6, cactus(3.6)], ["cactus r", 112, 13, cactus(3.4)], ["cactus s", 142, 47, cactus(3.6)]] };
 // ---------- Midnight Manor ----------
 // A hill at night, with the manor on top and mist lying over a stream. Windows, candles and cleared stages give what light there is.
 // A roof with its ridge along x: over the walls by `over`, with the end walls going up under it.
@@ -6949,7 +7103,10 @@ const OWLSTONE = () => [OWL(1)()];
 const CLUEBOARD = () => [[[0.3, 0.4, 0, 0.5, 0.5, 5.4, "#6b4226"], [6.2, 0.4, 0, 0.5, 0.5, 5.4, "#6b4226"], [0, 0.3, 1.4, 7, 0.5, 3.8, "#8a5a32"], [0.3, 0.8, 1.7, 6.4, 0.08, 3.2, "#c9975a"], [-0.3, 0, 5.4, 7.6, 1.3, 0.35, "#4a3a5c"], [0.7, 0.9, 3.4, 1.4, 0.06, 1.2, "#fff3b8"], [2.8, 0.9, 3.7, 1.2, 0.06, 1, "#ffffff"], [4.8, 0.9, 3.2, 1.5, 0.06, 1.4, "#fff3b8"], [1.3, 0.9, 1.9, 1.2, 0.06, 1.1, "#ffffff"], [3.6, 0.9, 1.9, 1.4, 0.06, 1.1, "#ffd8d0"], [1.4, 0.97, 4.1, 3.9, 0.05, 0.12, "#e0322b"], [1.9, 0.97, 2.8, 0.12, 0.05, 1.3, "#e0322b"], [4.3, 0.97, 2.8, 0.12, 0.05, 1.3, "#e0322b"]]];
 const WEB = () => { const T = "#5d4560", S = "#e4e0f4"; return [[[0, 0.3, 0, 0.7, 0.8, 5.6, T], [5.3, 0.3, 0, 0.7, 0.8, 4.8, T], [0, 0.3, 5.2, 4, 0.7, 0.6, T], [3.4, 0.3, 4.6, 2.6, 0.7, 0.6, T], [-1, 0.4, 3.8, 1.1, 0.5, 0.5, T], [-1, 0.4, 4.2, 0.4, 0.5, 1.3, T]], bare([[0.7, 0.6, 2.7, 4.6, 0.1, 0.12, S], [2.9, 0.6, 0.5, 0.12, 0.1, 4.6, S], ...[1.1, 1.9].flatMap(r => [[2.95 - r, 0.6, 2.75 - r, 2 * r, 0.1, 0.1, S], [2.95 - r, 0.6, 2.75 + r, 2 * r, 0.1, 0.1, S], [2.95 - r, 0.6, 2.75 - r, 0.1, 0.1, 2 * r, S], [2.95 + r, 0.6, 2.75 - r, 0.1, 0.1, 2 * r, S]])]), [[2.3, 0.7, 2.2, 1.3, 0.7, 1.1, "#2a2438"], [2.5, 1.4, 2.7, 0.3, 0.05, 0.3, "#ff5a4a"], [3.1, 1.4, 2.7, 0.3, 0.05, 0.3, "#ff5a4a"], [1.6, 0.9, 2.3, 2.7, 0.2, 0.18, "#2a2438"], [1.6, 0.9, 2.9, 2.7, 0.2, 0.18, "#2a2438"]]]; };
 const BELFRY = () => [[[0, 0, 0, 5, 5, 0.6, "#5b5468/stone"], [0.4, 0.4, 0.6, 4.2, 4.2, 6, "#7d68ac/plank"], [1.6, 4.6, 0.6, 1.8, 0.06, 2.6, "#3a1c28/door/#ffd200"], [1.9, 4.6, 4.2, 1.2, 0.06, 1.4, "#ffd200"], [4.6, 1.9, 4.2, 0.06, 1.2, 1.4, "#ffd200"], [0.1, 0.1, 6.6, 4.8, 4.8, 0.4, "#241b38"], ...[[0.4, 0.4], [4, 0.4], [0.4, 4], [4, 4]].map(([x, y]) => [x, y, 7, 0.6, 0.6, 2.8, "#7d68ac"]), [1.5, 1.5, 7.9, 2, 2, 1.7, GOLD], [1.2, 1.2, 7.6, 2.6, 2.6, 0.4, GOLD], [2.2, 2.2, 7.1, 0.6, 0.6, 0.6, "#8a5a1c"], [0.1, 0.1, 9.8, 4.8, 4.8, 0.35, "#241b38"], taper(0, 0, 10.1, 5, 5, 4.2, "#2f2748/tile", 2.3)]];
-const DEADTREE = () => [[[0.6, 0.6, 0, 0.7, 0.7, 3.4, "#8a7298"], [1.2, 0.7, 2, 1.4, 0.4, 0.4, "#8a7298"], [2.3, 0.7, 2.3, 0.4, 0.4, 1.4, "#8a7298"], [-0.8, 0.7, 2.8, 1.5, 0.4, 0.4, "#8a7298"], [-0.8, 0.7, 3.1, 0.4, 0.4, 1.2, "#8a7298"], [0.7, 0.7, 3.4, 0.4, 0.4, 1.6, "#8a7298"]]];
+// Dark firs, and trees that still have their autumn leaves.
+const DARKFIR = (s = 1) => smaller(() => [[[1.2, 1.2, 0, 0.6, 0.6, 7, "#4a3448/board"], taper(-0.2, -0.2, 1.5, 3.4, 3.4, 1.5, "#2f5a5c/leaf", 0.8), taper(0.1, 0.1, 3.2, 2.8, 2.8, 1.5, "#37666a/leaf", 0.75), taper(0.4, 0.4, 4.9, 2.2, 2.2, 1.5, "#407276/leaf", 0.7), taper(0.75, 0.75, 6.5, 1.5, 1.5, 1.6, "#4a7f82/leaf", 0.65)]], s);
+const LASTLEAF = (s = 1) => smaller(() => [[[1.2, 1.2, 0, 0.7, 0.7, 3, "#5d4560/board"], [0.3, 1.3, 2.2, 1.1, 0.4, 0.4, "#5d4560"], ...soft(-0.2, -0.2, 2.8, 3.6, 3.6, 1.7, "#c9642c/leaf", 0.6), ...soft(0.5, 0.4, 4.4, 2.2, 2.2, 1.3, "#e88a38/leaf", 0.5)]], s);
+const RAILING = (n = 6) => () => [bare([[0, 0.2, 0.5, n * 1.3, 0.16, 0.2, "#2f2844"], [0, 0.2, 2, n * 1.3, 0.16, 0.2, "#2f2844"], ...row(n * 2, i => [i * 0.65, 0.2, 0, 0.16, 0.16, i % 2 ? 2.5 : 2.9, "#2f2844"])]), [[-0.3, 0, 0, 0.5, 0.5, 3.3, "#4a4060"]]];
 const TOPIARY = () => [[[0, 0, 0, 1.6, 1.6, 0.8, "#7a4a58"], ...soft(0, 0, 0.8, 1.6, 1.6, 1.4, "#4f8a5a/leaf"), ...soft(0.2, 0.2, 2.2, 1.2, 1.2, 1.1, "#5a9a64/leaf"), [0.2, 0.2, 3.3, 0.35, 0.6, 0.6, "#5a9a64/leaf"], [1.05, 0.2, 3.3, 0.35, 0.6, 0.6, "#5a9a64/leaf"]]];
 const SHROOMS = () => [[[0.4, 0.4, 0, 0.3, 0.3, 1.2, "#e8e0f0"], [0, 0, 1.2, 1.1, 1.1, 0.5, "#7dffb0"], [1.7, 0.9, 0, 0.25, 0.25, 0.6, "#e8e0f0"], [1.4, 0.6, 0.6, 0.8, 0.8, 0.4, "#7dffb0"]]];
 const LITTLEJACK = () => [[...soft(0, 0, 0, 1.7, 1.6, 1.2, "#f08228", 0.25), [0.7, 0.6, 1.2, 0.3, 0.3, 0.4, "#4f7a3a"], [0.3, 1.6, 0.7, 0.35, 0.05, 0.3, "#ffd200"], [1, 1.6, 0.7, 0.35, 0.05, 0.3, "#ffd200"], [0.4, 1.6, 0.25, 0.9, 0.05, 0.25, "#ffd200"]]];
@@ -6961,7 +7118,6 @@ const BOOKCASE = () => { const C = ["#d8453a", "#3f86cc", "#f0b42e", "#3f9a5a", 
 const ARMCHAIR = () => [[[0, 0, 0.3, 2.6, 2.2, 0.8, "#a8344a"], [0, 0, 1.1, 2.6, 0.7, 1.8, "#b83f56"], [0, 0.2, 1.1, 0.5, 2, 0.7, "#b83f56"], [2.1, 0.2, 1.1, 0.5, 2, 0.7, "#b83f56"], [0.6, 0.7, 1.1, 1.4, 1.4, 0.25, "#d8566c"], ...[[0.1, 0.1], [2.2, 0.1], [0.1, 1.8], [2.2, 1.8]].map(([x, y]) => [x, y, 0, 0.3, 0.3, 0.3, "#5b3020"])]];
 const DESK = () => [[[0, 0, 0, 1, 1.8, 1.6, "#7a4326"], [2.6, 0, 0, 1, 1.8, 1.6, "#7a4326"], [-0.2, -0.1, 1.6, 4, 2.1, 0.25, "#8a5030"], [0.3, 1.8, 0.9, 0.4, 0.06, 0.16, GOLD], [2.9, 1.8, 0.9, 0.4, 0.06, 0.16, GOLD], [1.2, 0.6, 1.85, 1.2, 0.9, 0.06, "#ffffff"], [0.2, 0.3, 1.85, 0.7, 0.6, 0.4, "#3f86cc"], [2.9, 0.4, 1.85, 0.5, 0.5, 0.2, GOLD], [3.05, 0.55, 2.05, 0.2, 0.2, 0.7, GOLD], [2.7, 0.3, 2.7, 0.9, 0.7, 0.4, "#3f9a5a"]]];
 const TRUNK = () => [[[0, 0, 0, 2.6, 1.5, 1.1, "#7a4a30/plank"], [0, 0, 1.1, 2.6, 1.5, 0.6, "#8a5a3a", [0, 0, 0.3, 0.3]], [0.4, 1.5, 0, 0.25, 0.05, 1.3, GOLD], [1.95, 1.5, 0, 0.25, 0.05, 1.3, GOLD], [1.1, 1.5, 0.7, 0.4, 0.08, 0.5, GOLD]]];
-const smaller = (make, k) => () => make().map(q => Object.assign(q.map(([x, y, z, w, d, h, look, lean]) => [x * k, y * k, z * k, w * k, d * k, h * k, look, lean && lean.map(n => typeof n === "number" ? n * k : n)]), { bare: q.bare }));
 const PHANTOM = () => { const C = "#dcf6ff", D = "#bfe6f8"; return [[[0.6, 0.4, 0, 1.6, 1.6, 2, D], [3, 0.9, -1, 1.6, 1.6, 3, D], [5.4, 0.4, 0.2, 1.6, 1.6, 2, D], [0.4, 3, -0.8, 1.6, 1.6, 2.8, D], [2.9, 3.4, 0.4, 1.6, 1.6, 1.8, D], [5.4, 3, -0.6, 1.6, 1.6, 2.6, D], [0.2, 0.2, 1.8, 7.2, 5, 5.6, C], taper(0.2, 0.2, 7.4, 7.2, 5, 2, C, 0.9), taper(1.1, 1.1, 9.4, 5.4, 3.2, 1.2, C, 1), [-1.8, 2.2, 4.6, 2.2, 1.6, 1.5, C], [-2.6, 2.4, 5.6, 1.2, 1.4, 2.6, C], [7.2, 2.2, 4.6, 2.2, 1.6, 1.5, C], [8.6, 2.4, 5.6, 1.2, 1.4, 2.6, C],
   [1.6, 5.2, 5.6, 1.4, 0.08, 2, INK], [4.6, 5.2, 5.6, 1.4, 0.08, 2, INK], [2.9, 5.2, 3, 1.8, 0.08, 1.9, INK], [1.9, 5.3, 6.6, 0.5, 0.05, 0.6, "#ffffff"], [4.9, 5.3, 6.6, 0.5, 0.05, 0.6, "#ffffff"]]]; };
 const MANORTHINGS = { jack: smaller(JACK, 0.5), candles: CANDLESET, topiary: TOPIARY, suit: SUIT, clock: TALLCLOCK, books: BOOKCASE, chair: ARMCHAIR, glass: smaller(GLASS, 0.6), cobweb: smaller(WEB, 0.6), chest: TRUNK, desk: DESK, owl: smaller(OWLSTONE, 0.6), barrels: BARREL, ghost: spook() };
@@ -6980,7 +7136,9 @@ const MIDNIGHT = { name: "Midnight Manor", seed: 9, top: 9, floor: -2.6, lo: -40
   props: [["manor", 25, 24.6, MANOR], ["phantom", 24.4, 37, facing(smaller(PHANTOM, 0.62)), { z: 5.2 }], ["gate", 109.6, 102, facing(IRONGATE)], ["jack", 94.8, 95.6, smaller(JACK, 0.84)], ["face tree", 76.4, 102.4, facing(TREEFACE)], ["candles", 102, 77, CANDLES3], ["magnifier", 77.2, 77.6, GLASS], ["web", 60.8, 77, facing(WEB)], ["clue board", 78.4, 59, CLUEBOARD], ["owl", 67.4, 59, OWLSTONE], ["greenhouse", 84, 38.4, GREENHOUSE], ["crypt", 108, 58.4, CRYPT], ["belfry", 60.6, 38.6, BELFRY],
     ["grave a", 38, 79, facing(grave(0))], ["grave b", 37, 83.4, facing(grave(1))], ["grave c", 37.4, 88, facing(grave(2))], ["grave d", 41, 76.6, grave(3)], ["grave e", 33, 80.6, facing(grave(0))], ["grave f", 32.6, 86, facing(grave(1))], ["ghost a", 33, 76, facing(spook())], ["ghost b", 95, 76, spook("#c8f0e0"), { z: 1.2 }], ["ghost c", 42, 30, facing(spook()), { z: 5 }],
     ["scarecrow", 118, 92, facing(SCARECROW)], ["well", 93, 58, WISHWELL], ["cat wall", 95, 109.4, CATWALL], ["coach", 121, 112, COACH], ["little jack a", 98.4, 106.4, LITTLEJACK], ["little jack b", 73, 80, LITTLEJACK], ["little jack c", 47.6, 28.6, facing(LITTLEJACK)], ["topiary a", 35.4, 24.6, TOPIARY], ["topiary b", 15.6, 30, TOPIARY], ["mushrooms", 72, 92, SHROOMS], ["mushrooms b", 113, 72, SHROOMS], ["mushrooms c", 47, 60, SHROOMS],
-    ["bats", 44, 14, BATS, { z: 9 }], ["dead tree a", 119, 84, DEADTREE], ["dead tree b", 98, 40, DEADTREE], ["dead tree c", 40, 100, DEADTREE], ["dead tree d", 66, 112, DEADTREE], ["dead tree e", 14, 74, DEADTREE], ["dead tree f", 92, 122, DEADTREE], ["dead tree g", 134, 100, DEADTREE], ["rowboat", 52.6, 92, facing(ROWBOAT), { afloat: 1 }], ["sign", 105.8, 98.4, WAYSIGN]] };
+    ["bats", 44, 14, BATS, { z: 9 }], ["tree a", 119, 84, DARKFIR(0.78)], ["tree b", 98, 40, DARKFIR(0.86)], ["tree c", 40, 100, LASTLEAF(0.8)], ["tree d", 66, 112, DARKFIR(0.72)], ["tree e", 14, 74, DARKFIR(0.9)], ["tree f", 92, 122, LASTLEAF(0.8)], ["tree g", 134, 100, DARKFIR(0.86)], ["rowboat", 52.6, 92, facing(ROWBOAT), { afloat: 1 }], ["sign", 105.8, 98.4, WAYSIGN],
+    ["railing a", 27.6, 90.4, RAILING(7)], ["railing b", 24.6, 80, facing(RAILING(9))], ["tree h", 22.6, 74, DARKFIR(1)], ["tree i", 121, 17, LASTLEAF(0.9)], ["tree j", 73, 4, DARKFIR(0.8)], ["tree k", 129, 73, DARKFIR(0.84)], ["grave g", 131, 80, facing(grave(0))], ["grave h", 128, 84, facing(grave(2))], ["tree l", 23, 116, LASTLEAF(0.86)], ["ghost d", 28, 121, facing(spook("#c8f0e0")), { z: 3.6 }], ["mushrooms d", 20, 124, SHROOMS],
+    ["crypt b", 66, 124, facing(CRYPT)], ["grave i", 72, 130, grave(0)], ["grave j", 76, 128, grave(1)], ["scarecrow b", 133, 117, SCARECROW], ...[[121, 124], [126, 125], [131, 122], [128, 130], [122, 130], [134, 128]].map(([x, y], i) => ["patch " + i, x, y, i % 3 ? LITTLEJACK : smaller(JACK, 0.42)]), ["tree n", 30, -24, DARKFIR(1.1)], ["tree o", -12, 25, LASTLEAF(0.9)], ["tree m", -9, 18, DARKFIR(0.9)]] };
 // ---------- Ninja Temple ----------
 // A mountain garden in spring: red gates and bridges, a stream off a waterfall, and the Shadow Master's castle at the top.
 const NINJA_RED = "#d8402e", TILE = "#3f5a6c/tile", PAPERWALL = "#fbf3dc", BEAM = "#6b3a28", STONE2 = "#a9aeb4";
@@ -7019,7 +7177,7 @@ const RACK = () => [[[0, 0.2, 0, 0.35, 0.5, 3, BEAM], [3.6, 0.2, 0, 0.35, 0.5, 3
 const BONSAI = () => [[[0, 0, 0, 2.4, 1.6, 1.1, "#8a5a3a"], [0.3, 0.3, 1.1, 1.8, 1, 0.5, "#4a7ab0"], [1, 0.6, 1.6, 0.35, 0.35, 1, "#6b4436"], [0.5, 0.6, 2.2, 0.8, 0.3, 0.3, "#6b4436"], ...soft(0, 0.2, 2.3, 1.2, 1.1, 0.6, "#4a8a62/leaf"), ...soft(0.9, 0.2, 2.7, 1.5, 1.1, 0.8, "#55986e/leaf")]];
 const TEA = () => [[[0, 0, 0.5, 3, 2.2, 0.25, "#a8643c"], ...[[0.1, 0.1], [2.6, 0.1], [0.1, 1.8], [2.6, 1.8]].map(([x, y]) => [x, y, 0, 0.3, 0.3, 0.5, BEAM]), [0.6, 0.6, 0.75, 0.9, 0.8, 0.7, "#3f7a56"], [1.5, 0.85, 1, 0.3, 0.25, 0.25, "#3f7a56"], [0.9, 0.85, 1.45, 0.3, 0.3, 0.15, GOLD], [2.1, 0.5, 0.75, 0.4, 0.4, 0.35, "#ffffff"], [2.1, 1.3, 0.75, 0.4, 0.4, 0.35, "#ffffff"]]];
 const SCREEN = () => [[...row(3, i => [[i * 1.5, i % 2 ? 0.35 : 0, 0, 1.45, 0.25, 3.8, BEAM], [i * 1.5 + 0.15, i % 2 ? 0.61 : 0.26, 0.3, 1.15, 0.04, 3.2, "#fff3d0"], [i * 1.5 + 0.35, i % 2 ? 0.66 : 0.31, 0.9 + i * 0.4, 0.55, 0.03, 0.5, i === 1 ? NINJA_RED : "#f6a8c8"], [i * 1.5 + 0.3, i % 2 ? 0.66 : 0.31, 0.5, 0.7, 0.03, 0.25, "#4a8a62"]]).flat()]];
-const TEMPLETHINGS = { drum: DRUM, rack: RACK, bonsai: BONSAI, tea: TEA, dummy: WOODMAN, target: smaller(() => TARGETS().slice(0, 1), 0.8), lantern: smaller(STONELAMP, 0.8), cat: CATSTATUE, scrolls: smaller(SCROLLBIG, 0.7), screen: SCREEN, bell: smaller(BELLHOUSE, 0.5), bamboo: () => [[[0, 0, 0, 2.2, 1.6, 1, "#4a7ab0"]], cane(0.3, 0.5, 4.2, 0.8), cane(1.3, 0.6, 5.6, 0.8)], master: smaller(MASTER, 0.32) };
+const TEMPLETHINGS = { rocks: NINJA_ROCKS, drum: DRUM, rack: RACK, bonsai: BONSAI, tea: TEA, dummy: WOODMAN, target: smaller(() => TARGETS().slice(0, 1), 0.8), lantern: smaller(STONELAMP, 0.8), cat: CATSTATUE, scrolls: smaller(SCROLLBIG, 0.7), screen: SCREEN, bell: smaller(BELLHOUSE, 0.5), bamboo: () => [[[0, 0, 0, 2.2, 1.6, 1, "#4a7ab0"]], cane(0.3, 0.5, 4.2, 0.8), cane(1.3, 0.6, 5.6, 0.8)], master: smaller(MASTER, 0.32) };
 const TEMPLE = { name: "Ninja Temple", seed: 13, top: 9, floor: -1.6, lo: -40, size: 300, out: 0, wide: 1.15, reach: 12,
   land: [[52, 52, 200, 200, 0, "box"], [28, 29, 19, 18, 2], [26, 27, 14, 13, 4], [22, 84, 7, 11, 2], [118, 52, 11, 8, 2.4], [120, 48, 6, 5, 4.6], [6, 58, 11, 11, 2.6], [3, 55, 6, 7, 4.8], [82, 14, 13, 9, 2.6], [78, 10, 6, 6, 4.8], [84, 126, 12, 9, 2.4], [132, 92, 9, 10, 2.6], [-10, 20, 12, 12, 3], [18, 122, 10, 9, 2.6], [130, 128, 11, 9, 2.4], [30, -24, 12, 9, 3]],
   pools: [[57, 109, 8, 5.4]],
@@ -7036,8 +7194,67 @@ const TEMPLE = { name: "Ninja Temple", seed: 13, top: 9, floor: -1.6, lo: -40, s
     ["wood man a", 101.6, 57.6, WOODMAN], ["wood man b", 106, 56.6, WOODMAN], ["wood man c", 110.4, 57.6, WOODMAN], ["falls", 34.8, 82.2, FALLS], ["pagoda", 64.4, 38.2, PAGODA], ["koi a", 55, 108, KOI(), { afloat: 1 }], ["koi b", 57.6, 107, KOI("#e0322b"), { afloat: 1 }], ["koi c", 56.4, 111.4, facing(KOI("#ffc62e")), { afloat: 1 }], ["lily", 52.6, 110, LILY(1), { afloat: 1 }],
     ["zen garden", 74, 107.6, ZEN], ["drum", 104.6, 92, smaller(DRUM, 0.9)], ["cat", 97.4, 60, CATSTATUE], ["tea", 96.6, 108, TEA], ["stone lamp b", 78, 46.6, STONELAMP], ["stone lamp c", 43.4, 30.4, facing(STONELAMP)], ["stone lamp d", 98.6, 95, STONELAMP],
     ["cherry a", 90, 109, cherry(0.8)], ["cherry b", 67.4, 109, cherry(1, 1)], ["cherry c", 46, 103, cherry(1.1)], ["cherry d", 49.6, 90.6, cherry(0.9, 1)], ["cherry e", 77, 41, cherry(1.1)], ["cherry f", 41, 58, cherry(1.2, 1)], ["cherry g", 90, 46, cherry(1.1)], ["cherry h", 122, 79, cherry(1.2, 1)], ["cherry i", 104, 110, cherry(1)], ["cherry j", 38.4, 21, cherry(1)], ["cherry k", 14.6, 32, cherry(1, 1)], ["cherry l", 78, 119, cherry(1.1, 1)], ["cherry m", 30, 60, cherry(1)], ["cherry n", 116, 62, cherry(0.9)],
-    ["pine a", 118, 46, PINETREE], ["pine b", 78, 11, PINETREE], ["pine c", 4, 56, PINETREE], ["pine d", 24, 98, PINETREE], ["pine e", 40, 116, PINETREE], ["pine f", 124, 108, PINETREE], ["pine g", 98, 40, PINETREE], ["pine h", 20, 70, PINETREE], ["maple a", 73.4, 86.6, MAPLE], ["maple b", 92, 64.4, MAPLE], ["maple c", 112, 116, MAPLE], ["maple d", 50, 27, MAPLE], ["maple e", 66, 122, MAPLE], ["rocks a", 46.6, 75.4, NINJA_ROCKS], ["rocks b", 90, 86, NINJA_ROCKS], ["rocks c", 67.6, 115.6, NINJA_ROCKS], ["rocks d", 104, 68.6, NINJA_ROCKS], ["sign", 106.4, 96, WAYSIGN]] };
-const LANDS = [GARDEN, PIRATE, CANYON, MIDNIGHT, TEMPLE];
+    ["pine a", 118, 46, PINETREE], ["pine b", 78, 11, PINETREE], ["pine c", 4, 56, PINETREE], ["pine d", 24, 98, PINETREE], ["pine e", 40, 116, PINETREE], ["pine f", 124, 108, PINETREE], ["pine g", 98, 40, PINETREE], ["pine h", 20, 70, PINETREE], ["maple a", 73.4, 86.6, MAPLE], ["maple b", 92, 64.4, MAPLE], ["maple c", 112, 116, MAPLE], ["maple d", 50, 27, MAPLE], ["maple e", 66, 122, MAPLE], ["rocks a", 46.6, 75.4, NINJA_ROCKS], ["rocks b", 90, 86, NINJA_ROCKS], ["rocks c", 67.6, 115.6, NINJA_ROCKS], ["rocks d", 104, 68.6, NINJA_ROCKS], ["sign", 106.4, 96, WAYSIGN],
+    ["tea house", 127, 124, HOUSE("#7a4a3a/tile", 5, 2.8)], ["stone lamp e", 134, 129, STONELAMP], ["maple f", 124, 132, MAPLE], ["cherry o", 131, 134, cherry(1, 1)], ["stone lamp f", 84, 127, STONELAMP], ["cherry p", 78, 124, cherry(1.1)], ["rocks e", 88, 131, NINJA_ROCKS], ["pine i", 132, 90, PINETREE], ["maple g", 136, 96, MAPLE], ["pine j", 18, 120, PINETREE], ["cherry q", 24, 125, cherry(1.1, 1)], ["cherry r", -10, 19, cherry(1.2)], ["maple h", 30, -24, MAPLE]] };
+// ---- Ember Mountain ----
+// A volcano with a dragon asleep on it, lava running down to the plain, and the fire service that keeps an eye on both.
+const FIRE_RED = "#d8322a", CHROME = "#dbe4ec", BRIGHT = "#ffc93c", ASHROCK = "#6a5968/stone";
+const flame = (x, y, z, s = 1) => [taper(x, y, z, 1.2 * s, 1.2 * s, 1.3 * s, "#ff6a1e", 0.35 * s), taper(x + 0.25 * s, y + 0.25 * s, z + 0.5 * s, 0.75 * s, 0.75 * s, 1.5 * s, "#ffb02e", 0.3 * s), [x + 0.45 * s, y + 0.45 * s, z + 1.8 * s, 0.32 * s, 0.32 * s, 0.5 * s, "#ffe466"]];
+const puff = (x, y, z, s) => soft(x, y, z, s, s, s * 0.8, "#f4f0f2", s * 0.2);
+const FIREHOUSE = () => [[[0, 0, 0, 11, 7.6, 0.4, "#b9b4b8/slab"], [0.4, 0.4, 0.4, 8.2, 6, 4.6, "#c8432f/brick"], [0.2, 0.2, 5, 8.6, 6.4, 0.5, "#fff3dc"], ...[0.9, 4.6].flatMap(x => [[x, 6.4, 0.4, 3.2, 0.08, 3.3, "#fff3dc"], ...row(4, i => [x + 0.2, 6.46, 0.5 + i * 0.8, 2.8, 0.06, 0.7, i === 2 ? "#6fc3ee/pane/#ffffff" : "#e85a44"])]), [3.4, 6.46, 4.1, 2.2, 0.1, 0.75, INK], [3.6, 6.54, 4.25, 1.8, 0.05, 0.45, "#ffd86a"], ...row(2, i => [8.6, 1 + i * 2.4, 2, 0.06, 1.4, 1.6, "#6fc3ee/pane/#ffffff"])],
+  [[8.4, 0.4, 0.4, 2.2, 2.2, 8.2, "#b83a28/brick"], [8.2, 0.2, 8.6, 2.6, 2.6, 0.4, "#fff3dc"], ...[[8.4, 0.4], [10.2, 0.4], [8.4, 2.2], [10.2, 2.2]].map(([x, y]) => [x, y, 9, 0.4, 0.4, 1.5, "#fff3dc"]), [9.1, 1.1, 9.4, 0.9, 0.9, 0.9, BRIGHT], taper(8.1, 0.1, 10.5, 2.8, 2.8, 1.4, "#4a4450/tile", 1.1), [10.62, 0.9, 3, 0.06, 1.1, 1.4, "#ffe9b0/pane/#6b3a28"], [8.9, 2.62, 5.2, 1.2, 0.06, 1.4, "#ffe9b0/pane/#6b3a28"]]];
+const FIRETRUCK = () => { const wheel = (x, y) => [x, y, 0, 1.3, 0.14, 1.3, "#23272d/wheel/#c9d0d6"]; return [[[0.3, 0.3, 0.7, 9, 2.7, 0.4, "#4a4f5a"], [0, 0.2, 1.1, 6.3, 2.9, 1.9, FIRE_RED], [6.3, 0.2, 1.1, 2.7, 2.9, 2.5, FIRE_RED], [6.6, 3.1, 2.2, 1.5, 0.06, 1.1, "#8fd4f4/pane/#ffffff"], [9, 0.6, 2.2, 0.06, 2.1, 1.1, "#8fd4f4/pane/#ffffff"], [9, 0.5, 1.2, 0.12, 0.5, 0.45, "#fff3b0"], [9, 2.3, 1.2, 0.12, 0.5, 0.45, "#fff3b0"], [-0.02, 3.1, 1.7, 9, 0.05, 0.3, "#ffffff"], ...row(3, i => [0.4 + i * 1.9, 3.12, 2.05, 1.5, 0.05, 0.75, CHROME]), [6.8, 0.6, 3.6, 0.7, 0.9, 0.4, "#3f8ff0"], [6.8, 1.8, 3.6, 0.7, 0.9, 0.4, "#ff8a2e"], wheel(1, 3.1), wheel(6.6, 3.1)],
+  [[-0.7, 1, 3.3, 7.4, 0.25, 0.3, CHROME], [-0.7, 2.1, 3.3, 7.4, 0.25, 0.3, CHROME], ...row(7, i => [-0.4 + i * 1.02, 1, 3.4, 0.22, 1.3, 0.15, CHROME])]]; };
+const HYDRANT = (c = FIRE_RED) => () => [[[0.1, 0.1, 0, 1.5, 1.5, 0.3, c], [0.35, 0.35, 0.3, 1, 1, 1.5, c], [0.2, 0.2, 1.8, 1.3, 1.3, 0.25, BRIGHT], taper(0.35, 0.35, 2.05, 1, 1, 0.55, c, 0.25), [0.7, 0.7, 2.6, 0.3, 0.3, 0.2, BRIGHT], [0.6, 1.35, 1, 0.5, 0.35, 0.5, BRIGHT], [1.35, 0.6, 1, 0.35, 0.5, 0.5, BRIGHT]]];
+const TENT = (c = "#ffb43c", b = "#ffe0a0") => () => [[...row(5, i => [i * 0.46, 0, i * 0.62, 4.4 - i * 0.92, 4.2, 0.63, i % 2 ? b : c]), [1.5, 4.2, 0, 1.4, 0.05, 1.7, "#4a3040"], [2, 4.2, 1.7, 0.4, 0.05, 0.6, "#4a3040"]]];
+const CAMPFIRE = () => [[...row(8, i => [1.6 + 1.5 * Math.cos(i * Math.PI / 4), 1.6 + 1.5 * Math.sin(i * Math.PI / 4), 0, 0.6, 0.6, 0.45, "#a79aa4/grit"]), [0.8, 1.5, 0.1, 2.2, 0.4, 0.4, "#6b3f22/board"], [1.7, 0.8, 0.1, 0.4, 2.2, 0.4, "#5b3a20/board"], ...flame(1.3, 1.3, 0.4, 1)], [[-1.6, 1, 0, 0.9, 2.4, 0.8, "#7a4e30/log"]], [[0.8, 4, 0, 2.4, 0.9, 0.8, "#7a4e30/log"]]];
+const HOTSPRING = () => [[...row(16, i => { const a = i * Math.PI / 8; return [4.4 + 4 * Math.cos(a) - 0.6, 3.6 + 3.2 * Math.sin(a) - 0.6, 0, 1.3 + 0.3 * (i % 3), 1.3, 0.7 + 0.25 * (i % 2), ["#a79aa4/grit", "#96899a/grit", "#b8acb4/grit"][i % 3]]; }), [1, 1.4, 0, 6.8, 4.4, 0.35, "#6fd4e8/water/#c8f6fa"], [2, 0.8, 0, 4.8, 5.6, 0.35, "#6fd4e8/water/#c8f6fa"]], [[3, 2.2, 0.35, 1.3, 1.2, 1.2, "#e6b87c/box"], [3.1, 2.3, 1.55, 1.1, 1, 0.25, "#ffffff"], [3.3, 3.42, 0.85, 0.25, 0.05, 0.12, INK], [3.8, 3.42, 0.85, 0.25, 0.05, 0.12, INK]], [...puff(5.6, 1.4, 2, 1), ...puff(6.1, 1.6, 3.4, 0.7)], [...puff(1.8, 3.6, 1.8, 0.8)]];
+const HOSEREEL = () => [[[0, 0, 0, 5, 3.4, 0.35, "#8a7e8a/slab"], [0.2, 0.9, 0.35, 0.5, 1.6, 3.4, FIRE_RED], [4.3, 0.9, 0.35, 0.5, 1.6, 3.4, FIRE_RED], [0.7, 0.4, 0.9, 3.6, 2.6, 2.8, "#f2e6c8"], [0.7, 0.7, 0.6, 3.6, 2, 3.4, "#f2e6c8"], ...row(4, i => [1.1 + i * 0.85, 3, 0.95, 0.14, 0.05, 2.7, "#c8b890"]), ...row(4, i => [1.1 + i * 0.85, 0.45, 3.98, 0.14, 2.4, 0.05, "#c8b890"]), [4.8, 1.4, 1.8, 0.4, 0.6, 0.6, BRIGHT]], [[1.6, 3, 0.35, 0.7, 2.2, 0.4, "#f2e6c8"], [2.3, 4.6, 0.35, 2.4, 0.7, 0.4, "#f2e6c8"], [4.7, 4.5, 0.35, 1.2, 0.9, 0.55, BRIGHT]]];
+const BIGHELMET = () => [[[0, 0, 0, 6, 6, 1, "#8a7e8a/slab"], [0.4, 0.4, 1, 5.2, 5.2, 0.7, "#a81c1c"], [0.8, 5.3, 1, 4.4, 0.9, 0.45, "#a81c1c"], [1, 0.9, 1.7, 4, 4, 1.6, FIRE_RED], taper(1, 0.9, 3.3, 4, 4, 1.4, FIRE_RED, 0.9), [2.7, 0.7, 1.7, 0.6, 4.4, 3.2, "#f05a48"], [2.1, 4.9, 1.9, 1.8, 0.12, 2, BRIGHT], [2.6, 5.03, 2.4, 0.8, 0.05, 1, "#fff3b0"]]];
+const GEYSER = (n = 1) => () => [[taper(0, 0, 0, 3, 3, 0.9, "#c8b4a8/stone", 0.7), [1, 1, 0.9, 1, 1, 0.05, "#6fd4e8"], ...(n ? [[1.15, 1.15, 0.9, 0.7, 0.7, 3.6 * n, "#c8f0fa"], [1.3, 1.3, 0.9, 0.4, 0.4, 4.2 * n, "#ffffff"], ...puff(0.5, 0.5, 0.9 + 3.6 * n, 2), ...puff(1.5, 0.3, 1.9 + 3.6 * n, 1.2)] : [])]];
+const HELI = () => [[[0.3, 0.2, 0, 4, 0.2, 0.2, CHROME], [0.3, 2, 0, 4, 0.2, 0.2, CHROME], [1, 0.25, 0.2, 0.2, 0.15, 0.6, CHROME], [3.2, 2.02, 0.2, 0.2, 0.15, 0.6, CHROME], [1, 2.02, 0.2, 0.2, 0.15, 0.6, CHROME], ...soft(0.5, 0.1, 0.8, 4.2, 2.2, 2.4, FIRE_RED, 0.4), [4.1, 0.4, 1.5, 0.7, 1.6, 1.2, "#8fd4f4/pane/#ffffff"], [2.8, 2.3, 1.7, 1, 0.06, 0.9, "#8fd4f4/pane/#ffffff"], [0.52, 2.3, 1.2, 1.9, 0.05, 0.35, "#ffffff"], [-3.6, 0.9, 2, 4.2, 0.6, 0.6, FIRE_RED], [-4, 0.95, 2, 0.6, 0.5, 1.7, BRIGHT], [2.2, 0.9, 3.2, 0.5, 0.5, 0.7, "#4a4f5a"]], [[-1.4, 1, 3.9, 7.7, 0.3, 0.12, "#4a4f5a"], [2.3, -2.6, 3.9, 0.3, 7.6, 0.12, "#4a4f5a"]]];
+const HELIPAD = () => [[[0, 0, 0, 9, 9, 0.3, "#8a7e8a/slab"], [0.5, 0.5, 0.3, 8, 0.4, 0.03, BRIGHT], [0.5, 8.1, 0.3, 8, 0.4, 0.03, BRIGHT], [0.5, 0.5, 0.3, 0.4, 8, 0.03, BRIGHT], [8.1, 0.5, 0.3, 0.4, 8, 0.03, BRIGHT]], ...shift3(HELI, 3.4, 3.2, 0.33)];
+const DRILLTOWER = () => [[[0, 0, 0, 6, 5, 0.4, "#8a7e8a/slab"], [0.5, 0.4, 0.4, 4.6, 3.8, 8.6, "#b8a69c/brick"], [0.3, 0.2, 9, 5, 4.2, 0.4, "#7d6e78"], ...row(4, i => [0.3 + i * 1.4, 4, 9.4, 0.8, 0.4, 0.6, "#7d6e78"]), ...row(3, i => [4.9, 0.6 + i * 1.4, 9.4, 0.4, 0.8, 0.6, "#7d6e78"]), ...row(3, i => [1.2, 4.2, 1.6 + i * 2.6, 1.4, 0.06, 1.5, "#3a2c3a"]), ...row(3, i => [5.1, 1.4, 1.6 + i * 2.6, 0.06, 1.4, 1.5, "#3a2c3a"]), ...flame(1.3, 4, 6.8, 0.75), ...flame(5, 1.5, 4.2, 0.75)], [[3.3, 4.7, 0, 0.18, 0.18, 9.4, BRIGHT], [4.4, 4.7, 0, 0.18, 0.18, 9.4, BRIGHT], ...row(9, i => [3.3, 4.72, 0.7 + i, 1.2, 0.12, 0.16, BRIGHT])]];
+const LAVAFALLS = () => facing(() => { const S = "#5c4a5a/stone", F = "#ffd24a"; return [[[0, 0, 0, 5, 9, 5.6, S], [0.6, -1.2, 0, 3.6, 2, 3.6, S], [0.4, 8.6, 0, 3.8, 2.2, 4.2, S], taper(0, 0, 5.6, 4.6, 9, 1.2, "#6d5a6a/stone", 0.8), [1, 3, 6, 4.02, 3, 0.7, "#ffa23c"], [5, 2.8, -1.8, 0.4, 3.4, 8.5, "#ff7a24"], [5.4, 3.1, -1.8, 0.06, 0.4, 8.3, F], [5.4, 4, 0.6, 0.06, 0.35, 5.6, F], [5.4, 4.9, -1.8, 0.06, 0.45, 8.5, F], [5.4, 5.6, 1.4, 0.06, 0.3, 4.6, F], [5.3, 2.5, -1.8, 1, 4, 0.4, "#ffe27a"]]]; })();
+const FIREWATCH = () => [[...[[0.4, 0.4], [4.2, 0.4], [0.4, 4.2], [4.2, 4.2]].map(([x, y]) => [x, y, 0, 0.5, 0.5, 8, "#8a5a3a/board"]), ...row(3, i => [[0.4, 4.4, 1.6 + i * 2.4, 4.3, 0.2, 0.3, "#a86c44"], [4.4, 0.4, 1.6 + i * 2.4, 0.2, 4.3, 0.3, "#a86c44"]]).flat(), ...row(8, i => [2, 4.72, 0.5 + i, 1.1, 0.1, 0.18, "#d9a45a"])], [[-0.4, -0.4, 8, 5.9, 5.9, 0.4, "#a86c44/plank"], [0.5, 0.5, 8.4, 4.1, 4.1, 2.7, "#c8432f/plank"], [0.9, 4.6, 9.2, 3.3, 0.06, 1.3, "#bfe8fa/pane/#6b3a28"], [4.6, 0.9, 9.2, 0.06, 3.3, 1.3, "#bfe8fa/pane/#6b3a28"], [-0.4, 5.3, 8.4, 5.9, 0.14, 0.9, "#a86c44/rail"], [5.3, -0.4, 8.4, 0.14, 5.9, 0.9, "#a86c44/rail"], taper(-0.3, -0.3, 11.1, 5.7, 5.7, 2, "#4a4450/tile", 2.2), [2.4, 2.4, 13.1, 0.3, 0.3, 1.8, CHROME], [2.7, 2.45, 14, 1.3, 0.14, 0.8, FIRE_RED]]];
+// The dragon is made of boxes, like everybody here. It is curled round the top of the mountain with its head on its paws.
+const SLEEPER = (() => { const D = "#d8453a/scale", E = "#e8604a/scale", B = "#ffc97a", K = "#8c2430"; return () => [
+  [[0, 2, 0, 3, 7.6, 3.4, D], [0.4, 1.6, 0, 7.4, 3.2, 3.8, D], [0.6, 2, 3.8, 6.4, 2.4, 0.5, E], ...row(4, i => taper(1 + i * 1.6, 2.7, 4.3, 0.9, 0.9, 1, BRIGHT, 0.35)), ...row(3, i => taper(1, 5 + i * 1.5, 3.4, 0.9, 0.9, 0.9, BRIGHT, 0.35))],
+  [[0.2, 9.4, 0, 2.4, 2.6, 2.2, D], [1.6, 11.2, 0, 3.4, 1.8, 1.6, D], [4.8, 11.5, 0, 2.2, 1.3, 1.1, E], taper(6.8, 11.2, 0, 1.5, 1.9, 1.2, BRIGHT, 0.4)],
+  [[2.6, 4.2, 2.6, 0.6, 3.8, 3.4, K], [3.2, 4.4, 2.9, 0.3, 3.4, 2.8, "#ff9a5a"], [2.6, 3.8, 5.8, 0.7, 0.6, 1.2, K]],
+  [[7, 2.6, 0, 3.4, 3.4, 2, E], [6.6, 6, 0, 1.8, 1.6, 0.9, D], [9.4, 6, 0, 1.8, 1.6, 0.9, D], [6.8, 7.5, 0, 0.4, 0.3, 0.4, "#fff3dc"], [7.5, 7.5, 0, 0.4, 0.3, 0.4, "#fff3dc"], [9.6, 7.5, 0, 0.4, 0.3, 0.4, "#fff3dc"], [10.3, 7.5, 0, 0.4, 0.3, 0.4, "#fff3dc"]],
+  [[6.7, 3, 1, 4.4, 4, 3.4, E], [7.1, 6.8, 1, 3.6, 1.7, 1.9, E], [7.1, 6.8, 0.9, 3.6, 1.75, 0.5, B], [7.5, 8.5, 2.2, 0.5, 0.06, 0.35, K], [9.8, 8.5, 2.2, 0.5, 0.06, 0.35, K], [7.2, 7.02, 3.3, 1.1, 0.06, 0.24, INK], [9.5, 7.02, 3.3, 1.1, 0.06, 0.24, INK], [11.1, 4.6, 2.9, 0.06, 1.2, 0.24, INK], taper(6.8, 3, 4.4, 1, 1, 1.8, "#fff3dc", 0.35), taper(10, 3, 4.4, 1, 1, 1.8, "#fff3dc", 0.35), [6, 3.6, 3.2, 0.8, 1.4, 0.8, B], [11, 3.4, 3.4, 0.7, 1, 0.7, B]],
+  [...puff(8, 8.7, 3.4, 0.7), ...puff(8.6, 9.2, 4.6, 0.9)]]; })();
+const BIGVOLCANO = () => { const S = c => c + "/stone"; return [[taper(0, 0, 0, 19, 19, 3.4, S("#64526a"), 1.9), taper(1.9, 1.9, 3.4, 15.2, 15.2, 3.4, S("#584860"), 1.6), taper(3.5, 3.5, 6.8, 12, 12, 2.4, S("#4c3e54"), 0.9), [5, 5, 9.2, 9, 9, 0.1, "#ff7a24"], [6, 6, 9.3, 7, 7, 0.1, "#ffc93c"], [12.6, 17.1, 0, 2, 1.8, 3.2, "#ff7a24", [0, 0, 0, 1.6]], [12.6, 15.5, 3.2, 1.8, 1.8, 3.6, "#ff8a2e", [0, 0, 0, 1.5]], [12.8, 14.6, 6.6, 1.4, 1, 2.7, "#ffb02e", [0, 0, 0, 0.8]], [17.1, 5, 0, 1.8, 2, 3.2, "#ff7a24", [0, 1.6, 0, 0]], [15.5, 5.1, 3.2, 1.8, 1.7, 3.6, "#ff8a2e", [0, 1.5, 0, 0]], [14.6, 5.3, 6.6, 1, 1.3, 2.7, "#ffb02e", [0, 0.8, 0, 0]]], ...shift3(SLEEPER, 3.7, 3.2, 9.3)]; };
+const SCORCHED = (s = 1, n = 0) => smaller(() => [[taper(0, 0, 0, 1.9, 1.9, 1.5, "#54414e/board", 0.25), [0.25, 0.25, 1.5, 1.4, 1.4, 0.06, "#8a6a5c"], [0.6, 0.6, 1.56, 0.7, 0.7, 0.05, "#54414e"], ...(n ? [...soft(1.5, 1, 0, 1.5, 1.4, 1.1, "#8fc25a/leaf", 0.3), [2, 1.5, 1.1, 0.4, 0.4, 0.3, "#ff9ac4"]] : [])], [[2.8, -0.6, 0, 1.1, 4.2, 1, "#54414e/log"], [2.95, 3.6, 0.15, 0.8, 0.05, 0.7, "#b08a72"], ...(n ? [] : [[3.9, 0.8, 0.3, 0.05, 1.2, 0.3, "#ff8a2e"]])]], s);
+const EMBERPINE = (s = 1) => smaller(() => [[[1.2, 1.2, 0, 0.6, 0.6, 5, "#5b3a34/board"], taper(0, 0, 1.6, 3, 3, 1.2, "#4f7a52/leaf", 0.6), taper(0.3, 0.3, 3.1, 2.4, 2.4, 1.2, "#5d8a5a/leaf", 0.6), taper(0.65, 0.65, 4.6, 1.7, 1.7, 1.3, "#6c9a62/leaf", 0.7)]], s);
+const EMBERROCK = (n = 0) => () => [[taper(0, 0, 0, 2.6, 2.2, n ? 1.4 : 2.6, ASHROCK, 0.5)], [taper(2.3, 1.2, 0, 1.6, 1.5, 1.1, "#7d6b7a/stone", 0.35)], ...(n ? [[[0.8, 2, 0.1, 0.9, 0.3, 0.5, "#ff8a2e"]]] : [])];
+const REGROWTH = () => [[...soft(0, 0, 0, 2, 1.8, 0.9, "#7db84e/leaf", 0.3), ...soft(1.7, 0.7, 0, 1.6, 1.6, 0.7, "#94cc5c/leaf", 0.3)], ...[[0.5, 0.5, 2.2], [1.3, 1.1, 1.7], [2.3, 1.3, 1.9]].map(([x, y, h]) => [[x, y, 0.5, 0.18, 0.18, h, "#5f9a42"], taper(x - 0.2, y - 0.2, 0.5 + h * 0.45, 0.6, 0.6, h * 0.75, "#f06ab0/leaf", 0.2)])];
+const FIREBELL = () => [[[0, 0, 0, 3, 1.8, 0.35, "#8a7e8a/slab"], [0.2, 0.6, 0.35, 0.4, 0.5, 3.6, FIRE_RED], [2.4, 0.6, 0.35, 0.4, 0.5, 3.6, FIRE_RED], [0, 0.5, 3.8, 3, 0.7, 0.4, FIRE_RED], taper(0.8, 0.25, 2.5, 1.4, 1.2, 0.9, BRIGHT, 0.25), [0.65, 0.1, 2.1, 1.7, 1.5, 0.45, "#e0a820"], [1.3, 0.65, 1.7, 0.4, 0.4, 0.4, INK]]];
+const SANDBUCKETS = () => [[[0, 0, 0, 0.3, 0.4, 2.8, FIRE_RED], [4, 0, 0, 0.3, 0.4, 2.8, FIRE_RED], [0, 0, 2.6, 4.3, 0.4, 0.3, FIRE_RED], ...row(3, i => [[0.55 + i * 1.2, -0.1, 1, 0.85, 0.75, 0.95, "#e8483a"], [0.5 + i * 1.2, -0.15, 1.9, 0.95, 0.85, 0.12, "#f2dca0"], [0.9 + i * 1.2, 0.1, 2, 0.12, 0.12, 0.7, CHROME]]).flat()]];
+const EXTINGUISH = () => [[[0, 0, 0, 1.2, 1.2, 0.2, "#4a4f5a"], ...soft(0.1, 0.1, 0.2, 1, 1, 2.2, FIRE_RED, 0.2), [0.2, 1.1, 0.9, 0.8, 0.04, 0.8, "#fff3dc"], [0.4, 0.4, 2.4, 0.4, 0.4, 0.35, INK], [0.2, 0.4, 2.75, 1.2, 0.35, 0.18, INK], [1.15, 0.45, 1.2, 0.18, 0.25, 1.6, INK]]];
+const EMBERTHINGS = { hydrant: smaller(HYDRANT(), 1.15), truck: smaller(FIRETRUCK, 0.62), helmet: smaller(BIGHELMET, 0.6), reel: smaller(HOSEREEL, 0.72), fire: CAMPFIRE, tent: smaller(TENT(), 0.8), geyser: smaller(GEYSER(), 0.7), heli: smaller(HELI, 0.6), tower: smaller(FIREWATCH, 0.36), dragon: smaller(SLEEPER, 0.5), bell: FIREBELL, buckets: SANDBUCKETS, spray: EXTINGUISH, rocks: EMBERROCK(1), sprouts: REGROWTH, pine: EMBERPINE(0.8), drill: smaller(DRILLTOWER, 0.42) };
+const LAVA_HUES = ["#ff8a2e", "#ff7a24", "#ff9a3a"];
+const EMBERLAND = { name: "Ember Mountain", seed: 21, top: 9, floor: -1.8, lo: -40, size: 300, out: 0, wide: 1.15, reach: 12,
+  land: [[52, 52, 200, 200, 0, "box"], [29, 28, 21, 20, 2], [27, 26, 16, 15, 4], [118, 40, 11, 9, 2.6], [121, 37, 6, 5, 5], [26, 84, 11, 11, 2.6], [23, 81, 6, 6, 5], [84, 14, 12, 9, 2.6], [81, 11, 6, 5, 4.8], [126, 82, 10, 9, 2.4], [40, 124, 11, 9, 2.6], [124, 124, 11, 9, 2.2], [-12, 34, 11, 11, 3], [36, -22, 12, 9, 3], [92, 142, 10, 8, 2.4]],
+  pools: [[130, 58, 7, 4.6]],
+  rivers: [{ pts: [[220, 40], [170, 52], [140, 58], [118, 57], [96, 57], [72, 57], [54, 57], [40, 57], [24, 60], [4, 70], [-20, 84], [-80, 120]], half: 2.5 }, { pts: [[118, 57], [114, 68], [106, 75], [92, 75], [79, 75], [73, 80], [72, 92], [73, 112], [78, 134], [90, 190], [98, 290]], half: 2.2 }],
+  nodes: WORLDS[5].nodes, links: WORLDS[5].links, active: (n, o) => o.paths[n],
+  bridge: span("#c98f56", "#b67c46", ["#8a5a32", "#d9a45a"]),
+  sea: (x, y, s, a, b) => s <= 1 ? "#ffe27a" : clump(x, y, 2.2, 5) && part(x + y * 0.7, 2.6) < 0.5 ? "#c8481e" : part(y * 0.6 + x + Math.sin(y), 3) < 0.12 ? "#ffd24a" : LAVA_HUES[Math.floor(rnd(a >> 3, b >> 2) * 3)],
+  ground: (x, y, h, p, a, b, way, o, step) => {
+    if (p < (step ? 1.25 : 0.95) && (step || o.paths[way])) return dab(x, y, 1.6, 0.3, 6) ? "#d8c4b8" : "#f0dfd0";
+    if (o.blooms.some(([i, j]) => Math.hypot(x - i, y - j) < 7) && dab(x, y, 1.7, 0.3, 4)) return ["#8fd25a", "#a4e068", "#ff9ac4"][Math.floor(rnd(Math.floor(x / 1.7), Math.floor(y / 1.7)) * 3)];      // things grow back where the fires are out
+    return dab(x, y, 5.2, 0.24, 6) ? "#ff8a3c" : dab(x, y, 2.6, 0.24, 9) ? "#b09cae" : clump(x, y, 9, 3) ? grain(a, b, ["#7c6a7a", "#746272", "#867384"]) : grain(a, b, h > 1 ? ["#9a8496", "#907a8c", "#a48ea0"] : ["#8a7687", "#816d7e", "#938092"]); },
+  cliff: (t, z, h, right, p) => p < 1.3 && h > 0.05 ? part(z, 0.5) < 0.14 ? "#b8a49c" : "#e2d0c2" : z > h - 0.28 ? "#8a7687" : part(t + Math.floor(z / 1.1) * 0.8, 1.7) < 0.1 || part(z, 1.1) < 0.12 ? "#4a3a4a" : rnd(Math.floor(t / 1.7), Math.floor(z / 1.1)) > 0.93 ? "#ff8a3c" : "#655366",
+  props: [["mountain", 23.6, 22.8, BIGVOLCANO], ["fire station", 113.8, 91.8, FIREHOUSE], ["fire truck", 113.6, 102, FIRETRUCK], ["fire bell", 105.4, 96.4, FIREBELL], ["spring", 91, 93, HOTSPRING], ["camp fire", 90, 109.6, CAMPFIRE], ["tent a", 79.2, 110, facing(TENT())], ["tent b", 85, 116.4, TENT("#58b8a8", "#c0ece0")],
+    ["hydrant a", 88, 80.4, HYDRANT()], ["hydrant b", 91.6, 80.4, HYDRANT("#ffb43c")], ["hydrant c", 95.2, 80.4, HYDRANT("#3f8ff0")], ["hose reel", 92.4, 62.4, HOSEREEL], ["helmet", 56.6, 86.4, facing(smaller(BIGHELMET, 0.85))], ["geyser a", 75.6, 69.8, GEYSER(0.8)], ["geyser b", 70.4, 71.8, GEYSER(0)], ["geyser c", 88.6, 70.2, GEYSER(0.45)],
+    ["helipad", 53.6, 73, HELIPAD], ["drill tower", 54, 102, facing(DRILLTOWER)], ["buckets", 57.4, 108.4, facing(SANDBUCKETS)], ["lava falls", 95.4, 51.4, LAVAFALLS], ["lookout", 54.6, 39, FIREWATCH], ["spray", 106.4, 62.8, EXTINGUISH], ["sign", 104.6, 98.6, WAYSIGN],
+    ["burnt a", 74.4, 39.6, SCORCHED(1.1)], ["burnt b", 66.6, 42, SCORCHED(1, 1)], ["burnt c", 40.6, 65.6, SCORCHED(1.1, 1)], ["burnt d", 104, 41, SCORCHED(1.2)], ["burnt e", 120, 68, SCORCHED(1.1, 1)], ["burnt f", 63, 118, SCORCHED(1.1)], ["burnt g", 112, 112, SCORCHED(1, 1)], ["burnt h", 40, 100, SCORCHED(1.1)], ["burnt i", 84, 9, SCORCHED(1.1)],
+    ["pine a", 122, 36, EMBERPINE(1)], ["pine b", 114, 44, EMBERPINE(0.9)], ["pine c", 21, 79, EMBERPINE(1.1)], ["pine d", 30, 90, EMBERPINE(0.9)], ["pine e", 127, 79, EMBERPINE(1.1)], ["pine f", 131, 86, EMBERPINE(0.9)], ["pine g", 38, 122, EMBERPINE(1.1)], ["pine h", 46, 127, EMBERPINE(0.9)], ["pine i", -12, 33, EMBERPINE(1.2)], ["pine j", 36, -23, EMBERPINE(1.1)], ["pine k", 90, 17, EMBERPINE(0.9)], ["pine l", 121, 121, EMBERPINE(1)], ["pine m", 128, 127, EMBERPINE(0.9)], ["pine n", 66, 92.6, EMBERPINE(0.8)], ["pine o", 110, 75.6, EMBERPINE(0.8)],
+    ["rocks a", 71, 48.6, EMBERROCK()], ["rocks b", 108, 48, EMBERROCK(1)], ["rocks c", 47.6, 92, EMBERROCK(1)], ["rocks d", 65, 112.6, EMBERROCK()], ["rocks e", 122.6, 100, EMBERROCK()], ["rocks f", 38.8, 48.6, EMBERROCK(1)], ["rocks g", 88, 142, EMBERROCK()], ["rocks h", 98, 124, EMBERROCK(1)], ["rocks i", 60, 30, EMBERROCK()],
+    ["regrowth a", 105, 120, REGROWTH], ["regrowth b", 74, 90, REGROWTH], ["regrowth c", 50, 94, REGROWTH], ["regrowth d", 95, 141, REGROWTH], ["regrowth e", 116, 126, REGROWTH], ["pine p", 94, 137, EMBERPINE(1)], ["burnt j", 104, 131, SCORCHED(1.1, 1)]] };
+const LANDS = [GARDEN, PIRATE, CANYON, MIDNIGHT, TEMPLE, EMBERLAND];
 let landed = null, trek = null, picked = null;                // a stage just cleared, a walk under way, and the stage whose card is showing
 const hereAt = () => placeIn(save, worldNow(save));
 function trailNow(w = worldNow(save)) {
@@ -7202,11 +7419,11 @@ const nameList = names => names.length > 1 ? `${names.slice(0, -1).join(", ")} o
 function showStop() {
   const el = $(".stop"); if (!el) return;
   const w = worldNow(save), q = WORLDS[w], n = picked ?? save.trail.at[q.id] ?? 0, at = picked === null ? hereAt() : n, open = stageOpen(save, w, at), stars = stageStars(save, w, at), have = worldStars(save, w);
-  put(".bar b", q.name); $(".bar b").className = q.name.length > 14 ? "long" : ""; put(".bar small", `${have} of ${q.stages.length * 2} gems`);
+  put(".bar b", q.name); $(".bar b").className = q.name.length > 12 ? "long" : ""; put(".bar small", `${have} of ${q.stages.length * 2} gems`);
   const tag = at === q.big ? "Big Job" : at === q.bonus ? "Bonus Stage" : `Stage ${at + 1 - (at > q.bonus ? 1 : 0)}`, back = stashed(TRAIL), on = back && back.mode === "trail" && back.run.world === w && back.run.stage === at;
-  if (at === q.big && !open) { const near = stageNear(save, w, at), short = gemsShort(save, w, at); el.className = "stop shut"; el.innerHTML = `<div><b>${q.stages[at][0]}</b><small>${near ? `${tag}. Needs ${q.need} gems. You have ${have}.` : `${tag}. Clear ${q.stages[q.big - 1][0]}${short ? ` and earn ${q.need} gems` : ""} to open it.`}</small></div><i>${icon("lock")}</i>`; return; }
-  if (!open) { const by = q.links.filter(([a, b]) => a === at || b === at).map(([a, b]) => a === at ? b : a).filter(n => n !== q.big); el.className = "stop shut"; el.innerHTML = `<div><b>${q.stages[at][0]}</b><small>${tag}. Clear ${by.length > 2 ? "any stage beside it" : nameList(by.map(n => q.stages[n][0]))} to open it.</small></div><i>${icon("lock")}</i>`; return; }
-  el.className = "stop"; el.innerHTML = `<div><b>${q.stages[at][0]}</b><small>${stars ? starsOut(stars, true) : `<span>${tag}${q.stages[at][1].length > 1 && stageLaws(w, at).length < 5 ? `, ${q.stages[at][1].length} sheets` : ""}</span>`}<span class="laws${stageLaws(w, at).length > 4 ? " many" : ""}">${stageLaws(w, at).map(l => icon(l.icon)).join("")}</span></small></div><button class="begin">${on ? "Continue" : stars ? "Again" : "Play"}</button>`;
+  if (at === q.big && !open) { const near = stageNear(save, w, at), short = gemsShort(save, w, at); el.className = "stop shut"; el.innerHTML = `<div><b class="${q.stages[at][0].length > 15 ? "long" : ""}">${q.stages[at][0]}</b><small>${near ? `${tag}. Needs ${q.need} gems. You have ${have}.` : `${tag}. Clear ${q.stages[q.big - 1][0]}${short ? ` and earn ${q.need} gems` : ""} to open it.`}</small></div><i>${icon("lock")}</i>`; return; }
+  if (!open) { const by = q.links.filter(([a, b]) => a === at || b === at).map(([a, b]) => a === at ? b : a).filter(n => n !== q.big); el.className = "stop shut"; el.innerHTML = `<div><b class="${q.stages[at][0].length > 15 ? "long" : ""}">${q.stages[at][0]}</b><small>${tag}. Clear ${by.length > 2 ? "any stage beside it" : nameList(by.map(n => q.stages[n][0]))} to open it.</small></div><i>${icon("lock")}</i>`; return; }
+  el.className = "stop"; el.innerHTML = `<div><b class="${q.stages[at][0].length > 15 ? "long" : ""}">${q.stages[at][0]}</b><small>${stars ? starsOut(stars, true) : `<span>${tag}${q.stages[at][1].length > 1 && stageLaws(w, at).length < 5 ? `, ${q.stages[at][1].length} sheets` : ""}</span>`}<span class="laws${stageLaws(w, at).length > 4 ? " many" : ""}">${stageLaws(w, at).map(l => icon(l.icon)).join("")}</span></small></div><button class="begin">${on ? "Continue" : stars ? "Again" : "Play"}</button>`;
   el.querySelector("button").addEventListener("click", () => { trek = null; openStage(w, at); });
 }
 // Every world, with who lives there. The ones to come are only outlines.
@@ -8200,6 +8417,7 @@ function showHelp() {
     <p>On the Clockwork Railway the paper moves. After every box, a row on rails slides one square the way its arrows point. With double arrows it comes back after the next box, and a turntable goes a quarter of the way round. A cut or a join between a row that moves and one that doesn’t is only good until the next box. Fold a box with a red light on it and nothing moves that time.</p>
     <p>In Midnight Manor it is dark. You can only fold a box where there is light, though you can cut anywhere. The lantern lights every square within 3 steps of it, counting along the grid lines and not across corners, and after each box it moves to where that box was. A candle lights just as far, but its light is gone once its square goes into a box. So the order you fold in matters: don’t leave the lantern with nothing in reach.</p>
     <p>In the Ninja Temple the scissors are a sword. A slice starts at an edge or an earlier cut and runs straight on until it meets a gap, an edge or another cut. It can’t stop early and can’t be mended, though Undo takes it back. So the order you slice in matters: make a cut first where you want a later one to stop, and remember that every box you fold leaves a gap.</p>
+    <p>On Ember Mountain some squares are burning. After every box, each fire spreads to all the squares it is joined to, up, down, left and right. A cut stops it, and a wet square never burns. A box puts out the fires folded into it, but no more than ${SMOTHER} at once. So cut around a fire before you fold anything else, and fold the boxes with the most fire in them first.</p>
     <p>The arrows beside a world’s name, or the list next to them, take you from one world to another.</p>
     <h2>Shift Change</h2><p>A board game against three of the locals. Roll the die to move, do jobs to earn boxes, and pass a truck to bank them. With Shift Change open on the home screen, How to Play goes through it step by step.</p>
     ${spaceTable()}
