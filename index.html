@@ -3656,7 +3656,7 @@ const ART = {
   disk: "#############./#xx#ooooo##xx#/#xx#ooooo##xx#/#xx#ooooo##xx#/#xx########xx#/#xxxxxxxxxxxx#/#xx########xx#/#x#oooooooo#x#/#x#o######o#x#/#x#oooooooo#x#/#x#o####ooo#x#/#x#oooooooo#x#/##############",
   cut: "..##........##../..#o#......#o#../..#oo#....#oo#../...#oo#..#oo#.../...#ooo##ooo#.../....#oooooo#..../.....#oooo#...../......#oo#....../.....#x##x#...../..####x##x####../.#xxxx#..#xxxx#./.#x##x#..#x##x#./.#x##x#..#x##x#./.#xxxx#..#xxxx#./..####....####..",
   fold: "....####......../..##....##....../.#........#...../.#.......#####../##........###.../...........#..../................/#.#.#.##########/.......#xxxxxxx#/#......#xxxxxxx#/.......#xxxxxxx#/#......#xxxxxxx#/.......#xxxxxxx#/#......#xxxxxxx#/#.#.#.##########",
-  mend: "...#####......../..#xxxxx#......./.#xxxxxxx######./#xxx###xxxxxxxx#/#xx#ooo#xx#####./#xx#ooo#xx#.#o#./#xx#ooo#xx#.#o#./#xxx###xxx#.#oo#/##xxxxxxx###ooo#/#o#xxxxx#oooooo#/#oo#####ooooooo#/#oooooooooooooo#/################",
+  mend: "....########....../..##xxxxxxxx##..../.#xxxx####xxxx#.../#xxxx#oooo#xxxx#../#xxxx#oooo#xxxx#../##xxxx####xxxx##../#y##xxxxxxxx##y#../#yyy########yyy##./#yyyyyyyyyyyyyyyy#/.#yyyyyyyyyyyyyy#./..##yyyyyyyyyyyyy#/....#############.",
   plant: "..##............/.#xx#.........../.#xx#....#....#./.#xx#...##...##./.#xx#..#o#..#o#./.#xx#.#oo#.#oo#./.#xx##ooo##ooo#./.#oooooooooooo#./.#oooooooooooo#./.#oooooooooooo#./.#o##oo##oo##o#./.#o##oo##oo##o#./.#o##oo##oo##o#./.#oooooooooooo#./.##############.",
   look: "....#####......./..##ooooo##...../.#ooooooooo#..../.#oooooooxx#..../#ooooooooxxx#.../#ooooooooxxx#.../#oooooooxxxx#.../.#oooooxxxx#..../.#ooxxxxxxx#..../..##xxxxx###..../....#####.###.../..........#xx#../...........#xx#./............#xx#/.............##.",
   date: "..##......##../..##......##../##############/##############/##############/##..........##/##.##.##.##.##/##.##.##.##.##/##..........##/##.##.##....##/##.##.##....##/##..........##/##############",
@@ -3674,13 +3674,13 @@ const ART = {
   logo: "##########......#########.....###.....###.............##########....###.....###....###....###########....###########/###########....###########....###.....###............###########....###.....###....###....###########....###########/###########....###########....####...####............###########....###.....###....###....###########....###########/###.....###....###.....###.....####.####.............###............###.....###....###....###................###..../###.....###....###.....###......#######..............###............###.....###....###....###................###..../##########.....###.....###.......#####...............##########.....###########....###....#########..........###..../##########.....###.....###........###................###########....###########....###....#########..........###..../##########.....###.....###........###.................##########....###########....###....#########..........###..../###.....###....###.....###.......#####.......................###....###.....###....###....###................###..../###.....###....###.....###......#######......................###....###.....###....###....###................###..../###.....###....###.....###.....####.####.....................###....###.....###....###....###................###..../###########....###########....####...####............###########....###.....###....###....###................###..../###########....###########....###.....###............###########....###.....###....###....###................###..../##########......#########.....###.....###............##########.....###.....###....###....###................###....",
   pause: "###..###/###..###/###..###/###..###/###..###/###..###/###..###/###..###/###..###/###..###", go: "#..../##.../###../####./#####/####./###../##.../#...."
 };
-// The pictures for the ways to play and the tools are in color: # is ink, o white, and x the color given here.
-const ICON_INK = { disk: "#42b4f0", cut: "#ff7a45", plant: "#d8453a", look: "#a9e2f7", plan: "#42b4f0", dice: "#c9a4ea", fold: "#42b4f0", mend: "#f7c62e" };
+// The pictures for the ways to play and the tools are in color: # is ink, o white, y dark yellow, and x the color given here.
+const ICON_INK = { disk: "#42b4f0", cut: "#ff7a45", plant: "#d8453a", look: "#a9e2f7", plan: "#42b4f0", dice: "#c9a4ea", fold: "#42b4f0", mend: "#ffcf3a" };
 // The squares of one kind in a drawing, as a path. `px` is the size of a square, and `left` where the drawing starts.
 const squares = (rows, kind, px = 1, left = 0) => rows.flatMap((row, y) => [...row.matchAll(new RegExp(kind + "+", "g"))].map(m => `M${left + m.index * px} ${y * px}h${m[0].length * px}v${px}h-${m[0].length * px}z`)).join("");
 function icon(name, cls = "") {
-  const rows = ART[name].split("/"), w = rows[0].length, h = rows.length, white = squares(rows, "o"), shade = squares(rows, "x");
-  return `<svg class="art ${white || shade ? "toned " : ""}${cls}" viewBox="0 0 ${w} ${h}" style="width:calc(var(--px, 2px) * ${w});height:calc(var(--px, 2px) * ${h})${ICON_INK[name] ? `;--tint:${ICON_INK[name]}` : ""}" aria-hidden="true"><path d="${squares(rows, "#")}"/>${white ? `<path class="white" d="${white}"/>` : ""}${shade ? `<path class="shade" d="${shade}"/>` : ""}</svg>`;
+  const rows = ART[name].split("/"), w = rows[0].length, h = rows.length, white = squares(rows, "o"), shade = squares(rows, "x"), dark = squares(rows, "y");
+  return `<svg class="art ${white || shade ? "toned " : ""}${cls}" viewBox="0 0 ${w} ${h}" style="width:calc(var(--px, 2px) * ${w});height:calc(var(--px, 2px) * ${h})${ICON_INK[name] ? `;--tint:${ICON_INK[name]}` : ""}" aria-hidden="true"><path d="${squares(rows, "#")}"/>${white ? `<path class="white" d="${white}"/>` : ""}${shade ? `<path class="shade" d="${shade}"/>` : ""}${dark ? `<path fill="#d99a12" d="${dark}"/>` : ""}</svg>`;
 }
 function netPicture(i, cls = "") {
   const c = NETS[i], w = Math.max(...c.map(p => p[0])) + 1, h = Math.max(...c.map(p => p[1])) + 1;
@@ -4430,7 +4430,7 @@ function drawFx() {
     ctx.fillStyle = f.colour;
     if (f.ring) {
       const hop = calm.matches ? 0 : Math.round(26 * Math.max(0, 1 - k * 6) ** 2);      // dropped on like a stamp
-      emblem(CHECKED, { c: "#fffaf0", g: "#2a9450" }, W / 2, (tools.offsetTop + 10) / 2 - hop, PIXEL * ctx.k);
+      drawCheck(W / 2, (tools.offsetTop + 10) / 2 - hop);
     } else if (f.run) {
       ctx.globalAlpha = 1;
       const x = calm.matches ? W / 2 : W * 1.5 - W * 2 * k, y = (view.rail || 0) + (H - (view.rail || 0)) * 0.3;
@@ -6056,11 +6056,18 @@ function printed(c, q, flat) {
   for (let j = -1; j < 10; j++) for (let i = -1; i < 10; i++) if (on(i, j) || on(i - 1, j) || on(i + 1, j) || on(i, j - 1) || on(i, j + 1)) { ctx.fillStyle = on(i, j) ? colour : INK; ctx.fillRect(l + i * step, t + j * step, step, step); }
 }
 // A small picture in several colors with an outline, its middle at [x, y] on the screen. `n` is the size of its squares in drawn pixels.
-// The check mark on a cleared puzzle: one even thickness with square ends and corners, and a wide cream border so that it shows on any board. `emblem` puts the dark line round it.
-const CHECKED = Array.from({ length: 49 }, (_, y) => Array.from({ length: 61 }, (_, x) => {
-  const far = ([a, b], [c, d]) => { const t = Math.max(0, Math.min(1, ((x - a) * (c - a) + (y - b) * (d - b)) / ((c - a) ** 2 + (d - b) ** 2))), u = x - a - t * (c - a), v = y - b - t * (d - b); return Math.max(Math.abs(u + v), Math.abs(u - v)) / Math.SQRT2; };      // both strokes run at 45 degrees, so this keeps every corner square
-  const off = Math.min(far([12, 24], [24, 36]), far([24, 36], [48, 12])); return off < 4.6 ? "g" : off < 7.8 ? "c" : ".";
-}).join(""));
+// The check mark on a cleared puzzle: green blocks standing on the board's own grid, so that every edge has the same angle as the paper and the boxes.
+// Seen from a corner it is an L of squares. In Straight View, where that would look like an L, it goes up in steps. A cream border and a dark line show it up on any board.
+const CHECKED = [[[-1, 0], [0, -3], [0, -2], [0, -1], [0, 0]], [[4, 0], [3, 1], [4, 1], [0, 2], [2, 2], [3, 2], [0, 3], [1, 3], [2, 3], [1, 4]]];
+function drawCheck(x, y) {
+  const { flat, ratio } = view, w = flat ? 24 : 42, v = new View(w, ratio, 0, 0, flat), cells = CHECKED[+flat], has = (a, b) => cells.some(c => c[0] === a && c[1] === b), up = flat ? 0.4 : 0.3;
+  const mid = v.toScreen(flat ? [2.5, 2.5, up / 2] : [0.5, -0.5, up / 2]); v.ox = Math.round((x - mid[0]) / PIXEL) * PIXEL; v.oy = Math.round((y - mid[1]) / PIXEL) * PIXEL;
+  const face = (pts, colour) => { ctx.beginPath(); pts.forEach((p, i) => { const q = v.toScreen(p); i ? ctx.lineTo(...q) : ctx.moveTo(...q); }); ctx.closePath(); ctx.fillStyle = colour; ctx.fill(); };
+  const block = ([a, b], g, [top, left, right], whole) => { const X = a + 1 + g, Y = b + 1 + g, A = a - g, B = b - g, z = -g, Z = up + g;
+    if (whole || !has(a + 1, b)) face([[X, B, z], [X, Y, z], [X, Y, Z], [X, B, Z]], right); if (whole || !has(a, b + 1)) face([[A, Y, z], [X, Y, z], [X, Y, Z], [A, Y, Z]], left); face([[A, B, Z], [X, B, Z], [X, Y, Z], [A, Y, Z]], top); };
+  for (const [px, colour] of [[8, INK], [6, "#fffaf0"], [2, INK]]) for (const c of cells) block(c, px / w, [colour, colour, colour], true);
+  for (const c of cells) block(c, 0, ["#3fbf6a", "#1f7a42", "#2a9450"]);
+}
 function emblem(rows, dyes, x, y, n = 1) {
   const W = rows[0].length, H = rows.length, step = n / ctx.k, l = Math.round(x * ctx.k) / ctx.k - (W >> 1) * step, t = Math.round(y * ctx.k) / ctx.k - (H >> 1) * step, on = (i, j) => rows[j] && rows[j][i] && rows[j][i] !== ".";
   for (let j = -1; j <= H; j++) for (let i = -1; i <= W; i++) if (on(i, j) || on(i - 1, j) || on(i + 1, j) || on(i, j - 1) || on(i, j + 1)) { ctx.fillStyle = on(i, j) ? dyes[rows[j][i]] : INK; ctx.fillRect(l + i * step, t + j * step, step, step); }
@@ -10172,8 +10179,8 @@ function showFile() {
   if (b) {
     b.classList.toggle("alert", file.can ? !on && file.state !== "none" : stale);
     b.innerHTML = icon("disk") + "<span></span>";
-    b.lastChild.textContent = !file.can ? stale ? "Back Up" : "Save File" : on ? "Auto-Save" : { none: "Save File", paused: "Reconnect" }[file.state] || "Check File";
-    b.title = !file.can ? stale ? "Back Up Progress" : "Save or Load" : on ? `Saving to ${shortName()}` : { none: "Choose Save File", paused: "Reconnect Save File" }[file.state] || "Check Save File"; b.setAttribute("aria-label", b.title);
+    b.lastChild.textContent = !file.can ? "Save File" : on ? "Auto-Save" : { none: "Save File", paused: "Reconnect" }[file.state] || "Check File";
+    b.title = !file.can ? "Save or Load" : on ? `Saving to ${shortName()}` : { none: "Choose Save File", paused: "Reconnect Save File" }[file.state] || "Check Save File"; b.setAttribute("aria-label", b.title);
   }
   if (at) at.textContent = !file.can || file.state === "none" ? "" : on ? `Saved to ${file.link.handle.name}.` : "Your save file needs attention. See Save File on the home screen. This result is safe in the game.";
   file.redraw();
