@@ -354,11 +354,11 @@ const CONFIG = {
   // Training ranks 1 to 14: each has a twist of its own, and the last three put them together. `more` is boxes added to each sheet,
   // `pace` how much slower the time bar runs.
   twists: [
-    { twist: ["shown"], limit: 300 }, { twist: ["same"], limit: 300 }, { twist: ["hues"], limit: 330 }, { twist: ["fixup"], limit: 330, more: 1 },
+    { twist: ["shown"], limit: 300 }, { twist: ["same"], limit: 300 }, { twist: ["hues"], limit: 330 }, { twist: ["redcuts"], limit: 330, more: 1 },
     { twist: ["seals"], limit: 390, more: 1, pace: 1.1 }, { twist: ["tape"], limit: 390, more: 1, pace: 1.1 }, { twist: ["spare"], limit: 420, pace: 1.2 }, { twist: ["order"], limit: 420, more: 1, pace: 1.2 },
     { twist: ["faces"], limit: 480, pace: 1.2 }, { twist: ["trio"], limit: 480, pace: 1.2 }, { twist: ["tags"], limit: 500, pace: 1.25 },
     { twist: ["seals", "spare"], limit: 520, pace: 1.25 }, { twist: ["order", "tape"], limit: 540, pace: 1.25 },
-    { limit: 560, pace: 1.3, turns: [["hues"], ["seals"], ["fixup"], ["tape"], ["spare"], ["order"], ["faces"], ["trio"], ["tags"], ["seals", "tape"]] }
+    { limit: 560, pace: 1.3, turns: [["hues"], ["seals"], ["redcuts"], ["tape"], ["spare"], ["order"], ["faces"], ["trio"], ["tags"], ["seals", "tape"]] }
   ],
   spareSquares: 3, tagTotal: 10,              // how many squares are left over on those sheets; what the prices on a box have to come to
   // Training ranks 15 to 32, past where the original stops. Boxes in the first and last puzzles, paperweights in each, sheets with holes,
@@ -427,19 +427,19 @@ const CONFIG = {
   inspectRanks: [
     { kind: "first", ms: [6500, 4000], nets: 6, fakes: "easy" }, { kind: "odd", ms: [13000, 9000], fakes: "all" },
     { kind: "count", ms: [5500, 3000], fakes: "all", odd: 0.5 }, { kind: "fault", ms: [6500, 4500], fakes: "all", odd: 0.62, good: 0.28 },
-    { kind: "prints", ms: [10000, 7000], fakes: "all", print: { shape: 0.3, wrong: 0.3, apart: 1 } }, { kind: "fix", ms: [11000, 8000] },
-    { kind: "mirror", ms: [10000, 7000], fakes: "hard", print: { shape: 0.1, wrong: 0.2, apart: 0.5, mirror: 1 } }, { kind: "fussy", ms: [8000, 5000], fakes: "hard", gaps: [2, 4], print: { shape: 0.15, wrong: 0.35, apart: 0.5, mirror: 1 } },
+    { kind: "prints", ms: [10000, 7000], fakes: "all", print: { shape: 0.3, wrong: 0.3 } }, { kind: "fix", ms: [11000, 8000] },
+    { kind: "under", ms: [11000, 8000] }, { kind: "fussy", ms: [8000, 5000], fakes: "hard", gaps: [2, 4], print: { shape: 0.15, wrong: 0.35 } },
     { kind: "fast", ms: [3600, 2000], fakes: "hard", odd: 0.4 }, { kind: "lone", ms: [15000, 10000], fakes: "hard" },
     { kind: "pairs", ms: [26000, 18000] }, { kind: "find", ms: [20000, 13000] },
-    { kind: "report", ms: [10000, 7000], fakes: "hard", odd: 0.3, good: 0.28, print: { shape: 0.34, wrong: 0.33, apart: 0.5, mirror: 1 } }, { kind: "two", ms: [12000, 8000], fakes: "hard", good: 0.67, print: { shape: 0.2, wrong: 0.35, apart: 0.5, mirror: 1 } },
-    { kind: "cover", ms: [9500, 6500], hide: 0.4, fakes: "hard", odd: 0.2, print: { shape: 0.15, wrong: 0.25, apart: 0.4, mirror: 1 } }, { kind: "all", ms: [10000, 7000] }
+    { kind: "report", ms: [10000, 7000], fakes: "hard", odd: 0.3, good: 0.28, print: { shape: 0.34, wrong: 0.33 } }, { kind: "two", ms: [12000, 8000], fakes: "hard", good: 0.67, print: { shape: 0.2, wrong: 0.35 } },
+    { kind: "cover", ms: [9500, 6500], hide: 0.4, fakes: "hard", odd: 0.2, print: { shape: 0.15, wrong: 0.25 } }, { kind: "all", ms: [10000, 7000] }
   ],
   // Quick Look in Shift Change takes its shapes from these.
   lookRanks: [
     { ms: [6500, 4000], nets: 6, fakes: "easy" }, { ms: [5500, 3000], fakes: "all" },
     { ms: [5500, 3000], fakes: "all", odd: 0.4 }, { ms: [4500, 2500], fakes: "hard", odd: 0.25 },
-    { ms: [10000, 7000], fakes: "all", print: { shape: 0.3, wrong: 0.3, apart: 1 } }, { ms: [8000, 5000], fakes: "hard", print: { shape: 0.2, wrong: 0.35, apart: 1 } },
-    { ms: [10000, 7000], fakes: "hard", print: { shape: 0.1, wrong: 0.2, apart: 0.5, mirror: 1 } }, { ms: [7500, 4500], fakes: "hard", odd: 0.4, print: { shape: 0.15, wrong: 0.25, apart: 0.5, mirror: 1 } }
+    { ms: [10000, 7000], fakes: "all", print: { shape: 0.3, wrong: 0.3 } }, { ms: [8000, 5000], fakes: "hard", print: { shape: 0.2, wrong: 0.35 } },
+    { ms: [10000, 7000], fakes: "hard", print: { shape: 0.1, wrong: 0.2 } }, { ms: [7500, 4500], fakes: "hard", odd: 0.4, print: { shape: 0.15, wrong: 0.25 } }
   ],
   keepRuns: 30                                // past attempts kept for the graphs
 };
@@ -494,7 +494,7 @@ function netId(keys) {
 
 // ---------- sheet ----------
 class Sheet {
-  constructor(keys) { this.cells = new Set(keys); this.cuts = new Set(); this.bombs = new Set(); this.gold = new Set(); this.pins = new Set(); this.tape = new Set(); this.bulbs = new Set(); this.ring = null; }
+  constructor(keys) { this.cells = new Set(keys); this.cuts = new Set(); this.bombs = new Set(); this.gold = new Set(); this.pins = new Set(); this.tape = new Set(); this.scars = new Set(); this.bulbs = new Set(); this.ring = null; }
   // True if a and b are neighbours, both present, with no cut between them.
   joined(a, b) {
     return nbrs(a).includes(b) && this.cells.has(a) && this.cells.has(b) && !this.cuts.has(edgeKey(a, b));
@@ -542,7 +542,9 @@ class Sheet {
   }
   // A square under a Factory paperweight can't be cut from the ones beside it, and neither can a taped line.
   pinned(a, b) { return this.pins.has(a) || this.pins.has(b) || this.tape.has(edgeKey(a, b)); }
-  mend(a, b) { return this.cuts.delete(edgeKey(a, b)); }
+  // Red cuts (`scars`) came with the sheet and stay in it.
+  mend(a, b) { return !this.scars.has(edgeKey(a, b)) && this.cuts.delete(edgeKey(a, b)); }
+  scar(edges) { for (const e of edges || []) if (e.split("|").every(k => this.cells.has(k))) { this.cuts.add(e); this.scars.add(e); } }
   remove(keys) {
     for (const k of keys) {
       this.cells.delete(k); this.bombs.delete(k); this.gold.delete(k); this.pins.delete(k); this.bulbs.delete(k);
@@ -868,10 +870,22 @@ function splitHues(boxes, rand, near = nbrs, most = 4) {
   return hue;
 }
 // How many boxes could be folded from a whole sheet, right or wrong.
-function waysToFold(z) {
-  const on = new Set(z.cells); let n = 0;
-  FORMS.forEach((forms, net) => { if (ruleAllows(z.rule, [], net)) for (const f of forms) for (const k of z.cells) { const [x, y] = xy(k), q = f.map(([a, b]) => key(x + a - f[0][0], y + b - f[0][1])); if (q.every(c => on.has(c)) && !boxFault(z, q)) n++; } });
-  return n;
+const waysToFold = z => placesFor(z).length;
+function placesFor(z) {
+  const on = new Set(z.cells), out = [];
+  FORMS.forEach((forms, net) => { if (ruleAllows(z.rule, [], net)) for (const f of forms) for (const k of z.cells) { const [x, y] = xy(k), q = f.map(([a, b]) => key(x + a - f[0][0], y + b - f[0][1])); if (q.every(c => on.has(c)) && !boxFault(z, q)) out.push(q); } });
+  return out;
+}
+// How many ways those boxes can use up the whole sheet, counting no further than `most`.
+function answersIn(cells, places, most = 30) {
+  const left = new Set(cells), under = new Map(cells.map(k => [k, []])); let n = 0;
+  for (const q of places) for (const k of q) under.get(k).push(q);
+  const go = () => {
+    if (!left.size) return n++;
+    let best = null; for (const k of left) { const ways = under.get(k).filter(q => q.every(c => left.has(c))); if (!best || ways.length < best.length) best = ways; if (!best.length) return; }
+    for (const q of best) { if (n >= most) return; for (const k of q) left.delete(k); go(); for (const k of q) left.add(k); }
+  };
+  go(); return n;
 }
 function twistPuzzle(rank, p, salt, plan = null) {
   const row = plan ? {} : CONFIG.twists[rank - 1], twist = plan ? plan.rules.filter(r => !SHAPE_RULES.includes(r)) : row.turns ? row.turns[p - 1] : row.twist, has = t => twist.includes(t), shape = plan && plan.rules.find(r => SHAPE_RULES.includes(r));
@@ -902,10 +916,17 @@ function twistPuzzle(rank, p, salt, plan = null) {
     return m;
   };
   if (["hues", "seals", "faces", "trio", "tags", "tape"].some(has)) { let most = -1, best = null; for (let n = 0; n < 12; n++) { const m = marked(), c = waysToFold({ ...z, ...m }); if (c > most) { most = c; best = m; } } Object.assign(z, best); }
-  if (has("fixup")) {                                       // some of the right cuts, and some wrong ones
-    const inside = new Set(seams.flat()), all = new Set(z.cells);
-    z.cuts = z.cells.flatMap(a => nbrs(a).filter(b => a < b && all.has(b)).map(b => edgeKey(a, b))).filter(e => !inside.has(e) && rand() < 0.5);
-    for (const q of seams) z.cuts.push(take(q), take(q));
+  if (has("redcuts")) {
+    // One for each box, along the lines between them. They are there to spoil the other answers, so the sheet has to have some, and of a few
+    // ways to place them the best is the one that leaves the fewest answers among the most boxes that could be folded.
+    const inside = new Set(seams.flat()), all = new Set(z.cells), lines = z.cells.flatMap(a => nbrs(a).filter(b => a < b && all.has(b)).map(b => edgeKey(a, b))).filter(e => !inside.has(e)), places = placesFor(z), before = answersIn(z.cells, places);
+    let most = 0;
+    for (let go = 0; go < 14; go++) {
+      const left = [...lines], red = []; while (red.length < boxes.length && left.length > 1) red.push(take(left));
+      const still = places.filter(q => !boxFault({ scars: red }, q)), n = answersIn(z.cells, still);
+      if (n < before && still.length / n > most) { most = still.length / n; z.scars = red; }
+    }
+    if (!z.scars) return twistPuzzle(rank, p, salt + 7000, plan);
   }
   if (has("spare")) {
     // the three go in one by one where they touch the most paper, as far as the shape they have to make allows
@@ -938,6 +959,7 @@ function boxFault(z, cells) {
   if (z.meet) { const on = cells.flatMap((k, i) => z.dots.includes(k) ? [i] : []); if (on.length !== 3 || on.some(i => on.includes(opposite(cells, i)))) return "trio"; }
   else if (z.dots) { const on = cells.flatMap((k, i) => z.dots.includes(k) ? [i] : []); if (on.length !== 2 || opposite(cells, on[0]) !== on[1]) return "faces"; }
   if (z.tape && z.tape.some(e => { const [a, b] = e.split("|"); return cells.includes(a) !== cells.includes(b); })) return "tape";
+  if (z.scars && z.scars.some(e => e.split("|").every(k => cells.includes(k)))) return "redcuts";
   return "";
 }
 // The rules about shapes: what may join the boxes so far as a sheet is made, and then the rule itself.
@@ -952,7 +974,7 @@ function shapeRule(z, kind) {
 // What the daily puzzles can ask for, the gentler things first. The Workshop and Inspection have fifteen each and a day has five of them, so all fifteen come
 // round every three days. The Daily Sheet has one a day, and all twelve come round before any does again.
 const DAILY_RULES = {
-  training: ["fixup", "trio", "same", "tape", "hues", "weights", "holes", "seals", "unlike", "few", "need", "order", "faces", "tags", "spare"],
+  training: ["redcuts", "trio", "same", "tape", "hues", "weights", "holes", "seals", "unlike", "few", "need", "order", "faces", "tags", "spare"],
   inspection: CONFIG.inspectRanks.map(q => q.kind).filter(k => k !== "all"),
   plans: ["tape", "hues", "weights", "holes", "seals", "unlike", "few", "need", "order", "faces", "tags", "spare"]
 };
@@ -1899,7 +1921,7 @@ function facings(cells) {
 const corner = ([a, b, c]) => a[0] * (b[1] * c[2] - b[2] * c[1]) - a[1] * (b[0] * c[2] - b[2] * c[0]) + a[2] * (b[0] * c[1] - b[1] * c[0]);
 const PRINTS = 5;                                           // how many designs there are
 const WHY = { net: "That one folds into a box.", match: "That one makes the customer's box.", overlap: "Two of its sides would overlap.", five: "Only five squares. That's too few.", seven: "Seven squares. That's one too many.",
-  wrong: "One of its prints is wrong.", apart: "Two of its prints end up on opposite sides.", mirror: "Its prints go round the wrong way." };
+  wrong: "One of its prints is wrong.", apart: "Two of its prints end up on opposite sides." };
 const inspectRules = rank => CONFIG.inspectRanks[rank - 1];
 // Put three prints on a net so that they meet at a corner in the customer's order (`way` 1), the wrong way round (-1), or not at all (0).
 function markNet(cells, order, way, rand) {
@@ -1908,6 +1930,7 @@ function markNet(cells, order, way, rand) {
   const at = sets[Math.floor(rand() * sets.length)]; return cells.map((_, i) => at.includes(i) ? order[at.indexOf(i)] : null);
 }
 // Which box a customer's order is, or a printed net makes, however it is turned: "" if its three prints never meet.
+const alike = (a, b) => a.every(n => b.includes(n));          // the same three prints, in any order
 const orderId = order => { const i = order.indexOf(Math.min(...order)); return [0, 1, 2].map(n => order[(i + n) % 3]).join(); };
 function printedId({ cells, marks }) {
   const face = facings(cells), on = marks.flatMap((m, i) => m === null ? [] : [i]), way = corner(on.map(i => face[i])), [a, b, c] = on.map(i => marks[i]);
@@ -1915,18 +1938,18 @@ function printedId({ cells, marks }) {
 }
 const FAULTS = { fault: ["Good", "Overlap", "Too Few", "Too Many"], report: ["Good", "Shape", "Print", "Place"] };
 // Which of those is right for a shape.
-const faultOf = (kind, { good, why }) => good ? 0 : kind === "fault" ? { overlap: 1, five: 2, seven: 3 }[why] : { wrong: 2, apart: 3, mirror: 3 }[why] || 1;
+const faultOf = (kind, { good, why }) => good ? 0 : kind === "fault" ? { overlap: 1, five: 2, seven: 3 }[why] : { wrong: 2, apart: 3 }[why] || 1;
 // Everything there is to judge in a shift. `n` is how many shapes a question counts for, 1 if not given.
 // Questions with an answer to pick have it in `right`: a number, or a pair of them.
 // `kinds` is a day's five checks, six shapes of each.
 function makeItems(rank, rand, kinds = null, ease = 1) {
-  const cfg = inspectRules(rank), { count } = CONFIG.inspect, { mix, belt, pick, pair, fix, twos, timed, match } = asker(rand);
-  if (kinds) return kinds.flatMap(kind => timed(kind, kind === "odd" || kind === "lone" ? [0, 1].map(i => pick(kind === "lone", kind === "odd" && !i ? "easy" : "hard")) : kind === "pairs" ? [pair(true), pair(false)] : kind === "find" ? [match(1), match(2)] : kind === "fix" ? [fix(), fix(), fix()] : kind === "two" ? twos(6) : belt(kind, 6), ease));
+  const cfg = inspectRules(rank), { count } = CONFIG.inspect, { mix, belt, pick, pair, fix, under, twos, timed, match } = asker(rand);
+  if (kinds) return kinds.flatMap(kind => timed(kind, kind === "odd" || kind === "lone" ? [0, 1].map(i => pick(kind === "lone", kind === "odd" && !i ? "easy" : "hard")) : kind === "pairs" ? [pair(true), pair(false)] : kind === "find" ? [match(1), match(2)] : kind === "fix" ? [fix(), fix(), fix()] : kind === "under" ? [under(), under(), under()] : kind === "two" ? twos(6) : belt(kind, 6), ease));
   if (cfg.kind === "odd" || cfg.kind === "lone") return Array.from({ length: count / 3 }, (_, i) => pick(cfg.kind === "lone", cfg.kind === "odd" && i < 4 ? "easy" : cfg.fakes));
   if (cfg.kind === "pairs") return Array.from({ length: count / 3 }, (_, i) => pair(i < 3));
   if (cfg.kind === "find") return Array.from({ length: count / 3 }, (_, i) => match(i < 2 ? 0 : i < 5 ? 1 : 2));
-  if (cfg.kind === "fix") return Array.from({ length: count / 2 }, fix);
-  if (cfg.kind === "all") return [0, 1].flatMap(() => mix([() => timed("mirror", belt("mirror", 2)), () => timed("report", belt("report", 3)), () => timed("fast", belt("fast", 2)), () => timed("fix", [fix()]), () => timed("lone", [pick(true, "hard")]), () => timed("find", [match(2)])]).flatMap(q => q()));      // twice through six kinds of check
+  if (cfg.kind === "fix" || cfg.kind === "under") return Array.from({ length: count / 2 }, cfg.kind === "fix" ? fix : under);
+  if (cfg.kind === "all") return [0, 1].flatMap(() => mix([() => timed("under", [under()]), () => timed("report", belt("report", 3)), () => timed("fast", belt("fast", 2)), () => timed("fix", [fix()]), () => timed("lone", [pick(true, "hard")]), () => timed("find", [match(2)])]).flatMap(q => q()));      // twice through six kinds of check
   return cfg.kind === "two" ? twos(count) : belt(cfg.kind, count);
 }
 // The makers of each kind of question. `from` on one says which check it belongs to, where they take turns, and `ms` the time it has there.
@@ -1938,10 +1961,10 @@ function asker(rand) {
     return list.map(q => FAULTS[kind] ? { ...q, kind: "name", names: FAULTS[kind], right: faultOf(kind, q) } : rules.hide ? { ...q, hide: rules.hide } : q);
   };
   const pick = (lone, fakes) => { const bad = some(FAKES[fakes], lone ? 3 : 1), good = some(NETS, lone ? 1 : 3), it = lone ? good[0] : bad[0], shapes = mix([...bad, ...good]).map(cells => ({ cells, marks: null })); return { kind: "pick", lone, n: 3, shapes, right: shapes.findIndex(q => q.cells === it) }; };
-  // Two that make the same box, and two that differ from it in a print, by facing the wrong way, or by never showing all three together.
+  // Two that make the same box, and two that differ from it in a print, or by never showing all three together.
   const pair = easy => {
     const all = mix([...Array(PRINTS).keys()]), order = all.slice(0, 3), nets = some(NETS, 4), other = n => { const q = [...order]; q[Math.floor(rand() * 3)] = all[n]; return q; };
-    const wrong = mix([[other(3), 1], [other(4), 1], ...(easy ? [] : [[order, -1], [order, 0], [order, -1]])]).slice(0, 2);
+    const wrong = mix([[other(3), 1], [other(4), 1], ...(easy ? [] : [[order, 0], [order, 0], [order, 0]])]).slice(0, 2);
     if (String(wrong[0]) === String(wrong[1])) wrong[1] = [other(3), 1];
     const list = [[order, 1], [order, 1], ...wrong].map(([o, way], i) => ({ cells: nets[i], marks: markNet(nets[i], o, way, rand) })), shapes = mix(list);
     return { kind: "pair", n: 3, shapes, right: [shapes.indexOf(list[0]), shapes.indexOf(list[1])].sort() };
@@ -1957,16 +1980,26 @@ function asker(rand) {
       seen.add(id); return { kind: "fix", n: 2, cells, now: wrong[0], spots, right: spots.indexOf(gone) };
     }
   };
+  // Which square ends up opposite the red one? Two along in the same row is the plain case, and most are not that.
+  let last = ""; const under = () => {
+    const plain = rand() < 0.35;
+    for (;;) {
+      const net = turned(any(NETS)), i = Math.floor(rand() * 6), now = net[i], far = net[opposite(net.map(c => key(...c)), i)], id = canonical(net);
+      if (id === last || plain !== (now[0] === far[0] || now[1] === far[1])) continue;
+      const cells = net.filter(c => c !== now), spots = [far, ...mix(cells.filter(c => c !== far)).slice(0, 3)].sort((a, b) => a[0] - a[1] - b[0] + b[1] || a[0] - b[0]);
+      last = id; return { kind: "under", n: 2, cells, now, spots, right: spots.indexOf(far) };
+    }
+  };
   const timed = (kind, list, ease = 1) => { const ms = CONFIG.inspectRanks.find(q => q.kind === kind).ms.map(v => v * ease); return list.map(q => ({ ...q, ms, from: kind })); };
   // Each shape is made for one of two customers, and may be wrong for both.
-  const twos = n => { let orders; return belt("two", n, { orders: () => { do orders = [0, 1].map(() => mix([...Array(PRINTS).keys()]).slice(0, 3)); while (orderId(orders[0]) === orderId(orders[1])); return orders; } }); };
-  // Four printed nets, and only one makes the customer's box. The others have a wrong print, or the right ones in the wrong places.
+  const twos = n => { let orders; return belt("two", n, { orders: () => { do orders = [0, 1].map(() => mix([...Array(PRINTS).keys()]).slice(0, 3)); while (alike(...orders)); return orders; } }); };
+  // Four printed nets, and only one makes the customer's box. The others have a wrong print, or two of the right ones on opposite sides.
   const match = level => {
     const all = mix([...Array(PRINTS).keys()]), order = all.slice(0, 3), nets = some(NETS, 4), other = n => { const q = [...order]; q[Math.floor(rand() * 3)] = all[n]; return q; };
-    const list = [[order, 1], [other(3), 1], level ? [order, -1] : [other(4), 1], level > 1 ? [order, -1] : [order, 0]].map(([o, way], i) => ({ cells: nets[i], marks: markNet(nets[i], o, way, rand) })), shapes = mix(list);
+    const list = [[order, 1], [other(3), 1], level > 1 ? [order, 0] : [other(4), 1], [order, 0]].map(([o, way], i) => ({ cells: nets[i], marks: markNet(nets[i], o, way, rand) })), shapes = mix(list);
     return { kind: "pick", match: true, n: 3, order, shapes, right: shapes.indexOf(list[0]) };
   };
-  return { mix, belt, pick, pair, fix, twos, timed, match };
+  return { mix, belt, pick, pair, fix, under, twos, timed, match };
 }
 // Shapes for the belt, as { cells, good, why, marks, order, fresh }. `marks` is the design on each cell, or null, `order` the customer's box: top, right, left,
 // and `fresh` is set on the first one for each customer.
@@ -1988,17 +2021,17 @@ function makeShapes(cfg, rand, count = CONFIG.inspect.count) {
     if (good === was && row >= 4) good = !good;             // never more than four alike running
     row = good === was ? row + 1 : 1; was = good;
     let why = cfg.print ? "match" : "net";
-    if (!good) { const p = cfg.print, q = rand(); why = !p || q < p.shape ? "overlap" : q < p.shape + p.wrong ? "wrong" : rand() < (p.mirror ? p.apart : 1) ? "apart" : "mirror"; }
+    if (!good) { const p = cfg.print, q = rand(); why = !p || q < p.shape ? "overlap" : q < p.shape + p.wrong ? "wrong" : "apart"; }
     if (why === "overlap" && rand() < (cfg.odd || 0)) why = rand() < 0.5 ? "five" : "seven";
     let cells = turned(why === "overlap" ? pickNew(FAKES[cfg.fakes]) : pickNew(NETS.slice(0, cfg.nets || 11))).map(c => [...c]);
     if (why === "five") cells = any(cells.map(c => cells.filter(o => o !== c)).filter(left => new Sheet(left.map(c => key(...c))).piece(key(...left[0])).size === 5));
     if (why === "seven") { const has = new Set(cells.map(c => key(...c))); cells.push(xy(any([...new Set(cells.flatMap(c => nbrs(key(...c))))].filter(k => !has.has(k))))); }
     let marks = null, face = null;
     if (order) {
-      face = why === "overlap" || why === "five" || why === "seven" ? null : facings(cells); const want = why === "apart" ? 0 : why === "mirror" ? -1 : 1, sets = [];
+      face = why === "overlap" || why === "five" || why === "seven" ? null : facings(cells); const want = why === "apart" ? 0 : 1, sets = [];
       for (let a = 0; a < cells.length; a++) for (let b = 0; b < cells.length; b++) for (let c = 0; c < cells.length; c++) if (a !== b && b !== c && a !== c && (!face || corner([face[a], face[b], face[c]]) === want)) sets.push([a, b, c]);
       const at = any(sets), print = [...order];
-      if (why === "wrong") print[Math.floor(rand() * 3)] = any([...Array(PRINTS).keys()].filter(d => !order.includes(d)));
+      if (why === "wrong") { const n = Math.floor(rand() * 3); print[n] = any([...Array(PRINTS).keys()].filter(d => !order.includes(d) && !(orders && orders.some(o => alike(o, Object.assign([...print], { [n]: d })))))); }      // never the other customer's three
       marks = cells.map((_, i) => at.includes(i) ? print[at.indexOf(i)] : null);
     }
     if (orders) {                                           // wrong for one customer could be right for the other
@@ -3231,7 +3264,7 @@ const ART = {
   floor_squad: "...#....#../..#....#.../.###..###../#########../####.####../####.####../.###..###../....###..../...#####.../...#####.../....###....",
   job_shown: ".........../...#####.../..#######../.##.....##./##..###..##/#..#####..#/##..###..##/.##.....##./..#######../...#####.../...........",
   job_same: "#####.#####/#...#.#...#/#...#.#...#/#...#.#...#/#####.#####/.........../###########/###########/.........../###########/###########",
-  job_fixup: ".........##/........#.#/.......#.#./......###../.....##..../....##...../...##....../..##......./.##......../##........./#..........",
+  job_redcuts: "#####.#####/#####.#####/####.######/####.######/#####.#####/######.####/######.####/#####.#####/####.######/####.######/#####.#####",
   job_seals: ".........../.###...###./#####.#####/###########/###########/###########/.#########./..#######../...#####.../....###..../.....#.....",
   job_tape: "###########/#....#....#/#....#....#/#....#....#/#.#######.#/#.#######.#/#.#######.#/#....#....#/#....#....#/#....#....#/###########",
   left_row: ".........../.........../.........../.........../###.###.###/###.###.###/###.###.###/.........../.........../.........../...........",
@@ -3254,7 +3287,7 @@ const ART = {
   see_fault: "...#####.../..##...##../..#.....#../........##./......###../.....##..../.....##..../.........../.....##..../.....##..../...........",
   see_prints: ".....#...../...##.##.../.##.....##./#..##.....#/#.####....#/#..##..##.#/#......##.#/#......##.#/.##.....##./...##.##.../.....#.....",
   see_fix: "####......./####......./####..#..../####..##.../....#####../######.##.#/####..#...#/####......./####...####/####...####/####...####",
-  see_mirror: ".....#...../....#.#..../...#.#.#.../..##.#.##../.###.#.###./####.#.####/.###.#.###./..##.#.##../...#.#.#.../....#.#..../.....#.....",
+  see_under: "###########/###########/.....#...../....###..../...#####.../.....#...../...#####.../....###..../.....#...../###########/###########",
   see_fussy: "..#......../.##......../########.../.##.....#../..#.....#../.........../..#.....#../..#.....##./...########/........##./........#..",
   see_lone: "#..#...#..#/.##.....##./.##.....##./#..#...#..#/.........../.........../#..#...####/.##....####/.##....####/#..#...####/...........",
   see_pairs: "#####....../#####....../#####....../#####.....#/#####....##/.........##/.........../.....#####./.....#####./.....#####./.....#####.",
@@ -3897,7 +3930,7 @@ function strokeTo(p) {
     const x = x0 + (p[0] - x0) * i / n, y = y0 + (p[1] - y0) * i / n;
     if (s.kind === "mend") {
       const c = stickyCell(s.cell, x, y);
-      if (c !== s.cell) { if (sheet.mend(s.cell, c)) { if (game.run && game.run.mends !== undefined) game.run.mends++; scrap = null; sfx("mend"); touched(); } s.cell = c; }
+      if (c !== s.cell) { if (sheet.mend(s.cell, c)) { if (game.run && game.run.mends !== undefined) game.run.mends++; scrap = null; sfx("mend"); touched(); } else if (!s.told && sheet.scars.has(edgeKey(s.cell, c))) { s.told = true; say("Red cuts can't be mended."); sfx("no"); } s.cell = c; }
     } else if (s.fold) foldTo(s.fold, x, y);
     if (!stroke || stroke !== s) return;
   }
@@ -4023,6 +4056,7 @@ function draw() {
     if (!lies(e, there)) continue;
     path(strip(...edgeEnds(e), half)); ctx.fillStyle = GAP; ctx.fill();
   }
+  const scars = [...sheet.scars].filter(e => sheet.cuts.has(e) && lies(e, there));
   for (const c of ground) {
     const wait = young.get(c); if (wait) { const m = 0.5 - 0.5 * Math.max(0, 1 - wait / GROW_MS); if (m < 0.5) quad(square(c, 0.16 * m, m), paperOf(c)); continue; }
     const [x, y] = xy(c), cut = (a, b) => sheet.cuts.has(edgeKey(c, key(x + a, y + b))) ? half : 0;
@@ -4033,6 +4067,7 @@ function draw() {
     ctx.globalAlpha = Math.min(1, ms / CONFIG.cutFlashMs); path(strip(...edgeEnds(e), half)); ctx.fillStyle = TINT.glow; ctx.fill();
   }
   ctx.globalAlpha = 1;
+  for (const [w, colour] of [[half * 1.5, INK], [half * 1.5 - PIXEL / view.w, TINT.cut]]) for (const e of scars) { path(strip(...edgeEnds(e), w)); ctx.fillStyle = colour; ctx.fill(); }
   drawScrap(there); if (sheet.tape.size) drawTape(there); if (game.puzzle && game.puzzle.tags) drawTags(there); if (game.count) for (const c of there) if (!young.has(c)) game.count(c);
 
   // The piece under the pointer: tint, inner outline, and a solid mark on the ground cell.
@@ -4046,7 +4081,7 @@ function draw() {
 
   // Stitches show what can be rejoined.
   if (kind === "mend") for (const e of sheet.cuts) {
-    if (!lies(e, there)) continue;
+    if (!lies(e, there) || sheet.scars.has(e)) continue;
     const [[x, y], [x2]] = edgeEnds(e), side = x === x2, r = 0.2;
     ctx.strokeStyle = TINT.mend; ctx.lineWidth = Math.max(3, view.w * 0.06);
     for (const k of [0.3, 0.7]) { path(side ? [[x - r, y + k], [x + r, y + k]] : [[x + k, y - r], [x + k, y + r]], false); ctx.stroke(); }
@@ -4265,7 +4300,7 @@ const TWISTS = {
   shown: ["job_shown", "Shapes Shown", "The shapes to make are shown from the start."],
   same: ["job_same", "Matching Set", "Every box on a sheet is the same shape."],
   hues: ["floor_colors", "Three of Each", "Every box needs three squares of each color.", "That box needs three squares of each color."],
-  fixup: ["job_fixup", "Fix It Up", "Some cuts are wrong. Mend them."],
+  redcuts: ["job_redcuts", "Red Cuts", "Red cuts can't be mended. Plan your boxes around them.", "That box has a red cut in it."],
   seals: ["job_seals", "One Heart Each", "Every box needs exactly one heart.", "Every box needs exactly one heart."],
   tape: ["job_tape", "Taped Up", "Taped lines can't be cut.", "Taped squares must go in the same box."],
   spare: ["job_spare", "Spare Squares", "Leave three squares unused, in the shape shown on each sheet."],
@@ -4316,7 +4351,7 @@ const ruleWords = rule => !rule ? "" : rule.kind === "unlike" ? "Every box must 
 // Every rule is explained before it counts: its icon and name, pictures of what is right and what isn't, and a sentence.
 // `sample` draws a few squares. A letter is a square's color, and `marks` puts things on squares: { "x,y": "heart" }, or a price.
 const FILLS = { o: "#fbf6e8", p: "#f088bd", c: "#58b4e8", r: "#e0322b", b: "#2f6df0", y: "#f7d22e", g: "#2fa35a", s: "#b9b4c4", k: "#c79a63", G: "#ffc81e", e: "#c08a58", w: "#58cfe0", l: "#ff7a2e", x: "#e8506a", n: "#7a78a8" };
-function sample(text, { marks = {}, tape = [], cut = [], pencil = false, rope = false, link = false, web = false, bamboo = false, hose = false, cable = false, edges = "" } = {}) {
+function sample(text, { marks = {}, tape = [], cut = [], red = [], pencil = false, rope = false, link = false, web = false, bamboo = false, hose = false, cable = false, edges = "" } = {}) {
   const rows = text.split("/"), S = 14, W = Math.max(...rows.map(r => r.length)) * S + 2, H = rows.length * S + 2, line = "#1b1819", out = [];
   rows.forEach((r, y) => [...r].forEach((q, x) => { if (q === "h") return out.push(`<rect x="${x * S + 1}" y="${y * S + 1}" width="${S}" height="${S}" fill="${FILLS.p}" stroke="${line}" stroke-width="2"/><path fill="${FILLS.c}" d="M${x * S + 2} ${y * S + 2}h${S - 2}v${S - 2}z"/>`); if (q !== ".") out.push(`<rect x="${x * S + 1}" y="${y * S + 1}" width="${S}" height="${S}" fill="${q === "d" ? "#fff" : FILLS[q]}" stroke="${line}" stroke-width="2"${q === "d" ? ' stroke-dasharray="3 3"' : ""}/>`); }));
   for (const at in marks) {
@@ -4328,6 +4363,7 @@ function sample(text, { marks = {}, tape = [], cut = [], pencil = false, rope = 
   if (pencil) for (const [a, b] of tape) { const [x, y] = xy(a), [X] = xy(b), side = X !== x; out.push(`<g transform="translate(${(x + X + 1) * S / 2 + 1} ${(y + xy(b)[1] + 1) * S / 2 + 1})${side ? "" : " rotate(90)"}"><path fill="${line}" d="M-8-3h13v1h2v1h1v2h-1v1h-2v1h-13z"/><path fill="#ff8fa8" d="M-7-2h2v4h-2z"/><path fill="#ffc62e" d="M-5-2h9v4h-9z"/><path fill="#f6dcae" d="M4-2h1v1h1v2h-1v1h-1z"/></g>`); }
   else for (const e of tape) out.push(edge(e, 12, 8, line), edge(e, 10, 6, rope ? "#b9803e" : web ? "#e8e4f6" : bamboo ? "#7fb84a" : hose ? "#f2e6c8" : cable ? "#ff8a3c" : "#d9b56a"), ...(rope ? [edge(e, 6, 6, "#e6c88f"), edge(e, 2, 6, "#b9803e")] : link ? [edge(e, 12, 4, "#4a5563"), edge(e, 4, 8, "#e0a820")] : web ? [edge(e, 2, 8, "#6a6488"), edge(e, 12, 2, "#6a6488")] : bamboo ? [edge(e, 2, 6, "#4f8a2c")] : hose ? [edge(e, 8, 2, "#d8322a")] : cable ? [edge(e, 12, 2, "#a8481c"), edge(e, 2, 6, "#5a647c")] : []));
   for (const e of cut) out.push(edge(e, 4, S + 2, "#ff5a2c"));
+  for (const e of red) out.push(edge(e, 6, S + 2, line), edge(e, 3, S, TINT.cut));
   if (edges) { for (const x of [-4, W + 1]) out.push(`<rect x="${x}" y="0" width="3" height="${H}" fill="#2fb4ec"/>`); if (edges === "xy") for (const y of [-4, H + 1]) out.push(`<rect x="0" y="${y}" width="${W}" height="3" fill="#f0902a"/>`); return `<svg class="eg" viewBox="-4 -4 ${W + 8} ${H + 8}" width="${W + 8}" height="${H + 8}" aria-hidden="true">${out.join("")}</svg>`; }
   return `<svg class="eg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" aria-hidden="true">${out.join("")}</svg>`;
 }
@@ -4336,7 +4372,7 @@ const CROSS = ".o../oooo/.o..", STAIR = "oo../.oo./..oo", TEE = "o.../oooo/o..."
 const EGS = {
   same: () => [["yes", sample(CROSS) + sample(CROSS), "Same Shape"], ["no", sample(CROSS) + sample(STAIR), "Different"]],
   hues: () => [["yes", sample(".p../cpcp/.c.."), "3 and 3"], ["no", sample(".p../ppcp/.c.."), "4 and 2"]],
-  fixup: () => [["", sample("oooo/oooo/oooo", { cut: [["1,0", "1,1"], ["2,1", "2,2"], ["1,1", "2,1"]] }), "Mend Wrong Cuts"]],
+  redcuts: () => [["", sample("oooo/oooo/oooo", { red: [["1,0", "1,1"], ["2,1", "2,2"]] }), "They Stay"], ["no", sample(CROSS, { red: [["1,1", "2,1"]] }), "In Two Pieces"]],
   seals: () => [["yes", sample(CROSS, { marks: { "2,1": "heart" } }), "One Heart"], ["no", sample(CROSS, { marks: { "1,0": "heart", "2,1": "heart" } }), "Two"], ["no", sample(CROSS), "None"]],
   tape: () => [["yes", sample(CROSS, { tape: [["1,1", "2,1"]] }), "Kept Whole"], ["no", sample(CROSS, { tape: [["1,1", "2,1"]], cut: [["1,1", "2,1"]] }), "Cut Tape"]],
   spare: z => (z && z.left ? [z.left] : Object.keys(LEFT)).map(k => ["yes", sample(LEFT[k][3]), LEFT[k][4]]),
@@ -4374,11 +4410,11 @@ const EGS = {
   fault: () => [["yes", sample(CROSS), "Good"], ["no", sample(BLOCK), "Overlap"], ["o", sample(".o../oooo"), "Too Few"], ["v", sample(".oo./oooo/.o.."), "Too Many"]],
   prints: () => [["yes", sample(".r../ybo./.o../.o.."), "Can Meet"], ["no", sample(".o../rby./.o../.o.."), "Opposite Sides"]],
   fix: () => [["yes", sample(".or./oooo/.d.."), "Pick the Right Spot"]],
-  mirror: () => [["yes", sample(".r../ybo./.o../.o.."), "Right Way"], ["no", sample(".r../oby./.o../.o.."), "Mirror Image"]],
+  under: () => [["yes", sample(".o../rogo/.o.."), "Opposite"], ["no", sample(".o../rgoo/.o.."), "Side by Side"]],
   lone: () => [["", sample(BLOCK), "Won't"], ["yes", sample(CROSS), "Pick This"], ["", sample("oo./ooo/.o."), "Won't"]],
   pairs: () => [["yes", sample(".r../ybo./.o../.o.."), "Same Box"], ["yes", sample("..y./oobr/..o."), "Same Box"]],
-  find: () => [["yes", sample(".r../ybo./.o../.o.."), "Pick This"], ["no", sample(".r../ygo./.o../.o.."), "Wrong Print"], ["no", sample(".r../oby./.o../.o.."), "Mirror Image"]],
-  report: () => [["yes", sample(".r../ybo./.o../.o.."), "Good"], ["no", sample("ryb/ooo"), "Shape"], ["o", sample(".r../ygo./.o../.o.."), "Print"], ["v", sample(".r../oby./.o../.o.."), "Place"]],
+  find: () => [["yes", sample(".r../ybo./.o../.o.."), "Pick This"], ["no", sample(".r../ygo./.o../.o.."), "Wrong Print"], ["no", sample(".o../rby./.o../.o.."), "Opposite Sides"]],
+  report: () => [["yes", sample(".r../ybo./.o../.o.."), "Good"], ["no", sample("ryb/ooo"), "Shape"], ["o", sample(".r../ygo./.o../.o.."), "Print"], ["v", sample(".o../rby./.o../.o.."), "Place"]],
   // the Factory's floors
   bulk: s => [["", (sample(CROSS) + " ").repeat(s ? Math.min(3, s.need) : 3), "All the Same"]],
   gold: () => [["yes", sample(".o../ooGo/.o.."), "Extra Pay"]],
@@ -4434,7 +4470,7 @@ class TrainingGame {
     this.reset(); showTool();
     const { back } = this;
     if (back && back.sheet) {                               // carry on with the paper as it was left
-      setSheet(back.sheet, extent); sheet.tape = new Set(this.puzzle.tape); this.made = back.made; this.shown = this.shown || back.made.length > 0;
+      setSheet(back.sheet, extent); sheet.tape = new Set(this.puzzle.tape); sheet.scar(this.puzzle.scars); this.made = back.made; this.shown = this.shown || back.made.length > 0;
       this.think();
       say(); this.hud(); redraw();
     }
@@ -4454,7 +4490,7 @@ class TrainingGame {
   reset() {
     const { rule } = this.puzzle; this.made = []; this.plan = rule && rule.kind === "order" ? [...rule.nets] : this.puzzle.solution.map(s => s.net);
     const s = new Sheet(this.puzzle.cells);
-    s.tape = new Set(this.puzzle.tape); for (const e of this.puzzle.cuts || []) s.cuts.add(e);
+    s.tape = new Set(this.puzzle.tape); s.scar(this.puzzle.scars);
     for (const k of this.puzzle.weights || []) s.bombs.add(k);
     setSheet(s); say(); this.hud(); redraw();
   }
@@ -5861,7 +5897,7 @@ function showSlip(s, star, extra, opens) {
 }
 
 // ---------- inspection ----------
-const INSPECT_TITLES = ["Box Checker", "Fake Finder", "Square Counter", "Fault Finder", "Print Checker", "Repair Checker", "Mirror Spotter", "Senior Inspector",
+const INSPECT_TITLES = ["Box Checker", "Fake Finder", "Square Counter", "Fault Finder", "Print Checker", "Repair Checker", "Side Spotter", "Senior Inspector",
   "Speed Inspector", "Shape Expert", "Pattern Matcher", "Box Finder", "Lead Inspector", "Order Inspector", "Head of Quality", "Inspector General"];
 // Each rank's twist: its icon, its name and what to do.
 const INSPECT_KINDS = {
@@ -5871,23 +5907,23 @@ const INSPECT_KINDS = {
   fault: ["see_fault", "Name the Fault", "5 squares is too few and 7 is too many. With 6, it either folds or two sides overlap."],
   prints: ["see_prints", "Customer's Box", "Match the customer's box. Opposite sides can't be seen together."],
   fix: ["see_fix", "Final Fix", "Show where the red square should go."],
-  mirror: ["see_mirror", "Mirror Images", "Watch for mirror images. The prints have to go round the same way."],
+  under: ["see_under", "Opposite Sides", "Find the square that ends up opposite the red one."],
   fussy: ["see_fussy", "Fussy Customer", "The customer's box changes every two to four shapes."],
   fast: ["see_fast", "Rush Hour", "No prints, but the fastest belt yet."],
   lone: ["see_lone", "One Good One", "Four shapes, and only one folds into a box. Find it."],
   pairs: ["see_pairs", "Matching Pairs", "Two of these four make the same box. Pick both."],
   find: ["see_find", "The Right Box", "Four printed shapes, and only one makes the customer's box. Find it."],
-  report: ["see_report", "Full Report", "Say what's wrong. Shape: it won't fold. Print: a wrong print. Place: a print in the wrong place."],
+  report: ["see_report", "Full Report", "Say what's wrong. Shape: it won't fold. Print: a wrong print. Place: prints on opposite sides."],
   two: ["see_two", "Two Customers", "Send each box to the left customer, the right one, or neither."],
   cover: ["see_cover", "Shutters Down", "A shutter hides the belt. Judge each shape from memory."],
   all: ["see_all", "Grand Tour", "Every kind of check, taking turns. Read the question each time."]
 };
 const inspectWords = style => checkWords(CONFIG.inspectRanks[style - 1].kind);
 // What to ask about one question, where the kinds take turns.
-const checkWords = kind => { const n = { odd: 3, lone: 3, pairs: 3, find: 3, fix: 2 }[kind]; return INSPECT_KINDS[kind][2] + (n ? ` Each counts for ${n} shapes, or ${n - 1} on a second try.` : ""); };
+const checkWords = kind => { const n = { odd: 3, lone: 3, pairs: 3, find: 3, fix: 2, under: 2 }[kind]; return INSPECT_KINDS[kind][2] + (n ? ` Each counts for ${n} shapes, or ${n - 1} on a second try.` : ""); };
 // What stands above the word on each button.
 const ANSWERS = { Good: icon("tick"), Overlap: icon("ans_overlap"), "Too Few": "<b>5</b>", "Too Many": "<b>7</b>", Shape: icon("ans_shape"), Print: icon("ans_print"), Place: icon("ans_place") };
-const askAbout = q => q.kind === "pick" ? q.match ? "Which one makes the customer's box?" : q.lone ? "Which one folds into a box?" : "Which one won't fold into a box?" : q.kind === "pair" ? "Which two make the same box?" : q.kind === "fix" ? "Where should the red square go?"
+const askAbout = q => q.kind === "pick" ? q.match ? "Which one makes the customer's box?" : q.lone ? "Which one folds into a box?" : "Which one won't fold into a box?" : q.kind === "pair" ? "Which two make the same box?" : q.kind === "fix" ? "Where should the red square go?" : q.kind === "under" ? "Which square ends up opposite the red one?"
   : q.kind === "name" ? q.order ? "What's wrong with it, if anything?" : "Count the squares. If there are 6, does it fold?" : q.kind === "two" ? "Which customer is it for?" : q.order ? "Is it the customer's box?" : "Does it fold into a box?";
 // The prints: a colour, the colour of the mark on it, and the mark, as shapes on a square from 0 to 1. Turning the square doesn't change any of them.
 const box01 = (a, b, c = a, d = b) => [[a, c], [b, c], [b, d], [a, d]];
@@ -5917,14 +5953,17 @@ function drawWanted(...orders) {
   c.finish();
 }
 // A flat picture of any shape, prints and all.
-function shapePicture({ cells, marks }) {
+function shapePicture({ cells, marks, looks }) {
   const mx = Math.min(...cells.map(c => c[0])), my = Math.min(...cells.map(c => c[1])), w = Math.max(...cells.map(c => c[0])) - mx + 1, h = Math.max(...cells.map(c => c[1])) - my + 1;
   const at = ([x, y], size, off = (5 - size) / 2) => `M${(x - mx) * 4 + off} ${(y - my) * 4 + off}h${size}v${size}h-${size}z`;
-  return `<svg class="net" viewBox="0 0 ${w * 4 + 1} ${h * 4 + 1}" style="--w:${w * 4 + 1};--h:${h * 4 + 1}" aria-hidden="true"><path class="line" d="${cells.map(c => at(c, 5)).join("")}"/>${cells.map((c, i) => `<path d="${at(c, 3)}" fill="${marks ? marks[i] === null ? "#fbfaf6" : DESIGNS[marks[i]].colour : "#e0322b"}"/>`).join("")}</svg>`;
+  return `<svg class="net" viewBox="0 0 ${w * 4 + 1} ${h * 4 + 1}" style="--w:${w * 4 + 1};--h:${h * 4 + 1}" aria-hidden="true"><path class="line" d="${cells.map(c => at(c, 5)).join("")}"/>${cells.map((c, i) => `<path d="${at(c, 3)}" fill="${looks ? looks[i] ? looks[i].colour : "#fbfaf6" : marks ? marks[i] === null ? "#fbfaf6" : DESIGNS[marks[i]].colour : "#e0322b"}"/>`).join("")}</svg>`;
 }
+// A net with one square red and the one opposite it green.
+const plainLook = colour => ({ colour, shapes: [], paper: { ...dye(colour), in: [1, 0.86, 0.74].map(k => hex(colour).map(v => v * k)) } }), RED_SIDE = plainLook("#e0322b"), GREEN_SIDE = plainLook("#5fce5a"), PINK_SIDE = plainLook("#f0a39a");
+const sidesOf = q => { const cells = [...q.cells, q.now]; return { cells, looks: cells.map(c => c === q.now ? RED_SIDE : c === q.spots[q.right] ? GREEN_SIDE : null) }; };
 // The answer to a question that was missed, as a picture and in words.
-const missPicture = q => q.kind === "pick" ? shapePicture(q.shapes[q.right]) : q.kind === "pair" ? `<div class="both">${q.right.map(i => shapePicture(q.shapes[i])).join("")}</div>` : q.kind === "fix" ? shapePicture({ cells: [...q.cells, q.spots[q.right]] }) : shapePicture(q);
-const missWords = q => q.kind === "pick" ? q.match ? "This one makes the customer's box." : q.lone ? "This one folds into a box." : "This one doesn't fold into a box." : q.kind === "pair" ? "These two make the same box." : q.kind === "fix" ? "This is how it should be." : q.kind === "two" && q.good ? `That one was for the customer on the ${q.right ? "right" : "left"}.` : WHY[q.why];
+const missPicture = q => q.kind === "pick" ? shapePicture(q.shapes[q.right]) : q.kind === "pair" ? `<div class="both">${q.right.map(i => shapePicture(q.shapes[i])).join("")}</div>` : q.kind === "fix" ? shapePicture({ cells: [...q.cells, q.spots[q.right]] }) : q.kind === "under" ? shapePicture(sidesOf(q)) : shapePicture(q);
+const missWords = q => q.kind === "pick" ? q.match ? "This one makes the customer's box." : q.lone ? "This one folds into a box." : "This one doesn't fold into a box." : q.kind === "pair" ? "These two make the same box." : q.kind === "fix" ? "This is how it should be." : q.kind === "under" ? "The green square ends up opposite the red one." : q.kind === "two" && q.good ? `That one was for the customer on the ${q.right ? "right" : "left"}.` : WHY[q.why];
 class InspectGame {
   get tune() { const { style } = this.job; return style > 8 ? style + 52 : style + 5; }
   constructor(rank, job = new Inspection(rank)) { this.job = job; this.rank = rank; this.rule = inspectWords(job.style); this.slot = ROUND; this.met = new Set(); this.gone = []; this.roll = 0; this.leave = "Quit"; this.last = null; this.chosen = []; }
@@ -5949,7 +5988,7 @@ class InspectGame {
   get unmet() { return !this.look && !!this.job.item && !this.met.has(this.check); }
   meet() { this.met.add(this.check); this.between = false; keepRound(); brief("New Check", this.laws, [], [["Go", resume]]); }
   // Four shapes to choose from, or places to choose, stand still on the bench. Anything else comes down the belt.
-  bench(item) { return !!item && ["pick", "pair", "fix"].includes(item.kind); }
+  bench(item) { return !!item && ["pick", "pair", "fix", "under"].includes(item.kind); }
   get picks() { const { item } = this.job; return !item || !item.kind ? 0 : item.names ? item.names.length : item.kind === "two" ? 3 : 4; }
   // The buttons for the question on show.
   setKeys() {
@@ -5991,7 +6030,7 @@ class InspectGame {
   }
   // A question on the bench has been answered, or has run out of time. The clock waits while the answer shows.
   settle(item, pick, right, points) {
-    const { job } = this, tail = right ? "" : item.kind === "fix" ? "It goes there." : item.kind === "pair" ? "Those two match." : item.match ? "That's the customer's box." : item.lone ? "That's the one that folds." : "That's the one that won't fold.";
+    const { job } = this, tail = right ? "" : item.kind === "fix" ? "It goes there." : item.kind === "under" ? "It's the green one." : item.kind === "pair" ? "Those two match." : item.match ? "That's the customer's box." : item.lone ? "That's the one that folds." : "That's the one that won't fold.";
     this.last = { item, pick, right, points, t: 0 }; this.chosen = [];
     this.note = right ? this.ask : `${pick === null ? "Too slow! " : ""}${tail}`; if (right) this.praise();
     sfx("stamp", right ? 1 + Math.min(9, job.row % CONFIG.inspect.streak) : 0);
@@ -6005,7 +6044,7 @@ class InspectGame {
     const item = this.last ? this.last.item : this.job.item;
     if (this.bench(item)) {
       const four = !!item.shapes, top = 10; view = new View(1, 2, 0, 0);
-      const spans = four ? item.shapes.map(p => this.spanOf(p.cells)) : this.job.items.filter(q => q.kind === "fix").map(q => this.spanOf([...q.cells, q.now, ...q.spots])), wide = Math.max(...spans.map(q => q.right - q.left)), deep = Math.max(...spans.map(q => q.low - q.top));
+      const spans = four ? item.shapes.map(p => this.spanOf(p.cells)) : this.job.items.filter(q => q.now).map(q => this.spanOf([...q.cells, q.now, ...q.spots])), wide = Math.max(...spans.map(q => q.right - q.left)), deep = Math.max(...spans.map(q => q.low - q.top));
       const fits = cols => { const rows = four ? 4 / cols : 1, colW = w / cols, rowH = (floor - top) / rows; return { cols, colW, rowH, size: whole(Math.min(CONFIG.maxCell, (colW - (rowH > 190 ? 26 : colW > 200 ? 88 : 30)) * 2 / wide, (rowH - (four ? 28 : 24)) * 2 / (deep * like))) }; };
       const { size, ...how } = (four ? [2, 4] : [1]).map(fits).reduce((a, b) => b.size > a.size ? b : a), tall = whole(size * like + 0.01);      // two rows or one, whichever leaves the shapes bigger
       view = new View(size, tall / size, snap(w / 2), 0); view.up = snap(view.up); Object.assign(this, how, { benchTop: top, mid: snap(w / 2), middle: snap((top + floor) / 2) });
@@ -6099,15 +6138,17 @@ class InspectGame {
       if (out) ctx.label("No", at.x, at.y, big, TINT.cut, "#ffffff");
     });
     else {
-      const all = this.spanOf([...item.cells, item.now, ...item.spots]), top = snap(this.middle - (all.top + all.low) / 2), six = [...item.cells, item.spots[item.right]], done = last && last.right;
+      const all = this.spanOf([...item.cells, item.now, ...item.spots]), top = snap(this.middle - (all.top + all.low) / 2), under = item.kind === "under", six = [...item.cells, under ? item.now : item.spots[item.right]], done = last && last.right;
       view.ox = snap(this.mid - (all.left + all.right) * view.w / 4); view.oy = top;
       if (done) {
         const own = this.spanOf(six), near = c => six.filter(q => Math.abs(q[0] - c[0]) + Math.abs(q[1] - c[1]) === 1).length, [x, y] = six.reduce((a, b) => near(b) > near(a) ? b : a), [X, Y] = view.toScreen([x + 0.5, y + 0.5, 0]);
-        this.piece({ cells: six, marks: null }, top + own.top + snap((this.middle + view.h / 2 - Y) * rise), (own.left + own.right - all.left - all.right) * view.w / 4 + snap((this.mid - X) * rise), rise);
+        this.piece(under ? sidesOf(item) : { cells: six, marks: null }, top + own.top + snap((this.middle + view.h / 2 - Y) * rise), (own.left + own.right - all.left - all.right) * view.w / 4 + snap((this.mid - X) * rise), rise);
       } else {
         const spot = (c, fill) => { path(square(key(...c), 0, 0.06)); ctx.fillStyle = fill; ctx.fill(); ctx.strokeStyle = INK; ctx.lineWidth = 2; ctx.setLineDash([6, 4]); ctx.stroke(); ctx.setLineDash([]); };
-        item.spots.forEach((c, i) => { const [x, y] = view.toScreen([c[0] + 0.5, c[1] + 0.5, 0]); spot(c, last && i === item.right ? "#8fe07a" : last && i === last.pick || this.isOut(i) ? "#f0806f" : "#ffffff"); ctx.label("ABCD"[i], x, y + (view.room > 80 ? 9 : 6), view.room > 80 ? 3 : 2, INK); });
-        for (const c of [...item.cells, item.now].sort((a, b) => a[0] + a[1] - b[0] - b[1])) { face(square(key(...c)), null); if (c === item.now) { path(square(key(...c))); ctx.fillStyle = "#e0322b"; ctx.fill(); ctx.strokeStyle = INK; ctx.lineWidth = PIXEL; ctx.stroke(); } }
+        if (under) for (const c of six.sort((a, b) => a[0] + a[1] - b[0] - b[1])) { const i = item.spots.indexOf(c); face(square(key(...c)), c === item.now ? RED_SIDE : last && i === item.right ? GREEN_SIDE : i >= 0 && (last && i === last.pick || this.isOut(i)) ? PINK_SIDE : null); }
+        if (under) item.spots.forEach((c, i) => { const [x, y] = view.toScreen([c[0] + 0.5, c[1] + 0.5, 0]); ctx.label("ABCD"[i], x, y + (view.room > 80 ? 9 : 6), view.room > 80 ? 3 : 2, INK); });
+        else item.spots.forEach((c, i) => { const [x, y] = view.toScreen([c[0] + 0.5, c[1] + 0.5, 0]); spot(c, last && i === item.right ? "#8fe07a" : last && i === last.pick || this.isOut(i) ? "#f0806f" : "#ffffff"); ctx.label("ABCD"[i], x, y + (view.room > 80 ? 9 : 6), view.room > 80 ? 3 : 2, INK); });
+        if (!under) for (const c of [...item.cells, item.now].sort((a, b) => a[0] + a[1] - b[0] - b[1])) { face(square(key(...c)), null); if (c === item.now) { path(square(key(...c))); ctx.fillStyle = "#e0322b"; ctx.fill(); ctx.strokeStyle = INK; ctx.lineWidth = PIXEL; ctx.stroke(); } }
       }
     }
     if (last && !item.shapes) ctx.label(last.pick === null ? "Missed" : word, this.mid, Math.max(30, snap(this.middle - view.h * 2.6)), big, last.right ? TINT.mend : TINT.cut, "#ffffff");
@@ -6134,7 +6175,7 @@ class InspectGame {
     ctx.fillStyle = INK; ctx.fillRect(left, low - 4, wide, 4); ctx.fillStyle = "#f7c62e"; ctx.fillRect(left, low - 12, wide, 8);
   }
   piece(item, high, side = 0, fold = 0) {
-    const { cells, marks } = item, at = this.spanOf(cells), snap = v => Math.round(v / PIXEL) * PIXEL, look = i => marks && marks[i] !== null ? DESIGNS[marks[i]] : null;
+    const { cells, marks, looks } = item, at = this.spanOf(cells), snap = v => Math.round(v / PIXEL) * PIXEL, look = i => looks ? looks[i] : marks && marks[i] !== null ? DESIGNS[marks[i]] : null;
     view.ox = snap(this.mid - (at.left + at.right) * view.w / 4 + side); view.oy = snap(high - at.top);
     if (!fold) return cells.map((c, i) => [c, i]).sort((a, b) => a[0][0] + a[0][1] - b[0][0] - b[0][1]).forEach(([c, i]) => face(square(key(...c)), look(i)));
     // Folding away from us, so that the print ends up outside.
