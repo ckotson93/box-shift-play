@@ -3150,7 +3150,7 @@ const $ = s => document.querySelector(s);
 // Stands in for the browser's own drawing tools, which smooth every slanted line. This draws the same shapes in
 // chunky square pixels: lines climb in steps, and anything see-through becomes a pattern of dots.
 // Positions are given in ordinary screen units; `unit` scales them, and `px` is the size of one drawn pixel.
-const PIXEL = 2, FINE = 4;                                  // FINE: how much finer the words on top may be
+const PIXEL = 2;
 const DOTS = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5].map(v => (v + 0.5) / 16);
 const inks = new Map();
 function ink(colour) {                                       // "#rrggbb" or "rgb(r,g,b)" as one packed number
@@ -3166,9 +3166,13 @@ class Pixels {
   constructor(el) { this.el = el; this.c = el.getContext("2d"); this.trail = []; this.saved = []; this.W = this.H = 0; this.small = document.createElement("canvas"); this.under = this.small.getContext("2d"); }
   // Match the drawing to a w by h area, and wipe it.
   start(w, h, unit = 1, px = PIXEL) {
-    const W = Math.max(1, Math.round(w / px)), H = Math.max(1, Math.round(h / px));
+    // `fine` is how many dots of the screen make one drawn pixel, so that art and words both land on whole dots. The last column
+    // and row may run off the edge, so nothing is ever squeezed to fit. A screen with no whole number has four, and is stretched.
+    const dots = px * (devicePixelRatio || 1), whole = dots > 0.99 && Math.abs(dots - Math.round(dots)) < 0.01, fine = whole ? Math.round(dots) : 4, size = whole ? v => Math.max(1, Math.ceil(v / px - 0.01)) : v => Math.max(1, Math.round(v / px));
+    const W = size(w), H = size(h), wide = whole ? Math.min(W * fine, Math.max(1, Math.round(w * dots / px))) : W * fine, high = whole ? Math.min(H * fine, Math.max(1, Math.round(h * dots / px))) : H * fine;
+    if (this.el.width !== wide || this.el.height !== high || fine !== this.fine) { this.fine = fine; this.el.width = wide; this.el.height = high; }
     if (W !== this.W || H !== this.H) {
-      this.W = this.small.width = W; this.H = this.small.height = H; this.el.width = W * FINE; this.el.height = H * FINE;
+      this.W = this.small.width = W; this.H = this.small.height = H;
       this.image = this.under.createImageData(W, H); this.data = new Uint32Array(this.image.data.buffer);
     }
     this.k = unit / px; this.wide = w / unit; this.high = h / unit;
@@ -3177,17 +3181,17 @@ class Pixels {
   }
   // Enlarge the drawing onto the screen, then put the words on top.
   finish() {
-    const { c, el } = this;
+    const { c, el, fine } = this;
     this.under.putImageData(this.image, 0, 0);
-    c.clearRect(0, 0, el.width, el.height); c.imageSmoothingEnabled = false; c.drawImage(this.small, 0, 0, el.width, el.height);
+    c.clearRect(0, 0, el.width, el.height); c.imageSmoothingEnabled = false; c.drawImage(this.small, 0, 0, this.W * fine, this.H * fine);
     for (const { runs, l, t, n, colour, edge, a, top, cover } of this.labels) {
       // A square of a letter is n by n; a fading word loses its squares in a pattern.
       const stamp = (grow, fill) => {
         c.fillStyle = fill;
-        if (cover) { for (const [q, from, to] of runs) for (let x = from, y = t + q * n; x < to; x++) if (y >= top && !cover[Math.floor((y + n / 2) / FINE) * this.W + Math.floor((l + x * n + n / 2) / FINE)]) c.fillRect(l + x * n - grow, y - grow, n + 2 * grow, n + 2 * grow); return; }
+        if (cover) { for (const [q, from, to] of runs) for (let x = from, y = t + q * n; x < to; x++) if (y >= top && !cover[Math.floor((y + n / 2) / fine) * this.W + Math.floor((l + x * n + n / 2) / fine)]) c.fillRect(l + x * n - grow, y - grow, n + 2 * grow, n + 2 * grow); return; }
         for (const [q, from, to] of runs) for (let x = from, y = t + q * n; x < (a < 1 ? to : from + 1); x++) if (y >= top && (a >= 1 || a > DOTS[(q & 3) * 4 + (x & 3)])) c.fillRect(l + x * n - grow, y - grow, (a < 1 ? 1 : to - from) * n + 2 * grow, n + 2 * grow);
       };
-      if (edge) stamp(Math.max(FINE, n), edge);
+      if (edge) stamp(Math.max(fine, n), edge);
       stamp(0, colour);
     }
   }
@@ -3262,9 +3266,11 @@ class Pixels {
   // Words in the pixel font, `size` screen units to each of its squares. `edge` is a colour to outline them in.
   // Remember what is painted from here on, and keep the words written so far behind it.
   hide() { if (!this.cover) this.cover = new Uint8Array(this.W * this.H); for (const q of this.labels) q.cover = this.cover; this.mark = this.cover; }
+  // The size a word really comes out at, once each square of its letters is a whole number of dots.
+  sized(size) { return Math.max(1, Math.round(size * this.fine / PIXEL)) * PIXEL / this.fine; }
   label(text, x, y, size, colour, edge, align = 0.5) {
-    const { w, runs } = letters(String(text)), n = Math.round(size * FINE / PIXEL), at = this.k * FINE;
-    this.labels.push({ runs, l: Math.round(x * at - w * n * align), t: Math.round(y * at) - 10 * n, n, colour, edge, a: this.globalAlpha, top: this.box[1] * FINE });
+    const { w, runs } = letters(String(text)), n = Math.max(1, Math.round(size * this.fine / PIXEL)), at = this.k * this.fine;
+    this.labels.push({ runs, l: Math.round(x * at - w * n * align), t: Math.round(y * at) - 10 * n, n, colour, edge, a: this.globalAlpha, top: this.box[1] * this.fine });
   }
 }
 // Words as rows of pixels: [row, from, to].
@@ -3722,9 +3728,9 @@ function drawGraphs() {
   for (const el of page.querySelectorAll(".graph")) {
     const { runs, last, max, target, pass } = JSON.parse(decodeURIComponent(el.dataset.graph)), w = el.clientWidth, h = el.clientHeight;
     if (!w || !h) continue;
-    const c = el.pixels || (el.pixels = new Pixels(el)), size = 1.5, n = Math.max(2, runs.length);
+    const c = el.pixels || (el.pixels = new Pixels(el)), n = Math.max(2, runs.length);
     const words = [{ text: last, colour: "#fff", v: runs[runs.length - 1] }].concat(pass ? { text: pass, colour: "#b6ff5a", v: target } : []);
-    c.start(w, h);
+    c.start(w, h); const size = c.sized(1.5);
     const behind = getComputedStyle(el.parentNode).backgroundColor;      // keeps words clear of the ruled lines
     const top = 14, low = h - 10, left = 6, right = w - Math.max(...words.map(q => letters(q.text).w)) * size - 14, X = i => left + (right - left) * i / (n - 1), Y = q => low - (low - top) * q / (max || 1);
     const line = (colour, thick, pts) => { c.strokeStyle = colour; c.lineWidth = thick; c.beginPath(); pts.forEach(p => c.lineTo(...p)); c.stroke(); };
@@ -4439,7 +4445,7 @@ function drawFx() {
     else if (f.blast) drawBlast(f, k);
     else if (f.text) {
       const [x, y] = view.toScreen([f.p[0], f.p[1], 1.6 + k * 1.2]);
-      const size = view.room > 66 ? 2 : 1.5, half = letters(f.text).w * size / PIXEL / ctx.k / 2 + 6;      // kept clear of the sides
+      const size = view.room > 66 ? 2 : 1.5, half = letters(f.text).w * ctx.sized(size) / PIXEL / ctx.k / 2 + 6;      // kept clear of the sides
       ctx.label(f.text, Math.max(half, Math.min(W - half, x)), y, size, f.colour, "#ffffff");
     } else {
       const c = [f.p[0] + f.v[0] * s, f.p[1] + f.v[1] * s, Math.max(0, f.p[2] + f.v[2] * s - 6 * s * s)], [x, y] = view.toScreen(c), r = f.r > 0.11 ? 6 : 4;
@@ -5532,6 +5538,9 @@ class TrailGame extends SheetGame {
   }
   // The floor of a dojo: straw mats two squares long, laid like bricks, in a frame of dark wood.
   dojo() {
+    // Raking the sand is slow, so the floor is painted once and kept until the board, its place on the screen or the things round it change.
+    const spot = [ctx.W, ctx.H, view.w, view.ratio, view.ox, view.oy, view.flat, this.slim].join(), { kept } = this;
+    if (kept && kept.spot === spot && kept.decor === this.decor && kept.ground === this.ground) { ctx.data.set(kept.data); return; }
     const m = this.slim ? 0.32 : 0, spread = (k, h, how) => { ctx.fillStyle = how; for (const c of this.ground) { path(square(c, h, -k)); ctx.fill(); } }, straw = [["#cfcf8e", "#c3c380"], ["#c2c67f", "#b6ba72"]].map(q => q.map(ink)), weave = ([a, b]) => along((x, y) => (x + 2 * y) % 8 < 4 ? a : b);
     if (!this.decor) { ctx.mark = new Uint8Array(ctx.W * ctx.H); spread(0.72, 0, "#000000"); spread(0.72, -0.2, "#000000"); this.arrange(ctx.mark); ctx.mark = null; ctx.data.fill(0); }
     const on = new Set(this.ground), sand = hex(this.room[0]), tone = n => css(sand.map(v => v + n)); for (let k = 1.72; k > 0.8; k -= 0.18) { spread(k - m, -0.2, tone(-17)); spread(k - 0.05 - m, -0.2, tone(9)); spread(k - 0.1 - m, -0.2, tone(0)); }      // rings raked round the platform
@@ -5539,6 +5548,7 @@ class TrailGame extends SheetGame {
     for (const c of this.ground) { const [x, y] = xy(c), i = Math.floor((x + y % 2) / 2); path(square(c)); ctx.fillStyle = weave(straw[(i + y) % 2 ? 1 : 0]); ctx.fill(); }
     for (const c of this.ground) { const [x, y] = xy(c), band = p => { path(p, false); ctx.strokeStyle = "#4f6b46"; ctx.lineWidth = PIXEL * 2; ctx.stroke(); }; band([[x, y], [x + 1, y]]); if ((x + y % 2) % 2 === 0 || !on.has(key(x - 1, y))) band([[x, y], [x, y + 1]]); if (!on.has(key(x, y + 1))) band([[x, y + 1], [x + 1, y + 1]]); if (!on.has(key(x + 1, y))) band([[x + 1, y], [x + 1, y + 1]]); }
     for (const { tile, x, y } of this.decor) stamp(tile, x, y);
+    this.kept = { spot, decor: this.decor, ground: this.ground, data: ctx.data.slice() };
   }
   // A slab of dark rock with lava glowing all round it.
   hearth() {
@@ -7544,6 +7554,15 @@ const makeThing = id => BUILT[id] ? BUILT[id][1] : makeOf(id);
 // When each road is trodden, then cobbled, then paved. The numbers are steps.
 const ROADS = [[0, 30, 55], [24, 47, 67], [0, 37, 61], [5, 35, 59], [13, 43, 69], [22, 51, 77], [22, 65, 999], [39, 55, 75], [44, 63, 79], [17, 49, 71]];
 const DIRT = ["#dcc48c", "#d4bb82", "#e4cf9a"];
+// The nearest road there is so far, as [which, how far]. Where roads meet, one still to come must not take a bite out of one already there.
+const builtRoad = (x, y, step) => {
+  let best = [-1, 99];
+  for (const { n, pts } of worldOf(TOWNLAND).runs) if (step >= ROADS[n][0]) for (let i = 1; i < pts.length; i++) {
+    const [[a, b], [c, d]] = [pts[i - 1], pts[i]], far = Math.hypot(x - Math.max(Math.min(a, c), Math.min(Math.max(a, c), x)), y - Math.max(Math.min(b, d), Math.min(Math.max(b, d), y)));      // roads run along the grid
+    if (far < best[1]) best = [n, far];
+  }
+  return best;
+};
 const TOWNLAND = {
   name: "Town", seed: 3, top: 7, floor: -0.7, size: 380, lo: -136, out: 0, wide: 1.15, reach: 14, props: [], stage: () => [], bridge: span("#b5804c", "#a87240", ["#6b4426", "#6b4426"]), active: (n, o) => o.step >= ROADS[n][0],
   land: [[52, 52, 200, 200, 0, "box"], [9, 9, 14, 13, 2.3], [7.4, 7.4, 8, 7.6, 4.3]], pools: [[31, 94, 9, 7]],
@@ -7552,6 +7571,7 @@ const TOWNLAND = {
   links: [[0, 1], [2, 3], [4, 5], [6, 7], [8, 9, [[24, 76]]], [8, 10, [[24, 24]]], [11, 12, [[14, 24]]], [14, 15], [16, 17], [10, 13]].map(([a, b, via = []]) => [a, b, "stone", via]),
   sea: (x, y, s, a, b, { look }) => s <= 1 ? look.water[2] : part(y * 0.4 - x * 0.7 + Math.sin(x), 3) < 0.1 && rnd(a >> 3, b >> 1) > 0.4 ? look.water[1] : look.water[0],
   ground: (x, y, h, p, a, b, n, { step, look, paved }) => {
+    if (ROADS[n] && step < ROADS[n][0] && p < 2.1) [n, p] = builtRoad(x, y, step);
     const d = Math.hypot(x - 46, y - 46), r = ROADS[n], dirt = look.dirt || DIRT;
     if (d < (step < 28 ? 5 : 6.9)) return step < 28 ? grain(a, b, dirt) : part(x, 1) < 0.1 || part(y, 1) < 0.1 ? "#c4b48e" : (Math.floor(x) + Math.floor(y)) % 2 ? "#e6d8b4" : "#dccda6";
     if (r && p < 1.15 && step >= r[0]) return step >= r[2] ? p < 0.1 && part(x + y, 2) < 0.5 ? "#f4f0e0" : p > 0.98 ? "#e0dccc" : "#5f6570" : step >= r[1] ? part(x, 0.8) < 0.14 || part(y, 0.8) < 0.14 ? "#a89c88" : "#c4b8a2" : p > 0.98 ? look.edge : grain(a, b, dirt);
