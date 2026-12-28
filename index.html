@@ -251,7 +251,7 @@ body.job.order #order { display: none; } .quiz #foot button { display: grid; pla
 }
 @media (max-height: 460px) and (orientation: landscape) {
   body { grid-template-columns: minmax(0, 1fr) calc(clamp(250px, 34vw, 290px) + max(0px, env(safe-area-inset-right) - 18px)); }
-  #info, .factory #info { gap: 6px 8px; } #watch canvas { height: 104px; } .factory #watch canvas { height: 100px; } #tools button { height: 54px; gap: 1px; padding-bottom: 6px; } #foot button { height: 54px; } #ask { gap: 5px; }
+  #info, .factory #info { gap: 6px 8px; } #watch canvas { height: 104px; } .factory #watch canvas { height: 100px; } #tools button { height: 58px; gap: 1px; padding-bottom: 6px; } #foot button { height: 58px; } #ask { gap: 5px; }
   .factory #watch.pair canvas { height: 62px; } #cover { gap: 8px; } .count, .factory #order, .factory #tip { font-size: 15px; }
   .ranks #page { display: grid; grid-template: "top list" auto "daily list" auto "about list" minmax(0, 1fr) / 1fr 1fr; gap: 8px 16px; } .ranks #page > * { max-width: none; } .ranks #page > .grid { grid-area: list; min-height: 0; } .ranks .special { grid-area: daily; min-height: 46px; } .top { grid-area: top; } .about { grid-area: about; align-self: start; padding: 8px 11px 0; gap: 6px; max-height: 100%; overflow: auto; } .about > .small:last-child { position: sticky; bottom: 0; background: var(--card); padding: 4px 0 8px; } .about p { min-height: 0; } .about:has(.law) h2 { display: none; } #where, #where small { white-space: nowrap; } .trail #where { white-space: normal; }
   .board .who { margin-bottom: 0; } .helps { left: auto; right: 3px; top: 3px; }
