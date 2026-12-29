@@ -783,33 +783,40 @@ function turn(p, h) {
   return q;
 }
 
-// Cell width w and height w * ratio on screen, with grid corner 0,0 at (ox, oy). A cell is a diamond, or with `flat` it is square to the screen: there the camera
+// Cell width w and height w * ratio on screen, with grid corner 0,0 at (ox, oy). A cell is a diamond, or with `flat` it is close to square to the screen: there the camera
 // looks down from the front, and what stands up leans a little to the left, so that three sides of a box still show.
 const LEAN = 0.2, RISE = 0.42;
+// Seen straight on, the paper is still turned a little, so that the sides of its squares climb in steps as they do in the other view.
+const TILT = 0.17, tilted = side => Math.round(side * TILT / 2) * 2 || side * TILT;      // in whole drawn pixels, so that every square steps alike
 class View {
   constructor(w, ratio, ox, oy, flat = false) {
     Object.assign(this, { w, h: w * ratio, ox, oy, ratio, flat, room: flat ? w * 1.5 : w });      // `room`: how much fits on a cell, as the width of a diamond as big
-    if (flat) { this.up = w * RISE; const n = Math.hypot(LEAN, RISE / ratio, 1); this.toEye = [LEAN / n, RISE / ratio / n, 1 / n]; return; }
+    if (flat) {
+      const { h } = this, a = this.a = tilted(w), b = this.b = tilted(h), all = this.all = w * h + a * b, up = this.up = w * RISE, eye = [(LEAN * w * h + b * up) / all, (w * up - a * LEAN * w) / all, 1], n = Math.hypot(...eye);
+      this.lean = [a / h, b / w]; this.toEye = eye.map(v => v / n); return;
+    }
     this.up = w * Math.sqrt(1 - ratio * ratio) / Math.SQRT2;   // 0.612 w when ratio is 1/2
     const c = Math.sqrt((1 - ratio * ratio) / 2);
     this.toEye = [c, c, ratio];
   }
   toScreen(p) {
     const [x, y, z = 0] = this.nudge ? this.nudge(p) : p;
-    if (this.flat) return [this.ox + (x - z * LEAN) * this.w, this.oy + y * this.h - z * this.up];
+    if (this.flat) return [this.ox + (x - z * LEAN) * this.w - y * this.b, this.oy + x * this.a + y * this.h - z * this.up];
     return [this.ox + (x - y) * this.w / 2, this.oy + (x + y) * this.h / 2 - z * this.up];
   }
   toGrid(px, py) {
-    if (this.flat) return [(px - this.ox) / this.w, (py - this.oy) / this.h];
+    if (this.flat) { const x = px - this.ox, y = py - this.oy; return [(x * this.h + y * this.b) / this.all, (y * this.w - x * this.a) / this.all]; }
     const a = (px - this.ox) / (this.w / 2), b = (py - this.oy) / (this.h / 2);
     return [(a + b) / 2, (b - a) / 2];
   }
 }
 
 // The part of the screen these squares take up, in half cells across and down from grid corner 0,0, with room to spare round it.
-function areaOf(cells, flat, { side = 0, over = 0, under = 0 } = {}) {
-  const c = cells.map(k => typeof k === "string" ? xy(k) : k), across = c.map(([x, y]) => flat ? 2 * x + 1 : x - y), down = c.map(([x, y]) => flat ? 2 * y : x + y);
-  return { left: Math.min(...across) - 1 - side, right: Math.max(...across) + 1 + side, top: Math.min(...down) - over, bottom: Math.max(...down) + 2 + under };
+// Seen straight on, `lean` is how far its rows fall and its columns drift for every cell, from a View.
+function areaOf(cells, lean, { side = 0, over = 0, under = 0 } = {}) {
+  const c = cells.map(k => typeof k === "string" ? xy(k) : k), [fall, drift] = lean || [], across = c.map(([x, y]) => lean ? 2 * (x - y * drift) : x - y - 1), down = c.map(([x, y]) => lean ? 2 * (y + x * fall) : x + y);
+  const wide = lean ? [-2 * drift, 2] : [0, 2], deep = lean ? 2 + 2 * fall : 2;
+  return { left: Math.min(...across) + wide[0] - side, right: Math.max(...across) + wide[1] + side, top: Math.min(...down) - over, bottom: Math.max(...down) + deep + under };
 }
 
 // ---------- telling pieces apart ----------
@@ -3766,16 +3773,19 @@ function layAt(head) {
   if (!w || !h) return true;
   if (game && game.fit) { game.fit(w, h); return true; }
   if (!extent) return true;
-  const flat = squared(); if (extent.cells) Object.assign(extent, areaOf(extent.cells, flat, extent.rim));
+  const flat = squared(), measure = lean => { if (extent.cells) Object.assign(extent, areaOf(extent.cells, lean, extent.rim)); return [extent.right - extent.left, extent.bottom - extent.top]; };
   const like = flat ? h < 420 && w > h ? CONFIG.ratioLow : CONFIG.ratioFlat : matchMedia("(orientation: portrait)").matches ? CONFIG.ratioPortrait : CONFIG.ratioLandscape, up = new View(1, like, 0, 0, flat).up;
-  const wide = extent.right - extent.left, deep = extent.bottom - extent.top, floor = tools.offsetTop - 14 - (extent.tight ? 0 : head);
+  let [wide, deep] = measure(flat && [TILT / like, TILT * like]); const floor = tools.offsetTop - 14 - (extent.tight ? 0 : head);
   const most = extent.tight ? [(w - 4) * 2 / wide, (floor - 42) * 2 / (deep * like)] : [(w - (flat ? 12 : 28)) * 2 / wide, (floor - 14) / (deep * like / 2 + up * 0.8)];
   // Every corner of the grid lands exactly on a drawn pixel, so all its lines step the same way.
   const snap = v => Math.round(v / PIXEL) * PIXEL, whole = (v, how = Math.floor) => Math.max(1, how(v / (2 * PIXEL))) * 2 * PIXEL;
   const best = Math.min(CONFIG.maxCell, ...most);
   let cell = whole(best, Math.ceil);
   if (cell > Math.min(CONFIG.maxCell, most[0])) cell = whole(best);
-  const high = whole(Math.min(cell * like, best * like) + 0.01, best * like % (2 * PIXEL) > PIXEL && !extent.tight ? Math.round : Math.floor), ratio = high / cell, lift = new View(cell, ratio, 0, 0, flat).up;
+  let high = whole(Math.min(cell * like, best * like) + 0.01, best * like % (2 * PIXEL) > PIXEL && !extent.tight ? Math.round : Math.floor);
+  // How far it really leans depends on the size, so it may have to be a little smaller to fit.
+  if (flat) for (;; cell -= 2 * PIXEL, high = whole(cell * like)) { const v = new View(cell, high / cell, 0, 0, true); [wide, deep] = measure(v.lean); if (cell <= 12 || wide * cell / 2 <= w - 4 && deep * high / 2 + v.up * 0.8 <= floor - 4) break; }
+  const ratio = high / cell, lift = new View(cell, ratio, 0, 0, flat).up;
   if (extent.tight) {                                       // the Factory: a rail above, the paper, and the shredder below
     view = new View(cell, ratio, snap(w / 2), snap(42 + Math.max(0, floor - 42 - deep * high / 2) * 0.45));
     view.rail = snap(view.oy + high * 0.3); view.teeth = view.oy + (deep - 1) * high / 2;
@@ -4296,14 +4306,9 @@ function frame(now) {
 // Blend the three face colours by which way the normal points.
 const shade = ([top, right, left], n) =>
   `rgb(${top.map((v, i) => Math.round(v * n[2] ** 2 + right[i] * n[0] ** 2 + left[i] * n[1] ** 2)).join()})`;
-// Seen straight on, squares with sharp corners look too neat beside the rest, so each loses one pixel at every corner. Their sides stay straight.
-function chipped(points) {
-  const at = points.map(p => view.toScreen(p)), n = points.length;
-  return at.flatMap((p, i) => { const [u, v] = [at[(i + n - 1) % n], at[(i + 1) % n]].map(q => p.map((c, j) => Math.sign(Math.round(q[j] - c)) * PIXEL)); return [[p[0] + u[0], p[1] + u[1]], [p[0] + u[0] + v[0], p[1] + u[1] + v[1]], [p[0] + v[0], p[1] + v[1]]]; });
-}
-function path(points, close = true, chip = false) {
+function path(points, close = true) {
   ctx.beginPath();
-  (chip && view.flat ? chipped(points) : points.map(p => view.toScreen(p))).forEach((s, i) => { i ? ctx.lineTo(...s) : ctx.moveTo(...s); });
+  points.map(p => view.toScreen(p)).forEach((s, i) => { i ? ctx.lineTo(...s) : ctx.moveTo(...s); });
   if (close) ctx.closePath();
 }
 const square = (c, z = 0, m = 0) => { const [x, y] = xy(c); return [[x + m, y + m, z], [x + 1 - m, y + m, z], [x + 1 - m, y + 1 - m, z], [x + m, y + 1 - m, z]]; };
@@ -4313,7 +4318,7 @@ function quad(q, paper = PAPERS[0]) {                                          /
   const facing = n.reduce((s, c, i) => s + c * view.toEye[i], 0) > 0;     // printed side or wrapping side?
   const size = Math.hypot(...n) * (facing ? 1 : -1);
   n = n.map(c => c / size);
-  path(q, true, true);
+  path(q);
   ctx.fillStyle = shade(facing ? paper.in : paper.out, n); ctx.fill();
   ctx.strokeStyle = INK; ctx.lineWidth = view.room > 80 ? 2 * PIXEL : PIXEL; ctx.stroke();
   return facing;
@@ -4333,8 +4338,11 @@ function ring([x, y], r, colour, fill) {
   if (fill) { ctx.fillStyle = colour; ctx.fill(); } else { ctx.strokeStyle = colour; ctx.lineWidth = 3; ctx.stroke(); }
 }
 
-// A floor's pattern runs along the squares. Square to the screen it has to be turned with them.
-const along = how => view.flat ? (x, y) => how(x - y + 8000, (x + y) / 2) : how;
+// A floor's pattern runs along the squares. Seen straight on it has to be turned with them.
+const along = how => {
+  if (!view.flat) return how; const { w, h, a, b, all } = view;
+  return (x, y) => { const u = Math.round((x * h + y * b) * w / all), v = Math.round((y * w - x * a) * h / all); return how(u - v + 8000, (u + v) / 2 + 400); };
+};
 function draw() {
   if (!view || !game) return;
   ctx.start(canvas.clientWidth, canvas.clientHeight);
@@ -5778,8 +5786,10 @@ function beltway(game, top, end, half, roll, [slab, seam, rib, side], things, na
 }
 // A flat rectangle under the whole sheet, drawn along the grid, with lines at every square. It carries on past the edges of the field.
 function mat(cells, wide, looks, lines) {
-  const xs = cells.map(c => xy(c)[0]), ys = cells.map(c => xy(c)[1]), a = Math.min(...xs), b = Math.max(...xs) + 1, c = Math.min(...ys), d = Math.max(...ys) + 1, slab = (m, z, how) => { path([[a - m, c - m, z], [b + m, c - m, z], [b + m, d + m, z], [a - m, d + m, z]]); ctx.fillStyle = how; ctx.fill(); };
-  for (const [m, z, how] of looks) slab(wide + m, z, how);
+  const xs = cells.map(c => xy(c)[0]), ys = cells.map(c => xy(c)[1]), a = Math.min(...xs), b = Math.max(...xs) + 1, c = Math.min(...ys), d = Math.max(...ys) + 1, edge = (m, z) => path([[a - m, c - m, z], [b + m, c - m, z], [b + m, d + m, z], [a - m, d + m, z]]), slab = (m, z, how) => { edge(m, z); ctx.fillStyle = how; ctx.fill(); };
+  // A border one drawn pixel wide would come and go along a leaning side, so there it is drawn as a line, on top.
+  const next = i => looks[i + 1], slim = i => view.flat && next(i) && next(i)[1] === looks[i][1] && looks[i][0] - next(i)[0] < 0.07;
+  looks.forEach(([m, z, how], i) => slab(wide + m, z, slim(i) ? next(i)[2] : how)); ctx.lineWidth = PIXEL; looks.forEach(([m, z, how], i) => { if (slim(i)) { edge(wide + m, z); ctx.strokeStyle = how; ctx.stroke(); } });
   if (!lines) return; const [thin, bold] = lines, m = wide * 0.72; ctx.lineWidth = PIXEL;
   for (let x = Math.ceil(a - m); x <= b + m; x++) { ctx.strokeStyle = (x - a) % 5 ? thin : bold; path([[x, c - m], [x, d + m]], false); ctx.stroke(); } for (let y = Math.ceil(c - m); y <= d + m; y++) { ctx.strokeStyle = (y - c) % 5 ? thin : bold; path([[a - m, y], [b + m, y]], false); ctx.stroke(); }
 }
