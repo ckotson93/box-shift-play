@@ -77,7 +77,13 @@ canvas { image-rendering: pixelated; image-rendering: crisp-edges; image-renderi
 .plan #rule { grid-area: rule; justify-self: stretch; align-self: center; display: flex; gap: 6px; } .plan #rule:empty { display: none; } #rule button { flex: 1 1 auto; min-width: 0; height: 36px; padding: 0 8px 4px; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 15px; line-height: 1; white-space: nowrap; background: var(--card); box-shadow: inset 0 -4px var(--line); } #rule button .net { --px: 1.5px; } #rule button .art { --px: 1.5px; flex: none; }
 .plan #info { grid-template: "head head icons" auto "rule rule rule" auto "needs needs needs" auto "tip tip tip" auto / 1fr auto auto; } .plan #watch { display: none; } .plan #clock { display: flex; align-items: center; gap: 8px; } #clock .bonus { font-weight: normal; } #rule .rest { flex: none; min-width: 26px; height: 24px; padding: 1px 5px 0; background: var(--ink); color: #fff; font-weight: normal; font-size: 17px; line-height: 22px; text-align: center; } #rule .rest.out { background: var(--red); } .plan #needs { flex-wrap: wrap; } .plan #clock .stars { justify-content: flex-start; gap: 6px; }
 body:not(.factory) #order, body:not(.training) #bar, .lesson #watch, .lesson #needs, .lesson #clock { display: none; }
-.lesson #info { grid-template: "head icons" auto "tip tip" 1fr / 1fr auto; } .lesson #where { font-size: 30px; } .lesson #tip { align-self: center; }
+.lesson #info { grid-template: "head head icons" auto "host tip tip" 1fr / auto 1fr auto; }
+.playing.teach #info { grid-template: "head head icons" auto "rule rule rule" auto "needs needs needs" auto "host tip tip" 1fr / auto 1fr auto; } .teach.plain #needs { display: none; }
+#host { grid-area: host; align-self: center; } #host[hidden] { display: none; } #host, .host canvas { width: 72px; height: 72px; background: #a5dcfa; border: 1.5px solid var(--ink); }
+.teach #tip, .lesson #tip, .host p { position: relative; align-self: center; justify-self: stretch; margin: 0 0 0 12px; max-width: none; min-height: 0; padding: 8px 10px 10px; text-align: left; background: var(--card); border: 1.5px solid var(--ink); } .teach #tip::before, .lesson #tip::before, .host p::before { content: ""; position: absolute; left: -8px; top: calc(50% - 8px); width: 0; border: 8px solid transparent; border-left: 0; border-right-color: var(--ink); }
+.teach:has(#cover .host) :is(#host, #tip) { visibility: hidden; }
+.host { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; width: 100%; max-width: 30em; } #cover .host p { max-width: none; line-height: 1.2; }
+ .lesson #where { font-size: 30px; } .lesson #tip { align-self: center; }
 
 /* ---- play field ---- */
 #play { position: relative; min-height: 0; image-rendering: pixelated; background: var(--field); overflow: hidden; }
@@ -145,6 +151,8 @@ kbd { font: inherit; display: inline-block; min-width: 26px; padding: 2px 7px 0;
 .sliders input::-webkit-slider-thumb { -webkit-appearance: none; width: 20px; height: 32px; border: 2px solid var(--ink); background: var(--slab); box-shadow: inset 0 2px #fffaf0, inset 0 -4px var(--edge); }
 .sliders input::-moz-range-thumb { width: 16px; height: 28px; border: 2px solid var(--ink); border-radius: 0; background: var(--slab); }
 .tunes { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 6px; } .tunes button { min-height: 56px; padding: 2px 8px 5px; line-height: 1; } .tunes [aria-pressed="true"] { background: var(--blue); color: #fff; box-shadow: inset 0 5px #5b78f0, inset 0 -7px #0a1a78; }
+.small .wipe { width: 100%; max-width: 30em; display: grid; grid-template-columns: 1fr auto; gap: 1px 12px; text-align: left; padding: 8px 14px 13px; } .wipe b { font-weight: inherit; } .wipe i { font-style: normal; font-size: 18px; align-self: center; } .small .wipe small { color: inherit; grid-column: 1 / -1; font-size: 18px; line-height: 1.1; } .wipe.danger { margin-top: 14px; }
+#progress dl { width: 100%; margin: 0; display: grid; gap: 5px; line-height: 1.15; } #progress dt { font-size: var(--mid); } #progress dt.lose { color: var(--red); } #progress dt:not(.lose) { padding-top: 10px; } #progress dd { margin: 0; padding-left: 20px; position: relative; } #progress dd::before { content: ""; position: absolute; left: 4px; top: 0.5em; width: 6px; height: 6px; background: var(--ink); }
 .small button.danger { background: var(--cut); color: #fff; box-shadow: inset 0 -7px #7e130e; } #progress p { width: 100%; }
 .news { color: #07663f; }
 
@@ -288,6 +296,8 @@ body.job.order #order { display: none; } .quiz #foot button { display: grid; pla
 @media (max-width: 350px) { #rule .few { padding: 5px 2px 6px; gap: 5px 3px; } .training .brief.rules .egs { display: none; } .training .brief.rules .rule:has(.egs) { grid-template: "law" auto "words" auto / 1fr; } .training .brief.rules .rule .egs + p { text-align: center; justify-self: center; } .training .egs:has(figure:nth-child(4)) { flex-wrap: nowrap; gap: 2px !important; } .training .egs:has(figure:nth-child(4)) figure { padding: 6px 2px 0 !important; } .training .egs, .trail .egs { gap: 5px; } .training .egs figure, .trail .egs figure { padding: 6px 4px 0; min-width: 0; } .training .egs figcaption, .trail .egs figcaption { margin: 0 -4px; padding: 3px 3px 5px; letter-spacing: -0.5px; } }
 @media (max-height: 460px) and (orientation: landscape) { .brief:not(.rules) .rule:has(figure:nth-child(3)):not(:has(figure:nth-child(4))) { grid-template: "law" auto "egs" auto "words" auto / minmax(0, 1fr); justify-items: center; } .brief:not(.rules) .rule:has(figure:nth-child(3)):not(:has(figure:nth-child(4))) .egs + p { text-align: center; max-width: 30em; } }
 @media (max-width: 350px), (max-height: 460px) and (orientation: landscape) { .trail #cover:has(.brief:not(.changecard)) h2 { display: none; } } #cover:has(.wishcard) h2 { display: none; }
+@media (orientation: landscape) and (max-height: 460px) { .playing.teach #info, .playing.lesson #info { grid-template: "head icons" auto "rule rule" auto "needs needs" auto "tip tip" auto / minmax(0, 1fr) auto; align-content: start; } .teach #tip, .lesson #tip { margin: 0 0 0 58px; font-size: 18px; } #host { grid-area: tip; justify-self: start; width: 48px; height: 48px; } .playing.lesson #where { font-size: 20px; } }
+@media (max-width: 350px) { .small .wipe small { font-size: 15px; } .teach #tip, .lesson #tip { font-size: 16px; padding: 5px 7px 7px; } .playing #host { width: 48px; height: 48px; } }
 </style>
 </head>
 <body>
@@ -301,6 +311,7 @@ body.job.order #order { display: none; } .quiz #foot button { display: grid; pla
   <div id="needs"></div>
   <div id="bar"></div>
   <div id="order"></div>
+  <canvas id="host" aria-hidden="true" hidden></canvas>
   <p id="tip" role="status"></p>
 </section>
 <main id="play">
@@ -2428,7 +2439,7 @@ function readPuzzle(raw, puzzle, paper, must) {
 // `stamp` changes whenever progress does, so two copies can be compared. `opened` counts Training ranks passed on the easier rules that version 1 of the save also had.
 const RANKS = 32;                                           // in the Workshop
 const newSave = () => ({ v: 6, training: {}, factory: {}, inspection: {}, sheets: {}, overtime: { best: 0, time: null, runs: [] }, opened: 0, stamp: 0, show: {},
-  daily: { last: 0, streak: 0, best: 0, solved: 0, clean: 0, top: 0, runs: [] }, tally: { boxes: 0, orders: 0, bombs: 0, chain: 0, neat: 0, puzzles: 0, right: 0, gold: 0, pins: 0, clean: 0, pairs: 0, fixes: 0, ring: 0, yard: 0, cart: 0, kraken: 0, rail: 0, vault: 0, orbit: 0 }, music: 0.5, effects: 0.7, muted: false, tune: 0, auto: true, flat: false, seen: [], kept: [], party: { games: 0, wins: 0, told: 0 }, town: newTown(), trail: newTrail() });
+  daily: { last: 0, streak: 0, best: 0, solved: 0, clean: 0, top: 0, runs: [] }, tally: { boxes: 0, orders: 0, bombs: 0, chain: 0, neat: 0, puzzles: 0, right: 0, gold: 0, pins: 0, clean: 0, pairs: 0, fixes: 0, ring: 0, yard: 0, cart: 0, kraken: 0, rail: 0, vault: 0, orbit: 0 }, music: 0.5, effects: 0.7, muted: false, tune: 0, taught: 0, auto: true, flat: false, seen: [], kept: [], party: { games: 0, wins: 0, told: 0 }, town: newTown(), trail: newTrail() });
 // Read a saved game, falling back to a new one for anything missing or damaged.
 function readSave(text) {
   const out = newSave();
@@ -2437,7 +2448,7 @@ function readSave(text) {
   if (!raw || ![1, 2, 3, 4, 5, 6].includes(raw.v)) return out;
   const num = (v, lo, hi) => typeof v === "number" && v >= lo && v <= hi;
   for (const k of ["music", "effects"]) if (num(raw[k], 0, 1)) out[k] = raw[k];
-  out.muted = raw.muted === true; out.flat = raw.flat === true; out.auto = raw.auto !== false;
+  out.muted = raw.muted === true; out.taught = raw.taught ? 1 : 0; out.flat = raw.flat === true; out.auto = raw.auto !== false;
   if (num(raw.tune, 0, 9)) out.tune = Math.floor(raw.tune);
   if (raw.show && num(raw.show.sky, 0, SKIES - 1)) out.show.sky = Math.floor(raw.show.sky);
   if (num(raw.wear, 0, OUTFITS_ALL - 1)) out.wear = Math.floor(raw.wear);
@@ -3148,7 +3159,6 @@ class QuickLook extends Inspection {
 // ===== END OF PURE LOGIC =====
 
 // ===== SCREEN =====
-const SHEET = "..#./.###/.##./.##./###./.#..";                // the two-box practice sheet
 const parseSheet = (s, dx = 0, dy = 0) => s.split("/").flatMap((r, y) => [...r].flatMap((c, x) => c === "#" ? [key(x + dx, y + dy)] : []));
 
 const $ = s => document.querySelector(s);
@@ -3446,7 +3456,7 @@ function play(g) {
   game = g; paused = false; lastBeat = performance.now(); held = [];
   covered(false);
   document.body.className = "playing " + (g.look || (g instanceof LessonGame ? "lesson" : g instanceof InspectGame ? "factory inspect" : g instanceof FactoryGame ? "factory" : g instanceof SheetGame ? "plan" : "training")); page.hidden = true; page.innerHTML = ""; cover();
-  $("#foot").innerHTML = "";
+  $("#foot").innerHTML = ""; $("#host").hidden = true;
   for (const id of ["#chain", "#rule", "#needs", "#bar", "#count", "#order", "#clock"]) put(id, "");
   $("#again").hidden = !g.undoes && !g.resets; if (!(g.base && g.base.ring)) $("#turns").hidden = true; setTune(g.tune);
   view = g.fit ? null : view; dial.seen = null;
@@ -9118,7 +9128,7 @@ function townNews(text = "") {
 // The ways to play: color, picture, name, how far the player has got, and where a tap leads.
 const MODES = {
   training: ["blue", "cut", "Workshop", save => Math.min(RANKS, promotions(save) + 1), () => showRanks("training")],
-  factory: ["gold", "plant", "Factory", save => floorsOpen(save), () => showRanks("factory")],
+  factory: ["gold", "plant", "Factory", save => floorsOpen(save), () => save.taught || Object.keys(save.factory).length || save.overtime.best ? showRanks("factory") : offerLesson()],
   inspection: ["teal", "look", "Inspection", save => INSPECT_TITLES.filter((_, i) => inspectionOpen(save, i + 1)).length, () => showRanks("inspection")],
   plans: ["navy", "plan", "Blueprints", save => nextSheet(save), () => showBlueprints()]
 };
@@ -9214,44 +9224,102 @@ function showWardrobe() {
 const drawRack = () => { for (const c of document.querySelectorAll(".rack .items canvas")) drawPortrait(c, +c.parentNode.dataset.n, true); };
 
 // ---------- tutorial ----------
-const T_NET = ".#./###/.#./.#.";
+// Four short sheets, shown by the neighbor who was here first, and then a page to choose where to go. `cut` is a cut made before it starts,
+// `guide` the line to cut and `drag` the way to fold, `clue` whether there is a Hint button, and `extra` marks squares left over, which only the first has.
+const HOST = "Neighbor", hostSays = text => `<div class="host"><canvas aria-hidden="true"></canvas><p>${text}</p></div>`;
+const TEACH = [
+  { name: "First Box", sheet: ".a./.a./.a./aaa/###", guide: [[0, 4], [1, 4], [2, 4], [3, 4]], drag: [[1.5, 0.5], [1.5, 3.5]],
+    tip: g => g.made.length ? "" : [...sheet.cuts].some(e => !g.onGuide(e)) ? "That cut is off the line. Tap Undo, then follow the dashes." : g.loose ? "Now pick Fold. Drag along the blue arrow and let go at the end." : "Welcome to town! Let's make a box. Cut along the dashed line.",
+    praise: "That's a box! The square you let go on becomes the bottom." },
+  { name: "No Waste", sheet: ".a../aaaa/.ab./bbbb/..b.", clue: true,
+    tip: g => g.made.length ? "Now fold the other one." : "Two boxes are hiding in this sheet. Cut them apart, then fold both. Leave nothing over.",
+    praise: "No paper wasted. That's how you clear a sheet." },
+  { name: "Fix It", sheet: ".a./aaa/.a./.a.", cut: ["1,1", "1,2"],
+    tip: g => g.made.length ? "" : sheet.slit ? "Oops, a cut in the wrong place! Tap Undo, or pick Tape and drag across the cut." : "Good as new! Now fold the box.",
+    praise: "Undo takes back the last thing you did. Tape joins any cut, even an old one." },
+  { name: "First Rule", sheet: "..bb./bbba./baaa./cccaa/..ccc seals:...../...../x..../.x.x./.....", clue: true,
+    tip: g => g.made.length ? "" : "Three boxes, and one heart on each. Stuck? Tap Hint. Hints are free.",
+    praise: "You're ready! Most sheets have a rule. Tap its name above the paper to read it again." }
+];
+class TeachRun extends SheetRun {
+  make() {
+    const { sheet: text } = TEACH[-this.sheet], z = readSheet(text), { solution } = z;      // numbered 0, -1, -2 and -3, so as not to be a Blueprint
+    if (z.spare) { delete z.spare; z.twist = undefined; }
+    return [{ ...z, solution }];
+  }
+}
+class TeachGame extends SheetGame {
+  constructor(n) { super(Object.assign(new TeachRun(-n), { style: n + 1, stage: n })); this.n = n; this.lesson = TEACH[n]; this.slot = null; this.leave = "Leave Tutorial"; }
+  get look() { return `plan teach${this.lesson.clue ? "" : " plain"}`; }
+  get tune() { return 40; }
+  get paper() { return RANK_PAPER[0]; }
+  get timed() { return false; }
+  get mark() { return ""; }
+  get facts() { return []; }
+  get title() { return `${this.lesson.name}<small>Tutorial ${this.n + 1} / ${TEACH.length}</small>`; }
+  get redo() { return () => new TeachGame(this.n); }
+  start() { showHost(); super.start(); if (!this.lesson.clue) $("#ask").remove(); }
+  // The wrong cut is the last thing done, so Undo takes it back.
+  reset() { super.reset(); if (this.lesson.cut) { const was = { cuts: new Set(), look: paperNow() }; sheet.cuts.add(edgeKey(...this.lesson.cut)); repaint(was.look); this.drew(was); say(); redraw(); } }
+  get untouched() { return this.lesson.cut ? sheet.slit && this.steps.length === 1 && !this.folded.length : super.untouched; }
+  onGuide(e) { const [a, b] = e.split("|").map(xy); return !this.lesson.guide || Math.min(a[1], b[1]) === 3 && a[1] !== b[1]; }
+  get loose() { return sheet.cells.size > 6 && sheet.piece("1,0").size === 6; }
+  touched() { say(); }
+  takeBack() { super.takeBack(); say(); }
+  drew(was) { super.drew(was); say(); }
+  tip() { return this.between || this.dead || this.guide ? super.tip() : this.lesson.tip(this); }
+  over() {
+    super.over(); const { guide, drag } = this.lesson; if (!guide || this.made.length || folds.length) return;
+    if (!this.loose) { path(guide, false); ctx.strokeStyle = TINT.cut; ctx.lineWidth = 4; ctx.setLineDash([8, 6]); ctx.stroke(); ctx.setLineDash([]); return; }
+    const [[x, y], [, end]] = drag; ctx.strokeStyle = TINT.fold; ctx.lineWidth = 5;
+    path([[x, y], [x, end]], false); ctx.stroke(); path([[x - 0.28, end - 0.34], [x, end], [x + 0.28, end - 0.34]], false); ctx.stroke();
+  }
+  quit() { showTitle(); }
+  done() {
+    this.waiting = paused = true; this.then = () => this.n + 1 < TEACH.length ? play(new TeachGame(this.n + 1)) : showPaths();
+    cover(["Nice Work!", "Well Done!", "All Fixed!", "First Day Done!"][this.n], hostSays(this.lesson.praise), [[this.n + 1 < TEACH.length ? "Next" : "Finish", resume]]); drawHost();
+  }
+}
+function drawHost() { for (const c of document.querySelectorAll(".host canvas, #host")) drawPhoto(c, whoIs(HOST)); }
+function showHost() { const el = $("#host"); el.hidden = false; drawPhoto(el, whoIs(HOST)); }
+const showTutorial = (n = 0) => play(new TeachGame(n));
+// Where to go once it is done.
+function showPaths() {
+  show("paths", `<h1>Pick a Path</h1>${hostSays("The town has work for everybody. Where would you like to start?")}<div class="small ways"></div>`, [["Home", () => showTitle(0)]]);
+  for (const [art, name, note, go] of [["cut", "Workshop", "Short puzzles against the clock", () => showRanks("training")], ["plant", "Factory", "Three-minute shifts, as many boxes as you can", () => playMode("factory")], ["map", "Explorer", "Eight worlds of puzzles, with no time limits", () => showTitle(1)]]) {
+    const b = addButton(page.querySelector(".ways"), "", go); b.className = "wipe"; b.innerHTML = `<b>${name}</b><i>${art === "map" ? JEWEL : icon(art)}</i><small>${note}</small>`;
+  }
+  drawHost();
+}
+// The Factory has a short lesson of its own, offered the first time somebody goes there.
+function offerLesson() {
+  save.taught = 1; keep();
+  show("paths", `<h1>Factory</h1>${hostSays("First time here? I can show you the machines. It takes a minute.")}`, [["Show Me", () => showFactoryLesson(0)], ["Skip", () => showRanks("factory")]]); drawHost();
+}
 const LESSONS = [
-  { name: "Cut", tool: "cut", cells: "####/####/####", guide: [[2, 0], [2, 1], [2, 2], [2, 3]],
-    text: "Pick Cut, then drag along the dashed line. Cuts start at an edge or another cut.",
-    goal: g => sheet.piece([...sheet.cells][0]).size < sheet.cells.size, praise: "Snip! Loose pieces change color." },
-  { name: "Tape", tool: "mend", cells: T_NET, cuts: [["1,1", "1,2"]],
-    text: "Cut the wrong line? Pick Tape and drag across the cut.",
-    goal: () => !sheet.cuts.size, praise: "Good as new. Tape is free." },
-  { name: "Fold", tool: "fold", cells: T_NET,
-    text: "Six squares in the right shape make a box. Pick Fold, drag from the far end of the long arm to the middle, and let go.",
-    goal: g => g.shift.boxes > 0, praise: "That's a box. The square you let go on becomes its bottom." },
-  { name: "Two Boxes", tool: "cut", cells: SHEET,
-    text: "Two boxes are hiding in this sheet. Cut it into two pieces of six, then fold both.",
-    goal: () => !sheet.cells.size, praise: "Every square used. That's how you clear a Workshop puzzle." },
-  { name: "Send", tool: "cut",
-    text: "In the Factory, hold Send for more paper. Any that reaches the shredder is wasted. Send three rows.",
+  { name: "Send", text: "Hold Send to bring down more paper. Any that reaches the shredder is wasted. Send three rows.",
     goal: g => g.shift.scroll >= 3, praise: "Gaps waste nothing, so make boxes near the shredder before you send." },
-  { name: "Chains", tool: "fold", cells: [[0, 0], [4, 0], [0, 5], [4, 5]].flatMap(([x, y]) => parseSheet(T_NET, x, y)), chain: true,
-    text: "Finish each box within three seconds of the last and the pay doubles, up to 16 times. Fold three in a row.",
-    goal: g => g.shift.step >= 2, praise: "Four times the pay! In the Factory, boxes can fold themselves. Leave the last cut of each, then make those cuts in a row." },
-  { name: "Bombs", tool: "fold", cells: T_NET, bomb: "1,1",
-    text: "A bomb wrecks its square and the four around it. Finish a box on its square for a big bonus.",
-    goal: g => g.shift.bombs > 0, praise: "Bomb collected, worth ten boxes. You're ready." }
+  { name: "Chains", cells: ".#...#./###.###/.#...#./.#...#./#######/.#...#./.#...#./###.###/.#...#.", chain: 3, guide: [[[1, 4], [2, 4]], [[5, 4], [6, 4]], [[1, 5], [2, 5]], [[5, 5], [6, 5]]],
+    text: "Boxes here fold themselves once they're cut loose. Make three of these cuts, each within three seconds of the last.",
+    goal: g => g.shift.step >= 2, praise: "A chain! Each box in a row pays double the one before, up to 16 times." },
+  { name: "Bombs", cells: "##../.##./..##/..##", bomb: "1,1", guide: [[[2, 3], [3, 3], [4, 3]]],
+    text: "A bomb wrecks its square and the four around it. Cut the box loose before the bomb goes off.",
+    goal: g => g.shift.bombs > 0, praise: "That pays ten boxes extra. To fold by hand, turn off Auto-Fold in the corner. Off to work!" }
 ];
 class LessonGame extends FactoryGame {
-  constructor(n) { super(n === 6 ? 2 : 1, LessonGame.shift(n)); this.n = n; this.lesson = LESSONS[n]; this.slot = null; }
+  constructor(n) { super(n === 2 ? 2 : 1, LessonGame.shift(n)); this.n = n; this.lesson = LESSONS[n]; this.slot = null; }
   get tune() { return 40; }
+  get auto() { return true; }
   static shift(n) {
-    const { cells, cuts = [], bomb } = LESSONS[n], s = new Shift(n === 6 ? 2 : 1, Math.random, { cells: typeof cells === "string" ? parseSheet(cells) : cells });
-    for (const [a, b] of cuts) s.sheet.cuts.add(edgeKey(a, b));
+    const { cells, bomb } = LESSONS[n], s = new Shift(n === 2 ? 2 : 1, Math.random, { cells: typeof cells === "string" ? parseSheet(cells) : cells });
     if (bomb) { s.sheet.bombs.add(bomb); s.fuses.set(bomb, s.fuse); }
     return s;
   }
   start() {
-    theme();
+    theme(); showHost();
     if (this.shift.endless) { addSends(); $("#foot").lastChild.remove(); } else addButton($("#foot"), "", () => {}).style.visibility = "hidden";      // keeps Next on the right
-    this.nextButton = addButton($("#foot"), this.n < 6 ? "Next" : "Finish", () => this.n < 6 ? showTutorial(this.n + 1) : showTitle());
-    base = this.lesson.tool; this.lay();
+    this.nextButton = addButton($("#foot"), this.n < 2 ? "Next" : "Finish", () => this.n < 2 ? showFactoryLesson(this.n + 1) : showRanks("factory"));
+    base = "cut"; this.lay();
   }
   lay() {
     const s = this.shift;
@@ -9266,7 +9334,7 @@ class LessonGame extends FactoryGame {
   startOver() { this.reset(); }
   tip() { return this.won ? this.lesson.praise : this.lesson.text; }
   hud() {
-    put("#where", `${this.lesson.name}<small>Tutorial ${this.n + 1} / 7</small>`);
+    put("#where", `${this.lesson.name}<small>Lesson ${this.n + 1} / 3</small>`);
     const c = this.shift.chain;
     put("#chain", this.lesson.chain && c ? `×${c.times}<i><b style="width:${Math.round(c.left * 100)}%"></b></i>` : "");
   }
@@ -9278,23 +9346,25 @@ class LessonGame extends FactoryGame {
   send() { super.send(); this.check(); }
   happened(list) {
     super.happened(list);
-    if (list.some(e => e.kind === "explode") && this.lesson.bomb && !this.won) { this.reset(); say("It went off. Try again: finish the box on the bomb's square."); }
+    if (list.some(e => e.kind === "explode") && this.lesson.bomb && !this.won) { this.reset(); say("It went off. Try again, and cut along the dashed line."); }
   }
   box(cells, bottom) {
     const r = this.shift.box(cells, bottom);
     sfx("box", r.step); if (r.bonus) sfx("bonus");
     if (this.lesson.chain) words(`×${r.times}`, xy(bottom).map(v => v + 0.5));
     this.check(); this.hud();
-    if (!this.won && !sheet.cells.size) setTimeout(() => { if (game === this && !this.won) { this.reset(); say("A little slow. Fold the next one as soon as a box closes."); } }, 700);
+    if (!this.won && this.lesson.chain && this.shift.boxes > this.lesson.chain) setTimeout(() => { if (game === this && !this.won) { this.reset(); say("A little slow. Make the next cut as soon as a box folds."); } }, 700);
   }
   over() {
     super.over();
     if (!this.lesson.guide || this.won) return;
-    path(this.lesson.guide, false); ctx.strokeStyle = TINT.cut; ctx.lineWidth = 3; ctx.setLineDash([7, 6]); ctx.globalAlpha = 0.75; ctx.stroke(); ctx.setLineDash([]); ctx.globalAlpha = 1;
+    ctx.strokeStyle = TINT.cut; ctx.lineWidth = 4; ctx.setLineDash([8, 6]);
+    for (const line of this.lesson.guide) { const [x, y] = line[0]; if (sheet.joined(key(x, y - 1), key(x, y))) { path(line, false); ctx.stroke(); } }
+    ctx.setLineDash([]);
   }
-  quit() { showTitle(); }
+  quit() { showRanks("factory"); }
 }
-function showTutorial(n) { play(new LessonGame(n)); }
+const showFactoryLesson = n => play(new LessonGame(n));
 
 // ---------- shift change ----------
 // The board is a page. The jobs are played on the paper, and come back to it.
@@ -10057,17 +10127,18 @@ function showHelp() {
     <h2>The Eleven Shapes</h2><p>Only these fold into a box. Turning or flipping one doesn't change it.</p>
     <div class="nets">${NETS.map((_, i) => `<figure>${netPicture(i)}<figcaption>${i + 1}</figcaption></figure>`).join("")}</div>
     <h2>The Three Tools</h2>
-    <p><b>Cut</b> along grid lines, starting from an edge, a hole or another cut. Loose pieces change color. Hatched ones are too small to use.</p>
+    <p><b>Cut</b> along grid lines, starting from an edge, a hole or another cut. Loose pieces change color, or get a white outline on two-color sheets. Hatched ones are too small to use.</p>
     <p><b>Fold</b> by dragging across a loose piece. Let go on the square you want at the bottom. If a long arm is still flat, you have a second to fold it in too.</p>
-    <p><b>Tape</b> a cut back together by dragging across it.</p>
-    <p>The grid button above the paper turns it straight to your screen, or back to an angle. You can switch at any time. The Factory and Inspection always use the angled view.</p>
-    <h2>Workshop</h2><p>Use every square to clear a puzzle for 10 points. The longer you take, the less it’s worth. The bar counts down from 10 to 5. Once it passes the question mark, the shapes to make appear. Skip saves a puzzle for later, with its points where you left them. ${CONFIG.passScore} points clears the rank, opens the next and earns a star. ${CONFIG.passStars[0]} earns two, and a perfect ${CONFIG.passStars[1]} earns three. Each rank has a time limit too.</p>
+    <p><b>Tape</b> a cut back together by dragging across it. Pick Tape and yellow strips show which cuts you can join. Red cuts can’t be taped, and stapled lines can’t be cut.</p>
+    <p><b>Undo</b> takes back your last cut, or your last box with the cuts that freed it. <b>Reset</b> starts the sheet again. Both are free.</p>
+    <p>The grid button beside Reset switches between Straight View, seen from above, and the angled view. You can switch at any time. The Factory and Inspection always use the angled view.</p>
+    <h2>Workshop</h2><p>Use every square to clear a puzzle for 10 points. The longer you take, the less it’s worth. The bar counts down from 10 to 5. Once it passes the question mark, the shapes to make appear. Skip saves a puzzle for later, with its points where you left them. ${CONFIG.passScore} points clears the rank, opens the next and earns a star. ${CONFIG.passStars[0]} earns two, and a perfect ${CONFIG.passStars[1]} earns three. Each rank has a time limit too. To skip ahead, tap a locked rank and take the exam: ten sheets from the ranks you would miss. Passing opens them all.</p>
     <p>The first ranks each have one rule, and later ones mix them:</p><div class="floors">${CONFIG.twists.slice(0, 11).map((q, i) => { const t = TWISTS[q.twist[0]]; return `<p>${icon(t[0])}<span><b>${i + 1}. ${t[1]}.</b> ${t[2]}</span></p>`; }).join("")}</div>
-    <p>From rank 15, some sheets have holes or paperweights. A box with a paperweight in it has to be finished on that square, so no box can hold two.</p>
-    <h2>Blueprints</h2><p>${SHEETS.length} sheets to think over. Cut each into boxes with no square left over. Most have only one answer. Solve ${CONFIG.sheetsToOpen} in a set to open the next. Undo takes back your last cut, or your last box with the cuts that freed it. Reset starts the sheet again. Both are free. Solving a sheet earns a star, and beating its bonus clock, a minute for every box, earns another. Each sheet has ${CONFIG.freeHints} free hints. Finishing a set earns something for your town or a new outfit. Later sets use rules from the Workshop. You see a sheet’s rules before you start, and again when you pause.</p>
+    <p>From rank 15, some sheets have holes or paperweights. A box with a paperweight in it has to be finished on that square, so no box can hold two. From rank 21, some come with a rule card.</p>
+    <h2>Blueprints</h2><p>${SHEETS.length} sheets to think over. Cut each into boxes with no square left over. Most have only one answer. Solve ${CONFIG.sheetsToOpen} in a set to open the next. Solving a sheet earns a star, and beating its bonus clock, a minute for every box, earns another. Each sheet has ${CONFIG.freeHints} free hints. Finishing a set earns something for your town or a new outfit. Later sets use rules from the Workshop. You see a sheet’s rules before you start, and again when you pause.</p>
     <h2>Rule Cards</h2><p>Some sheets come with a card. Three small shapes: use no others. Use 3+: use it at least that many times. All Different: use no shape twice. A turned or flipped shape is still the same shape.</p>
     <h2>Daily Puzzles</h2><p>Workshop, Inspection and Blueprints each have one, in blue above the list. They are new every day, the same for everyone, and work with no internet. Mondays are easiest and Sundays hardest. The Workshop and Inspection ones mix five rules or checks, shown above Play. The Daily Sheet is one blueprint with one rule. Solve it several days running to earn special things. Dailies have no stars, only your score or the hints you used.</p>
-    <h2>Factory</h2><p>Each shift lasts three minutes. Boxes made within three seconds of each other pay 1, 2, 4, 8, then 16 times as much. Send brings paper down to the shredder. Paper that is shredded, blown up or left in small pieces is waste. It costs nothing, but a tidy shift earns a bonus of up to ${CONFIG.tidy.most} boxes' pay, one less for every ${CONFIG.tidy.per} squares wasted. Any money at all earns the first star, and the list of ranks shows what the other two take. Two stars open the next rank, and so does clearing enough of the Workshop.</p>
+    <h2>Factory</h2><div class="small"><button id="floor">Factory Lesson</button></div><p>Each shift lasts three minutes. Boxes made within three seconds of each other pay 1, 2, 4, 8, then 16 times as much. Send brings paper down to the shredder. Paper that is shredded, blown up or left in small pieces is waste. It costs nothing, but a tidy shift earns a bonus of up to ${CONFIG.tidy.most} boxes' pay, one less for every ${CONFIG.tidy.per} squares wasted. Any money at all earns the first star, and the list of ranks shows what the other two take. Two stars open the next rank, and so does clearing enough of the Workshop.</p>
     <p>Auto-Fold starts on: cut a box loose and it folds itself, on a bomb's square if it has one. For a chain, leave the last cut of each box, then make those cuts in a row. The switch in the corner of the Factory screen turns it on or off.</p>
     <p>Customers ask for a shape on a card. Fold it before the bar runs out for extra pay. Turned or flipped is fine, and missing an order costs nothing.</p>
     <p>Finish a box on a bomb's square to collect it for ten boxes' pay. Bombs that land where there is no paper do nothing.</p>
@@ -10077,7 +10148,7 @@ function showHelp() {
     <h2>Inspection</h2><p>${CONFIG.inspect.count} shapes come down a belt. Pass the ones that fold into a box and reject the rest before they reach the shredder. Only the number you get right counts. ${CONFIG.inspect.pass} right clears the rank, opens the next and earns a star. ${CONFIG.inspect.stars[0]} earns two, and all ${CONFIG.inspect.stars[1]} earns three.</p>
     <p>Every rank has a check of its own:</p><div class="floors">${CONFIG.inspectRanks.map((q, i) => `<p>${icon(INSPECT_KINDS[q.kind][0])}<span><b>${i + 1}. ${INSPECT_KINDS[q.kind][1]}.</b> ${inspectWords(i + 1)}</span></p>`).join("")}</div>
     <p>Where a customer's box is shown, a good shape has to match it with the print on the outside. The clock keeps running during a second try.</p>
-    <h2>Explorer</h2><p>Eight worlds, all open from the start, with no time limits. Tap a stage to walk to it, then Play. Clearing it opens the paths from it. The first stage of each world shows its rules one at a time. A second rule joins in the third stage, and later ones mix them all. Clearing a stage earns a gem. One of its sheets has a special request, and filling that earns another. You can go back for it later. Each stage has ${CONFIG.freeHints} free hints. The big job at the end mixes all of the world’s rules and earns its outfit. It opens at ${WORLDS[0].need} of that world’s gems, so the stages off to the side are worth a visit.</p>
+    <h2>Explorer</h2><p>Eight worlds, all open from the start, with no time limits. Tap a stage to walk to it, then Play. Clearing it opens the paths from it. The first stage of each world shows its rules one at a time, and the third brings in a new one. No sheet has more than two rules. Some are borrowed from the Workshop, such as hearts, price tags and red cuts. A bell, an anchor or a statue on a square works like a paperweight. Clearing a stage earns a gem. One of its sheets has a special request, and filling that earns another. You can go back for it later. Each stage has ${CONFIG.freeHints} free hints. The big job at the end has ten sheets and earns the world’s outfit. It opens at ${WORLDS[0].need} of that world’s gems, so the stages off to the side are worth a visit.</p>
     <p><b>Paper Garden.</b> New squares come up as you fold. The number on the soil is how many boxes to fold before a square is there. Squares with a flower grow back once after you use them. On a Snail Trail, every box must touch the spot where the last one was.</p>
     <p><b>Pirate Cove.</b> The number on a square is how many boxes you can fold before a wave takes it. Fold a box with a life ring and the sea waits one turn. Some squares start flooded and dry out later. One island has falling lava instead. Fold a box with a cannon to blast every rock in its line, since a square with a rock can’t be folded.</p>
     <p><b>Clockwork Railway.</b> After every box you fold, rows on rails slide one square along their arrows. Rows with double arrows come back after the next box, and turntables make a quarter turn. A cut or join between a moving row and a still one only lasts until the next box. After you fold a box with a red light, nothing moves. With a timetable, fold the shapes in the order on the board.</p>
@@ -10090,42 +10161,31 @@ function showHelp() {
     <h2>Shift Change</h2><p>A board game for four. Roll the die to move, do jobs to earn boxes, and pass a truck to bank them. With Shift Change open on the home screen, How to Play goes through it step by step.</p>
     ${spaceTable()}
     <p>Only banked boxes count, and boxes you still carry settle a tie. A helper that waits its turn has a badge under your name card. Every fifth turn everybody does the same quick job, and the fastest wins a tie. You can leave a game and carry on later.</p>
-    <p>Choose the board, the players and the number of turns on the home screen. The dice there picks a board by luck. Tap somebody’s card to swap them for another neighbor or a real person. With real people, pass the phone round and everybody plays their own turns.</p>
+    <p>Choose the board, the players and the number of turns on the home screen. The dice there picks a board by luck. The screen says what is special about each board. Tap somebody’s card to swap them for another neighbor or a real person. With real people, pass the phone round and everybody plays their own turns.</p>
     <h2>Stars and Gems</h2><p>Every rank has three stars and every blueprint has two. Explorer stages have two gems. Your badge on the home screen counts them all. They make your town grow, and some earn outfits and seasons. The money in the Factory is only a score, and decides your stars there.</p>
     <h2>Your Town</h2><p>The town grows by itself, from a tiny village to a metropolis. Stars, gems, Daily Sheets, favors and outfits all help it along, and new neighbors move in as it grows. Nothing in town breaks, runs out or goes away. It keeps the same time as your clock, so the lights come on in the evening.</p>
     <p>Drag to look around, and pinch or use the buttons to zoom. The button above those goes back to the first view. With a mouse, scroll to move and hold Control to zoom. Tap somebody or something to see its name.</p>
     <p>The button with two people shows how far the town has grown. Neighbors ask for favors there. You do them just by playing, with no hurry, and can skip any you don’t like. It also shows how to earn each landmark, and changes the season.</p>
     <h2>Your Character</h2><p>Your badge on the home screen changes your outfit. Most come with Workshop promotions. Tap a question mark to see how to earn the others. Records, on the same page, has everything you have done so far. New things are marked New until you’ve seen them.</p>
     <h2>Keeping Your Progress</h2><p>The game remembers your progress in this browser, and an unfinished round waits for you. Save File on the home screen keeps a copy in a file too. In Chrome or Edge on a computer, choose a file once and the game keeps it up to date. Phones and other browsers don’t allow that, so there you save and load copies yourself. The button turns red when you have something new to copy.</p>
-    <h2>Keys</h2><p>Hold a key to use that tool, and let go to return to the last one.</p>
+    <p>The game works with no internet once it has been opened online. On a phone, tap Share, then Add to Home Screen, and open the new icon once while you are online. It starts fresh, so bring your progress across with Save File.</p>
+    <h2>Keys</h2><p>Hold a key to use that tool, and let go to return to the last one. In Cube Station the arrow keys slide the paper instead.</p>
     <table><tr><td></td><td>Pointer in right hand</td><td>Pointer in left hand</td></tr>
     <tr><td>Cut</td><td>${key("A", "←")}</td><td>${key("J")}</td></tr><tr><td>Fold</td><td>${key("W", "S", "↑", "↓")}</td><td>${key("I", "K")}</td></tr><tr><td>Tape</td><td>${key("D", "→")}</td><td>${key("L")}</td></tr>
-    <tr><td>Reject or pass</td><td>${key("A", "←")} or ${key("D", "→")}</td><td>${key("J")} or ${key("L")}</td></tr><tr><td>Send</td><td>${key("Space")}</td><td>${key("Space")}</td></tr><tr><td>Pause</td><td>${key("P", "Esc")}</td><td>${key("P", "Esc")}</td></tr><tr><td>Mute</td><td>${key("M")}</td><td>${key("M")}</td></tr></table>`, [["Back", showTitle]]);
+    <tr><td>Reject or pass</td><td>${key("A", "←")} or ${key("D", "→")}</td><td>${key("J")} or ${key("L")}</td></tr><tr><td>Send</td><td>${key("Space")}</td><td>${key("Space")}</td></tr><tr><td>Pause</td><td>${key("P", "Esc")}</td><td>${key("P", "Esc")}</td></tr><tr><td>Straight View</td><td>${key("V")}</td><td>${key("V")}</td></tr><tr><td>Mute</td><td>${key("M")}</td><td>${key("M")}</td></tr></table>`, [["Back", showTitle]]);
   $("#back").addEventListener("click", showTitle);
-  $("#teach").addEventListener("click", () => showTutorial(0));
+  $("#teach").addEventListener("click", () => showTutorial());
+  $("#floor").addEventListener("click", () => showFactoryLesson(0));
 }
 // ---------- playing with no internet ----------
 // sw.js keeps a copy of the game on the device. It needs a secure address, and stays out of the way while the game is being worked on.
-const offline = { can: "serviceWorker" in navigator && isSecureContext && (!/^(localhost|127\.)/.test(location.hostname) || location.search === "?offline"), failed: false };
-offline.ready = offline.can && !!navigator.serviceWorker.controller;      // this very page came from the stored copy
-if (offline.can) (async () => {
+if ("serviceWorker" in navigator && isSecureContext && (!/^(localhost|127\.)/.test(location.hostname) || location.search === "?offline")) (async () => {
   try {
     const reg = await navigator.serviceWorker.register("sw.js", { updateViaCache: "none" });
-    const look = () => { offline.ready = offline.ready || !!reg.active; showOffline(); };
-    const watch = w => w && w.addEventListener("statechange", () => { if (w.state === "redundant" && !reg.active) offline.failed = true; look(); });
-    watch(reg.installing); reg.addEventListener("updatefound", () => watch(reg.installing)); look();
     document.addEventListener("visibilitychange", () => { if (!document.hidden) reg.update().catch(() => {}); });      // a new version is used from the next launch
     if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
-  } catch { offline.failed = true; showOffline(); }
+  } catch { /* it still plays online */ }
 })();
-function showOffline() {
-  const el = $("#offline");
-  if (!el) return;
-  const installed = navigator.standalone || matchMedia("(display-mode: standalone)").matches, phone = matchMedia("(pointer: coarse)").matches;
-  el.textContent = offline.ready ? installed || !phone ? "Ready. The game opens with no internet."
-      : "To play with no internet, tap Share, then Add to Home Screen. Open the new icon once while you are online. It starts fresh, so bring your progress across with Save File."
-    : offline.failed ? "The game couldn’t be stored for offline play. Open it again while you are online." : "Storing the game for offline play. Stay online for a moment.";
-}
 
 function showSettings() {
   const slider = (id, label) => `<label for="${id}">${label}</label><input type="range" id="${id}" min="0" max="100" step="5">`;
@@ -10213,12 +10273,13 @@ function showFile() {
   file.redraw();
 }
 function showSaves() {
-  show("saves", `<h1>Save File</h1><p id="mine"></p><p id="told"></p><div class="small" id="progress"></div><input type="file" id="pick" accept=".json,application/json" hidden>${offline.can ? `<h2>Offline Play</h2><p id="offline" role="status"></p>` : ""}`, [["Back", showTitle]]);
-  showOffline();
+  show("saves", `<h1>Save File</h1><p id="mine"></p><p id="told"></p><div class="small" id="progress"></div><input type="file" id="pick" accept=".json,application/json" hidden><div id="fresh"><h2>Start Again</h2><p>Clear part of your progress, or all of it.</p><div class="small"></div></div>`, [["Back", showTitle]]);
+  // Choosing what to reset is a page of its own, with nothing about files on it.
+  const only = title => { page.querySelector("h1").textContent = title || "Save File"; for (const el of [$("#mine"), $("#told"), $("#fresh"), page.querySelector(".actions")]) if (el) el.hidden = !!title; };
   const box = $("#progress"), pick = $("#pick"), told = $("#told");
   let asking = false;
   const ask = (text, ...choices) => {
-    asking = true; box.innerHTML = `<p role="status"></p>`; box.firstChild.innerText = text;
+    only(); $("#fresh").hidden = true; asking = true; box.innerHTML = `<p role="status"></p>`; box.firstChild.innerText = text;
     return choices.map(([label, go, look]) => { const b = addButton(box, label, go); b.className = look || ""; return b; });
   };
   const menu = (text = "") => {
@@ -10236,8 +10297,8 @@ function showSaves() {
     const pickers = [["New Save File", make, state === "none" && "main"], ["Open Save File", open]];
     ask(text, ...(!file.can ? [["Save to File", copyOut, "main"], ["Load from File", () => pick.click()]]
       : state === "paused" ? [["Reconnect", reconnect, "main"], ...pickers] : state === "fail" || state === "lost" ? [["Try Again", sync, "main"], ...pickers] : pickers),
-      ...(link ? [["Stop Using File", unlink]] : []), ["Reset Progress", wipe]);
-    asking = false; if (!text) box.firstChild.remove();
+      ...(link ? [["Stop Using File", unlink]] : []));
+    $("#fresh").hidden = false; asking = false; if (!text) box.firstChild.remove();
   };
   file.redraw = () => { if (box.isConnected && !asking) menu(); };
   const swap = (next, said, slots = [ROUND, DAILY, PLAN, TRAIL]) => {
@@ -10248,13 +10309,20 @@ function showSaves() {
     $("#mine").textContent = `You have: ${sum(save)}.`;
   };
   // Start again with all of it, or with one side of the game. Either way it asks once more first, and Undo brings it back.
-  const wipe = () => {
-    const also = file.link ? " Your save file changes too." : "", sure = (text, label, what, said, slots) => ask(text + also, [label, () => swap(startAgain(save, what), said, slots), "danger"], ["Cancel", wipe])[1].focus();
-    ask("What would you like to start again?",
-      ["Just Explorer", () => sure(`This clears every Explorer stage and takes back all ${gemTotal(save)} of your gems. Worker, Shift Change, your town and your outfits stay as they are.`, "Reset Explorer", "explorer", "Explorer starts again from the first stage.", [TRAIL])],
-      ["Just Worker", () => sure(`This clears every rank, score and star in Workshop, Factory, Inspection and Blueprints, with the town and outfits they earned. Explorer and Shift Change stay as they are.`, "Reset Worker", "worker", "Worker starts again from rank 1.", [ROUND, DAILY, PLAN])],
-      ["Everything", () => sure("This erases everything: Worker, Explorer, Shift Change, your town and your outfits.", "Erase Everything", "all", "Progress erased.")], ["Cancel", () => menu()])[3].focus();
+  const sure = ({ name, what, lose, keep, said, slots }) => {
+    only(`Reset ${name}?`); box.innerHTML = `<dl><dt class="lose">You Lose</dt>${lose.map(q => `<dd>${q}</dd>`).join("")}<dt>You Keep</dt>${keep.map(q => `<dd>${q}</dd>`).join("")}</dl><p>${file.link ? "Your save file changes too. " : ""}You can undo this on the next page.</p>`;
+    addButton(box, `Reset ${name}`, () => swap(startAgain(save, what), said, slots)).className = "danger"; addButton(box, "Cancel", wipe).focus();
   };
+  const wipe = () => {
+    const stars = starTotal(save), gems = gemTotal(save), some = (n, q) => `${n} ${q}${n === 1 ? "" : "s"}`, all = [
+      { name: "Worker", what: "worker", mark: some(stars, "star"), note: "Workshop, Factory, Inspection and Blueprints", lose: ["Every rank, score and star", "Daily puzzles and records", "The town growth and outfits they earned"], keep: ["Explorer and the outfits it earned", "Shift Change"], said: "Worker starts again from rank 1.", slots: [ROUND, DAILY, PLAN] },
+      { name: "Explorer", what: "explorer", mark: some(gems, "gem"), note: "All eight worlds", lose: ["Every stage you have cleared", `All of your gems (${gems})`], keep: ["Worker and Shift Change", "Your town and your outfits"], said: "Explorer starts again from the first stage.", slots: [TRAIL] },
+      { name: "Everything", what: "all", mark: "", note: "The whole game, from the very start", lose: ["Worker, Explorer and Shift Change", "Your town and your outfits"], keep: ["Your sound settings"], said: "Everything starts again." }];
+    asking = true; only("Reset Progress"); box.innerHTML = `<p>What would you like to reset?</p>`;
+    for (const q of all) { const b = addButton(box, "", () => sure(q)); b.className = q.what === "all" ? "wipe danger" : "wipe"; b.innerHTML = `<b>${q.name}</b><i>${q.mark}</i><small>${q.note}</small>`; }
+    addButton(box, "Cancel", () => menu()).focus();
+  };
+  addButton($("#fresh .small"), "Reset Progress", wipe);
   const unlink = async () => { await shelf("readwrite", s => s.delete(1)); await sync(); menu("The game has stopped using the file. The file itself is still there."); };
   const settle = async (work, said) => {
     try { await work(); await sync(); if (file.state === "on") menu(said); else menu(); }
